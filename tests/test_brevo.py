@@ -28,6 +28,12 @@ class BrevoTests(unittest.TestCase):
         self.assertIn('href="{{ unsubscribe }}"', page)
         self.assertIn("Read all 2 changes", page)
 
+    def test_source_note_is_rendered_in_email_site_and_feed(self):
+        brief = {**BRIEF, "source_note": "Source coverage: Grok could not be read. This brief may be incomplete."}
+        self.assertIn("Grok could not be read", brevo.campaign_html("2026-11-25", brief, "https://example.test"))
+        self.assertIn("Grok could not be read", site.brief_html("2026-11-25", brief))
+        self.assertIn("Grok could not be read", site.rss([], {"2026-11-25": brief}))
+
     def test_missing_key_skips_without_touching_state(self):
         with tempfile.TemporaryDirectory() as d:
             self.write_brief(d)

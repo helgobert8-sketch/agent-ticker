@@ -57,6 +57,7 @@ def campaign_name(day):
 
 def campaign_html(day, brief, site_url):
     bullets = "".join(f'<li style="margin:0 0 12px">{E_(b)}</li>' for b in brief.get("bullets", []))
+    note = f'<p style="margin:0 0 18px;color:#8a6d1f;font-size:14px;line-height:1.45">{E_(brief["source_note"])}</p>' if brief.get("source_note") else ""
     count = brief.get("count") or len(brief.get("bullets", []))
     day_url = f"{site_url}/day-{day}.html"
     return f"""<!doctype html>
@@ -66,6 +67,7 @@ def campaign_html(day, brief, site_url):
     <p style="margin:0 0 10px;color:#746c5c;font-size:13px;letter-spacing:.08em;text-transform:uppercase">Agent-Ticker daily brief · {E_(day)}</p>
     <h1 style="margin:0 0 18px;font-size:24px;line-height:1.25">{E_(brief['headline'])}</h1>
     <ul style="margin:0 0 22px;padding-left:22px;font-size:16px;line-height:1.45">{bullets}</ul>
+    {note}
     <p style="margin:0 0 22px"><a style="display:inline-block;background:#1f5eff;color:#ffffff;text-decoration:none;border-radius:8px;padding:11px 16px;font-weight:bold" href="{E_(day_url)}">Read all {count} changes</a></p>
     <p style="margin:0;color:#746c5c;font-size:13px">Official changelogs, release notes and pricing pages for Devin, Claude Code, Codex, Cursor and Grok.</p>
   </div>

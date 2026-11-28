@@ -80,8 +80,9 @@ def brief_html(day, brief, link=False):
         bullets += f'<li class="more"><a href="day-{day}.html">Top {shown} of {count}: see all {count} changes</a></li>'
     title = f'<a href="day-{day}.html">{E_(brief["headline"])}</a>' if link else E_(brief["headline"])
     by = "AI editor" if brief.get("editor") == "ai" else "rule-based editor"
+    note = f'<p class="muted source-note">{E_(brief["source_note"])}</p>' if brief.get("source_note") else ""
     return f"""<section class="brief"><div class="kicker">Daily brief · {nice_date(day)} · by the {by}</div>
-<h2>{title}</h2>{f'<ul>{bullets}</ul>' if bullets else ''}</section>"""
+<h2>{title}</h2>{f'<ul>{bullets}</ul>' if bullets else ''}{note}</section>"""
 
 
 def newsletter_signup_html(signup_url=None):
@@ -262,6 +263,8 @@ def rss(entries, briefs):
     for d in sorted(briefs, reverse=True)[:30]:
         b = briefs[d]
         desc = "<ul>" + "".join(f"<li>{E_(x)}</li>" for x in b.get("bullets", [])) + "</ul>"
+        if b.get("source_note"):
+            desc += f"<p>{E_(b['source_note'])}</p>"
         items.append((d + "T06:30:00", f"Brief · {nice_date(d)}: {b['headline']}", f"{SITE_URL}/day-{d}.html", desc, f"brief-{d}"))
     for e in entries[:50]:
         title = f"{AGENTS[e['agent']]['name']}: {e.get('headline') or e['title']}"

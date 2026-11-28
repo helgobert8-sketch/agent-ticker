@@ -43,6 +43,20 @@ def merge(store, fresh, day, backfill_days, seen=None):
     return new
 
 
+def find_source_gaps(source_status, pricing_status=None):
+    """Map collection health to unavailable/partially read sources for the daily brief."""
+    gaps = {}
+    for agent, status in source_status.items():
+        if not status.get("ok") or not status.get("items"):
+            gaps.setdefault(agent, []).append("changelog_unavailable")
+        elif status.get("warning"):
+            gaps.setdefault(agent, []).append("changelog_partial")
+    for agent, status in (pricing_status or {}).items():
+        if not status.get("ok"):
+            gaps.setdefault(agent, []).append("pricing_unavailable")
+    return gaps
+
+
 def run(data_dir="data", out_dir="public", backfill_days=30, agents=None, editor=None):
     started = time.time()
     day = today()
@@ -95,6 +109,7 @@ def run(data_dir="data", out_dir="public", backfill_days=30, agents=None, editor
         except Exception as exc:
             log["pricing"][agent] = {"ok": False, "error": f"{type(exc).__name__}: {exc}"[:200]}
 
+    source_gaps = find_source_gaps(log["sources"], log["pricing"])
     subscription_checks = subscriptions.refresh(data_dir, [*new, *pricing_items], day)
     if subscription_checks is not None:
         log["subscription_map"] = subscription_checks
@@ -108,7 +123,7 @@ def run(data_dir="data", out_dir="public", backfill_days=30, agents=None, editor
     if day in briefs and not new and not pricing_changes and not (briefs[day].get("editor") == "rules" and editor.enabled and (todays or todays_pricing)):
         pass  # a rerun on the same day with nothing new keeps the published brief, unless AI can now rewrite it
     elif runs or todays or todays_pricing:  # first run backfills history; brief only real news
-        briefs[day] = editor.brief(day, todays, todays_pricing, AGENT_NAMES)
+        briefs[day] = editor.brief(day, todays, todays_pricing, AGENT_NAMES, source_gaps=source_gaps)
         briefs[day]["count"] = len(todays) + len(todays_pricing)
     else:
         briefs[day] = {"headline": "Agent-Ticker went live and loaded the last 30 days of official changes.", "bullets": [], "editor": "rules", "count": 0}
@@ -152,12 +167,12 @@ def pricing_entry(res, day, editor):
 
     added = "; ".join(res["added"][:6])
     removed = "; ".join(res["removed"][:6])
-    body = (f"Now on the page: {added}" if added else "") + (f"\nNo longer on the page: {removed}" if removed else "")
+    body = (f"Lines added since the previous scan: {added}" if added else "") + (f"\nLines removed since the previous scan: {removed}" if removed else "")
     note = editor.pricing_note(AGENT_NAMES[res["agent"]], res["added"], res["removed"])
     return {
         "id": stable_id(res["agent"], "pricing", day),
         "agent": res["agent"],
-        "title": f"{AGENT_NAMES[res['agent']]} pricing page changed",
+        "title": f"{AGENT_NAMES[res['agent']]} pricing page text changed",
         "headline": note["headline"],
         "takeaway": note["takeaway"],
         "body": body.strip(),
