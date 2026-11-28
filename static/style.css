@@ -85,6 +85,7 @@ button.btn{cursor:pointer;font-family:inherit;font-size:inherit;border:0}.brief 
 .stack-row{padding:7px 0;border-bottom:1px solid var(--line)}
 .stack-evidence{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:8px;margin:8px 0}
 .stack-plan-label{color:var(--muted);font-weight:700}
+.stack-tier-details{margin:.3rem 0 .6rem;padding-left:1.2rem;font-size:14px}
 .stack-export{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:12px 0}
 .stack-export>p{margin:0 0 8px}
 .stack-export-actions{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}

@@ -129,6 +129,9 @@ class SubscriptionTests(unittest.TestCase):
         self.assertIn(f'id="item-{linked["id"]}"', ticker_day)
         self.assertIn('href="subscriptions.html"', ticker_day)
         self.assertIn('data-vendor="claude" data-status="verified" data-verified="false"', page)
+        self.assertIn(f'data-review-date="{DAY}"', page)
+        self.assertIn('data-baseline-checked="2026-11-25"', page)
+        self.assertIn('data-value="Pro, Max and Ultra: Claude Code cloud scheduled tasks run without an open session."', page)
         for url in ("https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
                     "https://openai.com/index/introducing-chatgpt-go/"):
             self.assertIn(f'data-map-source href="{url}"', page)
@@ -145,6 +148,20 @@ class SubscriptionTests(unittest.TestCase):
         evidence = subscription_page.tier_evidence("always_on_agent", "grok", status, tiers)
         self.assertEqual(evidence["SuperGrok Lite"], "not included")
         self.assertEqual(evidence["SuperGrok Heavy"], "conditional")
+
+    def test_baseline_chatgpt_codex_cloud_evidence_is_tier_scoped(self):
+        baseline, _ = subscriptions.load(self.data)
+        tiers = baseline["meta"]["tiers"]["chatgpt"]
+        cell = baseline["rows"]["coding_agent"]["chatgpt"]
+        evidence = subscription_page.tier_evidence("coding_agent", "chatgpt", cell["status"], tiers, cell)
+        values = subscription_page.tier_values("chatgpt", cell, tiers)
+        self.assertEqual(evidence["ChatGPT Go"], "conditional")
+        self.assertEqual(evidence["ChatGPT Plus"], "conditional")
+        self.assertEqual(evidence["ChatGPT Pro 500"], "verified")
+        self.assertIn("Codex Cloud is not included with Go", values["ChatGPT Go"])
+        self.assertIn("eligible Plus accounts", values["ChatGPT Plus"])
+        self.assertIn("Codex Cloud are included", values["ChatGPT Pro 500"])
+        self.assertEqual(cell["checked"], "2026-11-28")
 
     @unittest.skipUnless(shutil.which("node"), "Node is needed to exercise the browser comparison rules")
     def test_stack_comparison(self):
