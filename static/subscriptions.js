@@ -198,7 +198,8 @@
     const checked = group.checked ? `checked ${group.checked}` : "no check date";
     const flagged = group.reviewSince ? `; review flagged since ${group.reviewSince}` : "";
     const lines = [`${indent}- ${group.plans.join(", ")}: ${group.status} (${checked}${flagged})`];
-    const scoped = (scope, value) => `${scope === "vendor" ? "Vendor-level information, not confirmed for this plan: " : ""}${value}`;
+    const unconfirmed = group.status === "not checked" || group.status === "not included";
+    const scoped = (scope, value) => `${unconfirmed && scope === "vendor" ? "Vendor-level information, not confirmed for this plan: " : ""}${value}`;
     if (group.value) lines.push(`${indent}  ${scoped(group.valueScope, group.value)}`);
     for (const detail of group.details) lines.push(`${indent}  - ${detail.plan}: ${scoped(detail.scope, detail.value)}`);
     if (group.note) lines.push(`${indent}  Note: ${group.note}`);

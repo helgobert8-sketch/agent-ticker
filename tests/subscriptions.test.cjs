@@ -181,7 +181,7 @@ test("agent exports every picked plan in every row with values and review flags"
   });
   const rowSpecs = [
     ["price_plans", "Price & plans", "verified", "verified"],
-    ["billing_model", "Billing model", "conditional", "verified"],
+    ["billing_model", "Billing model", "not checked", "verified"],
     ["usage_limits", "Usage limits", "not checked", "conditional"],
     ["top_model_access", "Top model access", "not included", "verified"],
     ["coding_agent", "Coding agent", "not checked", "conditional"],
@@ -192,7 +192,9 @@ test("agent exports every picked plan in every row with values and review flags"
       ? { cellVerified: false, reviewDate: "2026-11-27", value: "Grok routines value" }
       : id === "billing_model"
         ? { value: "Grok billing value", note: "Prepaid top-ups past the weekly pool.", euNote: "EU price not checked." }
-        : {}),
+        : id === "price_plans"
+          ? { value: "Grok verified price value" }
+          : {}),
     claude: makeCell("Claude Pro", "Claude", claudeStatus),
   } }));
   const picked = [
@@ -226,6 +228,7 @@ test("agent exports every picked plan in every row with values and review flags"
   for (const [, label] of rowSpecs) assert.ok(markdown.includes(`### ${label}`));
   assert.ok(markdown.includes("- SuperGrok Lite: review needed (checked 2026-11-25; review flagged since 2026-11-27)"));
   assert.ok(markdown.includes("Vendor-level information, not confirmed for this plan: Grok billing value"));
+  assert.ok(!markdown.includes("Vendor-level information, not confirmed for this plan: Grok verified price value"));
   assert.ok(markdown.includes("Note: Prepaid top-ups past the weekly pool."));
   assert.ok(markdown.includes("EU: EU price not checked."));
   assert.ok(markdown.includes("Sources: [official source](<https://docs.x.ai/grok>), [official source 2](<https://docs.x.ai/grok/faq>)"));
