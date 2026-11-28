@@ -390,9 +390,9 @@
         "note": "Cloud runs draw from account usage; local scheduled tasks are separate."
       },
       "chatgpt": {
-        "value": "ChatGPT Scheduled: Go 3, Plus 5, Pro 15 active tasks; Plus/Pro get eligible app triggers. The separate Plus dot pilot is not in the EU/EEA.",
+        "value": "ChatGPT Scheduled supports one-time and recurring tasks; Plus/Pro can use eligible app-event triggers, while Go cannot. The separate Plus dot pilot is not in the EU/EEA.",
         "source_url": "https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt",
-        "checked": "2026-11-25",
+        "checked": "2026-11-28",
         "status": "conditional",
         "eu_note": "The separate dot pilot for select Plus users excludes the EEA (including the EU), UK and Switzerland. That exclusion does not establish a restriction on ordinary ChatGPT Scheduled tasks.",
         "note": "Scheduled one-off and recurring tasks are account/app dependent. Use a cloud-capable task, not a task that runs only on your computer. Go does not include event-triggered tasks.",

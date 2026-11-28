@@ -94,6 +94,16 @@ class SubscriptionTests(unittest.TestCase):
         self.assertNotIn("changed_lines", source)
         self.assertEqual(source["version"], subscriptions.SOURCE_WATCH_VERSION)
 
+
+    def test_chatgpt_always_on_cell_omits_unsupported_active_task_counts(self):
+        baseline, _ = subscriptions.load(self.data)
+        cell = baseline["rows"]["always_on_agent"]["chatgpt"]
+        self.assertNotIn("Go 3", cell["value"])
+        self.assertNotIn("Plus 5", cell["value"])
+        self.assertNotIn("Pro 15", cell["value"])
+        self.assertIn("one-time and recurring tasks", cell["value"])
+        self.assertEqual(cell["checked"], "2026-11-28")
+
     def test_daily_pipeline_links_a_new_item_to_its_cell_only(self):
         linked = sources.entry("claude-code", "Scheduled tasks", "Set up your work.", "https://example.org/claude", DAY, "fixture")
         ignored = sources.entry("cursor", "Scheduled tasks", "Not a map vendor.", "https://example.org/cursor", DAY, "fixture")
