@@ -101,7 +101,12 @@
   }
 
   function agentExport(rows, plans, marked, format) {
-    const { owned, gaps } = compare(rows, plans, marked);
+    const { owned } = compare(rows, plans, marked);
+    const others = plans.filter(plan => !plan.selected);
+    const exportGaps = owned.filter(result => !result.verified.length && !result.conditional.length).map(({ row }) => {
+      const result = coverage(row, others);
+      return { row, evidence: [...result.verified, ...result.conditional] };
+    });
     const entries = (row, evidence) => evidence.map(plan => {
       const { sources, checked } = row.cells[plan.vendor];
       return { plan: plan.name, status: planStatus(plan, row), sources, checked };
@@ -113,7 +118,7 @@
         row: result.row.label,
         plans: entries(result.row, [...result.verified, ...result.conditional]),
       })),
-      gaps: gaps.map(({ row, evidence }) => ({
+      gaps: exportGaps.map(({ row, evidence }) => ({
         row: row.label,
         mustHave: marked.has(row.id),
         picked: entries(row, plans.filter(plan => plan.selected)),
@@ -125,7 +130,7 @@
       const links = entry.sources.map((url, index) => `[official source${index ? " " + (index + 1) : ""}](<${url}>)`);
       return `${entry.plan} — ${entry.status}, ${links.join(", ")}, checked ${entry.checked}`;
     };
-    const coverage = data.coverage.map(item =>
+    const coverageLines = data.coverage.map(item =>
       `- ${item.row}: ${item.plans.map(reference).join("; ")}`);
     const missing = data.gaps.flatMap(item => [
       `- ${item.row}${item.mustHave ? " (must-have)" : ""}`,
@@ -139,7 +144,7 @@
       `**Must-haves:** ${data.mustHaves.join(", ") || "None marked"}`,
       "",
       "## Coverage",
-      ...(coverage.length ? coverage : ["- None documented for these plans."]),
+      ...(coverageLines.length ? coverageLines : ["- None documented for these plans."]),
       "",
       "## Gaps",
       ...(missing.length ? missing : ["- None: verified or conditional coverage in every row."]),
