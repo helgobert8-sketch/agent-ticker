@@ -296,6 +296,29 @@ class TruthCorrectionTests(unittest.TestCase):
         self.assertIn("which corrections to flagged map cells are approved", html)
 
 
+class HomepageTests(unittest.TestCase):
+    def entry(self, section=None, agent="devin", category="feature"):
+        return {
+            "id": "x" + str(len(section or "") + len(agent)), "agent": agent, "title": "A change",
+            "url": "https://docs.devin.ai/release-notes/overview", "published": "2026-11-24",
+            "category": category, "editor": "rules", "takeaway": "What it means.", "section": section,
+        }
+
+    def test_admin_sections_collapse_into_one_details_block(self):
+        visible = self.entry("Sessions & Workspace")
+        security = self.entry("Security")
+        enterprise = self.entry("Enterprise & Settings")
+        html = site.day_items_html([visible, security, enterprise])
+        self.assertIn('<details class="admin-items"><summary>2 more for enterprise admins</summary>', html)
+        self.assertLess(html.index('id="item-' + visible["id"]), html.index('class="admin-items"'))
+
+    def test_other_sections_and_agents_stay_visible(self):
+        normal = self.entry("Sessions & Workspace")
+        grok = self.entry("Security", agent="grok")
+        html = site.day_items_html([normal, grok])
+        self.assertNotIn("admin-items", html)
+
+
 class PipelineTests(unittest.TestCase):
 
     def test_run_writes_source_outage_note_into_a_quiet_brief(self):
@@ -342,11 +365,25 @@ class PipelineTests(unittest.TestCase):
             for name in ("index.html", "archive.html", "pricing.html", "autonomy.html", "feed.xml", "data.json", "style.css"):
                 self.assertTrue(os.path.exists(os.path.join(out, name)), name)
             html = open(os.path.join(out, "index.html")).read()
-            self.assertIn("Voice Chat with Agents", html)
+            archive = open(os.path.join(out, "archive.html")).read()
+            feed = open(os.path.join(out, "feed.xml")).read()
+            cursor_day = open(os.path.join(out, "day-2026-11-06.html")).read()
+            self.assertIn("Voice Chat with Agents", cursor_day)
+            self.assertIn('href="day-2026-11-06.html"', archive)
             self.assertEqual(len(json.load(open(os.path.join(data, "runs.json")))), 2)
             self.assertTrue(os.path.exists(os.path.join(out, "og.png")))
             self.assertIn('id="follow"', html)
-            self.assertIn('href="index.html?agent=cursor#timeline"', html)
+            self.assertIn("What your AI subscriptions include, and what changed today.", html)
+            self.assertIn('href="subscriptions.html#stack-check">Check my stack</a>', html)
+            self.assertIn('href="#follow">Get the daily brief</a>', html)
+            self.assertLess(html.index('id="follow"'), html.index('<section class="cards">'))
+            self.assertEqual(html.count('<section class="day">'), 3)
+            self.assertIn('<a href="archive.html">See the full archive</a>', html)
+            self.assertIn('class="admin-items"', html)
+            self.assertIn('more for enterprise admins', html)
+            self.assertIn('<a class="card a-border-cursor" href="day-2026-11-06.html"', html)
+            self.assertNotIn('data-jump="cursor"', html)
+            self.assertIn('data-jump="devin"', html)
             self.assertIn("docs.devin.ai/release-notes/overview#:~:text=", html)
             self.assertGreater(open(os.path.join(out, "feed.xml")).read().count("<item>"), 10)
 

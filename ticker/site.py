@@ -17,6 +17,7 @@ from .util import load_json
 SITE_URL = os.environ.get("SITE_URL", "https://helgobert8-sketch.github.io/agent-ticker").rstrip("/")
 REPO_URL = "https://github.com/helgobert8-sketch/agent-ticker"
 CAT_LABEL = {"feature": "Feature", "model": "Model", "pricing": "Pricing", "deprecation": "Removed", "fix": "Fix"}
+ADMIN_SECTIONS = {"Enterprise & Settings", "Security", "Slack & Microsoft Teams"}
 E_ = html.escape
 
 
@@ -65,6 +66,17 @@ def entry_html(e):
 <div class="meta"><span class="agent a-{e['agent']}">{E_(a['name'])}</span><span class="cat c-{cat}">{CAT_LABEL.get(cat, cat)}</span><span class="cat editor">{E_(editor)}</span><time>{when}</time></div>
 <h3><a href="{E_(entry_link(e))}" rel="noopener">{E_(e.get('headline') or e['title'])}</a></h3>
 <p>{E_(e.get('takeaway') or '')}</p></article>"""
+
+
+def day_items_html(items):
+    visible, admin = [], []
+    for e in items:
+        (admin if e["agent"] == "devin" and e.get("section") in ADMIN_SECTIONS else visible).append(e)
+    out = "".join(entry_html(e) for e in visible)
+    if admin:
+        label = f"{len(admin)} more for enterprise admins" if visible else f"{len(admin)} for enterprise admins"
+        out += f'<details class="admin-items"><summary>{label}</summary>{"".join(entry_html(e) for e in admin)}</details>'
+    return out
 
 
 def filters():
@@ -125,6 +137,18 @@ def last_change_by_agent(entries):
     return out
 
 
+def agent_card(k, agent, latest, in_timeline):
+    if latest and in_timeline:
+        href, jump = f"index.html?agent={k}#timeline", f' data-jump="{k}"'
+    elif latest:
+        href, jump = f"day-{latest['published']}.html", ""
+    else:
+        href, jump = "archive.html", ""
+    when = ("Last change " + nice_date(latest["published"], latest.get("date_precision", "day"))) if latest else "No changes yet"
+    return (f'<a class="card a-border-{k}" href="{href}"{jump}{stale_attr(latest)}><span class="agent a-{k}">{E_(agent["name"])}</span>'
+            f'<small>{E_(agent["maker"])}</small><span class="last">{when}</span></a>')
+
+
 def build(data_dir="data", out_dir="public"):
     entries = load_json(os.path.join(data_dir, "entries.json"), [])
     briefs = load_json(os.path.join(data_dir, "briefs.json"), {})
@@ -142,25 +166,27 @@ def build(data_dir="data", out_dir="public"):
     latest_brief_day = max(briefs) if briefs else None
 
     last = last_change_by_agent(entries)
+    timeline_days = sorted(by_day.items(), reverse=True)[:3]
+    timeline_dates = {d for d, _ in timeline_days}
     cards = "".join(
-        f'<a class="card a-border-{k}" href="index.html?agent={k}#timeline" data-jump="{k}"{stale_attr(last.get(k))}><span class="agent a-{k}">{E_(v["name"])}</span>'
-        f'<small>{E_(v["maker"])}</small><span class="last">{("Last change " + nice_date(last[k]["published"], last[k].get("date_precision","day"))) if k in last else "No changes yet"}</span></a>'
+        agent_card(k, v, last.get(k), bool(last.get(k) and last[k]["published"] in timeline_dates))
         for k, v in AGENTS.items()
     )
-    recent = [e for e in entries if e["published"] >= min(by_day)[:10]] if entries else []
     timeline = []
-    for d, items in list(by_day.items())[:40]:
+    for d, items in timeline_days:
         precision = items[0].get("date_precision", "day")
-        timeline.append(f'<section class="day"><h4>{nice_date(d, precision)}</h4>{"".join(entry_html(e) for e in items)}</section>')
-    hero = f"""<section class="hero"><h1>What changed in your AI coding agents today.</h1>
+        timeline.append(f'<section class="day"><h4>{nice_date(d, precision)}</h4>{day_items_html(items)}</section>')
+    hero = f"""<section class="hero"><h1>What your AI subscriptions include, and what changed today.</h1>
 <p>Features, models and pricing from <b>Devin</b>, <b>Claude Code</b>, <b>Codex</b>, <b>Cursor</b> and <b>Grok</b>, read from official changelogs every day and explained in one line each.</p>
-<p class="cta"><a class="btn" href="#follow">Follow the ticker</a><a class="btn ghost" href="autonomy.html">See how the AI runs it</a></p></section>"""
+<p class="cta"><a class="btn" href="subscriptions.html#stack-check">Check my stack</a><a class="btn ghost" href="#follow">Get the daily brief</a></p></section>"""
+    newsletter_state = load_json(os.path.join(data_dir, "newsletter.json"), {})
+    signup_url = os.environ.get("BREVO_SIGNUP_URL") or newsletter_state.get("signup_url")
     body = hero + (tape(entries) if entries else "")
     if latest_brief_day:
         body += brief_html(latest_brief_day, briefs[latest_brief_day])
-    newsletter_state = load_json(os.path.join(data_dir, "newsletter.json"), {})
-    signup_url = os.environ.get("BREVO_SIGNUP_URL") or newsletter_state.get("signup_url")
-    body += f'<section class="cards">{cards}</section>{filters()}<p id="stale-note" class="stale"></p><div id="timeline">{"".join(timeline)}</div>' + follow_html(signup_url)
+    body += follow_html(signup_url)
+    body += (f'<section class="cards">{cards}</section>{filters()}<p id="stale-note" class="stale"></p><div id="timeline">{"".join(timeline)}</div>'
+             '<p class="muted archive-link"><a href="archive.html">See the full archive</a></p>')
     write(out_dir, "index.html", page("Agent-Ticker · daily changes at AI coding agents", body, "home"))
 
     archive_items = []

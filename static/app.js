@@ -9,6 +9,9 @@
     var note = document.getElementById("stale-note");
     var card = state.agent && document.querySelector('.card[data-jump="' + state.agent + '"]');
     if (note) note.textContent = card && card.dataset.stale ? card.dataset.stale : "";
+    document.querySelectorAll("#timeline .admin-items").forEach(function (group) {
+      group.classList.toggle("hidden", !group.querySelector(".item:not(.hidden)"));
+    });
     document.querySelectorAll("#timeline .day").forEach(function (d) {
       d.classList.toggle("hidden", !d.querySelector(".item:not(.hidden)"));
     });
