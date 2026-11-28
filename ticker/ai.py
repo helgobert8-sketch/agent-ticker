@@ -51,15 +51,25 @@ GEMINI_MODEL = "gemini-4-hydrogen"
 
 def explicit_price_change(added, removed):
     """Return (plan, old, new) when the same plan's explicit monthly price changed."""
-    pat = re.compile(r"^(.+?)\s+\$(\d+(?:\.\d+)?)(\s*/\s*(?:mo|month)\b)", re.I)
+    pat = re.compile(r"^(?P<plan>.*?)\$(?P<amount>\d+(?:\.\d+)?)(?P<period>\s*/\s*(?:mo|month)\b)", re.I)
+
+    def price(line):
+        match = pat.search(line)
+        if not match:
+            return None
+        plan = re.sub(r"\s+", " ", match.group("plan")).strip()
+        if not plan or re.search(r"\b(?:credits?|usage|limits?|up to)\b", plan, re.I):
+            return None
+        return plan, match.group("amount"), match.group("period")
+
     for new_line in added:
-        new_match = pat.search(new_line)
-        if not new_match:
+        new_price = price(new_line)
+        if not new_price:
             continue
         for old_line in removed:
-            old_match = pat.search(old_line)
-            if old_match and old_match.group(1).strip().lower() == new_match.group(1).strip().lower():
-                return new_match.group(1).strip(), f"${old_match.group(2)}{old_match.group(3)}", f"${new_match.group(2)}{new_match.group(3)}"
+            old_price = price(old_line)
+            if old_price and old_price[0].lower() == new_price[0].lower() and old_price[1] != new_price[1]:
+                return new_price[0], f"${old_price[1]}{old_price[2]}", f"${new_price[1]}{new_price[2]}"
     return None
 
 

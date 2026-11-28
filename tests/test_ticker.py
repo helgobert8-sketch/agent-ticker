@@ -116,6 +116,11 @@ class PricingTests(unittest.TestCase):
                 self.assertEqual((res["changed"], res["rebased"]), (False, True))
                 self.assertTrue(pricing.check("devin", d, raw="Pro\n$30 per month")["changed"])
 
+    def test_explicit_price_detection_requires_a_plan_and_a_changed_amount(self):
+        self.assertEqual(ai.explicit_price_change(["Pro$25/month"], ["Pro$20/month"]), ("Pro", "$20/month", "$25/month"))
+        self.assertIsNone(ai.explicit_price_change(["Pro $20/month with annual billing"], ["Pro $20/month with monthly billing"]))
+        self.assertIsNone(ai.explicit_price_change(["Up to $500/month"], ["Up to $400/month"]))
+
     def test_x_money_only_diff_is_not_a_pricing_alert_but_real_price_is(self):
         with tempfile.TemporaryDirectory() as d:
             old = "Cursor pricing\nPlus $20/month\n𝕏 Money APY 6.00% by seat tier\n𝕏 Money cashback by seat tier"
