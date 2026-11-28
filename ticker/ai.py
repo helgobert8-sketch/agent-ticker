@@ -169,9 +169,39 @@ class Editor:
                     e["editor"] = "rules"
         return entries
 
-    def brief(self, day, entries, pricing_changes, agent_names):
+    @staticmethod
+    def source_coverage_note(source_gaps, agent_names):
+        """Human-readable caveat for unreadable or partly read changelog sources."""
+        def names(kind):
+            return [agent_names[a] for a, state in (source_gaps or {}).items() if state == kind and a in agent_names]
+
+        def phrase(items, verb):
+            if len(items) > 2:
+                label = ", ".join(items[:-1]) + " and " + items[-1]
+            else:
+                label = " and ".join(items)
+            return f"{label} {verb}"
+
+        parts = []
+        unavailable = names("unavailable")
+        partial = names("partial")
+        if unavailable:
+            parts.append(phrase(unavailable, "could not be read"))
+        if partial:
+            plural = len(partial) != 1
+            parts.append(phrase(partial, "were only partially read" if plural else "was only partially read"))
+        if not parts:
+            return None
+        return "Source coverage: " + "; ".join(parts) + ". This brief may be incomplete."
+
+    def brief(self, day, entries, pricing_changes, agent_names, source_gaps=None):
         """Return {'headline','bullets':[...],'editor'} for one day's news."""
+        source_note = self.source_coverage_note(source_gaps, agent_names)
         if not entries and not pricing_changes:
+            if source_note:
+                affected = [agent_names[a] for a in source_gaps if a in agent_names]
+                label = ", ".join(affected[:-1]) + (" and " if len(affected) > 1 else "") + affected[-1] if affected else "tracked sources"
+                return {"headline": f"Source scan incomplete: {label}.", "bullets": [], "editor": "rules", "source_note": source_note}
             return {"headline": "Quiet day: no official changes detected.", "bullets": [], "editor": "rules"}
         items = [
             {"agent": agent_names[e["agent"]], "category": e.get("category"), "headline": e.get("headline"), "takeaway": e.get("takeaway")}
@@ -182,38 +212,48 @@ class Editor:
         system = (
             "You write the Agent-Ticker daily brief for vibe coders. Return JSON {\"headline\": max 90 chars, "
             "\"bullets\": 3 to 5 strings, each max 180 chars, starting with the agent name}. Lead with pricing "
-            "and model changes, then the most useful features. No hype, no invented facts."
+            "and model changes, then the most useful features. Pricing-watch input is a diff of lines from a pricing "
+            "page, not proof of a price or plan change; never say prices, plans or limits changed unless the lines "
+            "explicitly show that change. No hype, no invented facts."
         )
         parsed = self._json(self.chat(system, f"Date: {day}\n" + json.dumps(items, ensure_ascii=False), 700))
         if isinstance(parsed, dict) and isinstance(parsed.get("headline"), str) and isinstance(parsed.get("bullets"), list):
             bullets = [clip(b, 220) for b in parsed["bullets"] if isinstance(b, str)][:5]
             if parsed["headline"].strip() and bullets:
-                return {"headline": clip(parsed["headline"], 120), "bullets": bullets, "editor": "ai"}
+                out = {"headline": clip(parsed["headline"], 120), "bullets": bullets, "editor": "ai"}
+                if source_note:
+                    out["source_note"] = source_note
+                return out
         order = {"pricing": 0, "model": 1, "deprecation": 2, "feature": 3, "fix": 4}
         ranked = sorted(entries, key=lambda e: order.get(e.get("category"), 5))
-        bullets = [f"{agent_names[p['agent']]}: pricing page changed." for p in pricing_changes]
+        bullets = [f"{agent_names[p['agent']]}: pricing page text changed; no price or plan change is confirmed." for p in pricing_changes]
         bullets += [f"{agent_names[e['agent']]}: {e.get('headline') or e['title']}" for e in ranked]
         agents = sorted({agent_names[e["agent"]] for e in entries} | {agent_names[p["agent"]] for p in pricing_changes})
         n = len(entries) + len(pricing_changes)
-        return {"headline": f"{n} change{'s' if n != 1 else ''} across {', '.join(agents)}", "bullets": bullets[:5], "editor": "rules"}
+        out = {"headline": f"{n} change{'s' if n != 1 else ''} across {', '.join(agents)}", "bullets": bullets[:5], "editor": "rules"}
+        if source_note:
+            out["source_note"] = source_note
+        return out
 
     def pricing_note(self, agent_name, added, removed):
         """Return {'headline','takeaway','editor'} saying what changed on a pricing page."""
         system = (
             "Lines were added to and removed from an official pricing page since yesterday. Return JSON "
             "{\"headline\": max 80 chars saying what changed, starting with the product name, \"takeaway\": max 170 chars "
-            "on what it means for someone paying for it}. If the lines only moved or were reworded without a price, plan "
-            "or limit change, say so. Facts only from the lines."
+            "on what it means for someone paying for it}. These lines are fragments without their surrounding page "
+            "context. Never infer a price, plan or limit change from a line appearing or disappearing; say that pricing "
+            "page text changed and no price or plan change is confirmed unless the lines explicitly show the same plan, "
+            "price or limit changing. Facts only from the lines."
         )
         user = json.dumps({"product": agent_name, "added": added[:8], "removed": removed[:8]}, ensure_ascii=False)
         parsed = self._json(self.chat(system, user, 400))
         if isinstance(parsed, dict) and all(isinstance(parsed.get(k), str) and parsed[k].strip() for k in ("headline", "takeaway")):
             return {"headline": clip(parsed["headline"], 100), "takeaway": clip(parsed["takeaway"], 220), "editor": "ai"}
         lead = added[0] if added else (removed[0] if removed else "")
-        verb = "now lists" if added else "no longer lists"
-        headline = f"{agent_name} pricing page {verb}: {clip(lead, 60)}" if lead else f"{agent_name} pricing page changed"
-        parts = ([f"Added: {'; '.join(added[:4])}."] if added else []) + ([f"Removed: {'; '.join(removed[:3])}."] if removed else [])
-        return {"headline": headline, "takeaway": clip(" ".join(parts), 220) or "Official pricing page text changed.", "editor": "pricing-watch"}
+        headline = f"{agent_name} pricing page text changed: {clip(lead, 60)}" if lead else f"{agent_name} pricing page text changed"
+        parts = ([f"Lines added: {'; '.join(added[:4])}."] if added else []) + ([f"Lines removed: {'; '.join(removed[:3])}."] if removed else [])
+        caveat = "This is a page-text diff, not a confirmed price or plan change."
+        return {"headline": headline, "takeaway": clip(" ".join([caveat] + parts), 220), "editor": "pricing-watch"}
 
     def summarize_pricing(self, agent_name, text):
         """Extract current plans as [{'plan','price','note'}] from a pricing page snapshot."""

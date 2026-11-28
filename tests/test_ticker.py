@@ -145,7 +145,8 @@ class RobotsTests(unittest.TestCase):
 class EditorTests(unittest.TestCase):
     def test_pricing_note_rules_and_ai(self):
         note = ai.Editor(token="").pricing_note("Codex", ["Plus $25/month"], ["Plus $20/month"])
-        self.assertEqual(note["headline"], "Codex pricing page now lists: Plus $25/month")
+        self.assertEqual(note["headline"], "Codex pricing page text changed: Plus $25/month")
+        self.assertIn("not a confirmed price or plan change", note["takeaway"])
         self.assertEqual(note["editor"], "pricing-watch")
 
         class FakeAI(ai.Editor):
@@ -154,6 +155,46 @@ class EditorTests(unittest.TestCase):
 
         note = FakeAI(token="x").pricing_note("Codex", ["Plus $25/month"], ["Plus $20/month"])
         self.assertEqual((note["headline"], note["editor"]), ("Codex Plus rises to $25", "ai"))
+
+
+    def test_brief_reports_source_gaps_instead_of_a_quiet_day(self):
+        ed = ai.Editor(token="")
+        brief = ed.brief("2026-11-28", [], [], run.AGENT_NAMES, source_gaps={"grok": "unavailable", "cursor": "partial"})
+        self.assertEqual(brief["editor"], "rules")
+        self.assertNotIn("Quiet day", brief["headline"])
+        self.assertIn("Source scan incomplete", brief["headline"])
+        self.assertIn("Grok could not be read", brief["source_note"])
+        self.assertIn("Cursor was only partially read", brief["source_note"])
+
+    def test_brief_keeps_source_gap_note_with_news_and_ai(self):
+        ed = ai.Editor(token="t")
+        entries = [{"agent": "devin", "title": "t", "headline": "h", "category": "feature"}]
+        reply = json.dumps({"headline": "Devin ships h", "bullets": ["Devin: h"]})
+        with mock.patch.object(ed, "chat", return_value=reply):
+            brief = ed.brief("2026-11-28", entries, [], run.AGENT_NAMES, source_gaps={"grok": "unavailable"})
+        self.assertEqual(brief["editor"], "ai")
+        self.assertIn("Grok could not be read", brief["source_note"])
+
+    def test_pricing_brief_fallback_does_not_claim_a_price_change(self):
+        ed = ai.Editor(token="")
+        changes = [{"agent": "codex", "added": ["250 credits"], "removed": ["free hosting"]}]
+        brief = ed.brief("2026-11-28", [], changes, run.AGENT_NAMES)
+        self.assertIn("pricing page text changed", brief["bullets"][0])
+        self.assertIn("no price or plan change is confirmed", brief["bullets"][0])
+
+    def test_source_gap_mapping_distinguishes_unavailable_and_partial(self):
+        status = {
+            "devin": {"ok": False},
+            "codex": {"ok": True, "items": 0},
+            "cursor": {"ok": True, "items": 5, "warning": "5 items, 50 on the previous run"},
+            "grok": {"ok": True, "items": 60},
+        }
+        self.assertEqual(run.find_source_gaps(status), {"devin": "unavailable", "codex": "unavailable", "cursor": "partial"})
+        pricing = {"grok": {"ok": False}, "devin": {"ok": False}}
+        self.assertEqual(
+            run.find_source_gaps(status, pricing),
+            {"devin": "unavailable", "codex": "unavailable", "cursor": "partial", "grok": "partial"},
+        )
 
     def test_rules_fallback_without_token(self):
         ed = ai.Editor(token="")
@@ -239,6 +280,35 @@ class TruthCorrectionTests(unittest.TestCase):
 
 
 class PipelineTests(unittest.TestCase):
+
+    def test_run_writes_source_outage_note_into_a_quiet_brief(self):
+        with tempfile.TemporaryDirectory() as d:
+            data, out = os.path.join(d, "data"), os.path.join(d, "public")
+            os.makedirs(data)
+            existing = FAKE["devin"]()[0]
+            existing["first_seen"] = "2026-11-27"
+            util.save_json(os.path.join(data, "entries.json"), [existing])
+            util.save_json(os.path.join(data, "briefs.json"), {})
+            util.save_json(os.path.join(data, "plans.json"), {})
+            util.save_json(os.path.join(data, "seen.json"), [])
+            util.save_json(os.path.join(data, "runs.json"), [{
+                "date": "2026-11-27",
+                "sources": {a: {"ok": True, "items": 1} for a in sources.AGENTS},
+            }])
+            def collect(agent, **kw):
+                if agent == "grok":
+                    raise RuntimeError("source down")
+                return []
+            with mock.patch.object(sources, "collect", side_effect=collect), \
+                 mock.patch.object(pricing, "fetch", return_value="Pro\n$20 per month"), \
+                 mock.patch.object(run, "today", return_value="2026-11-28"):
+                run.run(data, out, backfill_days=30, editor=ai.Editor(token=""))
+            brief = json.load(open(os.path.join(data, "briefs.json")))["2026-11-28"]
+            self.assertIn("Source scan incomplete", brief["headline"])
+            self.assertNotIn("Quiet day", brief["headline"])
+            self.assertIn("could not be read", brief["source_note"])
+            self.assertIn("source-note", open(os.path.join(out, "index.html")).read())
+
     def test_two_runs_build_site(self):
         with tempfile.TemporaryDirectory() as d:
             data, out = os.path.join(d, "data"), os.path.join(d, "public")
