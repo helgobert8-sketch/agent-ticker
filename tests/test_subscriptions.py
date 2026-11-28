@@ -77,6 +77,16 @@ class SubscriptionTests(unittest.TestCase):
         self.assertEqual(subscriptions.line_hashes("one\ntwo"), [subscriptions.hashlib.sha256(b"one").hexdigest()[:16], subscriptions.hashlib.sha256(b"two").hexdigest()[:16]])
 
 
+    def test_source_normalization_prefers_article_content_and_drops_page_chrome(self):
+        raw = """<html><body><nav>Notification: very high wait times</nav><article><h1>Plan facts</h1><p>Included in Pro</p></article><footer>Cookie preferences</footer></body></html>"""
+        text = subscriptions.normalize_source(raw)
+        self.assertIn("Plan facts", text)
+        self.assertIn("Included in Pro", text)
+        self.assertNotIn("high wait times", text)
+        self.assertNotIn("Cookie preferences", text)
+        self.assertIn("high wait times", pricing.normalize(raw))
+
+
     def test_relative_update_lines_do_not_flag_source_changes(self):
         with patch.object(subscriptions, "fetch", return_value="Plan facts\nUpdated: 5 days ago"):
             subscriptions.refresh(self.data, [], DAY)
