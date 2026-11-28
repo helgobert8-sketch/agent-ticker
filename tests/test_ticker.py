@@ -116,6 +116,28 @@ class PricingTests(unittest.TestCase):
                 self.assertEqual((res["changed"], res["rebased"]), (False, True))
                 self.assertTrue(pricing.check("devin", d, raw="Pro\n$30 per month")["changed"])
 
+    def test_explicit_price_detection_requires_a_plan_and_a_changed_amount(self):
+        self.assertEqual(ai.explicit_price_change(["Pro$25/month"], ["Pro$20/month"]), ("Pro", "$20/month", "$25/month"))
+        self.assertIsNone(ai.explicit_price_change(["Pro $20/month with annual billing"], ["Pro $20/month with monthly billing"]))
+        self.assertIsNone(ai.explicit_price_change(["Up to $500/month"], ["Up to $400/month"]))
+
+    def test_x_money_only_diff_is_not_a_pricing_alert_but_real_price_is(self):
+        with tempfile.TemporaryDirectory() as d:
+            old = "Cursor pricing\nPlus $20/month\n𝕏 Money APY 6.00% by seat tier\n𝕏 Money cashback by seat tier"
+            x_only = "Cursor pricing\nPlus $20/month"
+            pricing.check("cursor", d, raw=old)
+            ignored = pricing.check("cursor", d, raw=x_only)
+            self.assertFalse(ignored["changed"])
+            self.assertTrue(ignored["ignored_text_changed"])
+
+        with tempfile.TemporaryDirectory() as d:
+            pricing.check("cursor", d, raw="Cursor pricing\nPlus $20/month")
+            changed = pricing.check("cursor", d, raw="Cursor pricing\nPlus $25/month")
+            self.assertTrue(changed["changed"])
+            brief = ai.Editor(token="").brief("2026-11-28", [], [changed], run.AGENT_NAMES)
+            self.assertEqual(brief["count"] if "count" in brief else len(brief["bullets"]), len(brief["bullets"]))
+            self.assertIn("Cursor: Plus price changed from $20/month to $25/month.", brief["bullets"])
+
 
 class RobotsTests(unittest.TestCase):
     GITHUB = "User-agent: baidu\ncrawl-delay: 1\n\nUser-agent: *\nAllow: /*?tab=achievements\nDisallow: /*.atom$\nDisallow: /*/*/commits/\n"
@@ -145,7 +167,7 @@ class RobotsTests(unittest.TestCase):
 class EditorTests(unittest.TestCase):
     def test_pricing_note_rules_and_ai(self):
         note = ai.Editor(token="").pricing_note("Codex", ["Plus $25/month"], ["Plus $20/month"])
-        self.assertEqual(note["headline"], "Codex pricing page text changed: Plus $25/month")
+        self.assertEqual(note["headline"], "Codex pricing page text changed")
         self.assertIn("not a confirmed price or plan change", note["takeaway"])
         self.assertEqual(note["editor"], "pricing-watch")
 
@@ -189,7 +211,7 @@ class EditorTests(unittest.TestCase):
         brief = ed.brief("2026-11-28", [], changes, run.AGENT_NAMES, source_gaps={"devin": ["changelog_unavailable"]})
         self.assertIn("the changelog source for Devin could not be read", brief["source_note"])
         self.assertNotIn("pricing page could not be read", brief["source_note"])
-        self.assertIn("pricing page text changed", brief["bullets"][0])
+        self.assertIn("Devin: Team price changed from $70/month to $80/month.", brief["bullets"][0])
 
     def test_source_gap_mapping_distinguishes_unavailable_and_partial(self):
         status = {
@@ -280,7 +302,7 @@ class TruthCorrectionTests(unittest.TestCase):
             "id": "x1", "agent": "devin", "title": "A change", "url": "https://docs.devin.ai/release-notes/overview",
             "published": "2026-11-24", "category": "feature", "editor": "rules", "takeaway": "What it means.",
         })
-        self.assertIn('<span class="cat editor">rules</span>', html)
+        self.assertIn('<span class="cat editor">rule-based</span>', html)
 
     def test_autonomy_log_shows_failures_and_newsletter_state(self):
         runs = [{
@@ -359,6 +381,10 @@ class LegalSponsorTests(unittest.TestCase):
         self.assertIn("Ask about sponsoring", html)
         self.assertIn("no influence on the subscription map", html)
         with mock.patch.dict(os.environ, {"SPONSOR_PRICE_LABEL": "€25", "SPONSOR_PAYMENT_URL": "https://pay.example.com/x"}):
+            html = site.sponsor_html(newsletter, runs)
+        self.assertIn("Ask about sponsoring", html)
+        self.assertNotIn('href="https://pay.example.com/x"', html)
+        with mock.patch.object(site, "SPONSOR_SLOT_ENABLED", True), mock.patch.dict(os.environ, {"SPONSOR_PRICE_LABEL": "€25", "SPONSOR_PAYMENT_URL": "https://pay.example.com/x"}):
             html = site.sponsor_html(newsletter, runs)
         self.assertIn("Sponsor a day · €25", html)
         self.assertIn('href="https://pay.example.com/x"', html)

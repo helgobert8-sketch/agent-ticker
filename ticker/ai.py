@@ -49,6 +49,30 @@ GEMINI = "https://generativelanguage.googleapis.com/v1beta/openai"
 GEMINI_MODEL = "gemini-4-hydrogen"
 
 
+def explicit_price_change(added, removed):
+    """Return (plan, old, new) when the same plan's explicit monthly price changed."""
+    pat = re.compile(r"^(?P<plan>.*?)\$(?P<amount>\d+(?:\.\d+)?)(?P<period>\s*/\s*(?:mo|month)\b)", re.I)
+
+    def price(line):
+        match = pat.search(line)
+        if not match:
+            return None
+        plan = re.sub(r"\s+", " ", match.group("plan")).strip()
+        if not plan or re.search(r"\b(?:credits?|usage|limits?|up to)\b", plan, re.I):
+            return None
+        return plan, match.group("amount"), match.group("period")
+
+    for new_line in added:
+        new_price = price(new_line)
+        if not new_price:
+            continue
+        for old_line in removed:
+            old_price = price(old_line)
+            if old_price and old_price[0].lower() == new_price[0].lower() and old_price[1] != new_price[1]:
+                return new_price[0], f"${old_price[1]}{old_price[2]}", f"${new_price[1]}{new_price[2]}"
+    return None
+
+
 class Editor:
     def __init__(self, token=None, base_url=None, model=None, max_calls=None):
         self.token = token if token is not None else os.environ.get("AI_TOKEN")
@@ -230,7 +254,14 @@ class Editor:
                 return out
         order = {"pricing": 0, "model": 1, "deprecation": 2, "feature": 3, "fix": 4}
         ranked = sorted(entries, key=lambda e: order.get(e.get("category"), 5))
-        bullets = [f"{agent_names[p['agent']]}: pricing page text changed; no price or plan change is confirmed." for p in pricing_changes]
+        bullets = []
+        for p in pricing_changes:
+            change = explicit_price_change(p["added"], p["removed"])
+            if change:
+                plan, old_price, new_price = change
+                bullets.append(f"{agent_names[p['agent']]}: {plan} price changed from {old_price} to {new_price}.")
+            else:
+                bullets.append(f"{agent_names[p['agent']]}: pricing page text changed; no price or plan change is confirmed.")
         bullets += [f"{agent_names[e['agent']]}: {e.get('headline') or e['title']}" for e in ranked]
         agents = sorted({agent_names[e["agent"]] for e in entries} | {agent_names[p["agent"]] for p in pricing_changes})
         n = len(entries) + len(pricing_changes)
@@ -253,8 +284,7 @@ class Editor:
         parsed = self._json(self.chat(system, user, 400))
         if isinstance(parsed, dict) and all(isinstance(parsed.get(k), str) and parsed[k].strip() for k in ("headline", "takeaway")):
             return {"headline": clip(parsed["headline"], 100), "takeaway": clip(parsed["takeaway"], 220), "editor": "ai"}
-        lead = added[0] if added else (removed[0] if removed else "")
-        headline = f"{agent_name} pricing page text changed: {clip(lead, 60)}" if lead else f"{agent_name} pricing page text changed"
+        headline = f"{agent_name} pricing page text changed"
         parts = ([f"Lines added: {'; '.join(added[:4])}."] if added else []) + ([f"Lines removed: {'; '.join(removed[:3])}."] if removed else [])
         caveat = "This is a page-text diff, not a confirmed price or plan change."
         return {"headline": headline, "takeaway": clip(" ".join([caveat] + parts), 220), "editor": "pricing-watch"}

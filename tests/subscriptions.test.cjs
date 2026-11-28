@@ -204,7 +204,7 @@ test("agent exports every picked plan in every row with values and review flags"
   const marked = new Set(["always_on_agent"]);
   const data = JSON.parse(compare.agentExport(exportRows, picked, marked, "json", context));
   assert.equal(data.exportedAt, "2026-11-28");
-  assert.deepEqual(data.source, { page: context.pageUrl, baselineChecked: "2026-11-25" });
+  assert.deepEqual(data.source, { page: context.pageUrl, baselineChecked: "2026-11-25", cellsChecked: "2026-11-25" });
   assert.equal(data.rows.length, 6);
   for (const row of data.rows) {
     assert.deepEqual(row.plans.flatMap(group => group.plans), ["SuperGrok Lite", "Claude Pro"]);
@@ -223,7 +223,7 @@ test("agent exports every picked plan in every row with values and review flags"
   assert.equal(data.prompt, "Check my marked gaps first, then the others. Cite current original sources and distinguish documented product feature, plan entitlement and unknown usage.");
 
   const markdown = compare.agentExport(exportRows, picked, marked, "markdown", context);
-  assert.ok(markdown.includes(`Export date: 2026-11-28\nSource: [Agent-Ticker subscription map](<${context.pageUrl}>) · baseline checked 2026-11-25`));
+  assert.ok(markdown.includes(`Export date: 2026-11-28\nSource: [Agent-Ticker subscription map](<${context.pageUrl}>) · cells checked 2026-11-25`));
   assert.ok(markdown.includes("## Terms of your plans\n### Price & plans"));
   for (const [, label] of rowSpecs) assert.ok(markdown.includes(`### ${label}`));
   assert.ok(markdown.includes("- SuperGrok Lite: review needed (checked 2026-11-25; review flagged since 2026-11-27)"));
@@ -331,4 +331,34 @@ test("a vendor-level verified cell does not verify legacy entitlements", () => {
   const legacyOnly = [{ ...plans[4], selected: true }];
   const { verified } = compare(rows, legacyOnly, new Set()).owned[0];
   assert.deepEqual(verified, []);
+});
+
+
+test("scan failures and cell check ranges are exported separately", () => {
+  const rows = [{ id: "billing_model", label: "Billing model", cells: {
+    gemini: {
+      tiers: { "Google AI Pro": "verified" }, verified: true, vendorLabel: "Google / Gemini",
+      value: "Verified billing value", details: {}, note: "", euNote: "", reviewDate: "",
+      sources: ["https://one.google.com/about/plans"], checked: "2026-11-28", scanError: "TimeoutError: slow",
+    },
+    claude: {
+      tiers: { "Claude Pro": "verified" }, verified: true, vendorLabel: "Claude",
+      value: "Claude billing value", details: {}, note: "", euNote: "", reviewDate: "",
+      sources: ["https://claude.com/pricing"], checked: "2026-11-25", scanError: "",
+    },
+  } }];
+  const picked = [
+    { name: "Google AI Pro", vendor: "gemini", selected: true },
+    { name: "Claude Pro", vendor: "claude", selected: true },
+  ];
+  const context = { exportedAt: "2026-11-28", pageUrl: "https://example.test/map", baselineChecked: "2026-11-25" };
+  const data = JSON.parse(compare.agentExport(rows, picked, new Set(), "json", context));
+  assert.equal(data.source.cellsChecked, "2026-11-25 to 2026-11-28");
+  const group = data.rows[0].plans.find(entry => entry.plans.includes("Google AI Pro"));
+  assert.equal(group.checked, "2026-11-28");
+  assert.equal(group.scanError, "TimeoutError: slow");
+  const markdown = compare.agentExport(rows, picked, new Set(), "markdown", context);
+  assert.ok(markdown.includes("cells checked 2026-11-25 to 2026-11-28"));
+  assert.ok(markdown.includes("- Google AI Pro: verified (checked 2026-11-28)"));
+  assert.ok(markdown.includes("Source scan unavailable: TimeoutError: slow"));
 });
