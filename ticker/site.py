@@ -261,9 +261,8 @@ def build(data_dir="data", out_dir="public"):
         precision = items[0].get("date_precision", "day")
         timeline.append(f'<section class="day"><h4>{nice_date(d, precision)}</h4>{day_items_html(items)}</section>')
     hero = f"""<section class="hero home-hero"><div class="hero-copy"><div class="kicker">Your AI stack. In focus.</div>
-<h1>Less noise.<br>More <span>signal.</span></h1>
-<p>Know what your AI subscriptions include.<br class="desktop-break"> Catch what changed. Make your next move.</p>
-<p class="hero-vendors">Claude · ChatGPT · Grok · Devin · Gemini</p>
+<h1>What your AI subscriptions include, and what changed today.</h1>
+<p>Compare what <b>Claude</b>, <b>ChatGPT</b>, <b>Grok</b>, <b>Devin</b> and <b>Gemini</b> plans include, check your own stack in your browser, and get one daily brief of official changes.</p>
 <p class="cta"><a class="btn" href="subscriptions.html#stack-check">Check my stack <span aria-hidden="true">↗</span></a><a class="text-link" href="#daily-brief">Read the daily brief <span aria-hidden="true">↓</span></a></p>
 <div class="hero-note">Official sources. Local stack check. No account.</div></div>
 <a class="signal-console" href="autonomy.html" aria-label="See how Agent-Ticker collects, checks and publishes official changes">

@@ -89,3 +89,18 @@ table{font-size:13px}td,th{padding:12px}th{font-size:10px;font-weight:500;text-t
   .stats{gap:8px}.stats>div{padding:14px}.stats b{font-size:27px}.stats>div:last-child b{font-size:12px}.stats span{font-size:10px}.steps li{padding:20px 18px 20px 58px}.steps li::before{left:17px;top:21px}.steps p{font-size:12px}.archive time{display:block;margin-bottom:8px}.pricebox{padding:15px}td,th{padding:9px 6px;font-size:11px}footer.wrap{font-size:10px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Keep the agreed product explanation; let the materials provide the drama. */
+.home-hero h1{font-size:clamp(40px,4.2vw,54px);letter-spacing:-2px;line-height:1.1}
+.home-hero .hero-copy>p:not(.cta){font-size:16px;line-height:1.7}
+@media(max-width:760px){.home-hero h1{font-size:40px;letter-spacing:-1.8px}.home-hero .hero-copy>p:not(.cta){font-size:15px}}
+@media(max-width:540px){
+  html{scroll-padding-top:160px}
+  nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;overflow:visible;white-space:normal;margin-top:12px}
+  nav a{grid-column:span 2;justify-content:center;min-width:0;min-height:44px;font-size:11px;white-space:normal;text-align:center}
+  nav a:nth-child(n+4){grid-column:span 3}
+  nav a.on{background:#82edff08}
+  .home-hero h1{font-size:42px;letter-spacing:-1.8px}
+  .home-hero .hero-copy>p:not(.cta){font-size:15px}
+  .map-row,#stack-check,.item[id],.section-heading{scroll-margin-top:160px}
+}
