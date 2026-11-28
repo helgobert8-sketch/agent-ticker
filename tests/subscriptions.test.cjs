@@ -273,6 +273,8 @@ test("ChatGPT Codex Cloud tier differences survive grouped Markdown and JSON exp
   assert.ok(markdown.includes(`- ChatGPT Go: ${details["ChatGPT Go"]}`));
   assert.ok(markdown.includes(`- ChatGPT Plus: ${details["ChatGPT Plus"]}`));
   assert.ok(markdown.includes(`- ChatGPT Pro 500: verified (checked 2026-11-28)\n  ${details["ChatGPT Pro 500"]}`));
+  const row = markdown.slice(markdown.indexOf("### Coding agent"), markdown.indexOf("## Gaps"));
+  assert.equal(row.split("https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan").length - 1, 1);
   assert.ok(markdown.includes("Verify the conditional and flagged cells for my plans against the linked sources."));
 });
 
