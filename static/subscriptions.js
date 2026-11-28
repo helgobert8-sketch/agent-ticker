@@ -389,8 +389,11 @@
       const label = node("p", plans.map(plan => plan.name).join(", "), "stack-plan-label");
       card.querySelector("h3").after(label);
       const cell = row.cells[plans[0].vendor] || {};
-      const tierLines = plans.map(plan => ({ plan, status: planStatus(plan, row), detail: scopedDetailFor(plan, row) }));
-      if (new Set(tierLines.map(line => line.status)).size > 1 || tierLines.some(line => line.detail && line.detail !== cell.value)) {
+      const tierLines = plans.map(plan => {
+        const info = detailInfoFor(plan, row);
+        return { plan, status: planStatus(plan, row), detail: scopedDetailFor(plan, row), tierScoped: info.scope === "tier" };
+      });
+      if (new Set(tierLines.map(line => line.status)).size > 1 || tierLines.some(line => line.tierScoped)) {
         const list = node("ul", null, "stack-tier-details");
         for (const line of tierLines) {
           list.append(node("li", `${line.plan.name}: ${line.status} — ${line.detail}`));
