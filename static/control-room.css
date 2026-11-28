@@ -47,7 +47,7 @@ nav a.on { background: var(--metal); border-color: #495158; box-shadow: var(--ed
 .hero h1 span { color: #acb8bf; }
 .hero p { font-size: 16px; color: #adb7bd; max-width: 600px; }
 .home-hero { display: grid; grid-template-columns: 1.7fr 1fr; gap: 60px; align-items: center; padding-block: 56px 46px; }
-.home-hero h1 { font-size: clamp(36px, 4.25vw, 57px); }
+.home-hero h1 { font-size: clamp(36px, 3.5vw, 47px); }
 .kicker { text-transform: uppercase; color: var(--muted); font: 10px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: 1.6px; }
 .hero .kicker { color: var(--accent); }
 .cta { align-items: center; gap: 12px; margin-top: 26px; }

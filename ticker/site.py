@@ -269,8 +269,8 @@ def build(data_dir="data", out_dir="public"):
         precision = items[0].get("date_precision", "day")
         timeline.append(f'<section class="day"><h4>{nice_date(d, precision)}</h4>{day_items_html(items)}</section>')
     hero = f"""<section class="hero home-hero"><div class="hero-copy"><div class="kicker">Your AI stack, in focus</div>
-<h1>Know your stack.<br><span>Follow every change.</span></h1>
-<p>What your AI subscriptions include, and what changed today. Compare plans, find overlap and follow official updates in one place.</p>
+<h1>What your AI subscriptions include, and what changed today.</h1>
+<p>Compare what <b>Claude</b>, <b>ChatGPT</b>, <b>Grok</b>, <b>Devin</b> and <b>Gemini</b> plans include, check your own stack in your browser, and get one daily brief of official changes.</p>
 <p class="cta"><a class="btn" href="subscriptions.html#stack-check">Check my stack <span aria-hidden="true">↗</span></a><a class="btn ghost" href="#daily-brief">Read the daily brief <span aria-hidden="true">↓</span></a></p>
 <p class="hero-note">No account. Your stack stays in your browser.</p></div>{source_monitor_html(runs)}</section>"""
     newsletter_state = load_json(os.path.join(data_dir, "newsletter.json"), {})
