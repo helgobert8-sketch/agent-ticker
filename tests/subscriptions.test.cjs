@@ -177,17 +177,17 @@ test("agent exports include coverage, must-haves and unchecked gaps with cited e
     { plan: "SuperGrok Lite", status: "conditional", sources, checked },
   ] }]);
   assert.deepEqual(data.gaps, [
-    { row: "Price & plans", mustHave: false, picked: [
+    { row: "Coding agent", mustHave: true, picked: [
       { plan: "SuperGrok Lite", status: "not checked", sources, checked },
     ], alternatives: [] },
-    { row: "Coding agent", mustHave: true, picked: [
+    { row: "Price & plans", mustHave: false, picked: [
       { plan: "SuperGrok Lite", status: "not checked", sources, checked },
     ], alternatives: [] },
   ]);
   const markdown = compare.agentExport(rows, picked, marked, "markdown");
   assert.ok(markdown.includes("## Coverage\n- Usage limits: SuperGrok Lite — conditional"));
-  assert.ok(markdown.includes("## Gaps\n- Price & plans"));
-  assert.ok(markdown.includes("- Coding agent (must-have)"));
+  assert.ok(markdown.includes("## Gaps\n- Coding agent (must-have)"));
+  assert.ok(markdown.includes("- Price & plans"));
   assert.ok(markdown.includes("not checked, [official source](<https://docs.x.ai/grok>), [official source 2](<https://docs.x.ai/grok/faq>), checked 2026-11-25"));
   assert.ok(markdown.includes("Check my marked gaps first, then the others. Cite current original sources and distinguish documented product feature, plan entitlement and unknown usage."));
   const unmarked = compare.agentExport(rows, picked, new Set(), "markdown");

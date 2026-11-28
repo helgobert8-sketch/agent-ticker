@@ -107,6 +107,7 @@
       const result = coverage(row, others);
       return { row, evidence: [...result.verified, ...result.conditional] };
     });
+    exportGaps.sort((a, b) => Number(marked.has(b.row.id)) - Number(marked.has(a.row.id)));
     const entries = (row, evidence) => evidence.map(plan => {
       const { sources, checked } = row.cells[plan.vendor];
       return { plan: plan.name, status: planStatus(plan, row), sources, checked };
