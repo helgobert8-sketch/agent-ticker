@@ -390,12 +390,12 @@
         "note": "Cloud runs draw from account usage; local scheduled tasks are separate."
       },
       "chatgpt": {
-        "value": "ChatGPT Scheduled supports one-time and recurring tasks; Plus/Pro can use eligible app-event triggers, while Go cannot. The separate Plus dot pilot is not in the EU/EEA.",
+        "value": "ChatGPT Scheduled supports one-time and recurring tasks; eligible paid plans can schedule them up to once hourly. Eligible Plus/Pro users can create Gmail, Slack or GitHub event-triggered tasks, while Go cannot. Dots are always-on cloud agents for Pro and selected Plus users aged 18+ outside the EEA, UK and Switzerland.",
         "source_url": "https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt",
         "checked": "2026-11-28",
         "status": "conditional",
-        "eu_note": "The separate dot pilot for select Plus users excludes the EEA (including the EU), UK and Switzerland. That exclusion does not establish a restriction on ordinary ChatGPT Scheduled tasks.",
-        "note": "Scheduled one-off and recurring tasks are account/app dependent. Use a cloud-capable task, not a task that runs only on your computer. Go does not include event-triggered tasks.",
+        "eu_note": "Dots are available to Pro and selected Plus users aged 18+ only outside the EEA (including the EU), Switzerland and the UK.",
+        "note": "Scheduled availability depends on account, app and app version; model availability and usage limits depend on the task, plan and workspace. Event-triggered tasks can run up to 30 times per hour and 720 times per day across all event-triggered tasks.",
         "source_urls": [
           "https://help.openai.com/en/articles/20001530-getting-started-with-your-dot"
         ]
