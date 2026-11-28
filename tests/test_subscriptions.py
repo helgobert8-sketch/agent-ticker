@@ -60,6 +60,21 @@ class SubscriptionTests(unittest.TestCase):
         page = (self.out / "subscriptions.html").read_text()
         self.assertEqual(page.count("Source changed, check"), 2)
         self.assertEqual(page.count("Source scan unavailable"), 1)
+        self.assertIn("data-scan-error=", page)
+
+
+    def test_source_fetch_is_retried_once_before_being_reported_unavailable(self):
+        with patch.object(subscriptions, "fetch", side_effect=TimeoutError("slow")) as fetch:
+            result = subscriptions.refresh(self.data, [], DAY)
+        self.assertEqual(result["failed"], result["source_pages"])
+        self.assertEqual(fetch.call_count, result["source_pages"] * 2)
+        _, state = subscriptions.load(self.data)
+        first = next(iter(state["sources"].values()))
+        self.assertIn("after 2 attempts", first["error"])
+        self.assertIn("TimeoutError", first["error"])
+
+    def test_source_line_hashes_are_short(self):
+        self.assertEqual(subscriptions.line_hashes("one\ntwo"), [subscriptions.hashlib.sha256(b"one").hexdigest()[:16], subscriptions.hashlib.sha256(b"two").hexdigest()[:16]])
 
 
     def test_relative_update_lines_do_not_flag_source_changes(self):

@@ -126,6 +126,7 @@
       status: planStatus(plan, row),
       checked: cell.checked || "",
       reviewSince: cell.reviewDate || null,
+      scanError: cell.scanError || null,
       value: detailInfoFor(plan, row).value,
       valueScope: detailInfoFor(plan, row).scope,
       note: cell.note || "",
@@ -145,6 +146,7 @@
           status: entry.status,
           checked: entry.checked,
           reviewSince: entry.reviewSince,
+          scanError: entry.scanError,
           note: entry.note,
           euNote: entry.euNote,
           sources: entry.sources,
@@ -166,6 +168,7 @@
         plans: group.plans,
         checked: group.checked,
         reviewSince: group.reviewSince,
+        scanError: group.scanError,
         value: sameValue ? group.values[0]?.value || "" : "",
         valueScope: sameScope ? group.values[0]?.scope || "vendor" : "mixed",
         details: sameValue ? [] : group.values,
@@ -208,6 +211,7 @@
     const scoped = (scope, value) => `${unconfirmed && scope === "vendor" ? "Vendor-level information, not confirmed for this plan: " : ""}${value}`;
     if (group.value) lines.push(`${indent}  ${scoped(group.valueScope, group.value)}`);
     for (const detail of group.details) lines.push(`${indent}  - ${detail.plan}: ${scoped(detail.scope, detail.value)}`);
+    if (group.scanError) lines.push(`${indent}  Source scan unavailable: ${group.scanError}`);
     if (group.note) lines.push(`${indent}  Note: ${group.note}`);
     if (group.euNote) lines.push(`${indent}  EU: ${group.euNote}`);
     if (includeSources) lines.push(`${indent}  Sources: ${sourceLinks(group.sources)}`);
@@ -263,12 +267,14 @@
     const exportedAt = context.exportedAt || new Date().toISOString().slice(0, 10);
     const pageUrl = context.pageUrl || globalThis.location?.href?.split("#")[0] || "https://helgobert8-sketch.github.io/agent-ticker/subscriptions.html";
     const baselineChecked = context.baselineChecked || "not dated";
+    const checkedDates = [...new Set(rows.flatMap(row => selected.map(plan => row.cells[plan.vendor]?.checked || "")).filter(Boolean))].sort();
+    const cellsChecked = checkedDates.length ? (checkedDates[0] === checkedDates.at(-1) ? checkedDates[0] : `${checkedDates[0]} to ${checkedDates.at(-1)}`) : baselineChecked;
     const rowData = exportRows(rows, selected, marked);
     const gaps = comparison.gaps.map(result => exportGap(result, selected, marked));
     const prompt = exportPrompt(gaps, marked);
     const data = {
       exportedAt,
-      source: { page: pageUrl, baselineChecked },
+      source: { page: pageUrl, baselineChecked, cellsChecked },
       pickedPlans: selected.map(plan => plan.name),
       mustHaves: rows.filter(row => marked.has(row.id)).map(row => row.label),
       rows: rowData,
@@ -288,7 +294,7 @@
       "# Agent-Ticker stack check",
       "",
       `Export date: ${exportedAt}`,
-      `Source: [Agent-Ticker subscription map](<${pageUrl}>) · baseline checked ${baselineChecked}`,
+      `Source: [Agent-Ticker subscription map](<${pageUrl}>) · cells checked ${cellsChecked}`,
       `**Picked plans:** ${data.pickedPlans.join(", ")}`,
       `**Must-haves:** ${data.mustHaves.join(", ") || "None marked"}`,
       "",
@@ -341,6 +347,7 @@
       note: card.dataset.note || "",
       euNote: card.dataset.euNote || "",
       reviewDate: card.dataset.reviewDate || "",
+      scanError: card.dataset.scanError || "",
       sources: [...card.querySelectorAll("[data-map-source]")].map(link => link.getAttribute("href")),
       checked: card.querySelector("[data-map-checked]").textContent,
     }])),

@@ -93,6 +93,8 @@ def run(data_dir="data", out_dir="public", backfill_days=30, agents=None, editor
         try:
             res = pricing.check(agent, data_dir)
             log["pricing"][agent] = {"ok": True, "changed": res["changed"]}
+            if res.get("ignored_text_changed"):
+                log["pricing"][agent]["ignored_text_changed"] = True  # X-Money/cashback/APY-only diff: logged, no pricing alert
             if res["rebased"]:
                 log["pricing"][agent]["rebased"] = True  # page cleanup changed: new baseline, no alert
             if res["changed"]:

@@ -62,7 +62,7 @@ def entry_html(e):
     a = AGENTS[e["agent"]]
     cat = e.get("category", "feature")
     when = nice_date(e["published"], e.get("date_precision", "day"))
-    editor = {"ai": "AI editor", "rules": "rules", "pricing-watch": "pricing watch"}.get(e.get("editor"), e.get("editor") or "unmarked")
+    editor = {"ai": "AI editor", "rules": "rule-based", "pricing-watch": "pricing watch"}.get(e.get("editor"), e.get("editor") or "unmarked")
     return f"""<article class="item" id="item-{E_(e['id'])}" data-agent="{e['agent']}" data-cat="{cat}">
 <div class="meta"><span class="agent a-{e['agent']}">{E_(a['name'])}</span><span class="cat c-{cat}">{CAT_LABEL.get(cat, cat)}</span><span class="cat editor">{E_(editor)}</span><time>{when}</time></div>
 <h3><a href="{E_(entry_link(e))}" rel="noopener">{E_(e.get('headline') or e['title'])}</a></h3>
@@ -171,6 +171,9 @@ def markdown_html(text):
     return "".join(parts)
 
 
+SPONSOR_SLOT_ENABLED = False  # turn on only when the sponsor block is built and tested
+
+
 def sponsor_html(newsletter, runs):
     campaigns = (newsletter or {}).get("campaigns") or {}
     sent = [c for c in campaigns.values() if c.get("status") == "sent"]
@@ -191,7 +194,7 @@ def sponsor_html(newsletter, runs):
     run_claim = f"The run log currently records {unattended} UTC day{'s' if unattended != 1 else ''} whose only recorded runs were scheduled; other logged days include manual starts or code-update rebuilds."
     price = os.environ.get("SPONSOR_PRICE_LABEL", "").strip()
     payment = os.environ.get("SPONSOR_PAYMENT_URL", "").strip()
-    if price and payment.startswith(("https://", "http://")):
+    if SPONSOR_SLOT_ENABLED and price and payment.startswith(("https://", "http://")):
         cta = f'<p class="cta"><a class="btn" href="{E_(payment)}" rel="noopener">Sponsor a day · {E_(price)}</a></p>'
     else:
         cta = (f'<p class="cta"><a class="btn" href="{REPO_URL}/issues/new?title=Sponsor%20Agent-Ticker" rel="noopener">Ask about sponsoring</a></p>'
@@ -342,11 +345,11 @@ def autonomy_html(runs, entries, newsletter=None):
         ("Every day", "A GitHub Actions schedule set for 08:30 UTC starts the job, with a backup slot at 14:30 UTC in case GitHub starts it late or skips it. No server, no human."),
         ("Collect", "It reads the official changelogs: Devin release notes, Claude Code and Codex GitHub releases, Cursor's changelog feed and xAI's release notes."),
         ("Watch prices", "It re-reads each official pricing page and diffs the price and plan lines against yesterday's snapshot."),
-        ("Watch the map", "Each run re-reads the map's sources and flags cells whose source changed. It never rewrites a cell; a flagged cell waits for a check."),
+        ("Watch the map", "Each run re-reads the map's sources and flags cells whose source changed. Related ticker items can also mark a cell as worth checking. It never rewrites a cell; a flagged cell waits for a check."),
         ("Edit", "An AI editor (Google Gemini, on its free tier) tags every new item as feature, model, pricing, removal or fix, writes a one-line takeaway and the daily brief. If the AI is unavailable, rule-based editing takes over so the site never stalls."),
         ("Publish", "It rebuilds this site, the RSS feed and the JSON API, commits the data and deploys to GitHub Pages."),
         ("Send", "The daily brief goes to the newsletter list once per day."),
-        ("Report", "Every run is logged below with what started it, source failures, and a warning when a source suddenly returns far fewer items."),
+        ("Report", "Every collection run is logged below with what started it, source failures, and a warning when a source suddenly returns far fewer items."),
     ]
     step_html = "".join(f"<li><b>{E_(a)}</b> {E_(b)}</li>" for a, b in steps)
     return f"""<h1>How Agent-Ticker runs itself</h1>

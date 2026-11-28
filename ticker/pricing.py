@@ -17,6 +17,7 @@ PRICING_PAGES = {
 
 HTML_TAG = re.compile(r"</?[a-z][a-z0-9]*\b[^>]*>")  # lowercase only: MDX components carry prices in props
 NOISE = re.compile(r"(dpl_[A-Za-z0-9]+|\?[^ )]*&w=\d+[^ )]*|\b\d{10,}\b)")
+IGNORED_PRICE_TEXT = re.compile(r"(?:𝕏\s*Money|\bAPY\b|cashback)", re.I)
 
 
 def normalize(raw):
@@ -67,7 +68,8 @@ def check(agent, data_dir, raw=None):
         result.update(changed=False, added=[], removed=[])
     else:
         added, removed = diff(old, text)
-        result.update(changed=bool(added or removed), added=added, removed=removed)
+        significant = [line for line in added + removed if not IGNORED_PRICE_TEXT.search(line)]
+        result.update(changed=bool(significant), ignored_text_changed=bool((added or removed) and not significant), added=added, removed=removed)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w") as f:
         f.write(text + "\n")

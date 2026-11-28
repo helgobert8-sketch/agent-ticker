@@ -8,7 +8,7 @@ from .pricing import normalize
 from .util import fetch, load_json, save_json
 
 BASELINE = "subscription_map_baseline_2026-11-25.json"
-SOURCE_WATCH_VERSION = 1  # independent of pricing snapshots: bump when source-watch normalization changes
+SOURCE_WATCH_VERSION = 2  # independent of pricing snapshots: bump when source-watch normalization or line hashes change
 MONITOR = "subscription_map_monitor.json"
 TICKER_VENDOR = {"claude-code": "claude", "codex": "chatgpt", "grok": "grok", "devin": "devin"}
 ROW_TERMS = {
@@ -31,7 +31,7 @@ def normalize_source(raw):
 
 
 def line_hashes(text):
-    return [hashlib.sha256(line.encode()).hexdigest() for line in text.splitlines()]
+    return [hashlib.sha256(line.encode()).hexdigest()[:16] for line in text.splitlines()]
 
 
 def added_lines(text, before, hashes):
@@ -63,12 +63,18 @@ def refresh(data_dir, items, day):
     for url in urls:
         before = old_sources.get(url, {})
         record = sources[url] = {k: v for k, v in before.items() if k != "error"}
-        try:
-            content = normalize_source(fetch(url, timeout=10))
-            if not content:
-                raise ValueError("No readable text")
-        except Exception as exc:
-            record["error"] = f"{type(exc).__name__}: {exc}"[:200]
+        content = None
+        errors = []
+        for _attempt in range(2):
+            try:
+                content = normalize_source(fetch(url, timeout=25))
+                if not content:
+                    raise ValueError("No readable text")
+                break
+            except Exception as exc:
+                errors.append(f"{type(exc).__name__}: {exc}")
+        else:
+            record["error"] = ("after 2 attempts: " + "; ".join(errors))[:200]
             continue
         digest = hashlib.sha256(content.encode()).hexdigest()
         hashes = line_hashes(content)

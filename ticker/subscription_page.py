@@ -88,7 +88,7 @@ def cell_html(vendor, cell, source, update, evidence, values):
         notes += f'<ul>{extra}</ul>'
     details = f'<details><summary>Notes &amp; sources</summary>{notes}</details>' if notes else ""
     scan = f'<small>Source scan <time>{esc(source["checked"])}</time></small>' if source.get("checked") else ''
-    return f"""<article class="map-cell" data-vendor="{vendor}" data-status="{esc(cell['status'])}" data-verified="{str(verified).lower()}" data-tier-evidence="{esc(json.dumps(evidence))}" data-tier-values="{esc(json.dumps(values))}" data-value="{esc(cell['value'])}" data-note="{esc(cell.get('note') or '')}" data-eu-note="{esc(cell.get('eu_note') or '')}" data-review-date="{esc(review_date)}">
+    return f"""<article class="map-cell" data-vendor="{vendor}" data-status="{esc(cell['status'])}" data-verified="{str(verified).lower()}" data-tier-evidence="{esc(json.dumps(evidence))}" data-tier-values="{esc(json.dumps(values))}" data-value="{esc(cell['value'])}" data-note="{esc(cell.get('note') or '')}" data-eu-note="{esc(cell.get('eu_note') or '')}" data-review-date="{esc(review_date)}" data-scan-error="{esc(source.get("error", ""))}">
 <h3 class="a-{color}">{name}</h3><span class="map-status">{esc(cell['status'].capitalize())}</span>
 {''.join(flags)}<p>{esc(cell['value'])}</p><small><a data-map-source href="{esc(primary)}">Official source</a> · checked <time data-map-checked>{esc(cell['checked'])}</time></small>
 {scan}{details}</article>"""
