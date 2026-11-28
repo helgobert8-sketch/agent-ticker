@@ -102,6 +102,10 @@ class SubscriptionTests(unittest.TestCase):
         self.assertNotIn("Plus 5", cell["value"])
         self.assertNotIn("Pro 15", cell["value"])
         self.assertIn("one-time and recurring tasks", cell["value"])
+        self.assertIn("up to once hourly", cell["value"])
+        self.assertIn("Go cannot", cell["value"])
+        self.assertIn("outside the EEA, UK and Switzerland", cell["value"])
+        self.assertIn("30 times per hour and 720 times per day", cell["note"])
         self.assertEqual(cell["checked"], "2026-11-28")
 
     def test_daily_pipeline_links_a_new_item_to_its_cell_only(self):
