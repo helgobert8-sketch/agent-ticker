@@ -171,25 +171,29 @@ class Editor:
 
     @staticmethod
     def source_coverage_note(source_gaps, agent_names):
-        """Human-readable caveat for unreadable or partly read changelog sources."""
+        """Human-readable caveat for unreadable or partly read changelog and pricing sources."""
         def names(kind):
-            return [agent_names[a] for a, state in (source_gaps or {}).items() if state == kind and a in agent_names]
+            return [agent_names[a] for a, states in (source_gaps or {}).items() if kind in states and a in agent_names]
 
-        def phrase(items, verb):
+        def listed(items):
             if len(items) > 2:
-                label = ", ".join(items[:-1]) + " and " + items[-1]
-            else:
-                label = " and ".join(items)
-            return f"{label} {verb}"
+                return ", ".join(items[:-1]) + " and " + items[-1]
+            return " and ".join(items)
 
         parts = []
-        unavailable = names("unavailable")
-        partial = names("partial")
-        if unavailable:
-            parts.append(phrase(unavailable, "could not be read"))
+        changelogs = names("changelog_unavailable")
+        if changelogs:
+            noun = "changelog source" if len(changelogs) == 1 else "changelog sources"
+            parts.append(f"the {noun} for {listed(changelogs)} could not be read")
+        pricing = names("pricing_unavailable")
+        if pricing:
+            noun = "pricing page" if len(pricing) == 1 else "pricing pages"
+            parts.append(f"the {noun} for {listed(pricing)} could not be read")
+        partial = names("changelog_partial")
         if partial:
-            plural = len(partial) != 1
-            parts.append(phrase(partial, "were only partially read" if plural else "was only partially read"))
+            noun = "changelog source" if len(partial) == 1 else "changelog sources"
+            verb = "was" if len(partial) == 1 else "were"
+            parts.append(f"the {noun} for {listed(partial)} {verb} only partially read")
         if not parts:
             return None
         return "Source coverage: " + "; ".join(parts) + ". This brief may be incomplete."

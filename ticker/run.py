@@ -48,12 +48,12 @@ def find_source_gaps(source_status, pricing_status=None):
     gaps = {}
     for agent, status in source_status.items():
         if not status.get("ok") or not status.get("items"):
-            gaps[agent] = "unavailable"
+            gaps.setdefault(agent, []).append("changelog_unavailable")
         elif status.get("warning"):
-            gaps[agent] = "partial"
+            gaps.setdefault(agent, []).append("changelog_partial")
     for agent, status in (pricing_status or {}).items():
-        if not status.get("ok") and agent not in gaps:
-            gaps[agent] = "partial"  # changelog read, pricing page not: coverage is partial, not absent
+        if not status.get("ok"):
+            gaps.setdefault(agent, []).append("pricing_unavailable")
     return gaps
 
 

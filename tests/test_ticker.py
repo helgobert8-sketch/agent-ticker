@@ -159,21 +159,21 @@ class EditorTests(unittest.TestCase):
 
     def test_brief_reports_source_gaps_instead_of_a_quiet_day(self):
         ed = ai.Editor(token="")
-        brief = ed.brief("2026-11-28", [], [], run.AGENT_NAMES, source_gaps={"grok": "unavailable", "cursor": "partial"})
+        brief = ed.brief("2026-11-28", [], [], run.AGENT_NAMES, source_gaps={"grok": ["changelog_unavailable"], "cursor": ["changelog_partial"]})
         self.assertEqual(brief["editor"], "rules")
         self.assertNotIn("Quiet day", brief["headline"])
         self.assertIn("Source scan incomplete", brief["headline"])
-        self.assertIn("Grok could not be read", brief["source_note"])
-        self.assertIn("Cursor was only partially read", brief["source_note"])
+        self.assertIn("the changelog source for Grok could not be read", brief["source_note"])
+        self.assertIn("the changelog source for Cursor was only partially read", brief["source_note"])
 
     def test_brief_keeps_source_gap_note_with_news_and_ai(self):
         ed = ai.Editor(token="t")
         entries = [{"agent": "devin", "title": "t", "headline": "h", "category": "feature"}]
         reply = json.dumps({"headline": "Devin ships h", "bullets": ["Devin: h"]})
         with mock.patch.object(ed, "chat", return_value=reply):
-            brief = ed.brief("2026-11-28", entries, [], run.AGENT_NAMES, source_gaps={"grok": "unavailable"})
+            brief = ed.brief("2026-11-28", entries, [], run.AGENT_NAMES, source_gaps={"grok": ["changelog_unavailable"]})
         self.assertEqual(brief["editor"], "ai")
-        self.assertIn("Grok could not be read", brief["source_note"])
+        self.assertIn("the changelog source for Grok could not be read", brief["source_note"])
 
     def test_pricing_brief_fallback_does_not_claim_a_price_change(self):
         ed = ai.Editor(token="")
@@ -182,6 +182,15 @@ class EditorTests(unittest.TestCase):
         self.assertIn("pricing page text changed", brief["bullets"][0])
         self.assertIn("no price or plan change is confirmed", brief["bullets"][0])
 
+
+    def test_changelog_outage_note_does_not_claim_the_pricing_page_failed(self):
+        ed = ai.Editor(token="")
+        changes = [{"agent": "devin", "added": ["Team $80/month"], "removed": ["Team $70/month"]}]
+        brief = ed.brief("2026-11-28", [], changes, run.AGENT_NAMES, source_gaps={"devin": ["changelog_unavailable"]})
+        self.assertIn("the changelog source for Devin could not be read", brief["source_note"])
+        self.assertNotIn("pricing page could not be read", brief["source_note"])
+        self.assertIn("pricing page text changed", brief["bullets"][0])
+
     def test_source_gap_mapping_distinguishes_unavailable_and_partial(self):
         status = {
             "devin": {"ok": False},
@@ -189,11 +198,19 @@ class EditorTests(unittest.TestCase):
             "cursor": {"ok": True, "items": 5, "warning": "5 items, 50 on the previous run"},
             "grok": {"ok": True, "items": 60},
         }
-        self.assertEqual(run.find_source_gaps(status), {"devin": "unavailable", "codex": "unavailable", "cursor": "partial"})
+        self.assertEqual(
+            run.find_source_gaps(status),
+            {"devin": ["changelog_unavailable"], "codex": ["changelog_unavailable"], "cursor": ["changelog_partial"]},
+        )
         pricing = {"grok": {"ok": False}, "devin": {"ok": False}}
         self.assertEqual(
             run.find_source_gaps(status, pricing),
-            {"devin": "unavailable", "codex": "unavailable", "cursor": "partial", "grok": "partial"},
+            {
+                "devin": ["changelog_unavailable", "pricing_unavailable"],
+                "codex": ["changelog_unavailable"],
+                "cursor": ["changelog_partial"],
+                "grok": ["pricing_unavailable"],
+            },
         )
 
     def test_rules_fallback_without_token(self):
