@@ -194,24 +194,33 @@
     return sources.map((url, index) => `[official source${index ? " " + (index + 1) : ""}](<${url}>)`).join(", ");
   }
 
-  function markdownGroup(group, indent = "") {
+  function markdownGroup(group, indent = "", includeSources = true) {
     const checked = group.checked ? `checked ${group.checked}` : "no check date";
     const flagged = group.reviewSince ? `; review flagged since ${group.reviewSince}` : "";
     const lines = [`${indent}- ${group.plans.join(", ")}: ${group.status} (${checked}${flagged})`];
-    const unconfirmed = group.status === "not checked" || group.status === "not included";
+    const unconfirmed = group.status === "not checked";
     const scoped = (scope, value) => `${unconfirmed && scope === "vendor" ? "Vendor-level information, not confirmed for this plan: " : ""}${value}`;
     if (group.value) lines.push(`${indent}  ${scoped(group.valueScope, group.value)}`);
     for (const detail of group.details) lines.push(`${indent}  - ${detail.plan}: ${scoped(detail.scope, detail.value)}`);
     if (group.note) lines.push(`${indent}  Note: ${group.note}`);
     if (group.euNote) lines.push(`${indent}  EU: ${group.euNote}`);
-    lines.push(`${indent}  Sources: ${sourceLinks(group.sources)}`);
+    if (includeSources) lines.push(`${indent}  Sources: ${sourceLinks(group.sources)}`);
     return lines;
+  }
+
+  function markdownGroupsOnce(groups, indent = "") {
+    const seen = new Set();
+    return groups.flatMap(group => {
+      const includeSources = !seen.has(group.vendor);
+      seen.add(group.vendor);
+      return markdownGroup(group, indent, includeSources);
+    });
   }
 
   function markdownRow(row) {
     return [
       `### ${row.row}${row.mustHave ? " (must-have)" : ""}`,
-      ...row.plans.flatMap(group => markdownGroup(group)),
+      ...markdownGroupsOnce(row.plans),
     ];
   }
 
@@ -222,7 +231,7 @@
     return [
       ...lines,
       "  Alternatives:",
-      ...gap.alternatives.flatMap(group => markdownGroup(group, "  ")),
+      ...markdownGroupsOnce(gap.alternatives, "  "),
     ];
   }
 
