@@ -103,7 +103,7 @@ def newsletter_signup_html(signup_url=None):
     if not url.startswith(("https://", "http://")):
         return ""
     return f"""<div class="newsletter-signup"><h3>Get the daily brief by email</h3>
-<p>The same AI-edited briefing lands in your inbox once a day.</p>
+<p>The same daily brief lands in your inbox once a day.</p>
 <p class="cta"><a class="btn" href="{E_(url)}" rel="noopener">Sign up for the newsletter</a></p></div>"""
 
 
@@ -238,7 +238,7 @@ def build(data_dir="data", out_dir="public"):
         precision = items[0].get("date_precision", "day")
         timeline.append(f'<section class="day"><h4>{nice_date(d, precision)}</h4>{day_items_html(items)}</section>')
     hero = f"""<section class="hero"><h1>What your AI subscriptions include, and what changed today.</h1>
-<p>Features, models and pricing from <b>Devin</b>, <b>Claude Code</b>, <b>Codex</b>, <b>Cursor</b> and <b>Grok</b>, read from official changelogs every day and explained in one line each.</p>
+<p>Compare what <b>Claude</b>, <b>ChatGPT</b>, <b>Grok</b>, <b>Devin</b> and <b>Gemini</b> plans include, check your own stack in your browser, and get one daily brief of official changes.</p>
 <p class="cta"><a class="btn" href="subscriptions.html#stack-check">Check my stack</a><a class="btn ghost" href="#follow">Get the daily brief</a></p></section>"""
     newsletter_state = load_json(os.path.join(data_dir, "newsletter.json"), {})
     signup_url = os.environ.get("BREVO_SIGNUP_URL") or newsletter_state.get("signup_url")
@@ -248,7 +248,7 @@ def build(data_dir="data", out_dir="public"):
     body += follow_html(signup_url)
     body += (f'<section class="cards">{cards}</section>{filters()}<p id="stale-note" class="stale"></p><div id="timeline">{"".join(timeline)}</div>'
              '<p class="muted archive-link"><a href="archive.html">See the full archive</a></p>')
-    write(out_dir, "index.html", page("Agent-Ticker · daily changes at AI coding agents", body, "home", legal=legal_enabled))
+    write(out_dir, "index.html", page("Agent-Ticker · what your AI subscriptions include, and what changed", body, "home", "Compare AI subscription plans, check your stack privately, and follow one daily brief of official changes.", legal=legal_enabled))
 
     archive_items = []
     for d in days:
@@ -321,13 +321,18 @@ def autonomy_html(runs, entries, newsletter=None):
     last = runs[-1] if runs else None
     campaigns = (newsletter or {}).get("campaigns") or {}
     rows = []
-    for r in reversed(runs[-60:]):
+    latest_newsletter_row = {}
+    for i, r in enumerate(runs):
+        if r.get("trigger") != "push":
+            latest_newsletter_row[r.get("date")] = i
+    display_runs = list(enumerate(runs))[-60:]
+    for i, r in reversed(display_runs):
         ok = sum(1 for s in r["sources"].values() if s.get("ok"))
         warns = [f"{a}: {s['warning']}" for a, s in r["sources"].items() if s.get("warning")]
         warn = f' <span class="warn" title="{E_("; ".join(warns))}">· {len(warns)} warning{"s" if len(warns) != 1 else ""}</span>' if warns else ""
         ai_errors = r.get("ai_error_count", len(r.get("ai_errors") or []))
         map_failed = (r.get("subscription_map") or {}).get("failed")
-        newsletter_status = newsletter_cell(campaigns.get(r.get("date")))
+        newsletter_status = newsletter_cell(campaigns.get(r.get("date"))) if latest_newsletter_row.get(r.get("date")) == i else "–"
         rows.append(
             f"<tr><td>{run_time(r)}</td><td>{TRIGGERS.get(r.get('trigger'), r.get('trigger') or '–')}</td><td>{ok}/{len(r['sources'])}{warn}</td><td>{r.get('new', 0)}</td>"
             f"<td>{r.get('pricing_changes', 0)}</td><td>{r.get('ai_calls', 0)}</td><td>{ai_errors}</td><td>{map_failed if map_failed is not None else '–'}</td>"
@@ -348,7 +353,7 @@ def autonomy_html(runs, entries, newsletter=None):
 <div class="stats"><div><b>{total_runs}</b><span>runs, {scheduled} scheduled</span></div><div><b>{len(entries)}</b><span>changes tracked</span></div>
 <div><b>{ai_items}</b><span>items written by AI</span></div><div><b>{run_time(last) if last else "–"}</b><span>last run{(" (" + TRIGGERS.get(last.get("trigger"), "") + ")") if last and last.get("trigger") in TRIGGERS else ""}</span></div></div>
 <ol class="steps">{step_html}</ol><p>Only official, publicly offered sources are read. Before every page fetch the ticker checks the site's robots.txt and skips anything it disallows; GitHub releases come from GitHub's REST API. The human only steers: which agents to track, what the site looks like, and which corrections to flagged map cells are approved.</p>
-<h2>Run log</h2><table class="log"><tr><th>Started</th><th>Trigger</th><th>Sources OK</th><th>New items</th><th>Price changes</th><th>AI calls</th><th>AI errors</th><th>Map sources failed</th><th>Newsletter</th><th>Runtime</th></tr>{''.join(rows)}</table>"""
+<h2>Run log</h2><table class="log"><tr><th>Started</th><th>Trigger</th><th>Sources OK</th><th>New items</th><th>Price changes</th><th>AI calls</th><th>AI errors</th><th>Map sources failed</th><th>Newsletter for this UTC day</th><th>Runtime</th></tr>{''.join(rows)}</table>"""
 
 
 def rss(entries, briefs):

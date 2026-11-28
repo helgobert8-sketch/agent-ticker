@@ -149,6 +149,21 @@ class SubscriptionTests(unittest.TestCase):
         self.assertEqual(evidence["SuperGrok Lite"], "not included")
         self.assertEqual(evidence["SuperGrok Heavy"], "conditional")
 
+    def test_baseline_top_model_access_is_tier_scoped_from_official_entitlements(self):
+        baseline, _ = subscriptions.load(self.data)
+        row = baseline["rows"]["top_model_access"]
+        claude = subscription_page.tier_evidence("top_model_access", "claude", row["claude"]["status"], baseline["meta"]["tiers"]["claude"], row["claude"])
+        gemini = subscription_page.tier_evidence("top_model_access", "gemini", row["gemini"]["status"], baseline["meta"]["tiers"]["gemini"], row["gemini"])
+        chatgpt = subscription_page.tier_evidence("top_model_access", "chatgpt", row["chatgpt"]["status"], baseline["meta"]["tiers"]["chatgpt"], row["chatgpt"])
+        values = subscription_page.tier_values("claude", row["claude"], baseline["meta"]["tiers"]["claude"])
+        self.assertEqual(claude["Claude Pro"], "not included")
+        self.assertIn("paid usage credits", values["Claude Pro"])
+        self.assertEqual(claude["Claude Max (formerly Max 5×)"], "verified")
+        self.assertEqual(gemini["Google AI Plus"], "not included")
+        self.assertEqual(gemini["Google AI Pro"], "conditional")
+        self.assertEqual(chatgpt["ChatGPT Go"], "not included")
+        self.assertEqual(chatgpt["ChatGPT Plus"], "conditional")
+
     def test_baseline_chatgpt_codex_cloud_evidence_is_tier_scoped(self):
         baseline, _ = subscriptions.load(self.data)
         tiers = baseline["meta"]["tiers"]["chatgpt"]

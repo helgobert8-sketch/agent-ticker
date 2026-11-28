@@ -295,6 +295,18 @@ class TruthCorrectionTests(unittest.TestCase):
         self.assertIn("It never rewrites a cell; a flagged cell waits for a check.", html)
         self.assertIn("which corrections to flagged map cells are approved", html)
 
+    def test_newsletter_status_is_shown_once_per_utc_day(self):
+        base = {"date": "2026-11-24", "sources": {"devin": {"ok": True, "items": 1}}, "new": 0}
+        runs = [
+            {**base, "started": "2026-11-24T08:00:00+00:00", "trigger": "schedule"},
+            {**base, "started": "2026-11-24T09:00:00+00:00", "trigger": "push"},
+            {**base, "started": "2026-11-24T10:00:00+00:00", "trigger": "workflow_dispatch"},
+        ]
+        html = site.autonomy_html(runs, [], {"campaigns": {"2026-11-24": {"status": "sent", "recipients": 1}}})
+        self.assertIn("Newsletter for this UTC day", html)
+        self.assertEqual(html.count("sent · 1 recipient"), 1)
+        self.assertIn("2026-11-24 09:00 UTC</td><td>code update</td>", html)
+
 
 class LegalSponsorTests(unittest.TestCase):
     def write_data(self, data):

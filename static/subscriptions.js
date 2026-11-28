@@ -359,9 +359,14 @@
       }),
     ].filter(Boolean);
     const status = " — " + (labels.join(" · ") || "no verified or conditional coverage");
-    const alternatives = result.alternativeSummary ? ` · Alternatives: ${result.alternativeSummary}` : "";
     const details = node("details", null, "stack-row");
-    details.append(node("summary", row.label + status + alternatives + (marked ? " · Matters to me" : "")));
+    let headline = row.label + status;
+    if (Object.prototype.hasOwnProperty.call(result, "alternativeSummary")) {
+      const bucket = result.bucket === "notIncluded" ? "not included in your plans" : "not checked for your plans";
+      const alternatives = result.alternativeSummary || "none documented here";
+      headline = `${row.label} — ${bucket} · Alternatives: ${alternatives}`;
+    }
+    details.append(node("summary", headline + (marked ? " · Matters to me" : "")));
     const cards = node("div", null, "stack-evidence");
     for (const { card, plans } of evidenceCards(row, evidence)) {
       const label = node("p", plans.map(plan => plan.name).join(", "), "stack-plan-label");

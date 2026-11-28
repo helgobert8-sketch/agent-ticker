@@ -264,15 +264,25 @@
     },
     "top_model_access": {
       "claude": {
-        "value": "Fable 5.2: pay-as-you-go credits on Pro; included up to half the weekly limit on Max/Ultra. Opus included on all three.",
+        "value": "Fable 5.2 is a standard part of Max/Ultra; on Pro it runs on pay-as-you-go usage credits. Opus is included on all three.",
         "source_url": "https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan",
-        "checked": "2026-11-25",
+        "checked": "2026-11-28",
         "status": "verified",
         "eu_note": null,
-        "note": "Ignores temporary launch offers; update Claude Code for Fable 5.2.",
+        "note": "Ignores temporary launch offers; update Claude Code for Fable 5.2. Pro access requires paid usage credits rather than being included in plan usage.",
         "source_urls": [
           "https://claude.com/pricing"
-        ]
+        ],
+        "tier_status": {
+          "Pro": "not included",
+          "Max (formerly Max 5×)": "verified",
+          "Ultra (formerly Max 20×)": "verified"
+        },
+        "tier_values": {
+          "Pro": "Fable 5.2 only through paid usage credits; Opus is included in the plan.",
+          "Max (formerly Max 5×)": "Fable 5.2 is a standard part of the plan.",
+          "Ultra (formerly Max 20×)": "Fable 5.2 is a standard part of the plan."
+        }
       },
       "chatgpt": {
         "value": "Go: GPT-5.6 Luna in Chat; Plus: GPT-6.2 reasoning where rolled out; Pro: GPT-6 Pro in Chat and GPT-6.2 Astra/Sol in eligible Work/Codex.",
@@ -285,7 +295,21 @@
           "https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex",
           "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
           "https://chatgpt.com/pricing/"
-        ]
+        ],
+        "tier_status": {
+          "Go": "not included",
+          "Plus": "conditional",
+          "Pro 100": "conditional",
+          "Pro 200": "conditional",
+          "Pro 500": "verified"
+        },
+        "tier_values": {
+          "Go": "GPT-5.6 Luna in Chat; Sol/Pro models are not included.",
+          "Plus": "GPT-6.2 Medium/High where rolled out; no Pro or Extra High entitlement.",
+          "Pro 100": "GPT-6 Pro in Chat; Ultrafast models are not included.",
+          "Pro 200": "GPT-6 Pro in Chat; GPT-6.2 Sol Ultrafast only in Codex.",
+          "Pro 500": "GPT-6 Pro in Chat; GPT-6 Astra and GPT-6.1 Sol Ultrafast included."
+        }
       },
       "grok": {
         "value": "Premium/Super/Ultra promise the latest Grok models; Grok 4.7 is documented for Build. Exact Chat model access by tier and legacy plan: not checked.",
@@ -320,7 +344,19 @@
         "source_urls": [
           "https://antigravity.google/docs/plans/",
           "https://support.google.com/googleone/answer/16105039?hl=en"
-        ]
+        ],
+        "tier_status": {
+          "Google AI Plus": "not included",
+          "Google AI Pro": "conditional",
+          "Google AI Ultra 5×": "verified",
+          "Google AI Ultra 20×": "verified"
+        },
+        "tier_values": {
+          "Google AI Plus": "Highest documented Gemini app model is Hydrogen.",
+          "Google AI Pro": "Neon in the Gemini app; Carbon is documented for paid Pro in Antigravity.",
+          "Google AI Ultra 5×": "Carbon is documented in the Gemini app and Antigravity.",
+          "Google AI Ultra 20×": "Carbon is documented in the Gemini app and Antigravity."
+        }
       }
     },
     "coding_agent": {
