@@ -27,6 +27,9 @@ class BrevoTests(unittest.TestCase):
         self.assertIn("https://example.test/day-2026-11-25.html", page)
         self.assertIn('href="{{ unsubscribe }}"', page)
         self.assertIn("Read all 2 changes", page)
+        self.assertNotIn("legal.html", page)
+        with_legal = brevo.campaign_html("2026-11-25", BRIEF, "https://example.test", legal=True)
+        self.assertIn("https://example.test/legal.html", with_legal)
 
     def test_source_note_is_rendered_in_email_site_and_feed(self):
         brief = {**BRIEF, "source_note": "Source coverage: Grok could not be read. This brief may be incomplete."}

@@ -39,6 +39,8 @@ jobs:
           AI_MODEL: ${{ vars.AI_MODEL || 'gemini-4-hydrogen' }}
           BREVO_ACTION: ${{ inputs.brevo_action || 'full' }}
           BREVO_SIGNUP_URL: ${{ vars.BREVO_SIGNUP_URL }}
+          SPONSOR_PRICE_LABEL: ${{ vars.SPONSOR_PRICE_LABEL }}
+          SPONSOR_PAYMENT_URL: ${{ vars.SPONSOR_PAYMENT_URL }}
         run: |
           args="${{ github.event_name == 'schedule' && '--skip-if-ran-today' || '' }}"
           if [ "$GITHUB_EVENT_NAME" = "push" ] || [ "$BREVO_ACTION" != "full" ]; then
