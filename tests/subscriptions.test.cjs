@@ -308,6 +308,8 @@ test("markdown export keeps every marked gap before unmarked gaps across buckets
   const alwaysOn = gaps.indexOf("- Always-on agent (must-have)");
   const topModel = gaps.indexOf("- Top model access");
   assert.ok(coding > -1 && alwaysOn > coding && topModel > alwaysOn, gaps);
+  assert.ok(gaps.includes("- Coding agent (must-have) — not checked for your plans"));
+  assert.ok(gaps.includes("- Always-on agent (must-have) — not included in your plans"));
 });
 
 test("a vendor-level verified cell does not verify legacy entitlements", () => {

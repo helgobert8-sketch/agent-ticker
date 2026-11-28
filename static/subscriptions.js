@@ -215,8 +215,9 @@
     ];
   }
 
-  function markdownGap(gap) {
-    const lines = [`- ${gap.row}${gap.mustHave ? " (must-have)" : ""}`];
+  function markdownGap(gap, showBucket = false) {
+    const bucket = gap.bucket === "notIncluded" ? "not included in your plans" : "not checked for your plans";
+    const lines = [`- ${gap.row}${gap.mustHave ? " (must-have)" : ""}${showBucket ? ` — ${bucket}` : ""}`];
     if (!gap.alternatives.length) return [...lines, "  Alternatives: none documented here."];
     return [
       ...lines,
@@ -263,7 +264,10 @@
     const terms = rowData.filter(row => row.kind === "terms");
     const capabilities = rowData.filter(row => row.kind === "capability");
     const gapLines = gaps.length
-      ? markdownGapSections(gaps).flatMap(group => [`### ${group.title}`, ...group.items.flatMap(markdownGap)])
+      ? markdownGapSections(gaps).flatMap(group => [
+        `### ${group.title}`,
+        ...group.items.flatMap(gap => markdownGap(gap, group.title === "Marked gaps")),
+      ])
       : ["- None: verified or conditional coverage in every agent capability."];
     return [
       "# Agent-Ticker stack check",
