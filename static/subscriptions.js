@@ -14,7 +14,8 @@
   function planStatus(plan, row) {
     const cell = row.cells[plan.vendor];
     const status = cell?.tiers[plan.name] ?? "not checked";
-    return status === "verified" && !cell.verified ? "review needed" : status;
+    const flagged = cell?.reviewDate || (!cell?.verified && (cell?.status === "verified" || cell?.status === undefined));
+    return status === "verified" && flagged ? "review needed" : status;
   }
 
   function coverage(row, plans) {
@@ -100,57 +101,171 @@
     return `${count} plans picked · Verified in two or more of them: ${names} (${comparison.overlap} of ${comparison.capabilityCount} capabilities)`;
   }
 
-  function agentExport(rows, plans, marked, format) {
-    const { owned } = compare(rows, plans, marked);
-    const others = plans.filter(plan => !plan.selected);
-    const exportGaps = owned.filter(result => !result.verified.length && !result.conditional.length).map(({ row }) => {
-      const result = coverage(row, others);
-      return { row, evidence: [...result.verified, ...result.conditional] };
+  function detailFor(plan, row) {
+    const cell = row.cells[plan.vendor] || {};
+    return cell.details?.[plan.name] || cell.value || "";
+  }
+
+  function exportEntry(plan, row) {
+    const cell = row.cells[plan.vendor] || {};
+    return {
+      plan: plan.name,
+      vendor: plan.vendor,
+      vendorLabel: vendorLabel(plan, row),
+      status: planStatus(plan, row),
+      checked: cell.checked || "",
+      reviewSince: cell.reviewDate || null,
+      value: detailFor(plan, row),
+      note: cell.note || "",
+      euNote: cell.euNote || "",
+      sources: cell.sources || [],
+    };
+  }
+
+  function groupedEntries(entries) {
+    const grouped = new Map();
+    for (const entry of entries) {
+      const key = `${entry.vendor}\0${entry.status}`;
+      if (!grouped.has(key)) {
+        grouped.set(key, {
+          vendor: entry.vendor,
+          vendorLabel: entry.vendorLabel,
+          status: entry.status,
+          checked: entry.checked,
+          reviewSince: entry.reviewSince,
+          note: entry.note,
+          euNote: entry.euNote,
+          sources: entry.sources,
+          plans: [],
+          values: [],
+        });
+      }
+      const group = grouped.get(key);
+      group.plans.push(entry.plan);
+      group.values.push({ plan: entry.plan, value: entry.value });
+    }
+    return Array.from(grouped.values(), group => {
+      const sameValue = new Set(group.values.map(item => item.value)).size <= 1;
+      return {
+        vendor: group.vendor,
+        vendorLabel: group.vendorLabel,
+        status: group.status,
+        plans: group.plans,
+        checked: group.checked,
+        reviewSince: group.reviewSince,
+        value: sameValue ? group.values[0]?.value || "" : "",
+        details: sameValue ? [] : group.values,
+        note: group.note,
+        euNote: group.euNote,
+        sources: group.sources,
+      };
     });
-    exportGaps.sort((a, b) => Number(marked.has(b.row.id)) - Number(marked.has(a.row.id)));
-    const entries = (row, evidence) => evidence.map(plan => {
-      const { sources, checked } = row.cells[plan.vendor];
-      return { plan: plan.name, status: planStatus(plan, row), sources, checked };
-    });
+  }
+
+  function exportRows(rows, selected, marked) {
+    return rows.map(row => ({
+      row: row.label,
+      kind: rowKind(row),
+      mustHave: marked.has(row.id),
+      plans: groupedEntries(selected.map(plan => exportEntry(plan, row))),
+    }));
+  }
+
+  function exportGap(result, selected, marked) {
+    return {
+      row: result.row.label,
+      mustHave: marked.has(result.row.id),
+      bucket: result.bucket,
+      picked: groupedEntries(selected.map(plan => exportEntry(plan, result.row))),
+      alternatives: groupedEntries(result.evidence.map(plan => exportEntry(plan, result.row))),
+    };
+  }
+
+  function sourceLinks(sources) {
+    if (!sources.length) return "none linked";
+    return sources.map((url, index) => `[official source${index ? " " + (index + 1) : ""}](<${url}>)`).join(", ");
+  }
+
+  function markdownGroup(group, indent = "") {
+    const checked = group.checked ? `checked ${group.checked}` : "no check date";
+    const flagged = group.reviewSince ? `; review flagged since ${group.reviewSince}` : "";
+    const lines = [`${indent}- ${group.plans.join(", ")}: ${group.status} (${checked}${flagged})`];
+    if (group.value) lines.push(`${indent}  ${group.value}`);
+    for (const detail of group.details) lines.push(`${indent}  - ${detail.plan}: ${detail.value}`);
+    if (group.note) lines.push(`${indent}  Note: ${group.note}`);
+    if (group.euNote) lines.push(`${indent}  EU: ${group.euNote}`);
+    lines.push(`${indent}  Sources: ${sourceLinks(group.sources)}`);
+    return lines;
+  }
+
+  function markdownRow(row) {
+    return [
+      `### ${row.row}${row.mustHave ? " (must-have)" : ""}`,
+      ...row.plans.flatMap(group => markdownGroup(group)),
+    ];
+  }
+
+  function markdownGap(gap) {
+    const lines = [`- ${gap.row}${gap.mustHave ? " (must-have)" : ""}`];
+    if (!gap.alternatives.length) return [...lines, "  Alternatives: none documented here."];
+    return [
+      ...lines,
+      "  Alternatives:",
+      ...gap.alternatives.flatMap(group => markdownGroup(group, "  ")),
+    ];
+  }
+
+  function exportPrompt(gaps, marked) {
+    if (!gaps.length) return "Verify the conditional and flagged cells for my plans against the linked sources. Distinguish documented product feature, plan entitlement and unknown usage.";
+    const start = marked.size ? "Check my marked gaps first, then the others" : "Check the gaps listed";
+    return `${start}. Cite current original sources and distinguish documented product feature, plan entitlement and unknown usage.`;
+  }
+
+  function agentExport(rows, plans, marked, format, context = {}) {
+    const comparison = compare(rows, plans, marked);
+    const selected = plans.filter(plan => plan.selected);
+    const exportedAt = context.exportedAt || new Date().toISOString().slice(0, 10);
+    const pageUrl = context.pageUrl || globalThis.location?.href?.split("#")[0] || "https://helgobert8-sketch.github.io/agent-ticker/subscriptions.html";
+    const baselineChecked = context.baselineChecked || "not dated";
+    const rowData = exportRows(rows, selected, marked);
+    const gaps = comparison.gaps.map(result => exportGap(result, selected, marked));
+    const prompt = exportPrompt(gaps, marked);
     const data = {
-      pickedPlans: plans.filter(plan => plan.selected).map(plan => plan.name),
+      exportedAt,
+      source: { page: pageUrl, baselineChecked },
+      pickedPlans: selected.map(plan => plan.name),
       mustHaves: rows.filter(row => marked.has(row.id)).map(row => row.label),
-      coverage: owned.filter(result => result.verified.length || result.conditional.length).map(result => ({
-        row: result.row.label,
-        plans: entries(result.row, [...result.verified, ...result.conditional]),
-      })),
-      gaps: exportGaps.map(({ row, evidence }) => ({
-        row: row.label,
-        mustHave: marked.has(row.id),
-        picked: entries(row, plans.filter(plan => plan.selected)),
-        alternatives: entries(row, evidence),
-      })),
+      rows: rowData,
+      gaps,
+      prompt,
     };
     if (format === "json") return JSON.stringify(data, null, 2);
-    const reference = entry => {
-      const links = entry.sources.map((url, index) => `[official source${index ? " " + (index + 1) : ""}](<${url}>)`);
-      return `${entry.plan} — ${entry.status}, ${links.join(", ")}, checked ${entry.checked}`;
-    };
-    const coverageLines = data.coverage.map(item =>
-      `- ${item.row}: ${item.plans.map(reference).join("; ")}`);
-    const missing = data.gaps.flatMap(item => [
-      `- ${item.row}${item.mustHave ? " (must-have)" : ""}`,
-      ...item.picked.map(entry => `  - Picked: ${reference(entry)}`),
-      ...item.alternatives.map(entry => `  - Other plan: ${reference(entry)}`),
-    ]);
+    const terms = rowData.filter(row => row.kind === "terms");
+    const capabilities = rowData.filter(row => row.kind === "capability");
+    const notIncluded = gaps.filter(gap => gap.bucket === "notIncluded");
+    const notChecked = gaps.filter(gap => gap.bucket === "notChecked");
+    const gapLines = gaps.length ? [
+      ...(notIncluded.length ? ["### Not included in your plans", ...notIncluded.flatMap(markdownGap)] : []),
+      ...(notChecked.length ? ["### Not checked for your plans", ...notChecked.flatMap(markdownGap)] : []),
+    ] : ["- None: verified or conditional coverage in every agent capability."];
     return [
       "# Agent-Ticker stack check",
       "",
+      `Export date: ${exportedAt}`,
+      `Source: [Agent-Ticker subscription map](<${pageUrl}>) · baseline checked ${baselineChecked}`,
       `**Picked plans:** ${data.pickedPlans.join(", ")}`,
       `**Must-haves:** ${data.mustHaves.join(", ") || "None marked"}`,
       "",
-      "## Coverage",
-      ...(coverageLines.length ? coverageLines : ["- None documented for these plans."]),
+      "## Terms of your plans",
+      ...(terms.length ? terms.flatMap(markdownRow) : ["- No terms rows are available in this build."]),
+      "",
+      "## Capabilities",
+      ...(capabilities.length ? capabilities.flatMap(markdownRow) : ["- No capability rows are available in this build."]),
       "",
       "## Gaps",
-      ...(missing.length ? missing : ["- None: verified or conditional coverage in every row."]),
+      ...gapLines,
       "",
-      `**Suggested prompt:** ${marked.size ? "Check my marked gaps first, then the others" : "Check the gaps listed"}. Cite current original sources and distinguish documented product feature, plan entitlement and unknown usage.`,
+      `**Suggested prompt:** ${prompt}`,
     ].join("\n");
   }
 
@@ -182,8 +297,14 @@
     cells: Object.fromEntries([...el.querySelectorAll(".map-cell")].map(card => [card.dataset.vendor, {
       card,
       tiers: JSON.parse(card.dataset.tierEvidence),
+      details: JSON.parse(card.dataset.tierValues || "{}"),
+      status: card.dataset.status || "",
       verified: card.dataset.verified === "true",
       vendorLabel: card.querySelector("h3")?.textContent || card.dataset.vendor,
+      value: card.dataset.value || "",
+      note: card.dataset.note || "",
+      euNote: card.dataset.euNote || "",
+      reviewDate: card.dataset.reviewDate || "",
       sources: [...card.querySelectorAll("[data-map-source]")].map(link => link.getAttribute("href")),
       checked: card.querySelector("[data-map-checked]").textContent,
     }])),
@@ -213,7 +334,17 @@
     details.append(node("summary", row.label + status + alternatives + (marked ? " · Matters to me" : "")));
     const cards = node("div", null, "stack-evidence");
     for (const { card, plans } of evidenceCards(row, evidence)) {
-      card.querySelector("h3").after(node("p", plans.map(plan => plan.name).join(", "), "stack-plan-label"));
+      const label = node("p", plans.map(plan => plan.name).join(", "), "stack-plan-label");
+      card.querySelector("h3").after(label);
+      const cell = row.cells[plans[0].vendor] || {};
+      const tierLines = plans.map(plan => ({ plan, status: planStatus(plan, row), detail: detailFor(plan, row) }));
+      if (new Set(tierLines.map(line => line.status)).size > 1 || tierLines.some(line => line.detail && line.detail !== cell.value)) {
+        const list = node("ul", null, "stack-tier-details");
+        for (const line of tierLines) {
+          list.append(node("li", `${line.plan.name}: ${line.status} — ${line.detail}`));
+        }
+        label.after(list);
+      }
       if (plans.some(plan => planStatus(plan, row) !== "verified")) {
         card.append(node("small", "Vendor-level source and notes; see the status for your tier above."));
       }
@@ -280,7 +411,10 @@
 
   copy.addEventListener("click", async () => {
     const { picked, marked } = inputs();
-    const text = agentExport(rows, picked, marked, format.value);
+    const text = agentExport(rows, picked, marked, format.value, {
+      pageUrl: window.location.href.split("#")[0],
+      baselineChecked: document.querySelector(".stack-check")?.dataset.baselineChecked,
+    });
     output.value = text;
     preview.hidden = false;
     try {

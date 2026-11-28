@@ -42,19 +42,33 @@ def plan_label(vendor, tier):
     return tier if vendor in ("grok", "gemini") else f"{VENDORS[vendor][0]} {tier}"
 
 
-def tier_evidence(row, vendor, status, tiers):
+def tier_names(tiers):
+    return [name for group in tiers.values() for name in group] if isinstance(tiers, dict) else list(tiers)
+
+
+def tier_evidence(row, vendor, status, tiers, cell=None):
+    names = tier_names(tiers)
+    explicit = (cell or {}).get("tier_status", {})
+    if explicit:
+        return {plan_label(vendor, tier): explicit.get(tier, "not checked") for tier in names}
     if vendor == "grok" and status in ("verified", "conditional"):
         evidence = GROK_TIER_EVIDENCE.get(row, {})
-        return {tier: evidence.get(tier, "not checked") for names in tiers.values() for tier in names}
-    names = (name for group in tiers.values() for name in group) if isinstance(tiers, dict) else tiers
+        return {tier: evidence.get(tier, "not checked") for tier in names}
     return {plan_label(vendor, tier): status for tier in names}
 
 
-def cell_html(vendor, cell, source, update, evidence):
+def tier_values(vendor, cell, tiers):
+    explicit = cell.get("tier_values", {})
+    return {plan_label(vendor, tier): explicit.get(tier, cell["value"]) for tier in tier_names(tiers)}
+
+
+def cell_html(vendor, cell, source, update, evidence, values):
     name, color = VENDORS[vendor]
     changed = source.get("changed", "") >= cell["checked"]
     update = update if update.get("date", "") >= cell["checked"] else None
     verified = cell["status"] == "verified" and not changed and not update
+    review_dates = [date for date in ((update or {}).get("date", ""), source["changed"] if changed else "") if date]
+    review_date = max(review_dates) if review_dates else ""
     flags = []
     if update:
         link = esc(f'day-{update["published"]}.html#item-{update["id"]}')
@@ -74,7 +88,7 @@ def cell_html(vendor, cell, source, update, evidence):
         notes += f'<ul>{extra}</ul>'
     details = f'<details><summary>Notes &amp; sources</summary>{notes}</details>' if notes else ""
     scan = f'<small>Source scan <time>{esc(source["checked"])}</time></small>' if source.get("checked") else ''
-    return f"""<article class="map-cell" data-vendor="{vendor}" data-status="{esc(cell['status'])}" data-verified="{str(verified).lower()}" data-tier-evidence="{esc(json.dumps(evidence))}">
+    return f"""<article class="map-cell" data-vendor="{vendor}" data-status="{esc(cell['status'])}" data-verified="{str(verified).lower()}" data-tier-evidence="{esc(json.dumps(evidence))}" data-tier-values="{esc(json.dumps(values))}" data-value="{esc(cell['value'])}" data-note="{esc(cell.get('note') or '')}" data-eu-note="{esc(cell.get('eu_note') or '')}" data-review-date="{esc(review_date)}">
 <h3 class="a-{color}">{name}</h3><span class="map-status">{esc(cell['status'].capitalize())}</span>
 {''.join(flags)}<p>{esc(cell['value'])}</p><small><a data-map-source href="{esc(primary)}">Official source</a> · checked <time data-map-checked>{esc(cell['checked'])}</time></small>
 {scan}{details}</article>"""
@@ -108,7 +122,8 @@ def render(baseline, state):
         priorities.append(f'<label><input type="checkbox" data-priority="{row}" autocomplete="off"> {label}</label>')
         cards = "".join(cell_html(vendor, cells[vendor], state.get("sources", {}).get(cells[vendor]["source_url"], {}),
                                   state.get("updates", {}).get(row, {}).get(vendor, {}),
-                                  tier_evidence(row, vendor, cells[vendor]["status"], meta["tiers"][vendor]))
+                                  tier_evidence(row, vendor, cells[vendor]["status"], meta["tiers"][vendor], cells[vendor]),
+                                  tier_values(vendor, cells[vendor], meta["tiers"][vendor]))
                         for vendor in meta["vendors"])
         rows.append(f'<section class="map-row" id="{row}" data-label="{label}" data-kind="{ROW_KINDS[row]}"><h2>{label}</h2><div class="map-grid">{cards}</div></section>')
     definitions = "".join(f'<li><b>{esc(status.capitalize())}:</b> {esc(text)}</li>' for status, text in meta["status_definitions"].items())
@@ -123,7 +138,7 @@ No EU note is not a guarantee of availability.</p><ul>{definitions}</ul>
 <p>Flags are review prompts: the page or topic may have changed without any plan entitlement changing. Automation never updates a cell’s claim, evidence status or editorial check date.</p></details></section>
 <div class="map-jumps">{"".join(row_links)}</div>
 {''.join(rows)}
-<section class="stack-check" id="stack-check"><div class="kicker">Private comparison</div><h2>Stack check</h2>
+<section class="stack-check" id="stack-check" data-baseline-checked="{esc(meta['checked'])}"><div class="kicker">Private comparison</div><h2>Stack check</h2>
 <p>Pick the subscriptions you pay for. No account: your choices stay on this page and are not sent or saved.</p>
 <div id="stack-controls" hidden>
 <fieldset><legend>Your paid plans</legend><div class="plan-groups">{plan_groups(meta)}</div></fieldset>
@@ -132,7 +147,7 @@ No EU note is not a guarantee of availability.</p><ul>{definitions}</ul>
 <p class="muted">The overlap count includes only the three agent capabilities and only verified, unflagged coverage. A capability counts once when two or more picked plans meet that bar; it doesn’t mean they offer the same thing. Price, billing and usage terms appear separately and are not counted as overlap. Conditional coverage is shown separately and may depend on tier, region or rollout.</p>
 <p id="stack-summary" role="status"></p>
 <section class="stack-export" aria-label="Export stack check">
-<p class="muted">Includes picked plans, marked must-haves, coverage, gaps and source links with check dates. No personal data; nothing is sent.</p>
+<p class="muted">Includes picked plans, marked must-haves, per-row status, cell notes, gaps and source links with check dates. No personal data; nothing is sent.</p>
 <div class="stack-export-actions"><label>Format <select id="stack-format"><option value="markdown">Markdown</option><option value="json">JSON</option></select></label>
 <button type="button" class="btn" id="stack-copy" disabled>Copy for my agent</button><span id="stack-copy-status" role="status"></span></div>
 <div id="stack-copy-preview" hidden><label for="stack-copy-output">Export text</label><textarea id="stack-copy-output" rows="12" readonly spellcheck="false"></textarea></div></section>

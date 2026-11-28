@@ -159,39 +159,117 @@ test("unchecked and excluded plans retain the full vendor source card and flags"
   }
 });
 
-test("agent exports include coverage, must-haves and unchecked gaps with cited evidence", () => {
-  const picked = [{ name: "SuperGrok Lite", vendor: "grok", selected: true }];
+test("agent exports every picked plan in every row with values and review flags", () => {
   const sources = ["https://docs.x.ai/grok", "https://docs.x.ai/grok/faq"];
   const checked = "2026-11-25";
-  const proof = status => ({ ...tierCell(["SuperGrok Lite"], status), sources, checked });
-  const rows = [
-    { id: "usage", label: "Usage limits", cells: { grok: proof("conditional") } },
-    { id: "price_plans", label: "Price & plans", cells: { grok: proof("not checked") } },
-    { id: "coding", label: "Coding agent", cells: { grok: proof("not checked") } },
+  const context = {
+    exportedAt: "2026-11-28",
+    pageUrl: "https://helgobert8-sketch.github.io/agent-ticker/subscriptions.html",
+    baselineChecked: "2026-11-25",
+  };
+  const makeCell = (plan, vendorLabel, status, options = {}) => ({
+    tiers: { [plan]: status },
+    verified: options.cellVerified ?? true,
+    vendorLabel,
+    value: options.value || `${plan} documented value`,
+    details: options.details || {},
+    note: options.note || "",
+    euNote: options.euNote || "",
+    reviewDate: options.reviewDate || "",
+    sources,
+    checked,
+  });
+  const rowSpecs = [
+    ["price_plans", "Price & plans", "verified", "verified"],
+    ["billing_model", "Billing model", "conditional", "verified"],
+    ["usage_limits", "Usage limits", "not checked", "conditional"],
+    ["top_model_access", "Top model access", "not included", "verified"],
+    ["coding_agent", "Coding agent", "not checked", "conditional"],
+    ["always_on_agent", "Always-on agent", "verified", "not checked"],
   ];
-  const marked = new Set(["coding"]);
-  const data = JSON.parse(compare.agentExport(rows, picked, marked, "json"));
-  assert.deepEqual(data.pickedPlans, ["SuperGrok Lite"]);
-  assert.deepEqual(data.mustHaves, ["Coding agent"]);
-  assert.deepEqual(data.coverage, [{ row: "Usage limits", plans: [
-    { plan: "SuperGrok Lite", status: "conditional", sources, checked },
-  ] }]);
-  assert.deepEqual(data.gaps, [
-    { row: "Coding agent", mustHave: true, picked: [
-      { plan: "SuperGrok Lite", status: "not checked", sources, checked },
-    ], alternatives: [] },
-    { row: "Price & plans", mustHave: false, picked: [
-      { plan: "SuperGrok Lite", status: "not checked", sources, checked },
-    ], alternatives: [] },
-  ]);
-  const markdown = compare.agentExport(rows, picked, marked, "markdown");
-  assert.ok(markdown.includes("## Coverage\n- Usage limits: SuperGrok Lite — conditional"));
-  assert.ok(markdown.includes("## Gaps\n- Coding agent (must-have)"));
-  assert.ok(markdown.includes("- Price & plans"));
-  assert.ok(markdown.includes("not checked, [official source](<https://docs.x.ai/grok>), [official source 2](<https://docs.x.ai/grok/faq>), checked 2026-11-25"));
-  assert.ok(markdown.includes("Check my marked gaps first, then the others. Cite current original sources and distinguish documented product feature, plan entitlement and unknown usage."));
-  const unmarked = compare.agentExport(rows, picked, new Set(), "markdown");
+  const exportRows = rowSpecs.map(([id, label, grokStatus, claudeStatus]) => ({ id, label, cells: {
+    grok: makeCell("SuperGrok Lite", "Grok / X", grokStatus, id === "always_on_agent"
+      ? { cellVerified: false, reviewDate: "2026-11-27", value: "Grok routines value" }
+      : id === "billing_model"
+        ? { value: "Grok billing value", note: "Prepaid top-ups past the weekly pool.", euNote: "EU price not checked." }
+        : {}),
+    claude: makeCell("Claude Pro", "Claude", claudeStatus),
+  } }));
+  const picked = [
+    { name: "SuperGrok Lite", vendor: "grok", selected: true },
+    { name: "Claude Pro", vendor: "claude", selected: true },
+  ];
+  const marked = new Set(["always_on_agent"]);
+  const data = JSON.parse(compare.agentExport(exportRows, picked, marked, "json", context));
+  assert.equal(data.exportedAt, "2026-11-28");
+  assert.deepEqual(data.source, { page: context.pageUrl, baselineChecked: "2026-11-25" });
+  assert.equal(data.rows.length, 6);
+  for (const row of data.rows) {
+    assert.deepEqual(row.plans.flatMap(group => group.plans), ["SuperGrok Lite", "Claude Pro"]);
+  }
+  const billing = data.rows.find(row => row.row === "Billing model");
+  const grokBilling = billing.plans.find(group => group.plans.includes("SuperGrok Lite"));
+  assert.equal(grokBilling.value, "Grok billing value");
+  assert.equal(grokBilling.note, "Prepaid top-ups past the weekly pool.");
+  assert.equal(grokBilling.euNote, "EU price not checked.");
+  const alwaysOn = data.rows.find(row => row.row === "Always-on agent");
+  const review = alwaysOn.plans.find(group => group.plans.includes("SuperGrok Lite"));
+  assert.equal(review.status, "review needed");
+  assert.equal(review.reviewSince, "2026-11-27");
+  assert.deepEqual(data.gaps.map(gap => [gap.row, gap.mustHave, gap.bucket]), [["Always-on agent", true, "notChecked"]]);
+  assert.equal(data.prompt, "Check my marked gaps first, then the others. Cite current original sources and distinguish documented product feature, plan entitlement and unknown usage.");
+
+  const markdown = compare.agentExport(exportRows, picked, marked, "markdown", context);
+  assert.ok(markdown.includes(`Export date: 2026-11-28\nSource: [Agent-Ticker subscription map](<${context.pageUrl}>) · baseline checked 2026-11-25`));
+  assert.ok(markdown.includes("## Terms of your plans\n### Price & plans"));
+  for (const [, label] of rowSpecs) assert.ok(markdown.includes(`### ${label}`));
+  assert.ok(markdown.includes("- SuperGrok Lite: review needed (checked 2026-11-25; review flagged since 2026-11-27)"));
+  assert.ok(markdown.includes("Grok billing value"));
+  assert.ok(markdown.includes("Note: Prepaid top-ups past the weekly pool."));
+  assert.ok(markdown.includes("EU: EU price not checked."));
+  assert.ok(markdown.includes("Sources: [official source](<https://docs.x.ai/grok>), [official source 2](<https://docs.x.ai/grok/faq>)"));
+  const unmarked = compare.agentExport(exportRows, picked, new Set(), "markdown", context);
   assert.ok(unmarked.includes("Check the gaps listed. Cite current original sources"));
+});
+
+test("ChatGPT Codex Cloud tier differences survive grouped Markdown and JSON exports", () => {
+  const sources = ["https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan"];
+  const details = {
+    "ChatGPT Go": "Local Codex CLI/IDE/desktop is included. Codex Cloud is not included with Go.",
+    "ChatGPT Plus": "Local Codex CLI/IDE/desktop is included. Codex Cloud is available to eligible Plus accounts, subject to rollout and workspace settings.",
+    "ChatGPT Pro 500": "Local Codex CLI/IDE/desktop and Codex Cloud are included.",
+  };
+  const rows = [{ id: "coding_agent", label: "Coding agent", cells: { chatgpt: {
+    tiers: { "ChatGPT Go": "conditional", "ChatGPT Plus": "conditional", "ChatGPT Pro 500": "verified" },
+    details,
+    status: "conditional",
+    verified: false,
+    vendorLabel: "ChatGPT",
+    value: "Codex local is included on Go, Plus and Pro; Codex Cloud differs by tier.",
+    sources,
+    checked: "2026-11-28",
+  } } }];
+  const picked = Object.keys(details).map(name => ({ name, vendor: "chatgpt", selected: true }));
+  const context = { exportedAt: "2026-11-28", pageUrl: "https://example.test/subscriptions.html", baselineChecked: "2026-11-25" };
+  const data = JSON.parse(compare.agentExport(rows, picked, new Set(), "json", context));
+  const groups = data.rows[0].plans;
+  const conditional = groups.find(group => group.status === "conditional");
+  assert.deepEqual(conditional.plans, ["ChatGPT Go", "ChatGPT Plus"]);
+  assert.deepEqual(conditional.details, [
+    { plan: "ChatGPT Go", value: details["ChatGPT Go"] },
+    { plan: "ChatGPT Plus", value: details["ChatGPT Plus"] },
+  ]);
+  const verified = groups.find(group => group.status === "verified");
+  assert.deepEqual(verified.plans, ["ChatGPT Pro 500"]);
+  assert.equal(verified.value, details["ChatGPT Pro 500"]);
+  assert.equal(data.prompt, "Verify the conditional and flagged cells for my plans against the linked sources. Distinguish documented product feature, plan entitlement and unknown usage.");
+
+  const markdown = compare.agentExport(rows, picked, new Set(), "markdown", context);
+  assert.ok(markdown.includes("### Coding agent\n- ChatGPT Go, ChatGPT Plus: conditional (checked 2026-11-28)"));
+  assert.ok(markdown.includes(`- ChatGPT Go: ${details["ChatGPT Go"]}`));
+  assert.ok(markdown.includes(`- ChatGPT Plus: ${details["ChatGPT Plus"]}`));
+  assert.ok(markdown.includes(`- ChatGPT Pro 500: verified (checked 2026-11-28)\n  ${details["ChatGPT Pro 500"]}`));
+  assert.ok(markdown.includes("Verify the conditional and flagged cells for my plans against the linked sources."));
 });
 
 test("a marked not-checked gap group comes before an unmarked exclusion group", () => {
