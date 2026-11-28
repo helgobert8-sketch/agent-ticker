@@ -283,12 +283,12 @@ class EditorRobustnessTests(unittest.TestCase):
         ed = ai.Editor(token="k", base_url=ai.OPENAI)
         with mock.patch("urllib.request.urlopen", side_effect=[err, ok_response()]) as op, mock.patch("time.sleep"):
             self.assertEqual(ed.chat("s", "u"), "ok")
-        self.assertEqual((op.call_count, ed.calls, ed.attempts, ed.errors), (2, 2, 2, []))
+        self.assertEqual((op.call_count, ed.calls, ed.attempts, ed.errors), (2, 1, 2, []))
 
         ed = ai.Editor(token="k", base_url=ai.OPENAI)
         with mock.patch("urllib.request.urlopen", side_effect=[TimeoutError("timed out"), ok_response()]), mock.patch("time.sleep"):
             self.assertEqual(ed.chat("s", "u"), "ok")
-        self.assertEqual((ed.calls, ed.attempts, ed.errors), (2, 2, []))
+        self.assertEqual((ed.calls, ed.attempts, ed.errors), (1, 2, []))
 
     def test_gemini_daily_quota_error_is_spelled_out_and_stops(self):
         import urllib.error

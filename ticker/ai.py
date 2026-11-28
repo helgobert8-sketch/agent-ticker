@@ -88,10 +88,11 @@ class Editor:
         self.pace = float(os.environ.get("AI_PACE_SECONDS") or 7)
 
     def chat(self, system, user, max_tokens=1500):
-        if not self.enabled or self.calls >= self.max_calls:
+        if not self.enabled or self.attempts >= self.max_calls:
             return None
         if self.calls and self.gemini:
             time.sleep(self.pace)  # Gemini's free tier allows only a few requests per minute
+        self.calls += 1
         payload = {
             "model": self.model,
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
@@ -102,9 +103,8 @@ class Editor:
             # Gemini 3+/4 always think and thinking tokens count against max_tokens
             payload.update(reasoning_effort="low", max_tokens=max_tokens + 4096)
         for attempt in range(3):
-            if self.calls >= self.max_calls:
+            if self.attempts >= self.max_calls:
                 return None
-            self.calls += 1
             self.attempts += 1
             try:
                 req = urllib.request.Request(
