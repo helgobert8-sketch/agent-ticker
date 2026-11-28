@@ -53,6 +53,9 @@ def cell_html(vendor, cell, source, update, evidence):
         flags.append(f'<a class="map-flag" href="{link}" title="{esc(update["title"])}">New update, check</a>')
     if changed:
         flags.append(f'<span class="map-flag">Source changed, check <time>{esc(source["changed"])}</time></span>')
+        if source.get("changed_lines"):
+            lines = "".join(f"<li>{esc(line)}</li>" for line in source["changed_lines"][:5])
+            flags.append(f'<details class="map-flag-detail"><summary>New source lines</summary><ul>{lines}</ul></details>')
     if "error" in source:
         flags.append('<span class="map-flag">Source scan unavailable</span>')
     primary = cell["source_url"]

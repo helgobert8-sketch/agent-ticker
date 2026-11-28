@@ -2,11 +2,13 @@
 import hashlib
 import os
 import re
+from collections import Counter
 
-from .pricing import NORMALIZE_VERSION, normalize
+from .pricing import normalize
 from .util import fetch, load_json, save_json
 
 BASELINE = "subscription_map_baseline_2026-11-25.json"
+SOURCE_WATCH_VERSION = 1  # independent of pricing snapshots: bump when source-watch normalization changes
 MONITOR = "subscription_map_monitor.json"
 TICKER_VENDOR = {"claude-code": "claude", "codex": "chatgpt", "grok": "grok", "devin": "devin"}
 ROW_TERMS = {
@@ -18,6 +20,32 @@ ROW_TERMS = {
     "always_on_agent": r"\b(?:scheduled (?:tasks?|actions?|runs?|sessions?|automations?|routines?)|scheduling|recurring (?:tasks?|runs?|work)|cloud routines?)\b",
 }
 ROW_PATTERNS = {row: re.compile(pattern, re.I) for row, pattern in ROW_TERMS.items()}
+RELATIVE_UPDATE_LINE = re.compile(
+    r"^updated:?\s+(?:(?:over\s+)?(?:\d+|a|an)\s+(?:minute|hour|day|week|month|year)s?\s+ago|yesterday)$",
+    re.I,
+)
+
+
+def normalize_source(raw):
+    return "\n".join(line for line in normalize(raw).splitlines() if not RELATIVE_UPDATE_LINE.fullmatch(line))
+
+
+def line_hashes(text):
+    return [hashlib.sha256(line.encode()).hexdigest() for line in text.splitlines()]
+
+
+def added_lines(text, before, hashes):
+    old_counts = Counter(before.get("line_hashes", []))
+    new_counts = Counter(hashes)
+    added = new_counts - old_counts
+    lines = []
+    for line, digest in zip(text.splitlines(), hashes):
+        if added[digest]:
+            added[digest] -= 1
+            lines.append(line[:160])
+        if len(lines) == 5:
+            break
+    return lines
 
 
 def load(data_dir):
@@ -36,16 +64,26 @@ def refresh(data_dir, items, day):
         before = old_sources.get(url, {})
         record = sources[url] = {k: v for k, v in before.items() if k != "error"}
         try:
-            content = normalize(fetch(url, timeout=10))
+            content = normalize_source(fetch(url, timeout=10))
             if not content:
                 raise ValueError("No readable text")
         except Exception as exc:
             record["error"] = f"{type(exc).__name__}: {exc}"[:200]
             continue
         digest = hashlib.sha256(content.encode()).hexdigest()
-        if before.get("version") == NORMALIZE_VERSION and before["hash"] != digest:
+        hashes = line_hashes(content)
+        same_version = before.get("version") == SOURCE_WATCH_VERSION
+        if same_version and before.get("hash") and before["hash"] != digest:
             record["changed"] = day
-        record.update(hash=digest, checked=day, version=NORMALIZE_VERSION)
+            changed_lines = added_lines(content, before, hashes)
+            if changed_lines:
+                record["changed_lines"] = changed_lines
+            else:
+                record.pop("changed_lines", None)
+        if not same_version:
+            record.pop("changed", None)
+            record.pop("changed_lines", None)
+        record.update(hash=digest, checked=day, version=SOURCE_WATCH_VERSION, line_hashes=hashes)
 
     updates = state.get("updates", {})
     matches = 0

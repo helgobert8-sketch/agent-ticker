@@ -1,3 +1,4 @@
+import json
 import shutil
 import subprocess
 import tempfile
@@ -59,6 +60,39 @@ class SubscriptionTests(unittest.TestCase):
         page = (self.out / "subscriptions.html").read_text()
         self.assertEqual(page.count("Source changed, check"), 2)
         self.assertEqual(page.count("Source scan unavailable"), 1)
+
+
+    def test_relative_update_lines_do_not_flag_source_changes(self):
+        with patch.object(subscriptions, "fetch", return_value="Plan facts\nUpdated: 5 days ago"):
+            subscriptions.refresh(self.data, [], DAY)
+        with patch.object(subscriptions, "fetch", return_value="Plan facts\nUpdated: 6 days ago"):
+            subscriptions.refresh(self.data, [], "2026-11-27")
+        _, state = subscriptions.load(self.data)
+        self.assertTrue(all("changed" not in source for source in state["sources"].values()))
+
+        with patch.object(subscriptions, "fetch", return_value="Plan facts\nNow includes hourly scheduled tasks"):
+            subscriptions.refresh(self.data, [], "2026-11-28")
+        _, state = subscriptions.load(self.data)
+        self.assertTrue(all(source.get("changed") == "2026-11-28" for source in state["sources"].values()))
+        self.assertIn("Now includes hourly scheduled tasks", next(iter(state["sources"].values()))["changed_lines"])
+
+    def test_source_watch_version_rebase_clears_stale_change_flags(self):
+        baseline, _ = subscriptions.load(self.data)
+        url = baseline["rows"]["price_plans"]["claude"]["source_url"]
+        monitor = {"sources": {url: {
+            "hash": "old-hash", "checked": "2026-11-27", "version": 0,
+            "changed": "2026-11-27", "changed_lines": ["stale line"],
+        }}}
+        (self.data / subscriptions.MONITOR).write_text(json.dumps(monitor))
+
+        with patch.object(subscriptions, "fetch", return_value="Plan facts"):
+            subscriptions.refresh(self.data, [], "2026-11-28")
+
+        _, state = subscriptions.load(self.data)
+        source = state["sources"][url]
+        self.assertNotIn("changed", source)
+        self.assertNotIn("changed_lines", source)
+        self.assertEqual(source["version"], subscriptions.SOURCE_WATCH_VERSION)
 
     def test_daily_pipeline_links_a_new_item_to_its_cell_only(self):
         linked = sources.entry("claude-code", "Scheduled tasks", "Set up your work.", "https://example.org/claude", DAY, "fixture")

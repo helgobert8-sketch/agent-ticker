@@ -99,7 +99,7 @@
       "chatgpt": {
         "value": "US web: Go USD $8/mo, Plus $20/mo, Pro $100/$200/$500 per month. EEA bills in EUR; exact local rates not checked.",
         "source_url": "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
-        "checked": "2026-11-25",
+        "checked": "2026-11-28",
         "status": "verified",
         "eu_note": "OpenAI lists EUR billing for the EEA; the cited pages do not give EEA tier prices.",
         "source_urls": [
@@ -147,7 +147,7 @@
       "claude": {
         "value": "Mixed: flat subscription plus optional usage credits at API rates; Pro pays from first Fable use outside promotions.",
         "source_url": "https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans",
-        "checked": "2026-11-25",
+        "checked": "2026-11-28",
         "status": "verified",
         "eu_note": null,
         "note": "Model usage credits are distinct from the Max and Ultra monthly API-credit benefit.",
@@ -159,7 +159,7 @@
       "chatgpt": {
         "value": "Mixed on Plus/Pro: monthly fee plus optional credits for eligible overage. Go: monthly fee; overage credits only for selected accounts.",
         "source_url": "https://help.openai.com/en/articles/12642688-using-credits-for-flexible-usage-in-chatgpt-personal-plans",
-        "checked": "2026-11-25",
+        "checked": "2026-11-28",
         "status": "conditional",
         "eu_note": null,
         "note": "Credits are not API credits. Eligible Plus/Pro accounts can also buy an instant allowance reset; availability varies by billing country.",
@@ -193,7 +193,7 @@
       "gemini": {
         "value": "AI Plus: flat fee for the core AI allowance; Pro/Ultra: mixed, with optional purchased AI credits after included usage.",
         "source_url": "https://support.google.com/googleone/answer/16287445?hl=en",
-        "checked": "2026-11-25",
+        "checked": "2026-11-28",
         "status": "verified",
         "eu_note": null,
         "note": "Google says AI Plus cannot buy general Google One AI credits; separate product-specific credit systems (e.g. Flow Music) are not the general AI-credit balance.",
@@ -219,7 +219,7 @@
       "chatgpt": {
         "value": "Go: limited Codex; Plus: 5-hour and weekly Work/Codex caps; Pro: weekly allowance, currently no 5-hour Work/Codex cap. Chat caps are separate.",
         "source_url": "https://help.openai.com/en/articles/20001516-managing-usage-with-gpt-6-astra-in-work-and-codex",
-        "checked": "2026-11-25",
+        "checked": "2026-11-28",
         "status": "conditional",
         "eu_note": null,
         "note": "Work/Codex use varies by task, model and settings. Pro 100/200/500 have different allowances; no single fixed message count applies. Go does not include Codex Cloud.",
@@ -253,7 +253,7 @@
       "gemini": {
         "value": "Gemini app usage: AI Plus 2× and Pro 4× standard; Ultra 5× or 20× Pro. Antigravity has its own limits.",
         "source_url": "https://support.google.com/gemini/answer/16275805?hl=en-GB",
-        "checked": "2026-11-25",
+        "checked": "2026-11-28",
         "status": "conditional",
         "eu_note": null,
         "note": "Ratios are not fixed prompt counts; request complexity, feature and model affect usage.",
@@ -277,7 +277,7 @@
       "chatgpt": {
         "value": "Go: GPT-5.6 Luna in Chat; Plus: GPT-6.2 reasoning where rolled out; Pro: GPT-6 Pro in Chat and GPT-6.2 Astra/Sol in eligible Work/Codex.",
         "source_url": "https://help.openai.com/en/articles/20001354-gpt-6-and-other-models-in-chatgpt",
-        "checked": "2026-11-25",
+        "checked": "2026-11-28",
         "status": "conditional",
         "eu_note": null,
         "note": "Model choices vary by account and surface. Pro $200 has GPT-6.2 Sol Ultrafast in Codex only; Pro $500 offers GPT-6.2 Astra/Sol Ultrafast. Plus can have limited Astra usage in Work/Codex; check the model picker.",
@@ -313,7 +313,7 @@
       "gemini": {
         "value": "Gemini app: Plus gets 4 Hydrogen, Pro gets 4 Neon, Ultra gets 4 Carbon. Paid Pro also gets Carbon in Antigravity.",
         "source_url": "https://support.google.com/gemini/answer/18648722?co=GENIE.Platform%3DDesktop&hl=en",
-        "checked": "2026-11-25",
+        "checked": "2026-11-28",
         "status": "verified",
         "eu_note": null,
         "note": "Highest documented selectable model per tier in Gemini Apps; Search AI Mode and Antigravity have separate entitlements.",
@@ -338,7 +338,7 @@
       "chatgpt": {
         "value": "Codex local CLI/IDE/desktop on Go, Plus and Pro; Codex Cloud on eligible Plus and all Pro tiers, not Go.",
         "source_url": "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan",
-        "checked": "2026-11-25",
+        "checked": "2026-11-28",
         "status": "conditional",
         "eu_note": null,
         "source_urls": [
@@ -430,7 +430,7 @@
       "gemini": {
         "value": "Gemini Tasks runs background schedules in eligible countries (not EU/EEA). Separate in-chat scheduled actions run in the background, with rollout availability.",
         "source_url": "https://support.google.com/gemini/answer/17094710?co=GENIE.Platform%3DDesktop&hl=en",
-        "checked": "2026-11-25",
+        "checked": "2026-11-28",
         "status": "conditional",
         "eu_note": "Tasks in Gemini is unavailable in the EEA (incl. EU), Nigeria, Switzerland and the UK. Google’s separate in-chat schedules page does not give an EEA-specific availability guarantee.",
         "note": "In eligible markets Pro/Ultra get time-, Gmail- and topic-triggered Tasks schedules; Plus uses a daily time window where the feature is otherwise available. Antigravity has separate background automations; offline device requirements not checked here.",
