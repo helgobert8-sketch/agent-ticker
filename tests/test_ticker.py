@@ -317,6 +317,11 @@ class LegalSponsorTests(unittest.TestCase):
             index = open(os.path.join(out, "index.html")).read()
             self.assertIn('href="sponsor.html">Sponsor</a>', index)
             self.assertNotIn('href="legal.html"', index)
+            with open(os.path.join(data, "legal.draft.md"), "w", encoding="utf-8") as f:
+                f.write("## Privacy\n\nUnpublished draft.")
+            site.build(data, out)
+            self.assertFalse(os.path.exists(os.path.join(out, "legal.html")))
+            self.assertNotIn('href="legal.html"', open(os.path.join(out, "index.html")).read())
             with open(os.path.join(data, "legal.md"), "w", encoding="utf-8") as f:
                 f.write("## Imprint\n\nDraft.\n\n## Privacy\n\nNo cookies.")
             site.build(data, out)

@@ -33,6 +33,8 @@ Rule-based editing is the fallback whenever the AI is missing or fails.
 | `BREVO_SIGNUP_URL` | variable | optional public signup-form link overriding `signup_url` in `data/newsletter.json`; while neither is set the newsletter signup slot is not rendered |
 | `SPONSOR_PRICE_LABEL` / `SPONSOR_PAYMENT_URL` | variable | optional price label and checkout link for sponsoring one day; without both, the sponsor page asks visitors to open an issue instead |
 
+`data/legal.md` controls publication of `legal.html` and the legal links in the site and newsletter footers. The unapproved operator-review text is kept as `data/legal.draft.md`; copy it to `data/legal.md` only after Chris approves the imprint and privacy text.
+
 Manual newsletter runs use the `Daily ticker` workflow's `brevo_action` input: `send-only` rebuilds from stored data and sends today's brief without collection or Gemini calls, `verify-only` prints the campaign status and recipient count from the Brevo API, and `list-status` prints only the discovered list's subscriber counts (never contact addresses).
 
 ## Local run
