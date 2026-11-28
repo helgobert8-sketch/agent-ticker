@@ -221,8 +221,11 @@ Company
 - Brand
 - Future
 - Anysphere ↗
-Terms and Policies
-- Legal
+Legal
+- Terms of Service
+- Acceptable Use Policy
+- Grok Bot Terms
+- SpaceXSI Subscription Terms ↗
 - Privacy Policy
 - Cookie Policy
 - Data Use
@@ -466,8 +469,11 @@ Company
 - Brand
 - Future
 - Anysphere ↗
-Terms and Policies
-- Legal
+Legal
+- Terms of Service
+- Acceptable Use Policy
+- Grok Bot Terms
+- SpaceXSI Subscription Terms ↗
 - Privacy Policy
 - Cookie Policy
 - Data Use

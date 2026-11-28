@@ -44,5 +44,17 @@
   ],
   "editor": "ai",
   "count": 11
+ },
+ "2026-11-28": {
+  "headline": "Devin updates Bots, PR review language, and workspace navigation",
+  "bullets": [
+   "Devin: Bots now refine memory nightly using Bot-specific rules, and group sharing can enable Bot-to-Bot messaging.",
+   "Devin: Pull requests opened by Devin now automatically match the Review language of whoever started the session.",
+   "Devin: Session workspace tabs resize dynamically to equal width, and secret references are highlighted in the personal MCP form.",
+   "Devin: Machine config labels (macos-, linux-, windows-) now appear as platform options in session menus, with standard machines labeled Auto.",
+   "Devin: Bots sidebar adds Compact view and Pinned sections, while the Apps page groups apps into ordered grid buckets."
+  ],
+  "editor": "ai",
+  "count": 12
  }
 }

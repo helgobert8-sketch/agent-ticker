@@ -1,5 +1,197 @@
 [
  {
+  "id": "fae041034f23",
+  "agent": "devin",
+  "title": "Session workspace tab redesign",
+  "body": "Session workspace tabs now take equal dynamic widths that grow and shrink to fill the bar, and the close X moved to the right-hand side of the tab over a fading label.",
+  "url": "https://docs.devin.ai/release-notes/overview",
+  "published": "2026-11-27",
+  "date_precision": "day",
+  "source": "https://docs.devin.ai/release-notes/overview.md",
+  "section": "Sessions & Workspace",
+  "first_seen": "2026-11-28",
+  "category": "feature",
+  "headline": "Session workspace tabs resize dynamically",
+  "takeaway": "Tabs now share equal width and put the close button on the right, making it easier to manage multiple open Devin sessions.",
+  "editor": "ai"
+ },
+ {
+  "id": "44cb20842bdb",
+  "agent": "devin",
+  "title": "Open the All Bots page from the command palette",
+  "body": "The All Bots page is now reachable from the command palette.",
+  "url": "https://docs.devin.ai/release-notes/overview",
+  "published": "2026-11-27",
+  "date_precision": "day",
+  "source": "https://docs.devin.ai/release-notes/overview.md",
+  "section": "Sessions & Workspace",
+  "first_seen": "2026-11-28",
+  "category": "feature",
+  "headline": "Open All Bots page from the command palette",
+  "takeaway": "You can jump straight to your All Bots page using the command palette without clicking through menus.",
+  "editor": "ai"
+ },
+ {
+  "id": "792ee68c994b",
+  "agent": "devin",
+  "title": "Apps page lays out ordered grid sections",
+  "body": "The Apps page now shows ordered grid buckets: Pinned, Popular, Your apps, In org, and All apps.",
+  "url": "https://docs.devin.ai/release-notes/overview",
+  "published": "2026-11-27",
+  "date_precision": "day",
+  "source": "https://docs.devin.ai/release-notes/overview.md",
+  "section": "Apps",
+  "first_seen": "2026-11-28",
+  "category": "feature",
+  "headline": "Apps page organized into ordered grid sections",
+  "takeaway": "The Apps page now groups apps into Pinned, Popular, Your apps, In org, and All apps buckets for faster navigation.",
+  "editor": "ai"
+ },
+ {
+  "id": "b3649852923e",
+  "agent": "devin",
+  "title": "Bots sidebar gains Compact view with Pinned and Your bots sections",
+  "body": "The Bots sidebar now offers a Compact view for everyone, plus dedicated Pinned and Your bots sections.",
+  "url": "https://docs.devin.ai/release-notes/overview",
+  "published": "2026-11-27",
+  "date_precision": "day",
+  "source": "https://docs.devin.ai/release-notes/overview.md",
+  "section": "Bots",
+  "first_seen": "2026-11-28",
+  "category": "feature",
+  "headline": "Bots sidebar adds Compact view and Pinned section",
+  "takeaway": "Everyone gets a Compact view in the Bots sidebar along with dedicated Pinned and Your bots sections.",
+  "editor": "ai"
+ },
+ {
+  "id": "7e4b383c786a",
+  "agent": "devin",
+  "title": "A group share can open Bot-to-Bot messaging",
+  "body": "Sharing with a group can now enable Bot-to-Bot messaging for the Bots in that group.",
+  "url": "https://docs.devin.ai/release-notes/overview",
+  "published": "2026-11-27",
+  "date_precision": "day",
+  "source": "https://docs.devin.ai/release-notes/overview.md",
+  "section": "Bots",
+  "first_seen": "2026-11-28",
+  "category": "feature",
+  "headline": "Group sharing can enable Bot-to-Bot messaging",
+  "takeaway": "Sharing with a group can now turn on Bot-to-Bot messaging for the Bots in that group.",
+  "editor": "ai"
+ },
+ {
+  "id": "82d06f153140",
+  "agent": "devin",
+  "title": "Improved memory for Bots",
+  "body": "Bots' memory improves: their nightly memory refinement now uses rules written for Bot memory instead of the personal-memory ones.",
+  "url": "https://docs.devin.ai/release-notes/overview",
+  "published": "2026-11-27",
+  "date_precision": "day",
+  "source": "https://docs.devin.ai/release-notes/overview.md",
+  "section": "Bots",
+  "first_seen": "2026-11-28",
+  "category": "feature",
+  "headline": "Bots get improved nightly memory refinement",
+  "takeaway": "Bots now refine memory nightly using Bot-specific rules instead of personal-memory rules.",
+  "editor": "ai"
+ },
+ {
+  "id": "2d703faddfdd",
+  "agent": "devin",
+  "title": "Devin-opened PRs use the session starter's Review language",
+  "body": "PRs Devin opens now use the session starter's configured Review language.",
+  "url": "https://docs.devin.ai/release-notes/overview",
+  "published": "2026-11-27",
+  "date_precision": "day",
+  "source": "https://docs.devin.ai/release-notes/overview.md",
+  "section": "Devin Review",
+  "first_seen": "2026-11-28",
+  "category": "feature",
+  "headline": "Devin PRs match session starter's Review language",
+  "takeaway": "Pull requests opened by Devin now automatically use the Review language configured by whoever started the session.",
+  "editor": "ai"
+ },
+ {
+  "id": "86f57f3687b4",
+  "agent": "devin",
+  "title": "Model availability and security profiles redesigned as searchable settings lists",
+  "body": "The model availability and security profiles settings pages are now searchable lists.",
+  "url": "https://docs.devin.ai/release-notes/overview",
+  "published": "2026-11-27",
+  "date_precision": "day",
+  "source": "https://docs.devin.ai/release-notes/overview.md",
+  "section": "Enterprise & Settings",
+  "first_seen": "2026-11-28",
+  "category": "feature",
+  "headline": "Model availability and security settings are searchable",
+  "takeaway": "You can now search through model availability and security profiles in settings instead of scrolling.",
+  "editor": "ai"
+ },
+ {
+  "id": "263d43d7aa0a",
+  "agent": "devin",
+  "title": "Cmd+K command for org admins to rerun onboarding",
+  "body": "Org admins can now rerun onboarding from a Cmd+K command.",
+  "url": "https://docs.devin.ai/release-notes/overview",
+  "published": "2026-11-27",
+  "date_precision": "day",
+  "source": "https://docs.devin.ai/release-notes/overview.md",
+  "section": "Enterprise & Settings",
+  "first_seen": "2026-11-28",
+  "category": "feature",
+  "headline": "Org admins can rerun onboarding via Cmd+K",
+  "takeaway": "Org admins can quickly restart the onboarding flow using a Cmd+K command without digging through settings.",
+  "editor": "ai"
+ },
+ {
+  "id": "8c0d7635fb95",
+  "agent": "devin",
+  "title": "Standard machines show as Auto on machine settings pages",
+  "body": "Standard machine configurations now appear as the Auto option on machine settings pages.",
+  "url": "https://docs.devin.ai/release-notes/overview",
+  "published": "2026-11-27",
+  "date_precision": "day",
+  "source": "https://docs.devin.ai/release-notes/overview.md",
+  "section": "Enterprise & Settings",
+  "first_seen": "2026-11-28",
+  "category": "feature",
+  "headline": "Standard machines now show as Auto in settings",
+  "takeaway": "Standard machine configurations are now labeled as Auto on machine settings pages for clearer selection.",
+  "editor": "ai"
+ },
+ {
+  "id": "d07abb8c448c",
+  "agent": "devin",
+  "title": "Machine config labels offered as their own platforms",
+  "body": "Each macos-/linux-/windows- machine config label is now offered as its own platform on session menus.",
+  "url": "https://docs.devin.ai/release-notes/overview",
+  "published": "2026-11-27",
+  "date_precision": "day",
+  "source": "https://docs.devin.ai/release-notes/overview.md",
+  "section": "Enterprise & Settings",
+  "first_seen": "2026-11-28",
+  "category": "feature",
+  "headline": "Machine config labels appear as platforms in session menus",
+  "takeaway": "Each macos-, linux-, and windows- machine config label is now listed as its own platform option when starting a session.",
+  "editor": "ai"
+ },
+ {
+  "id": "5d1a82b632d2",
+  "agent": "devin",
+  "title": "Secret references highlighted in the personal MCP form",
+  "body": "Secret references are now highlighted in the personal MCP form, including saved secrets whose names contain hyphens.",
+  "url": "https://docs.devin.ai/release-notes/overview",
+  "published": "2026-11-27",
+  "date_precision": "day",
+  "source": "https://docs.devin.ai/release-notes/overview.md",
+  "section": "Integrations & MCPs",
+  "first_seen": "2026-11-28",
+  "category": "feature",
+  "headline": "Secret references highlighted in personal MCP form",
+  "takeaway": "Saved secrets, including those with hyphens in their names, are now highlighted in the personal MCP form so you can spot them easily.",
+  "editor": "ai"
+ },
+ {
   "id": "f3de61f3d086",
   "agent": "devin",
   "title": "Show a deleted file's contents in the Changes pane",
@@ -11,9 +203,9 @@
   "section": "Sessions & Workspace",
   "first_seen": "2026-11-27",
   "category": "feature",
-  "headline": "Show a deleted file's contents in the Changes pane",
-  "takeaway": "The Changes pane now shows the contents of a file Devin deleted.",
-  "editor": "rules"
+  "headline": "Changes pane now shows deleted file contents",
+  "takeaway": "You can inspect what Devin removed directly in the Changes pane, making it easier to review and catch accidental deletions.",
+  "editor": "ai"
  },
  {
   "id": "6da21f60118c",
@@ -27,9 +219,9 @@
   "section": "Bots",
   "first_seen": "2026-11-27",
   "category": "feature",
-  "headline": "Bots tile reopens the Devin's chat as it was left",
-  "takeaway": "Returning to Bots from another tab reopens your Devin's chat as you left it, including the open session and workspace tab.",
-  "editor": "rules"
+  "headline": "Bots tab preserves your open Devin chat and workspace",
+  "takeaway": "Switching away from Bots and coming back restores your exact session and workspace tab, so you don't lose your place.",
+  "editor": "ai"
  },
  {
   "id": "31088232c538",
@@ -43,9 +235,9 @@
   "section": "Bots",
   "first_seen": "2026-11-27",
   "category": "feature",
-  "headline": "Bots: admit Enterprise Grid senders under Slack workspace access",
-  "takeaway": "On Slack Enterprise Grid workspaces, people can now DM and mention a Bot whose \"Who can message\" is set to \"Anyone in your Slack workspace\".",
-  "editor": "rules"
+  "headline": "Slack Enterprise Grid users can now DM and mention Bots",
+  "takeaway": "On Slack Enterprise Grid, team members can now message Bots configured for workspace-wide access.",
+  "editor": "ai"
  },
  {
   "id": "0bc8396f05c8",
@@ -58,10 +250,10 @@
   "source": "https://docs.devin.ai/release-notes/overview.md",
   "section": "Security",
   "first_seen": "2026-11-27",
-  "category": "feature",
-  "headline": "Scan cards: a bulk batch scan's View findings opens that scan's findings",
-  "takeaway": "On a session that started a bulk code scan, a scan card's View findings now opens that scan's findings instead of the generic page.",
-  "editor": "rules"
+  "category": "fix",
+  "headline": "Bulk scan 'View findings' links to the specific scan",
+  "takeaway": "Clicking View findings on a bulk code scan card now opens that exact scan's results instead of the generic findings page.",
+  "editor": "ai"
  },
  {
   "id": "988d1b7bb7cb",
@@ -74,10 +266,10 @@
   "source": "https://docs.devin.ai/release-notes/overview.md",
   "section": "Enterprise & Settings",
   "first_seen": "2026-11-27",
-  "category": "feature",
-  "headline": "Read manageable service users from the caller's grants, in pages",
-  "takeaway": "The Service users list and the manageable-service-users API now page through the caller's grants instead of loading every service user at once, so very large organizations no longer hit timeouts and…",
-  "editor": "rules"
+  "category": "fix",
+  "headline": "Service users list and API now paginate to prevent timeouts",
+  "takeaway": "Large organizations will no longer hit timeouts or errors when loading the Service users list or calling the manageable-service-users API.",
+  "editor": "ai"
  },
  {
   "id": "3d3d81c6fbff",
@@ -91,9 +283,9 @@
   "section": "Enterprise & Settings",
   "first_seen": "2026-11-27",
   "category": "feature",
-  "headline": "Let an enterprise admin add themselves with write access under the Creator-only sharing limit",
-  "takeaway": "Under the Creator-only sharing limit, an enterprise admin can now add themselves to a session with write access instead of read-only.",
-  "editor": "rules"
+  "headline": "Enterprise admins can now self-grant write access to sessions",
+  "takeaway": "Even under the Creator-only sharing limit, enterprise admins can add themselves to a session with write access instead of read-only.",
+  "editor": "ai"
  },
  {
   "id": "ef4b5ae43216",
@@ -107,9 +299,9 @@
   "section": "Enterprise & Settings",
   "first_seen": "2026-11-27",
   "category": "feature",
-  "headline": "Show the owner and real access in the session share dialog",
-  "takeaway": "The session share dialog now lists the session's owner, shows role groups only where they really grant access, and hides the share button when account policy blocks sharing.",
-  "editor": "rules"
+  "headline": "Session share dialog now shows owner and accurate access",
+  "takeaway": "The share dialog now displays the session owner, accurate role group access, and hides the share button when account policy blocks sharing.",
+  "editor": "ai"
  },
  {
   "id": "f41f551c19c0",
@@ -122,10 +314,10 @@
   "source": "https://docs.devin.ai/release-notes/overview.md",
   "section": "Enterprise & Settings",
   "first_seen": "2026-11-27",
-  "category": "feature",
-  "headline": "Share dialog search: read the access list from the resource's grants, not the account's",
-  "takeaway": "Searching in the share dialog's access list now returns quickly instead of timing out on accounts with very many grants.",
-  "editor": "rules"
+  "category": "fix",
+  "headline": "Share dialog search no longer times out on large accounts",
+  "takeaway": "Searching the share dialog's access list now returns quickly on accounts with many grants by reading from the resource's grants.",
+  "editor": "ai"
  },
  {
   "id": "4f7a6e1eb3a0",
@@ -139,9 +331,9 @@
   "section": "Enterprise & Settings",
   "first_seen": "2026-11-27",
   "category": "feature",
-  "headline": "Add a Response language setting to Devin Oncall responders and incident settings",
-  "takeaway": "Devin Oncall responders and incident settings gain a Response language dropdown so incidents are answered in a chosen language.",
-  "editor": "rules"
+  "headline": "Devin Oncall adds a Response language setting",
+  "takeaway": "You can now configure Devin Oncall responders and incident settings to answer incidents in a chosen language.",
+  "editor": "ai"
  },
  {
   "id": "10b261ea1737",
@@ -155,9 +347,9 @@
   "section": "Automations",
   "first_seen": "2026-11-27",
   "category": "feature",
-  "headline": "Automations can post dispatch pings to Slack channels",
-  "takeaway": "An automation's dispatch status notifications can now be posted to a Slack channel, configured through the v3 API's notifications.slack.",
-  "editor": "rules"
+  "headline": "Devin automations can post dispatch pings to Slack",
+  "takeaway": "Configure notifications.slack in the v3 API to send an automation's dispatch status notifications to a Slack channel.",
+  "editor": "ai"
  },
  {
   "id": "8b963495537f",
@@ -171,9 +363,9 @@
   "section": "Slack & Microsoft Teams",
   "first_seen": "2026-11-27",
   "category": "feature",
-  "headline": "Link Slack settings from the Slack \"not a member\" reply",
-  "takeaway": "The Slack \"not a member\" reply now links to Slack settings so users with a stale Slack connection can re-authorize.",
-  "editor": "rules"
+  "headline": "Devin's Slack \"not a member\" reply now links to settings",
+  "takeaway": "If you hit a stale Slack connection, the \"not a member\" reply now gives you a direct link to Slack settings to re-authorize.",
+  "editor": "ai"
  },
  {
   "id": "f2c20e6f7ba8",
@@ -2098,9 +2290,9 @@
   "section": "Devin Review",
   "first_seen": "2026-11-24",
   "category": "feature",
-  "headline": "Custom reviewers: search repositories across organizations",
-  "takeaway": "When creating a custom reviewer, admins can search repositories across all of their member organizations.",
-  "editor": "rules"
+  "headline": "Custom reviewers can search repos across organizations",
+  "takeaway": "Admins creating a custom reviewer can now search repositories across all of their member organizations.",
+  "editor": "ai"
  },
  {
   "id": "dec1025790bc",
@@ -2114,9 +2306,9 @@
   "section": "Security",
   "first_seen": "2026-11-24",
   "category": "feature",
-  "headline": "Impact summaries on pull request findings",
-  "takeaway": "Findings from pull request security reviews can now include a short impact summary that explains the risk to someone who hasn't seen the code.",
-  "editor": "rules"
+  "headline": "Devin adds impact summaries to PR security findings",
+  "takeaway": "Pull request security reviews can now include a short impact summary explaining the risk without requiring you to read the code.",
+  "editor": "ai"
  },
  {
   "id": "cf84900b3010",
@@ -2130,9 +2322,9 @@
   "section": "Security",
   "first_seen": "2026-11-24",
   "category": "feature",
-  "headline": "Code scans Overview counts link to their findings",
-  "takeaway": "On the Code scans Overview, the open and merged PR counts and the new, dismissed and resolved findings counts now open the matching findings.",
-  "editor": "rules"
+  "headline": "Code scans Overview counts now link to matching findings",
+  "takeaway": "Click open/merged PR counts or new, dismissed, and resolved findings counts on the Code scans Overview to jump straight to those findings.",
+  "editor": "ai"
  },
  {
   "id": "57036ebcedb1",
@@ -2146,9 +2338,9 @@
   "section": "Security",
   "first_seen": "2026-11-24",
   "category": "feature",
-  "headline": "Linked code scan findings in embedded reviews",
-  "takeaway": "Wherever a pull request's embedded review opens, it now shows the code scan findings linked to that pull request.",
-  "editor": "rules"
+  "headline": "Embedded PR reviews now show linked code scan findings",
+  "takeaway": "Wherever a pull request's embedded review opens, you'll now see the code scan findings linked to that pull request.",
+  "editor": "ai"
  },
  {
   "id": "af148a882a80",
@@ -2162,9 +2354,9 @@
   "section": "Slack & Microsoft Teams",
   "first_seen": "2026-11-24",
   "category": "feature",
-  "headline": "Richer Slack posts from Devin",
-  "takeaway": "Devin can now post images, rich text, tables, charts, cards and carousels in Slack.",
-  "editor": "rules"
+  "headline": "Devin can now post rich media and layouts in Slack",
+  "takeaway": "Devin's Slack posts now support images, rich text, tables, charts, cards, and carousels.",
+  "editor": "ai"
  },
  {
   "id": "f640927f8a4b",
@@ -2431,9 +2623,9 @@
   "section": null,
   "first_seen": "2026-11-24",
   "category": "feature",
-  "headline": "Sidebar Filter Menu Simplified",
-  "takeaway": "The sessions sidebar Filter menu no longer has the Machine type and Skill filters; both remain available on the Sessions page. The session title menu now lists the sessions above the current…",
-  "editor": "rules"
+  "headline": "Sidebar filter menu simplified in Devin",
+  "takeaway": "Machine type and Skill filters moved to the Sessions page, while the session title menu now shows parent sessions above the current one.",
+  "editor": "ai"
  },
  {
   "id": "e0ce49973063",
@@ -2447,9 +2639,9 @@
   "section": null,
   "first_seen": "2026-11-24",
   "category": "feature",
-  "headline": "Artifacts Rail Beside the Chat",
-  "takeaway": "Workspace tabs no longer open on their own as Devin works. What a session produces — pull requests, Changes, previews, the Desktop and Agents views, Plan, citations and attachments — is listed in a…",
-  "editor": "rules"
+  "headline": "Artifacts rail replaces auto-opening workspace tabs",
+  "takeaway": "PRs, previews, plans, and attachments now sit in a compact rail beside the chat instead of popping open tabs automatically.",
+  "editor": "ai"
  },
  {
   "id": "c1e7f63e4de6",
@@ -2463,9 +2655,9 @@
   "section": null,
   "first_seen": "2026-11-24",
   "category": "feature",
-  "headline": "Agent / Ask Moves Into the Composer",
-  "takeaway": "The Agent / Ask switch moves from the header into a dropdown inside the composer. The same dropdown holds the modes for each side — Agent modes (Code, Data) or Ask modes (Auto, Q\\&A, Plan) — and…",
-  "editor": "rules"
+  "headline": "Agent and Ask modes move into the composer",
+  "takeaway": "You can now switch between Agent (Code, Data) and Ask (Auto, Q&A, Plan) modes directly inside the composer dropdown.",
+  "editor": "ai"
  },
  {
   "id": "b9d25022dddd",
@@ -2479,9 +2671,9 @@
   "section": null,
   "first_seen": "2026-11-24",
   "category": "feature",
-  "headline": "Review Analytics",
-  "takeaway": "Analytics > Review now shows what became of Review's findings (fixed, rejected, ignored) for the built-in review and for each custom reviewer, and how each version of a custom reviewer's…",
-  "editor": "rules"
+  "headline": "Review Analytics tracks finding outcomes",
+  "takeaway": "See whether built-in or custom reviewer findings were fixed, rejected, or ignored, and compare custom reviewer instruction versions.",
+  "editor": "ai"
  },
  {
   "id": "8e801aceea0d",
@@ -2495,9 +2687,9 @@
   "section": null,
   "first_seen": "2026-11-24",
   "category": "feature",
-  "headline": "GitLab Merge Trains",
-  "takeaway": "Devin Review can now add GitLab merge requests to their project's merge train. Editing a pending inline comment on a GitLab merge request keeps it at its original location.",
-  "editor": "rules"
+  "headline": "Devin Review supports GitLab Merge Trains",
+  "takeaway": "You can now add GitLab merge requests to their project's merge train, and editing pending inline comments keeps their original location.",
+  "editor": "ai"
  },
  {
   "id": "c42df45840f8",
@@ -2511,9 +2703,9 @@
   "section": null,
   "first_seen": "2026-11-24",
   "category": "feature",
-  "headline": "Find Skips Collapsed Files",
-  "takeaway": "Find in Devin Review now skips collapsed files by default. Turn off \"Skip collapsed files\" in the find filter menu to search them; the choice is remembered.",
-  "editor": "rules"
+  "headline": "Find in Devin Review skips collapsed files by default",
+  "takeaway": "Code search in Review ignores collapsed files unless you uncheck \"Skip collapsed files\" in the find filter menu.",
+  "editor": "ai"
  },
  {
   "id": "f33bf7ec9076",
@@ -2527,9 +2719,9 @@
   "section": null,
   "first_seen": "2026-11-24",
   "category": "feature",
-  "headline": "Chapter Guide File Cards",
-  "takeaway": "Review's chapter guide lists changed files in chapter order with clearer filenames and directory paths; mark individual files or entire chapters as viewed without leaving the guide. Selecting \"View…",
-  "editor": "rules"
+  "headline": "Review chapter guide adds file cards and viewed toggles",
+  "takeaway": "Changed files appear in chapter order with clearer paths, and you can mark files or whole chapters as viewed directly in the guide.",
+  "editor": "ai"
  },
  {
   "id": "1c69a8223d38",
@@ -2543,9 +2735,9 @@
   "section": null,
   "first_seen": "2026-11-24",
   "category": "feature",
-  "headline": "Keyboard: Auto-merge Shortcut and Shortcuts Dialog",
-  "takeaway": "Pressing m in standalone Devin Review now enables auto-merge when the button offers it, and the Review keyboard shortcuts dialog no longer repeats identical key combinations.",
-  "editor": "rules"
+  "headline": "Press m to auto-merge in standalone Devin Review",
+  "takeaway": "Standalone Review adds an m shortcut to enable auto-merge when available and removes duplicate entries from the shortcuts dialog.",
+  "editor": "ai"
  },
  {
   "id": "071a34d530fa",
@@ -2559,9 +2751,9 @@
   "section": null,
   "first_seen": "2026-11-24",
   "category": "feature",
-  "headline": "Clearer Status When a PR Updates or a Code Host Is Slow",
-  "takeaway": "Devin Review distinguishes a newly pushed commit from an existing commit that is ready to view and from analysis updates that leave the code unchanged. When GitHub will not accept a Review comment…",
-  "editor": "rules"
+  "headline": "Clearer PR review statuses and code host retry messages",
+  "takeaway": "You get accurate commit status, specific GitHub comment errors, and automatic retries instead of false access errors when a code host is slow.",
+  "editor": "ai"
  },
  {
   "id": "de6cb8f1dceb",
@@ -2575,9 +2767,9 @@
   "section": null,
   "first_seen": "2026-11-24",
   "category": "feature",
-  "headline": "Unlink Devin from a Finding",
-  "takeaway": "You can unlink Devin from a security finding from the findings table or the finding's details, so it can be fixed again.",
-  "editor": "rules"
+  "headline": "Unlink Devin from security findings to re-run fixes",
+  "takeaway": "If a security fix needs another pass, you can unlink Devin from the finding in the table or details view and trigger a new fix.",
+  "editor": "ai"
  },
  {
   "id": "c805b2cbc184",
@@ -2591,9 +2783,9 @@
   "section": null,
   "first_seen": "2026-11-24",
   "category": "feature",
-  "headline": "Copy as Markdown Includes Validation and Review Reasons",
-  "takeaway": "Copy as Markdown on a finding now includes the sandbox validation result and evidence, and the reason the finding was reviewed or dismissed. A board-backed sealed finding can be edited through the…",
-  "editor": "rules"
+  "headline": "Markdown copy for findings adds validation and review reasons",
+  "takeaway": "Exporting findings as Markdown now includes sandbox validation evidence and review reasons, and sealed findings can be edited via the content tool.",
+  "editor": "ai"
  },
  {
   "id": "45f88c952b11",
@@ -2607,9 +2799,9 @@
   "section": null,
   "first_seen": "2026-11-24",
   "category": "feature",
-  "headline": "Security Sidebar",
-  "takeaway": "Fix sessions are listed in their own Sessions section below Scans instead of nested under each scan or connection, with Scans showing 5 rows at a time; the empty Sessions list matches the main…",
-  "editor": "rules"
+  "headline": "Security sidebar separates fix sessions from scans",
+  "takeaway": "Security fix sessions now have their own sidebar section below Scans, making them easier to track without the intro dialog blocking session pages.",
+  "editor": "ai"
  },
  {
   "id": "e89e635e85f1",
@@ -2623,9 +2815,9 @@
   "section": null,
   "first_seen": "2026-11-24",
   "category": "feature",
-  "headline": "Turn Off Automatic CI Follow-up for your Organization",
-  "takeaway": "Org admins can turn off Devin's automatic CI follow-up under Settings > Customization > Pull requests, and reach the switch from the CI checks tile on Cost Breakdown. It stays on by default, and…",
-  "editor": "rules"
+  "headline": "Org admins can disable automatic CI follow-up on PRs",
+  "takeaway": "You can turn off automatic CI follow-ups in org settings or Cost Breakdown to save usage, while still asking Devin to check CI manually.",
+  "editor": "ai"
  },
  {
   "id": "c5ece8c3ade2",
@@ -2639,9 +2831,9 @@
   "section": null,
   "first_seen": "2026-11-24",
   "category": "feature",
-  "headline": "Session Details in PR Descriptions Can Be Turned Off",
-  "takeaway": "Admins can turn off the automatic session links and requester details in Devin-generated PR descriptions from Devin Sessions settings. The setting is on by default and takes effect when sessions…",
-  "editor": "rules"
+  "headline": "Admins can hide session links in Devin PR descriptions",
+  "takeaway": "You can disable automatic session links and requester details in Devin-generated PRs from Devin Sessions settings for cleaner PR descriptions.",
+  "editor": "ai"
  },
  {
   "id": "ab8a7bab87a7",
@@ -2655,9 +2847,9 @@
   "section": null,
   "first_seen": "2026-11-24",
   "category": "feature",
-  "headline": "Organization Picture for Every Organization",
-  "takeaway": "Admins of non-enterprise organizations can now upload or remove an organization picture in Settings > General.",
-  "editor": "rules"
+  "headline": "Non-enterprise orgs can now set an organization picture",
+  "takeaway": "Admins on any plan can now upload or remove an organization picture in Settings > General.",
+  "editor": "ai"
  },
  {
   "id": "75a2dadd3770",
@@ -2671,9 +2863,9 @@
   "section": null,
   "first_seen": "2026-11-24",
   "category": "feature",
-  "headline": "Plugin MCP Server URLs: Region Choices and Readable Settings",
-  "takeaway": "A plugin can now offer a choice of regions for its MCP server (Datadog uses this for its sites), and that choice is shown before the first sign-in instead of defaulting to one region. The Server URL…",
-  "editor": "rules"
+  "headline": "Plugin MCP servers add region selection and URL auto-updates",
+  "takeaway": "Plugins can now prompt for MCP server regions before sign-in, display cleaner URL settings, and migrate to new server URLs without forcing reconnects.",
+  "editor": "ai"
  },
  {
   "id": "a4f90bd87e37",
