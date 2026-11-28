@@ -111,6 +111,12 @@
     return detailInfoFor(plan, row).value;
   }
 
+  function scopedDetailFor(plan, row) {
+    const info = detailInfoFor(plan, row);
+    if (!info.value) return "";
+    return info.scope === "tier" ? info.value : `vendor-wide evidence: ${info.value}`;
+  }
+
   function exportEntry(plan, row) {
     const cell = row.cells[plan.vendor] || {};
     return {
@@ -374,7 +380,7 @@
     if (result.pickedEvidence?.length) {
       const pickedList = node("ul", null, "stack-tier-details");
       for (const plan of result.pickedEvidence) {
-        pickedList.append(node("li", `${plan.name}: ${planStatus(plan, row)} — ${detailFor(plan, row)}`));
+        pickedList.append(node("li", `${plan.name}: ${planStatus(plan, row)} — ${scopedDetailFor(plan, row)}`));
       }
       details.append(pickedList);
     }
@@ -383,7 +389,7 @@
       const label = node("p", plans.map(plan => plan.name).join(", "), "stack-plan-label");
       card.querySelector("h3").after(label);
       const cell = row.cells[plans[0].vendor] || {};
-      const tierLines = plans.map(plan => ({ plan, status: planStatus(plan, row), detail: detailFor(plan, row) }));
+      const tierLines = plans.map(plan => ({ plan, status: planStatus(plan, row), detail: scopedDetailFor(plan, row) }));
       if (new Set(tierLines.map(line => line.status)).size > 1 || tierLines.some(line => line.detail && line.detail !== cell.value)) {
         const list = node("ul", null, "stack-tier-details");
         for (const line of tierLines) {
