@@ -194,6 +194,20 @@ test("agent exports include coverage, must-haves and unchecked gaps with cited e
   assert.ok(unmarked.includes("Check the gaps listed. Cite current original sources"));
 });
 
+test("a marked not-checked gap group comes before an unmarked exclusion group", () => {
+  const testRows = [
+    { id: "always_on_agent", label: "Always-on agent", cells: { grok: tierCell(["SuperGrok Lite"], "not included") } },
+    { id: "coding_agent", label: "Coding agent", cells: { grok: tierCell(["SuperGrok Lite"], "not checked") } },
+  ];
+  const picked = [{ name: "SuperGrok Lite", vendor: "grok", selected: true }];
+  const marked = new Set(["coding_agent"]);
+  const comparison = compare(testRows, picked, marked);
+  assert.deepEqual(compare.gapGroups(comparison, marked).map(group => [group.title, group.items[0].row.id]), [
+    ["Not checked for your plans", "coding_agent"],
+    ["Not included in your plans", "always_on_agent"],
+  ]);
+});
+
 test("a vendor-level verified cell does not verify legacy entitlements", () => {
   const legacyOnly = [{ ...plans[4], selected: true }];
   const { verified } = compare(rows, legacyOnly, new Set()).owned[0];

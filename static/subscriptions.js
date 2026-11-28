@@ -160,6 +160,7 @@
     module.exports.planStatus = planStatus;
     module.exports.alternativeSummary = alternativeSummary;
     module.exports.summaryText = summaryText;
+    module.exports.gapGroups = gapGroups;
     return;
   }
 
@@ -236,8 +237,16 @@
     copyStatus.textContent = "";
   }
 
+  function gapGroups(comparison, marked) {
+    return [
+      { title: "Not included in your plans", items: comparison.notIncludedGaps },
+      { title: "Not checked for your plans", items: comparison.notCheckedGaps },
+    ].filter(group => group.items.length).sort((a, b) =>
+      Number(b.items.some(result => marked.has(result.row.id))) -
+      Number(a.items.some(result => marked.has(result.row.id))));
+  }
+
   function gapGroup(title, items, marked) {
-    if (!items.length) return null;
     const section = node("section", null, "stack-gap-group");
     section.append(node("h4", title));
     section.append(...items.map(result => rowDetails(result, marked.has(result.row.id))));
@@ -263,10 +272,7 @@
       : [node("p", "No terms rows are available in this build.")]));
     document.querySelector("#stack-owned").replaceChildren(...comparison.capabilities.map(result => rowDetails(result, false)));
     const gapNodes = comparison.gaps.length
-      ? [
-          gapGroup("Not included in your plans", comparison.notIncludedGaps, marked),
-          gapGroup("Not checked for your plans", comparison.notCheckedGaps, marked),
-        ].filter(Boolean)
+      ? gapGroups(comparison, marked).map(group => gapGroup(group.title, group.items, marked))
       : [node("p", "Your picked plans have verified or conditional coverage in every agent capability.")];
     document.querySelector("#stack-gaps").replaceChildren(...gapNodes);
   }
