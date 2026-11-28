@@ -362,9 +362,11 @@ def autonomy_html(runs, entries, newsletter=None):
         ai_errors = r.get("ai_error_count", len(r.get("ai_errors") or []))
         map_failed = (r.get("subscription_map") or {}).get("failed")
         newsletter_status = newsletter_cell(campaigns.get(r.get("date"))) if latest_newsletter_row.get(r.get("date")) == i else "–"
+        ai_calls = r.get("ai_calls", 0)
+        ai_usage = str(ai_calls) if r.get("ai_attempts", ai_calls) == ai_calls else f"{ai_calls}/{r.get('ai_attempts')}"
         rows.append(
             f"<tr><td>{run_time(r)}</td><td>{TRIGGERS.get(r.get('trigger'), r.get('trigger') or '–')}</td><td>{ok}/{len(r['sources'])}{warn}</td><td>{r.get('new', 0)}</td>"
-            f"<td>{r.get('pricing_changes', 0)}</td><td>{r.get('ai_calls', 0)}</td><td>{ai_errors}</td><td>{map_failed if map_failed is not None else '–'}</td>"
+            f"<td>{r.get('pricing_changes', 0)}</td><td>{ai_usage}</td><td>{ai_errors}</td><td>{map_failed if map_failed is not None else '–'}</td>"
             f"<td>{E_(newsletter_status)}</td><td>{r.get('seconds', '')}s</td></tr>"
         )
     steps = [
@@ -384,7 +386,7 @@ def autonomy_html(runs, entries, newsletter=None):
 <div><b>{ai_items}</b><span>items written by AI</span></div><div><b>{run_time(last) if last else "–"}</b><span>last run{(" (" + TRIGGERS.get(last.get("trigger"), "") + ")") if last and last.get("trigger") in TRIGGERS else ""}</span></div></div>
 <div class="section-heading"><span class="eyebrow">The daily pipeline</span><span>Automated, with a rule-based fallback</span></div>
 <ol class="steps">{step_html}</ol><p class="system-note">Only official, publicly offered sources are read. Before every page fetch the ticker checks the site's robots.txt and skips anything it disallows; GitHub releases come from GitHub's REST API. The human only steers: which agents to track, what the site looks like, and which corrections to flagged map cells are approved.</p>
-<div class="section-heading" id="run-log"><h2>Run log</h2><span>Recorded history · scroll for all columns →</span></div><div class="table-scroll" tabindex="0" role="region" aria-label="Run log, scroll horizontally for all columns"><table class="log"><tr><th>Started</th><th>Trigger</th><th>Sources OK</th><th>New items</th><th>Price changes</th><th>AI calls</th><th>AI errors</th><th>Map sources failed</th><th>Newsletter for this UTC day</th><th>Runtime</th></tr>{''.join(rows)}</table></div>"""
+<div class="section-heading" id="run-log"><h2>Run log</h2><span>Recorded history · scroll for all columns →</span></div><div class="table-scroll" tabindex="0" role="region" aria-label="Run log, scroll horizontally for all columns"><table class="log"><tr><th>Started</th><th>Trigger</th><th>Sources OK</th><th>New items</th><th>Price changes</th><th>AI calls/attempts</th><th>AI errors</th><th>Map sources failed</th><th>Newsletter for this UTC day</th><th>Runtime</th></tr>{''.join(rows)}</table></div>"""
 
 
 def rss(entries, briefs):
