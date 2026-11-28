@@ -8,7 +8,7 @@ from .pricing import normalize
 from .util import fetch, load_json, save_json
 
 BASELINE = "subscription_map_baseline_2026-11-25.json"
-SOURCE_WATCH_VERSION = 2  # independent of pricing snapshots: bump when source-watch normalization or line hashes change
+SOURCE_WATCH_VERSION = 3  # independent of pricing snapshots: bump when source-watch normalization or line hashes change
 MONITOR = "subscription_map_monitor.json"
 TICKER_VENDOR = {"claude-code": "claude", "codex": "chatgpt", "grok": "grok", "devin": "devin"}
 ROW_TERMS = {
@@ -27,7 +27,7 @@ RELATIVE_UPDATE_LINE = re.compile(
 
 
 def normalize_source(raw):
-    return "\n".join(line for line in normalize(raw).splitlines() if not RELATIVE_UPDATE_LINE.fullmatch(line))
+    return "\n".join(line for line in normalize(raw, prefer_article=True).splitlines() if not RELATIVE_UPDATE_LINE.fullmatch(line))
 
 
 def line_hashes(text):

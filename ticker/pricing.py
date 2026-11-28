@@ -20,10 +20,10 @@ NOISE = re.compile(r"(dpl_[A-Za-z0-9]+|\?[^ )]*&w=\d+[^ )]*|\b\d{10,}\b)")
 IGNORED_PRICE_TEXT = re.compile(r"(?:𝕏\s*Money|\bAPY\b|cashback)", re.I)
 
 
-def normalize(raw):
+def normalize(raw, prefer_article=False):
     looks_html = raw.lstrip().startswith("<")
     if looks_html:
-        text = html_to_text(raw)
+        text = html_to_text(raw, prefer_article=prefer_article)
     else:
         text = md_to_text(raw)
         text = HTML_TAG.sub("", text)  # markdown pages embed HTML tables
