@@ -333,12 +333,17 @@ class LegalSponsorTests(unittest.TestCase):
 
     def test_sponsor_page_is_honest_and_payment_is_conditional(self):
         newsletter = {"campaigns": {"2026-11-24": {"status": "sent", "recipients": 1, "sentDate": "2026-11-24"}}}
-        runs = [{"trigger": "schedule"}, {"trigger": "push"}]
+        runs = [
+            {"trigger": "schedule", "date": "2026-11-24"},
+            {"trigger": "push", "date": "2026-11-24"},
+            {"trigger": "schedule", "date": "2026-11-25"},
+        ]
         with mock.patch.dict(os.environ, {"SPONSOR_PRICE_LABEL": "", "SPONSOR_PAYMENT_URL": ""}):
             html = site.sponsor_html(newsletter, runs)
         self.assertIn("Brevo reports 1 recipient for the most recent sent daily campaign", html)
         self.assertIn("delivery and open rates are not tracked", html)
-        self.assertIn("records 1 scheduled runs", html)
+        self.assertIn("records 1 UTC day whose only recorded runs were scheduled", html)
+        self.assertIn("other logged days include manual starts or code-update rebuilds", html)
         self.assertIn("Ask about sponsoring", html)
         self.assertIn("no influence on the subscription map", html)
         with mock.patch.dict(os.environ, {"SPONSOR_PRICE_LABEL": "€25", "SPONSOR_PAYMENT_URL": "https://pay.example.com/x"}):

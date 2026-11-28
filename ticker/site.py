@@ -180,7 +180,15 @@ def sponsor_html(newsletter, runs):
         reach = "No verified newsletter recipient count is available yet."
     else:
         reach = f"Brevo reports {recipients} recipient{'s' if recipients != 1 else ''} for the most recent sent daily campaign; delivery and open rates are not tracked."
-    scheduled = sum(1 for r in runs if r.get("trigger") == "schedule")
+    by_date = {}
+    for r in runs:
+        by_date.setdefault(r.get("date"), []).append(r)
+    unattended = sum(
+        1 for day_runs in by_date.values()
+        if any(r.get("trigger") == "schedule" for r in day_runs)
+        and all(r.get("trigger") == "schedule" for r in day_runs)
+    )
+    run_claim = f"The run log currently records {unattended} UTC day{'s' if unattended != 1 else ''} whose only recorded runs were scheduled; other logged days include manual starts or code-update rebuilds."
     price = os.environ.get("SPONSOR_PRICE_LABEL", "").strip()
     payment = os.environ.get("SPONSOR_PAYMENT_URL", "").strip()
     if price and payment.startswith(("https://", "http://")):
@@ -192,7 +200,7 @@ def sponsor_html(newsletter, runs):
 <p>One clearly labeled sponsor slot in the daily brief on the site and in that day's newsletter, for one publication day.</p>
 <ul><li>Sponsors have no influence on the subscription map, the order of items, or the stack check.</li>
 <li>{E_(reach)}</li>
-<li>The run log currently records {scheduled} scheduled runs; publishing runs without a human in the loop.</li></ul>
+<li>{E_(run_claim)}</li></ul>
 {cta}<p class="muted">Every sponsor block is marked as sponsored. Editorial collection and comparison remain source-based.</p>"""
 
 
