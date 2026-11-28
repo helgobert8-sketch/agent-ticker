@@ -215,6 +215,13 @@
     ];
   }
 
+  function exportGapGroups(gaps) {
+    return [
+      { title: "Not included in your plans", items: gaps.filter(gap => gap.bucket === "notIncluded") },
+      { title: "Not checked for your plans", items: gaps.filter(gap => gap.bucket === "notChecked") },
+    ].filter(group => group.items.length).sort((a, b) => gaps.indexOf(a.items[0]) - gaps.indexOf(b.items[0]));
+  }
+
   function exportPrompt(gaps, marked) {
     if (!gaps.length) return "Verify the conditional and flagged cells for my plans against the linked sources. Distinguish documented product feature, plan entitlement and unknown usage.";
     const start = marked.size ? "Check my marked gaps first, then the others" : "Check the gaps listed";
@@ -242,12 +249,9 @@
     if (format === "json") return JSON.stringify(data, null, 2);
     const terms = rowData.filter(row => row.kind === "terms");
     const capabilities = rowData.filter(row => row.kind === "capability");
-    const notIncluded = gaps.filter(gap => gap.bucket === "notIncluded");
-    const notChecked = gaps.filter(gap => gap.bucket === "notChecked");
-    const gapLines = gaps.length ? [
-      ...(notIncluded.length ? ["### Not included in your plans", ...notIncluded.flatMap(markdownGap)] : []),
-      ...(notChecked.length ? ["### Not checked for your plans", ...notChecked.flatMap(markdownGap)] : []),
-    ] : ["- None: verified or conditional coverage in every agent capability."];
+    const gapLines = gaps.length
+      ? exportGapGroups(gaps).flatMap(group => [`### ${group.title}`, ...group.items.flatMap(markdownGap)])
+      : ["- None: verified or conditional coverage in every agent capability."];
     return [
       "# Agent-Ticker stack check",
       "",

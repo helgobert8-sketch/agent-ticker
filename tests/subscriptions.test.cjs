@@ -284,6 +284,8 @@ test("a marked not-checked gap group comes before an unmarked exclusion group", 
     ["Not checked for your plans", "coding_agent"],
     ["Not included in your plans", "always_on_agent"],
   ]);
+  const markdown = compare.agentExport(testRows, picked, marked, "markdown");
+  assert.ok(markdown.indexOf("### Not checked for your plans") < markdown.indexOf("### Not included in your plans"));
 });
 
 test("a vendor-level verified cell does not verify legacy entitlements", () => {
