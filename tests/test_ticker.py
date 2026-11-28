@@ -381,7 +381,9 @@ class PipelineTests(unittest.TestCase):
             self.assertIn('<a href="archive.html">See the full archive</a>', html)
             self.assertIn('class="admin-items"', html)
             self.assertIn('more for enterprise admins', html)
-            self.assertIn('href="index.html?agent=cursor#timeline"', html)
+            self.assertIn('<a class="card a-border-cursor" href="day-2026-11-06.html"', html)
+            self.assertNotIn('data-jump="cursor"', html)
+            self.assertIn('data-jump="devin"', html)
             self.assertIn("docs.devin.ai/release-notes/overview#:~:text=", html)
             self.assertGreater(open(os.path.join(out, "feed.xml")).read().count("<item>"), 10)
 

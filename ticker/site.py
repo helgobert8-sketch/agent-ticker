@@ -137,6 +137,18 @@ def last_change_by_agent(entries):
     return out
 
 
+def agent_card(k, agent, latest, in_timeline):
+    if latest and in_timeline:
+        href, jump = f"index.html?agent={k}#timeline", f' data-jump="{k}"'
+    elif latest:
+        href, jump = f"day-{latest['published']}.html", ""
+    else:
+        href, jump = "archive.html", ""
+    when = ("Last change " + nice_date(latest["published"], latest.get("date_precision", "day"))) if latest else "No changes yet"
+    return (f'<a class="card a-border-{k}" href="{href}"{jump}{stale_attr(latest)}><span class="agent a-{k}">{E_(agent["name"])}</span>'
+            f'<small>{E_(agent["maker"])}</small><span class="last">{when}</span></a>')
+
+
 def build(data_dir="data", out_dir="public"):
     entries = load_json(os.path.join(data_dir, "entries.json"), [])
     briefs = load_json(os.path.join(data_dir, "briefs.json"), {})
@@ -154,13 +166,14 @@ def build(data_dir="data", out_dir="public"):
     latest_brief_day = max(briefs) if briefs else None
 
     last = last_change_by_agent(entries)
+    timeline_days = sorted(by_day.items(), reverse=True)[:3]
+    timeline_dates = {d for d, _ in timeline_days}
     cards = "".join(
-        f'<a class="card a-border-{k}" href="index.html?agent={k}#timeline" data-jump="{k}"{stale_attr(last.get(k))}><span class="agent a-{k}">{E_(v["name"])}</span>'
-        f'<small>{E_(v["maker"])}</small><span class="last">{("Last change " + nice_date(last[k]["published"], last[k].get("date_precision","day"))) if k in last else "No changes yet"}</span></a>'
+        agent_card(k, v, last.get(k), bool(last.get(k) and last[k]["published"] in timeline_dates))
         for k, v in AGENTS.items()
     )
     timeline = []
-    for d, items in sorted(by_day.items(), reverse=True)[:3]:
+    for d, items in timeline_days:
         precision = items[0].get("date_precision", "day")
         timeline.append(f'<section class="day"><h4>{nice_date(d, precision)}</h4>{day_items_html(items)}</section>')
     hero = f"""<section class="hero"><h1>What your AI subscriptions include, and what changed today.</h1>
