@@ -314,6 +314,19 @@ test("markdown export keeps every marked gap before unmarked gaps across buckets
   assert.ok(gaps.includes("- Always-on agent (must-have) — not included in your plans"));
 });
 
+test("conditional vendor-level values are not presented as confirmed plan terms", () => {
+  const testRows = [{ id: "billing_model", label: "Billing model", cells: { grok: {
+    tiers: { SuperGrok: "conditional" },
+    vendorLabel: "Grok / X",
+    value: "Mixed: new X subscriptions plus prepaid top-ups.",
+    sources: ["https://docs.x.ai/x-subscription/pricing"],
+    checked: "2026-11-25",
+  } } }];
+  const picked = [{ name: "SuperGrok", vendor: "grok", selected: true }];
+  const markdown = compare.agentExport(testRows, picked, new Set(), "markdown");
+  assert.ok(markdown.includes("- SuperGrok: conditional (checked 2026-11-25)\n  Vendor-level information, not confirmed for this plan: Mixed: new X subscriptions plus prepaid top-ups."));
+});
+
 test("a vendor-level verified cell does not verify legacy entitlements", () => {
   const legacyOnly = [{ ...plans[4], selected: true }];
   const { verified } = compare(rows, legacyOnly, new Set()).owned[0];
