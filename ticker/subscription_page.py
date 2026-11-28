@@ -104,7 +104,7 @@ def plan_groups(meta):
             for name in names:
                 plan = plan_label(vendor, name)
                 tag = " <small>(legacy)</small>" if group == "legacy" else ""
-                groups.append(f'<label><input type="checkbox" data-plan data-vendor="{vendor}" value="{esc(plan)}" autocomplete="off"> {esc(name)}{tag}</label>')
+                groups.append(f'<label><input type="checkbox" data-plan data-vendor="{vendor}" value="{esc(plan)}" autocomplete="off"><span>{esc(name)}{tag}</span></label>')
         groups.append("</details>")
     return "".join(groups)
 
@@ -129,20 +129,18 @@ def render(baseline, state):
     definitions = "".join(f'<li><b>{esc(status.capitalize())}:</b> {esc(text)}</li>' for status, text in meta["status_definitions"].items())
     return f"""<section class="hero map-hero"><div class="kicker">5 vendors · 6 rows · official sources</div>
 <h1>Subscription map</h1><p>Compare what individual paid AI subscriptions include, from price and limits to coding and scheduled agents.</p>
-<a class="btn" href="#stack-check">Check my stack</a></section>
+<p class="cta"><a class="btn" href="#stack-check">Check my stack <span aria-hidden="true">↓</span></a><a class="btn ghost" href="#full-map">Explore all plans <span aria-hidden="true">↗</span></a></p></section>
 <section class="map-guide"><p>{esc(meta['scope'])}</p>
 <details><summary>What is checked and what is automated?</summary>
 <p>The baseline was checked on <time>{esc(meta['checked'])}</time>. Always-on means a plan can start scheduled work without an open user session.
 No EU note is not a guarantee of availability.</p><ul>{definitions}</ul>
 <p>Daily runs look for related new ticker items using keywords where the ticker covers the vendor. They also compare readable text from each cell’s primary source against the last successful scan, without AI. A first scan only sets a comparison point; an unavailable scan is reported separately.</p>
 <p>Flags are review prompts: the page or topic may have changed without any plan entitlement changing. Automation never updates a cell’s claim, evidence status or editorial check date.</p></details></section>
-<div class="map-jumps">{"".join(row_links)}</div>
-{''.join(rows)}
-<section class="stack-check" id="stack-check" data-baseline-checked="{esc(meta['checked'])}"><div class="kicker">Private comparison</div><h2>Stack check</h2>
+<section class="stack-check" id="stack-check" data-baseline-checked="{esc(meta['checked'])}"><div class="kicker">01 / Your private control panel</div><h2>Stack check</h2>
 <p>Pick the subscriptions you pay for. No account: your choices stay on this page and are not sent or saved.</p>
 <div id="stack-controls" hidden>
-<fieldset><legend>Your paid plans</legend><div class="plan-groups">{plan_groups(meta)}</div></fieldset>
-<fieldset><legend>Matters to me <small id="priority-count" aria-live="polite">0 of 3</small></legend>
+<fieldset><legend>1. Your paid plans</legend><p class="muted">Open a vendor and select the plans you pay for.</p><div class="plan-groups">{plan_groups(meta)}</div></fieldset>
+<fieldset><legend>2. Matters to me <small id="priority-count" aria-live="polite">0 of 3</small></legend>
 <p class="muted">Optional: mark up to three rows to put them first in the gap view.</p><div class="map-priorities">{"".join(priorities)}</div></fieldset>
 <p class="muted">The overlap count includes only the three agent capabilities and only verified, unflagged coverage. A capability counts once when two or more picked plans meet that bar; it doesn’t mean they offer the same thing. Price, billing and usage terms appear separately and are not counted as overlap. Conditional coverage is shown separately and may depend on tier, region or rollout.</p>
 <p id="stack-summary" role="status"></p>
@@ -156,4 +154,7 @@ No EU note is not a guarantee of availability.</p><ul>{definitions}</ul>
 <details open><summary>What your plans cover</summary><div id="stack-owned"></div></details>
 <section><h3>Where your stack has no documented coverage</h3><p class="muted">Only agent capabilities with neither verified nor conditional coverage in your picked plans. Other plans are shown for comparison, not as recommendations.</p><div id="stack-gaps"></div></section>
 </div></div><noscript>Enable JavaScript to compare your plans locally.</noscript></section>
+<div class="section-heading" id="full-map"><span class="kicker">02 / The full subscription map</span><span>Five vendors. Six questions.</span></div>
+<div class="map-jumps" aria-label="Jump to a comparison topic">{"".join(row_links)}</div>
+{''.join(rows)}
 <script src="subscriptions.js" defer></script>"""

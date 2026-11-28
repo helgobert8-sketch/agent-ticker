@@ -390,6 +390,28 @@ class LegalSponsorTests(unittest.TestCase):
         self.assertIn('href="https://pay.example.com/x"', html)
 
 
+class CollectionTelemetryTests(unittest.TestCase):
+    def test_rebuild_does_not_masquerade_as_source_collection(self):
+        runs = [
+            {"date": "2026-11-27", "trigger": "schedule", "sources": {
+                "devin": {"ok": True}, "codex": {"ok": False}}, "new": 3},
+            {"date": "2026-11-28", "trigger": "push", "sources": {
+                "devin": {"ok": True}, "codex": {"ok": True}}, "new": 99},
+        ]
+        telemetry = site.telemetry_html(runs)
+        self.assertIn("2026-11-27", telemetry)
+        self.assertIn("1/2", telemetry)
+        self.assertIn("<b>3</b> new items in that run", telemetry)
+        self.assertNotIn("2026-11-28", telemetry)
+        monitor = site.source_monitor_html(runs)
+        self.assertIn('feed-state unavailable">Unavailable', monitor)
+        self.assertIn('feed-state unavailable">No record', monitor)
+
+    def test_empty_log_does_not_claim_fresh_or_successful_collection(self):
+        self.assertIn("No source collection recorded yet", site.telemetry_html([]))
+        self.assertNotIn('feed-state read', site.source_monitor_html([]))
+
+
 class HomepageTests(unittest.TestCase):
     def entry(self, section=None, agent="devin", category="feature"):
         return {

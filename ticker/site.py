@@ -6,6 +6,7 @@ import shutil
 from collections import OrderedDict
 from datetime import date, datetime, timezone
 from email.utils import format_datetime
+from functools import partial
 
 from urllib.parse import quote
 
@@ -26,9 +27,9 @@ def nice_date(d, precision="day"):
     return dt.strftime("%B %Y") if precision == "month" else dt.strftime("%a, %b %-d, %Y")
 
 
-def page(title, body, active, description="What changed today at Devin, Claude Code, Codex, Cursor and Grok.", legal=False):
+def page(title, body, active, description="What changed today at Devin, Claude Code, Codex, Cursor and Grok.", legal=False, telemetry=""):
     nav = "".join(
-        f'<a href="{href}"{" class=on" if key == active else ""}>{label}</a>'
+        f'<a href="{href}"{" class=on aria-current=page" if key == active else ""}>{label}</a>'
         for key, href, label in [("home", "index.html", "Today"), ("subscriptions", "subscriptions.html", "Subscription map"), ("archive", "archive.html", "Archive"), ("pricing", "pricing.html", "Pricing"), ("autonomy", "autonomy.html", "How it runs")]
     )
     footer_intro = ("Subscription facts use a checked baseline and are not rewritten by daily scans."
@@ -42,13 +43,39 @@ def page(title, body, active, description="What changed today at Devin, Claude C
 <meta property="og:type" content="website"><meta property="og:url" content="{SITE_URL}/"><meta property="og:image" content="{SITE_URL}/og.png">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE_URL}/og.png">
 <link rel="alternate" type="application/rss+xml" title="Agent-Ticker" href="feed.xml">
-<link rel="stylesheet" href="style.css"></head>
-<body><header><div class="wrap bar"><a class="logo" href="index.html"><span class="dot"></span>Agent-Ticker</a><nav>{nav}</nav></div></header>
-<main class="wrap">{body}</main>
+<meta name="theme-color" content="#101316"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="control-room.css"></head>
+<body class="page-{E_(active)}"><a class="skip-link" href="#main">Skip to content</a><header><div class="wrap bar"><a class="logo" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Agent<span class="logo-hyphen">-</span>Ticker</a><nav aria-label="Main navigation">{nav}</nav></div></header>
+<main class="wrap" id="main">{telemetry}{body}</main>
 <footer class="wrap"><p>{footer_intro}
 Not affiliated with any vendor. <a href="feed.xml">RSS</a> · <a href="data.json">JSON</a> · <a href="{REPO_URL}">Source</a> ·
 <a href="sponsor.html">Sponsor</a>{legal_link}</p></footer>
 <script src="app.js"></script></body></html>"""
+
+
+def latest_collection(runs):
+    """A code-only rebuild must not look like a fresh source collection."""
+    return next((r for r in reversed(runs) if r.get("trigger") != "push" and r.get("sources")), None)
+
+
+def telemetry_html(runs):
+    last = latest_collection(runs)
+    if not last:
+        return '<section class="telemetry" aria-label="Collection status"><span class="telemetry-title">Collection log</span><span>No source collection recorded yet</span><a href="autonomy.html">How it runs <span aria-hidden="true">↗</span></a></section>'
+    sources = last["sources"]
+    ok = sum(bool(s.get("ok")) for s in sources.values())
+    return f'''<section class="telemetry" aria-label="Collection status">
+<span class="telemetry-title">Collection log</span><span>Last collection <b>{E_(run_time(last))}</b></span>
+<span><b>{ok}/{len(sources)}</b> feeds read</span><span><b>{last.get("new", 0)}</b> new items in that run</span>
+<a href="autonomy.html">Run details <span aria-hidden="true">↗</span></a></section>'''
+
+
+def source_monitor_html(runs):
+    last = latest_collection(runs)
+    sources = (last or {}).get("sources", {})
+    rows = "".join(f'<li><span>{E_(agent["name"])}</span><span class="feed-state {"read" if sources.get(key, {}).get("ok") else "unavailable"}">{"Read" if sources.get(key, {}).get("ok") else "Unavailable" if key in sources else "No record"}</span></li>' for key, agent in AGENTS.items())
+    return f'''<aside class="source-monitor" aria-label="Latest source collection"><div class="monitor-top"><span>Source monitor</span><span aria-hidden="true">01—05</span></div>
+<div class="monitor-screen"><p class="monitor-caption">Official changelogs</p><ul>{rows}</ul></div>
+<a href="autonomy.html">See how the ticker runs <span aria-hidden="true">↗</span></a></aside>'''
 
 
 def entry_link(e):
@@ -216,6 +243,7 @@ def build(data_dir="data", out_dir="public"):
     briefs = load_json(os.path.join(data_dir, "briefs.json"), {})
     plans = load_json(os.path.join(data_dir, "plans.json"), {})
     runs = load_json(os.path.join(data_dir, "runs.json"), [])
+    render_page = partial(page, telemetry=telemetry_html(runs))
     legal_path = os.path.join(data_dir, "legal.md")
     legal_enabled = os.path.exists(legal_path)
     os.makedirs(out_dir, exist_ok=True)
@@ -240,18 +268,23 @@ def build(data_dir="data", out_dir="public"):
     for d, items in timeline_days:
         precision = items[0].get("date_precision", "day")
         timeline.append(f'<section class="day"><h4>{nice_date(d, precision)}</h4>{day_items_html(items)}</section>')
-    hero = f"""<section class="hero"><h1>What your AI subscriptions include, and what changed today.</h1>
-<p>Compare what <b>Claude</b>, <b>ChatGPT</b>, <b>Grok</b>, <b>Devin</b> and <b>Gemini</b> plans include, check your own stack in your browser, and get one daily brief of official changes.</p>
-<p class="cta"><a class="btn" href="subscriptions.html#stack-check">Check my stack</a><a class="btn ghost" href="#follow">Get the daily brief</a></p></section>"""
+    hero = f"""<section class="hero home-hero"><div class="hero-copy"><div class="kicker">Your AI stack, in focus</div>
+<h1>Know your stack.<br><span>Follow every change.</span></h1>
+<p>What your AI subscriptions include, and what changed today. Compare plans, find overlap and follow official updates in one place.</p>
+<p class="cta"><a class="btn" href="subscriptions.html#stack-check">Check my stack <span aria-hidden="true">↗</span></a><a class="btn ghost" href="#daily-brief">Read the daily brief <span aria-hidden="true">↓</span></a></p>
+<p class="hero-note">No account. Your stack stays in your browser.</p></div>{source_monitor_html(runs)}</section>"""
     newsletter_state = load_json(os.path.join(data_dir, "newsletter.json"), {})
     signup_url = os.environ.get("BREVO_SIGNUP_URL") or newsletter_state.get("signup_url")
-    body = hero + (tape(entries) if entries else "")
+    body = hero
+    body += '<div class="section-heading" id="daily-brief"><span class="kicker">01 / The daily signal</span><a href="archive.html">All briefings <span aria-hidden="true">↗</span></a></div>'
     if latest_brief_day:
         body += brief_html(latest_brief_day, briefs[latest_brief_day])
-    body += follow_html(signup_url)
-    body += (f'<section class="cards">{cards}</section>{filters()}<p id="stale-note" class="stale"></p><div id="timeline">{"".join(timeline)}</div>'
+    else:
+        body += '<p class="muted">No daily brief has been published yet. Browse the official changes below.</p>'
+    body += (f'<div class="section-heading"><span class="kicker">02 / Agent updates</span><span>Official sources. Every day.</span></div><section class="cards">{cards}</section>{filters()}<p id="stale-note" class="stale"></p><div id="timeline">{"".join(timeline)}</div>'
              '<p class="muted archive-link"><a href="archive.html">See the full archive</a></p>')
-    write(out_dir, "index.html", page("Agent-Ticker · what your AI subscriptions include, and what changed", body, "home", "Compare AI subscription plans, check your stack privately, and follow one daily brief of official changes.", legal=legal_enabled))
+    body += follow_html(signup_url)
+    write(out_dir, "index.html", render_page("Agent-Ticker · what your AI subscriptions include, and what changed", body, "home", "Compare AI subscription plans, check your stack privately, and follow one daily brief of official changes.", legal=legal_enabled))
 
     archive_items = []
     for d in days:
@@ -263,9 +296,9 @@ def build(data_dir="data", out_dir="public"):
             if new_that_day and b and b.get("count"):
                 day_body += "<h4>Also spotted today</h4>" + "".join(entry_html(e) for e in new_that_day[:20])
             label = b["headline"] if b else f"{n} change{'s' if n != 1 else ''} published"
-            write(out_dir, f"day-{d}.html", page(f"Agent-Ticker · {nice_date(d)}", day_body, "archive", label, legal=legal_enabled))
+            write(out_dir, f"day-{d}.html", render_page(f"Agent-Ticker · {nice_date(d)}", day_body, "archive", label, legal=legal_enabled))
             archive_items.append(f'<li><a href="day-{d}.html"><time>{d}</time> {E_(label)}</a></li>')
-    write(out_dir, "archive.html", page("Agent-Ticker · Archive", f'<h1>Archive</h1><p class="muted">Every day with an official change. Days without a release are skipped; history starts with the 30 days loaded at launch.</p><ul class="archive">{"".join(archive_items[:400])}</ul>', "archive", legal=legal_enabled))
+    write(out_dir, "archive.html", render_page("Agent-Ticker · Archive", f'<h1>Archive</h1><p class="muted">Every day with an official change. Days without a release are skipped; history starts with the 30 days loaded at launch.</p><ul class="archive">{"".join(archive_items[:400])}</ul>', "archive", legal=legal_enabled))
 
     rows = []
     for k, v in AGENTS.items():
@@ -279,17 +312,17 @@ def build(data_dir="data", out_dir="public"):
 {'<p class="muted">The pricing page changed; this summary is being refreshed.</p>' if (p or {}).get('stale') else ''}
 {f'<table>{plan_rows}</table>' if plan_rows else '<p class="muted">The plan table is filled in by the AI editor; until then, open the official pricing page.</p>'}</section>"""
         )
-    write(out_dir, "pricing.html", page("Agent-Ticker · Pricing watch", "<h1>Pricing watch</h1><p>Every day the ticker re-reads each official pricing page, compares it with yesterday and flags any price or plan line that changed.</p>" + "".join(rows), "pricing", legal=legal_enabled))
+    write(out_dir, "pricing.html", render_page("Agent-Ticker · Pricing watch", "<h1>Pricing watch</h1><p>Every day the ticker re-reads each official pricing page, compares it with yesterday and flags any price or plan line that changed.</p>" + "".join(rows), "pricing", legal=legal_enabled))
 
     baseline, monitor = subscriptions.load(data_dir)
-    write(out_dir, "subscriptions.html", page("Agent-Ticker · Subscription map", subscription_page.render(baseline, monitor), "subscriptions",
+    write(out_dir, "subscriptions.html", render_page("Agent-Ticker · Subscription map", subscription_page.render(baseline, monitor), "subscriptions",
                                             "Compare paid AI subscriptions from five vendors and check your stack privately.", legal=legal_enabled))
-    write(out_dir, "autonomy.html", page("Agent-Ticker · How it runs itself", autonomy_html(runs, entries, newsletter_state), "autonomy", legal=legal_enabled))
-    write(out_dir, "sponsor.html", page("Agent-Ticker · Sponsor a day", sponsor_html(newsletter_state, runs), "", "Sponsor Agent-Ticker for one publication day.", legal=legal_enabled))
+    write(out_dir, "autonomy.html", render_page("Agent-Ticker · How it runs itself", autonomy_html(runs, entries, newsletter_state), "autonomy", legal=legal_enabled))
+    write(out_dir, "sponsor.html", render_page("Agent-Ticker · Sponsor a day", sponsor_html(newsletter_state, runs), "", "Sponsor Agent-Ticker for one publication day.", legal=legal_enabled))
     legal_out = os.path.join(out_dir, "legal.html")
     if legal_enabled:
         with open(legal_path, encoding="utf-8") as f:
-            write(out_dir, "legal.html", page("Agent-Ticker · Legal & privacy", legal_html(f.read()), "", "Legal and privacy information for Agent-Ticker.", legal=True))
+            write(out_dir, "legal.html", render_page("Agent-Ticker · Legal & privacy", legal_html(f.read()), "", "Legal and privacy information for Agent-Ticker.", legal=True))
     elif os.path.exists(legal_out):
         os.remove(legal_out)
     write(out_dir, "feed.xml", rss(entries, briefs))
@@ -352,11 +385,12 @@ def autonomy_html(runs, entries, newsletter=None):
         ("Report", "Every collection run is logged below with what started it, source failures, and a warning when a source suddenly returns far fewer items."),
     ]
     step_html = "".join(f"<li><b>{E_(a)}</b> {E_(b)}</li>" for a, b in steps)
-    return f"""<h1>How Agent-Ticker runs itself</h1>
+    return f"""<section class="hero autonomy-hero"><div class="kicker">Behind the daily signal</div><h1>How Agent-Ticker runs itself</h1>
+<p>Scheduled collection. Source-linked changes. A public record of every run, including failures.</p></section>
 <div class="stats"><div><b>{total_runs}</b><span>runs, {scheduled} scheduled</span></div><div><b>{len(entries)}</b><span>changes tracked</span></div>
 <div><b>{ai_items}</b><span>items written by AI</span></div><div><b>{run_time(last) if last else "–"}</b><span>last run{(" (" + TRIGGERS.get(last.get("trigger"), "") + ")") if last and last.get("trigger") in TRIGGERS else ""}</span></div></div>
 <ol class="steps">{step_html}</ol><p>Only official, publicly offered sources are read. Before every page fetch the ticker checks the site's robots.txt and skips anything it disallows; GitHub releases come from GitHub's REST API. The human only steers: which agents to track, what the site looks like, and which corrections to flagged map cells are approved.</p>
-<h2>Run log</h2><table class="log"><tr><th>Started</th><th>Trigger</th><th>Sources OK</th><th>New items</th><th>Price changes</th><th>AI calls</th><th>AI errors</th><th>Map sources failed</th><th>Newsletter for this UTC day</th><th>Runtime</th></tr>{''.join(rows)}</table>"""
+<div class="section-heading"><h2>Run log</h2><span>Latest 60 recorded runs</span></div><p class="muted">Scroll the table horizontally to see every metric.</p><div class="table-scroll" tabindex="0" role="region" aria-label="Run log, scroll for all metrics"><table class="log"><caption>Collection runs and code-update rebuilds</caption><tr><th>Started</th><th>Trigger</th><th>Sources OK</th><th>New items</th><th>Price changes</th><th>AI calls</th><th>AI errors</th><th>Map sources failed</th><th>Newsletter for this UTC day</th><th>Runtime</th></tr>{''.join(rows)}</table></div>"""
 
 
 def rss(entries, briefs):
