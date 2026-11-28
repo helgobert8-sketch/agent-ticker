@@ -179,7 +179,7 @@ def sponsor_html(newsletter, runs):
     if recipients is None:
         reach = "No verified newsletter recipient count is available yet."
     else:
-        reach = f"The most recent sent daily campaign reached {recipients} confirmed recipient{'s' if recipients != 1 else ''}."
+        reach = f"Brevo reports {recipients} recipient{'s' if recipients != 1 else ''} for the most recent sent daily campaign; delivery and open rates are not tracked."
     scheduled = sum(1 for r in runs if r.get("trigger") == "schedule")
     price = os.environ.get("SPONSOR_PRICE_LABEL", "").strip()
     payment = os.environ.get("SPONSOR_PAYMENT_URL", "").strip()

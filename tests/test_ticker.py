@@ -331,7 +331,8 @@ class LegalSponsorTests(unittest.TestCase):
         runs = [{"trigger": "schedule"}, {"trigger": "push"}]
         with mock.patch.dict(os.environ, {"SPONSOR_PRICE_LABEL": "", "SPONSOR_PAYMENT_URL": ""}):
             html = site.sponsor_html(newsletter, runs)
-        self.assertIn("reached 1 confirmed recipient", html)
+        self.assertIn("Brevo reports 1 recipient for the most recent sent daily campaign", html)
+        self.assertIn("delivery and open rates are not tracked", html)
         self.assertIn("records 1 scheduled runs", html)
         self.assertIn("Ask about sponsoring", html)
         self.assertIn("no influence on the subscription map", html)
