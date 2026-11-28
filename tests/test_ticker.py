@@ -216,6 +216,28 @@ class EditorRobustnessTests(unittest.TestCase):
         self.assertEqual((ed.base_url, ed.model, ed.token, ed.enabled), (ai.OPENAI, "gpt-4.1-mini", "k", True))
 
 
+class TruthCorrectionTests(unittest.TestCase):
+    def test_entry_labels_its_editor(self):
+        html = site.entry_html({
+            "id": "x1", "agent": "devin", "title": "A change", "url": "https://docs.devin.ai/release-notes/overview",
+            "published": "2026-11-24", "category": "feature", "editor": "rules", "takeaway": "What it means.",
+        })
+        self.assertIn('<span class="cat editor">rules</span>', html)
+
+    def test_autonomy_log_shows_failures_and_newsletter_state(self):
+        runs = [{
+            "date": "2026-11-24", "started": "2026-11-24T08:40:00+00:00", "trigger": "schedule",
+            "sources": {"devin": {"ok": True, "items": 10}}, "new": 0, "pricing_changes": 0,
+            "ai_calls": 3, "ai_error_count": 7, "subscription_map": {"failed": 2}, "seconds": 42,
+        }]
+        html = site.autonomy_html(runs, [], {"campaigns": {"2026-11-24": {"status": "sent", "recipients": 1}}})
+        self.assertIn("<th>AI errors</th>", html)
+        self.assertIn("<td>7</td><td>2</td><td>sent · 1 recipient</td>", html)
+        self.assertIn("The daily brief goes to the newsletter list once per day.", html)
+        self.assertIn("It never rewrites a cell; a flagged cell waits for a check.", html)
+        self.assertIn("which corrections to flagged map cells are approved", html)
+
+
 class PipelineTests(unittest.TestCase):
     def test_two_runs_build_site(self):
         with tempfile.TemporaryDirectory() as d:
@@ -269,6 +291,23 @@ class PipelineTests(unittest.TestCase):
             self.assertNotIn("human edits", page.lower())
             self.assertIn("2 scheduled", page)
             self.assertIn("1 warning", page)
+
+    def test_run_log_keeps_full_ai_error_count(self):
+        class FlakyEditor(ai.Editor):
+            def enrich(self, entries, agent_names, batch=8):
+                out = super().enrich(entries, agent_names, batch)
+                self.errors.extend(f"error {i}" for i in range(7))
+                return out
+
+        with tempfile.TemporaryDirectory() as d:
+            data, out = os.path.join(d, "data"), os.path.join(d, "public")
+            with mock.patch.object(sources, "collect", side_effect=lambda a, **kw: FAKE[a]()), \
+                 mock.patch.object(pricing, "fetch", return_value="Pro\n$20 per month"), \
+                 mock.patch.object(run, "today", return_value="2026-11-24"):
+                log = run.run(data, out, backfill_days=30, editor=FlakyEditor(token=""))
+            saved = json.load(open(os.path.join(data, "runs.json")))[-1]
+            self.assertEqual((log["ai_error_count"], len(log["ai_errors"])), (7, 5))
+            self.assertEqual((saved["ai_error_count"], len(saved["ai_errors"])), (7, 5))
 
     def test_ai_rewrites_rule_backlog(self):
         class FakeAI(ai.Editor):

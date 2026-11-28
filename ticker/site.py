@@ -32,7 +32,7 @@ def page(title, body, active, description="What changed today at Devin, Claude C
     )
     footer_intro = ("Subscription facts use a checked baseline and are not rewritten by daily scans."
                     if active == "subscriptions" else
-                    "Agent-Ticker is written and published every day by an AI editor from official changelogs, release notes and pricing pages only.")
+                    "Agent-Ticker is collected and published every day without a human in the loop; items are written by an AI editor or its rule-based fallback.")
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E_(title)}</title><meta name="description" content="{E_(description)}">
@@ -60,8 +60,9 @@ def entry_html(e):
     a = AGENTS[e["agent"]]
     cat = e.get("category", "feature")
     when = nice_date(e["published"], e.get("date_precision", "day"))
+    editor = {"ai": "AI editor", "rules": "rules", "pricing-watch": "pricing watch"}.get(e.get("editor"), e.get("editor") or "unmarked")
     return f"""<article class="item" id="item-{E_(e['id'])}" data-agent="{e['agent']}" data-cat="{cat}">
-<div class="meta"><span class="agent a-{e['agent']}">{E_(a['name'])}</span><span class="cat c-{cat}">{CAT_LABEL.get(cat, cat)}</span><time>{when}</time></div>
+<div class="meta"><span class="agent a-{e['agent']}">{E_(a['name'])}</span><span class="cat c-{cat}">{CAT_LABEL.get(cat, cat)}</span><span class="cat editor">{E_(editor)}</span><time>{when}</time></div>
 <h3><a href="{E_(entry_link(e))}" rel="noopener">{E_(e.get('headline') or e['title'])}</a></h3>
 <p>{E_(e.get('takeaway') or '')}</p></article>"""
 
@@ -192,7 +193,7 @@ def build(data_dir="data", out_dir="public"):
     baseline, monitor = subscriptions.load(data_dir)
     write(out_dir, "subscriptions.html", page("Agent-Ticker · Subscription map", subscription_page.render(baseline, monitor), "subscriptions",
                                             "Compare paid AI subscriptions from five vendors and check your stack privately."))
-    write(out_dir, "autonomy.html", page("Agent-Ticker · How it runs itself", autonomy_html(runs, entries), "autonomy"))
+    write(out_dir, "autonomy.html", page("Agent-Ticker · How it runs itself", autonomy_html(runs, entries, newsletter_state), "autonomy"))
     write(out_dir, "feed.xml", rss(entries, briefs))
     write(out_dir, "data.json", json.dumps({"generated": datetime.now(timezone.utc).isoformat(), "entries": entries[:300], "briefs": briefs, "plans": plans}, ensure_ascii=False))
     write(out_dir, ".nojekyll", "")
@@ -206,34 +207,53 @@ def run_time(r):
     return (r.get("started") or r["date"]).replace("T", " ")[:16] + (" UTC" if r.get("started") else "")
 
 
-def autonomy_html(runs, entries):
+def newsletter_cell(campaign):
+    if not campaign:
+        return "no record"
+    status = campaign.get("status") or "unknown"
+    recipients = campaign.get("recipients")
+    if status == "sent":
+        if recipients is None:
+            return "sent"
+        return f"sent · {recipients} recipient{'s' if recipients != 1 else ''}"
+    return status
+
+
+def autonomy_html(runs, entries, newsletter=None):
     total_runs = len(runs)
     scheduled = sum(1 for r in runs if r.get("trigger") == "schedule")
     ai_items = sum(1 for e in entries if e.get("editor") == "ai")
     last = runs[-1] if runs else None
+    campaigns = (newsletter or {}).get("campaigns") or {}
     rows = []
     for r in reversed(runs[-60:]):
         ok = sum(1 for s in r["sources"].values() if s.get("ok"))
         warns = [f"{a}: {s['warning']}" for a, s in r["sources"].items() if s.get("warning")]
         warn = f' <span class="warn" title="{E_("; ".join(warns))}">· {len(warns)} warning{"s" if len(warns) != 1 else ""}</span>' if warns else ""
+        ai_errors = r.get("ai_error_count", len(r.get("ai_errors") or []))
+        map_failed = (r.get("subscription_map") or {}).get("failed")
+        newsletter_status = newsletter_cell(campaigns.get(r.get("date")))
         rows.append(
             f"<tr><td>{run_time(r)}</td><td>{TRIGGERS.get(r.get('trigger'), r.get('trigger') or '–')}</td><td>{ok}/{len(r['sources'])}{warn}</td><td>{r.get('new', 0)}</td>"
-            f"<td>{r.get('pricing_changes', 0)}</td><td>{r.get('ai_calls', 0)}</td><td>{r.get('seconds', '')}s</td></tr>"
+            f"<td>{r.get('pricing_changes', 0)}</td><td>{r.get('ai_calls', 0)}</td><td>{ai_errors}</td><td>{map_failed if map_failed is not None else '–'}</td>"
+            f"<td>{E_(newsletter_status)}</td><td>{r.get('seconds', '')}s</td></tr>"
         )
     steps = [
         ("Every day", "A GitHub Actions schedule set for 08:30 UTC starts the job, with a backup slot at 14:30 UTC in case GitHub starts it late or skips it. No server, no human."),
         ("Collect", "It reads the official changelogs: Devin release notes, Claude Code and Codex GitHub releases, Cursor's changelog feed and xAI's release notes."),
         ("Watch prices", "It re-reads each official pricing page and diffs the price and plan lines against yesterday's snapshot."),
+        ("Watch the map", "Each run re-reads the map's sources and flags cells whose source changed. It never rewrites a cell; a flagged cell waits for a check."),
         ("Edit", "An AI editor (Google Gemini, on its free tier) tags every new item as feature, model, pricing, removal or fix, writes a one-line takeaway and the daily brief. If the AI is unavailable, rule-based editing takes over so the site never stalls."),
         ("Publish", "It rebuilds this site, the RSS feed and the JSON API, commits the data and deploys to GitHub Pages."),
+        ("Send", "The daily brief goes to the newsletter list once per day."),
         ("Report", "Every run is logged below with what started it, source failures, and a warning when a source suddenly returns far fewer items."),
     ]
     step_html = "".join(f"<li><b>{E_(a)}</b> {E_(b)}</li>" for a, b in steps)
     return f"""<h1>How Agent-Ticker runs itself</h1>
 <div class="stats"><div><b>{total_runs}</b><span>runs, {scheduled} scheduled</span></div><div><b>{len(entries)}</b><span>changes tracked</span></div>
 <div><b>{ai_items}</b><span>items written by AI</span></div><div><b>{run_time(last) if last else "–"}</b><span>last run{(" (" + TRIGGERS.get(last.get("trigger"), "") + ")") if last and last.get("trigger") in TRIGGERS else ""}</span></div></div>
-<ol class="steps">{step_html}</ol><p>Only official, publicly offered sources are read. Before every page fetch the ticker checks the site's robots.txt and skips anything it disallows; GitHub releases come from GitHub's REST API. The human only steers: which agents to track and what the site looks like.</p>
-<h2>Run log</h2><table class="log"><tr><th>Started</th><th>Trigger</th><th>Sources OK</th><th>New items</th><th>Price changes</th><th>AI calls</th><th>Runtime</th></tr>{''.join(rows)}</table>"""
+<ol class="steps">{step_html}</ol><p>Only official, publicly offered sources are read. Before every page fetch the ticker checks the site's robots.txt and skips anything it disallows; GitHub releases come from GitHub's REST API. The human only steers: which agents to track, what the site looks like, and which corrections to flagged map cells are approved.</p>
+<h2>Run log</h2><table class="log"><tr><th>Started</th><th>Trigger</th><th>Sources OK</th><th>New items</th><th>Price changes</th><th>AI calls</th><th>AI errors</th><th>Map sources failed</th><th>Newsletter</th><th>Runtime</th></tr>{''.join(rows)}</table>"""
 
 
 def rss(entries, briefs):
