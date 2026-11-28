@@ -393,10 +393,11 @@
         const info = detailInfoFor(plan, row);
         return { plan, status: planStatus(plan, row), detail: scopedDetailFor(plan, row), tierScoped: info.scope === "tier" };
       });
-      if (new Set(tierLines.map(line => line.status)).size > 1 || tierLines.some(line => line.tierScoped)) {
+      if (new Set(tierLines.map(line => line.status)).size > 1 || tierLines.some(line => line.tierScoped || line.status !== cell.status)) {
         const list = node("ul", null, "stack-tier-details");
         for (const line of tierLines) {
-          list.append(node("li", `${line.plan.name}: ${line.status} — ${line.detail}`));
+          const detail = line.tierScoped && line.detail ? ` — ${line.detail}` : "";
+          list.append(node("li", `${line.plan.name}: ${line.status}${detail}`));
         }
         label.after(list);
       }
