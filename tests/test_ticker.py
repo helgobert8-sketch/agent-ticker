@@ -271,6 +271,25 @@ class EditorRobustnessTests(unittest.TestCase):
         self.assertEqual((sent["reasoning_effort"], sent["max_tokens"]), ("low", 4196))
         self.assertEqual(ed.errors, ["empty reply (finish_reason: length)"])
 
+    def test_transient_503_and_timeout_are_retried_and_counted(self):
+        import urllib.error
+
+        def ok_response():
+            resp = mock.MagicMock()
+            resp.__enter__.return_value = io.BytesIO(b'{"choices": [{"message": {"content": "ok"}}]}')
+            return resp
+
+        err = urllib.error.HTTPError("u", 503, "Unavailable", {}, io.BytesIO(b'{"error": {"status": "UNAVAILABLE"}}'))
+        ed = ai.Editor(token="k", base_url=ai.OPENAI)
+        with mock.patch("urllib.request.urlopen", side_effect=[err, ok_response()]) as op, mock.patch("time.sleep"):
+            self.assertEqual(ed.chat("s", "u"), "ok")
+        self.assertEqual((op.call_count, ed.calls, ed.attempts, ed.errors), (2, 1, 2, []))
+
+        ed = ai.Editor(token="k", base_url=ai.OPENAI)
+        with mock.patch("urllib.request.urlopen", side_effect=[TimeoutError("timed out"), ok_response()]), mock.patch("time.sleep"):
+            self.assertEqual(ed.chat("s", "u"), "ok")
+        self.assertEqual((ed.calls, ed.attempts, ed.errors), (1, 2, []))
+
     def test_gemini_daily_quota_error_is_spelled_out_and_stops(self):
         import urllib.error
         body = b'[{"error": {"code": 429, "status": "RESOURCE_EXHAUSTED", "message": "Quota exceeded for metric: GenerateRequestsPerDayPerProjectPerModel-FreeTier, limit: 20"}}]'
@@ -308,10 +327,11 @@ class TruthCorrectionTests(unittest.TestCase):
         runs = [{
             "date": "2026-11-24", "started": "2026-11-24T08:40:00+00:00", "trigger": "schedule",
             "sources": {"devin": {"ok": True, "items": 10}}, "new": 0, "pricing_changes": 0,
-            "ai_calls": 3, "ai_error_count": 7, "subscription_map": {"failed": 2}, "seconds": 42,
+            "ai_calls": 3, "ai_attempts": 4, "ai_error_count": 7, "subscription_map": {"failed": 2}, "seconds": 42,
         }]
         html = site.autonomy_html(runs, [], {"campaigns": {"2026-11-24": {"status": "sent", "recipients": 1}}})
-        self.assertIn("<th>AI errors</th>", html)
+        self.assertIn("<th>AI calls/attempts</th><th>AI errors</th>", html)
+        self.assertIn("<td>3/4</td><td>7</td>", html)
         self.assertIn("<td>7</td><td>2</td><td>sent · 1 recipient</td>", html)
         self.assertIn("The daily brief goes to the newsletter list once per day.", html)
         self.assertIn("It never rewrites a cell; a flagged cell waits for a check.", html)
