@@ -383,7 +383,9 @@
       const alternatives = result.alternativeSummary || "none documented here";
       headline = `${row.label} — your plans: ${pickedStatuses} · Alternatives: ${alternatives}`;
     }
-    details.append(node("summary", headline + (marked ? " · Matters to me" : "")));
+    const summaryLine = node("summary", null);
+    summaryLine.append(node("span", headline + (marked ? " · Matters to me" : ""), "stack-summary-line"));
+    details.append(summaryLine);
     if (result.pickedEvidence?.length) {
       const pickedList = node("ul", null, "stack-tier-details");
       for (const plan of result.pickedEvidence) {
