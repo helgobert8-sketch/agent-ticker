@@ -361,12 +361,23 @@
     const status = " — " + (labels.join(" · ") || "no verified or conditional coverage");
     const details = node("details", null, "stack-row");
     let headline = row.label + status;
+    let pickedStatuses = "";
     if (Object.prototype.hasOwnProperty.call(result, "alternativeSummary")) {
-      const bucket = result.bucket === "notIncluded" ? "not included in your plans" : "not checked for your plans";
+      pickedStatuses = ["verified", "conditional", "not included", "not checked", "review needed"].map(planStatusName => {
+        const names = (result.pickedEvidence || []).filter(plan => planStatus(plan, row) === planStatusName).map(plan => plan.name);
+        return names.length && `${planStatusName}: ${names.join(", ")}`;
+      }).filter(Boolean).join(" · ") || "not covered";
       const alternatives = result.alternativeSummary || "none documented here";
-      headline = `${row.label} — ${bucket} · Alternatives: ${alternatives}`;
+      headline = `${row.label} — your plans: ${pickedStatuses} · Alternatives: ${alternatives}`;
     }
     details.append(node("summary", headline + (marked ? " · Matters to me" : "")));
+    if (result.pickedEvidence?.length) {
+      const pickedList = node("ul", null, "stack-tier-details");
+      for (const plan of result.pickedEvidence) {
+        pickedList.append(node("li", `${plan.name}: ${planStatus(plan, row)} — ${detailFor(plan, row)}`));
+      }
+      details.append(pickedList);
+    }
     const cards = node("div", null, "stack-evidence");
     for (const { card, plans } of evidenceCards(row, evidence)) {
       const label = node("p", plans.map(plan => plan.name).join(", "), "stack-plan-label");
