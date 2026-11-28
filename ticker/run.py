@@ -148,6 +148,7 @@ def run(data_dir="data", out_dir="public", backfill_days=30, agents=None, editor
         new=len(new),
         pricing_changes=len(pricing_changes),
         ai_calls=editor.calls,
+        ai_attempts=editor.attempts,
         ai_error_count=len(editor.errors),
         ai_errors=editor.errors[:5],
         ai_model=editor.model if editor.token else None,
