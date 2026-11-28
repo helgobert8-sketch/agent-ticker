@@ -210,6 +210,7 @@ test("agent exports every picked plan in every row with values and review flags"
   const billing = data.rows.find(row => row.row === "Billing model");
   const grokBilling = billing.plans.find(group => group.plans.includes("SuperGrok Lite"));
   assert.equal(grokBilling.value, "Grok billing value");
+  assert.equal(grokBilling.valueScope, "vendor");
   assert.equal(grokBilling.note, "Prepaid top-ups past the weekly pool.");
   assert.equal(grokBilling.euNote, "EU price not checked.");
   const alwaysOn = data.rows.find(row => row.row === "Always-on agent");
@@ -224,7 +225,7 @@ test("agent exports every picked plan in every row with values and review flags"
   assert.ok(markdown.includes("## Terms of your plans\n### Price & plans"));
   for (const [, label] of rowSpecs) assert.ok(markdown.includes(`### ${label}`));
   assert.ok(markdown.includes("- SuperGrok Lite: review needed (checked 2026-11-25; review flagged since 2026-11-27)"));
-  assert.ok(markdown.includes("Grok billing value"));
+  assert.ok(markdown.includes("Vendor-level information, not confirmed for this plan: Grok billing value"));
   assert.ok(markdown.includes("Note: Prepaid top-ups past the weekly pool."));
   assert.ok(markdown.includes("EU: EU price not checked."));
   assert.ok(markdown.includes("Sources: [official source](<https://docs.x.ai/grok>), [official source 2](<https://docs.x.ai/grok/faq>)"));
@@ -256,8 +257,8 @@ test("ChatGPT Codex Cloud tier differences survive grouped Markdown and JSON exp
   const conditional = groups.find(group => group.status === "conditional");
   assert.deepEqual(conditional.plans, ["ChatGPT Go", "ChatGPT Plus"]);
   assert.deepEqual(conditional.details, [
-    { plan: "ChatGPT Go", value: details["ChatGPT Go"] },
-    { plan: "ChatGPT Plus", value: details["ChatGPT Plus"] },
+    { plan: "ChatGPT Go", value: details["ChatGPT Go"], scope: "tier" },
+    { plan: "ChatGPT Plus", value: details["ChatGPT Plus"], scope: "tier" },
   ]);
   const verified = groups.find(group => group.status === "verified");
   assert.deepEqual(verified.plans, ["ChatGPT Pro 500"]);

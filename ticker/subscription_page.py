@@ -59,7 +59,7 @@ def tier_evidence(row, vendor, status, tiers, cell=None):
 
 def tier_values(vendor, cell, tiers):
     explicit = cell.get("tier_values", {})
-    return {plan_label(vendor, tier): explicit.get(tier, cell["value"]) for tier in tier_names(tiers)}
+    return {plan_label(vendor, tier): explicit[tier] for tier in tier_names(tiers) if tier in explicit}
 
 
 def cell_html(vendor, cell, source, update, evidence, values):

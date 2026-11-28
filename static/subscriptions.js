@@ -101,9 +101,14 @@
     return `${count} plans picked · Verified in two or more of them: ${names} (${comparison.overlap} of ${comparison.capabilityCount} capabilities)`;
   }
 
-  function detailFor(plan, row) {
+  function detailInfoFor(plan, row) {
     const cell = row.cells[plan.vendor] || {};
-    return cell.details?.[plan.name] || cell.value || "";
+    if (cell.details?.[plan.name]) return { value: cell.details[plan.name], scope: "tier" };
+    return { value: cell.value || "", scope: "vendor" };
+  }
+
+  function detailFor(plan, row) {
+    return detailInfoFor(plan, row).value;
   }
 
   function exportEntry(plan, row) {
@@ -115,7 +120,8 @@
       status: planStatus(plan, row),
       checked: cell.checked || "",
       reviewSince: cell.reviewDate || null,
-      value: detailFor(plan, row),
+      value: detailInfoFor(plan, row).value,
+      valueScope: detailInfoFor(plan, row).scope,
       note: cell.note || "",
       euNote: cell.euNote || "",
       sources: cell.sources || [],
@@ -142,10 +148,11 @@
       }
       const group = grouped.get(key);
       group.plans.push(entry.plan);
-      group.values.push({ plan: entry.plan, value: entry.value });
+      group.values.push({ plan: entry.plan, value: entry.value, scope: entry.valueScope });
     }
     return Array.from(grouped.values(), group => {
       const sameValue = new Set(group.values.map(item => item.value)).size <= 1;
+      const sameScope = new Set(group.values.map(item => item.scope)).size <= 1;
       return {
         vendor: group.vendor,
         vendorLabel: group.vendorLabel,
@@ -154,6 +161,7 @@
         checked: group.checked,
         reviewSince: group.reviewSince,
         value: sameValue ? group.values[0]?.value || "" : "",
+        valueScope: sameScope ? group.values[0]?.scope || "vendor" : "mixed",
         details: sameValue ? [] : group.values,
         note: group.note,
         euNote: group.euNote,
@@ -190,8 +198,9 @@
     const checked = group.checked ? `checked ${group.checked}` : "no check date";
     const flagged = group.reviewSince ? `; review flagged since ${group.reviewSince}` : "";
     const lines = [`${indent}- ${group.plans.join(", ")}: ${group.status} (${checked}${flagged})`];
-    if (group.value) lines.push(`${indent}  ${group.value}`);
-    for (const detail of group.details) lines.push(`${indent}  - ${detail.plan}: ${detail.value}`);
+    const scoped = (scope, value) => `${scope === "vendor" ? "Vendor-level information, not confirmed for this plan: " : ""}${value}`;
+    if (group.value) lines.push(`${indent}  ${scoped(group.valueScope, group.value)}`);
+    for (const detail of group.details) lines.push(`${indent}  - ${detail.plan}: ${scoped(detail.scope, detail.value)}`);
     if (group.note) lines.push(`${indent}  Note: ${group.note}`);
     if (group.euNote) lines.push(`${indent}  EU: ${group.euNote}`);
     lines.push(`${indent}  Sources: ${sourceLinks(group.sources)}`);
