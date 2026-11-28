@@ -111,6 +111,12 @@
     return detailInfoFor(plan, row).value;
   }
 
+  function scopedDetailFor(plan, row) {
+    const info = detailInfoFor(plan, row);
+    if (!info.value) return "";
+    return info.scope === "tier" ? info.value : `vendor-wide evidence: ${info.value}`;
+  }
+
   function exportEntry(plan, row) {
     const cell = row.cells[plan.vendor] || {};
     return {
@@ -359,19 +365,39 @@
       }),
     ].filter(Boolean);
     const status = " — " + (labels.join(" · ") || "no verified or conditional coverage");
-    const alternatives = result.alternativeSummary ? ` · Alternatives: ${result.alternativeSummary}` : "";
     const details = node("details", null, "stack-row");
-    details.append(node("summary", row.label + status + alternatives + (marked ? " · Matters to me" : "")));
+    let headline = row.label + status;
+    let pickedStatuses = "";
+    if (Object.prototype.hasOwnProperty.call(result, "alternativeSummary")) {
+      pickedStatuses = ["verified", "conditional", "not included", "not checked", "review needed"].map(planStatusName => {
+        const names = (result.pickedEvidence || []).filter(plan => planStatus(plan, row) === planStatusName).map(plan => plan.name);
+        return names.length && `${planStatusName}: ${names.join(", ")}`;
+      }).filter(Boolean).join(" · ") || "not covered";
+      const alternatives = result.alternativeSummary || "none documented here";
+      headline = `${row.label} — your plans: ${pickedStatuses} · Alternatives: ${alternatives}`;
+    }
+    details.append(node("summary", headline + (marked ? " · Matters to me" : "")));
+    if (result.pickedEvidence?.length) {
+      const pickedList = node("ul", null, "stack-tier-details");
+      for (const plan of result.pickedEvidence) {
+        pickedList.append(node("li", `${plan.name}: ${planStatus(plan, row)} — ${scopedDetailFor(plan, row)}`));
+      }
+      details.append(pickedList);
+    }
     const cards = node("div", null, "stack-evidence");
     for (const { card, plans } of evidenceCards(row, evidence)) {
       const label = node("p", plans.map(plan => plan.name).join(", "), "stack-plan-label");
       card.querySelector("h3").after(label);
       const cell = row.cells[plans[0].vendor] || {};
-      const tierLines = plans.map(plan => ({ plan, status: planStatus(plan, row), detail: detailFor(plan, row) }));
-      if (new Set(tierLines.map(line => line.status)).size > 1 || tierLines.some(line => line.detail && line.detail !== cell.value)) {
+      const tierLines = plans.map(plan => {
+        const info = detailInfoFor(plan, row);
+        return { plan, status: planStatus(plan, row), detail: scopedDetailFor(plan, row), tierScoped: info.scope === "tier" };
+      });
+      if (new Set(tierLines.map(line => line.status)).size > 1 || tierLines.some(line => line.tierScoped || line.status !== cell.status)) {
         const list = node("ul", null, "stack-tier-details");
         for (const line of tierLines) {
-          list.append(node("li", `${line.plan.name}: ${line.status} — ${line.detail}`));
+          const detail = line.tierScoped && line.detail ? ` — ${line.detail}` : "";
+          list.append(node("li", `${line.plan.name}: ${line.status}${detail}`));
         }
         label.after(list);
       }
