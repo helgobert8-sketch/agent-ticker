@@ -285,7 +285,25 @@ test("a marked not-checked gap group comes before an unmarked exclusion group", 
     ["Not included in your plans", "always_on_agent"],
   ]);
   const markdown = compare.agentExport(testRows, picked, marked, "markdown");
-  assert.ok(markdown.indexOf("### Not checked for your plans") < markdown.indexOf("### Not included in your plans"));
+  const gaps = markdown.slice(markdown.indexOf("## Gaps"));
+  assert.ok(gaps.indexOf("- Coding agent (must-have)") < gaps.indexOf("- Always-on agent"));
+});
+
+
+test("markdown export keeps every marked gap before unmarked gaps across buckets", () => {
+  const testRows = [
+    { id: "top_model_access", label: "Top model access", cells: { grok: tierCell(["SuperGrok Lite"], "not checked") } },
+    { id: "coding_agent", label: "Coding agent", cells: { grok: tierCell(["SuperGrok Lite"], "not checked") } },
+    { id: "always_on_agent", label: "Always-on agent", cells: { grok: tierCell(["SuperGrok Lite"], "not included") } },
+  ];
+  const picked = [{ name: "SuperGrok Lite", vendor: "grok", selected: true }];
+  const marked = new Set(["coding_agent", "always_on_agent"]);
+  const markdown = compare.agentExport(testRows, picked, marked, "markdown");
+  const gaps = markdown.slice(markdown.indexOf("## Gaps"));
+  const coding = gaps.indexOf("- Coding agent (must-have)");
+  const alwaysOn = gaps.indexOf("- Always-on agent (must-have)");
+  const topModel = gaps.indexOf("- Top model access");
+  assert.ok(coding > -1 && alwaysOn > coding && topModel > alwaysOn, gaps);
 });
 
 test("a vendor-level verified cell does not verify legacy entitlements", () => {

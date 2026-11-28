@@ -215,11 +215,14 @@
     ];
   }
 
-  function exportGapGroups(gaps) {
+  function markdownGapSections(gaps) {
+    const marked = gaps.filter(gap => gap.mustHave);
+    const unmarked = gaps.filter(gap => !gap.mustHave);
     return [
-      { title: "Not included in your plans", items: gaps.filter(gap => gap.bucket === "notIncluded") },
-      { title: "Not checked for your plans", items: gaps.filter(gap => gap.bucket === "notChecked") },
-    ].filter(group => group.items.length).sort((a, b) => gaps.indexOf(a.items[0]) - gaps.indexOf(b.items[0]));
+      { title: "Marked gaps", items: marked },
+      { title: "Not included in your plans", items: unmarked.filter(gap => gap.bucket === "notIncluded") },
+      { title: "Not checked for your plans", items: unmarked.filter(gap => gap.bucket === "notChecked") },
+    ].filter(group => group.items.length);
   }
 
   function exportPrompt(gaps, marked) {
@@ -250,7 +253,7 @@
     const terms = rowData.filter(row => row.kind === "terms");
     const capabilities = rowData.filter(row => row.kind === "capability");
     const gapLines = gaps.length
-      ? exportGapGroups(gaps).flatMap(group => [`### ${group.title}`, ...group.items.flatMap(markdownGap)])
+      ? markdownGapSections(gaps).flatMap(group => [`### ${group.title}`, ...group.items.flatMap(markdownGap)])
       : ["- None: verified or conditional coverage in every agent capability."];
     return [
       "# Agent-Ticker stack check",
