@@ -81,6 +81,7 @@ class Editor:
         self.model = model or os.environ.get("AI_MODEL") or ("gpt-4.1-mini" if openai_key else GEMINI_MODEL)
         self.max_calls = max_calls if max_calls is not None else int(os.environ.get("AI_MAX_CALLS", "18"))
         self.calls = 0
+        self.attempts = 0
         self.errors = []
         self.enabled = bool(self.token) and os.environ.get("AI_DISABLED") != "1"
         self.gemini = "generativelanguage.googleapis.com" in self.base_url
@@ -91,7 +92,6 @@ class Editor:
             return None
         if self.calls and self.gemini:
             time.sleep(self.pace)  # Gemini's free tier allows only a few requests per minute
-        self.calls += 1
         payload = {
             "model": self.model,
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
@@ -102,6 +102,10 @@ class Editor:
             # Gemini 3+/4 always think and thinking tokens count against max_tokens
             payload.update(reasoning_effort="low", max_tokens=max_tokens + 4096)
         for attempt in range(3):
+            if self.calls >= self.max_calls:
+                return None
+            self.calls += 1
+            self.attempts += 1
             try:
                 req = urllib.request.Request(
                     self.base_url.rstrip("/") + "/chat/completions",
@@ -127,7 +131,11 @@ class Editor:
                 if exc.code in (401, 403) or exhausted:
                     self.enabled = False  # every further call would fail the same way
                 return None
-            except Exception as exc:  # network or schema: degrade to rules
+            except Exception as exc:  # network or schema: degrade to rules after transient retries
+                timeout = isinstance(exc, TimeoutError) or "timed out" in str(exc).lower() or "timeout" in type(exc).__name__.lower()
+                if timeout and attempt < 2:
+                    time.sleep(5 * (attempt + 1))
+                    continue
                 self.errors.append(f"{type(exc).__name__}: {clip(str(exc), 160)}")
                 return None
 
