@@ -17,6 +17,14 @@ LABELS = {
     "coding_agent": "Coding agent",
     "always_on_agent": "Always-on agent",
 }
+ROW_KINDS = {
+    "price_plans": "terms",
+    "billing_model": "terms",
+    "usage_limits": "terms",
+    "top_model_access": "capability",
+    "coding_agent": "capability",
+    "always_on_agent": "capability",
+}
 GROK_CURRENT = ("The X Subscription Plus", "The X Subscription Premium", "The X Subscription Super", "The X Subscription Ultra")
 GROK_ROUTINES = (*GROK_CURRENT[1:], "SuperGrok", "SuperGrok Plus", "SuperGrok Heavy", "X Premium+")
 GROK_TIER_EVIDENCE = {
@@ -102,7 +110,7 @@ def render(baseline, state):
                                   state.get("updates", {}).get(row, {}).get(vendor, {}),
                                   tier_evidence(row, vendor, cells[vendor]["status"], meta["tiers"][vendor]))
                         for vendor in meta["vendors"])
-        rows.append(f'<section class="map-row" id="{row}" data-label="{label}"><h2>{label}</h2><div class="map-grid">{cards}</div></section>')
+        rows.append(f'<section class="map-row" id="{row}" data-label="{label}" data-kind="{ROW_KINDS[row]}"><h2>{label}</h2><div class="map-grid">{cards}</div></section>')
     definitions = "".join(f'<li><b>{esc(status.capitalize())}:</b> {esc(text)}</li>' for status, text in meta["status_definitions"].items())
     return f"""<section class="hero map-hero"><div class="kicker">5 vendors · 6 rows · official sources</div>
 <h1>Subscription map</h1><p>Compare what individual paid AI subscriptions include, from price and limits to coding and scheduled agents.</p>
@@ -121,7 +129,7 @@ No EU note is not a guarantee of availability.</p><ul>{definitions}</ul>
 <fieldset><legend>Your paid plans</legend><div class="plan-groups">{plan_groups(meta)}</div></fieldset>
 <fieldset><legend>Matters to me <small id="priority-count" aria-live="polite">0 of 3</small></legend>
 <p class="muted">Optional: mark up to three rows to put them first in the gap view.</p><div class="map-priorities">{"".join(priorities)}</div></fieldset>
-<p class="muted">The “both offer” count includes only verified, unflagged coverage. A row counts once when two or more picked plans meet that bar; it doesn’t mean they offer the same thing. Conditional coverage is shown separately and may depend on tier, region or rollout.</p>
+<p class="muted">The overlap count includes only the three agent capabilities and only verified, unflagged coverage. A capability counts once when two or more picked plans meet that bar; it doesn’t mean they offer the same thing. Price, billing and usage terms appear separately and are not counted as overlap. Conditional coverage is shown separately and may depend on tier, region or rollout.</p>
 <p id="stack-summary" role="status"></p>
 <section class="stack-export" aria-label="Export stack check">
 <p class="muted">Includes picked plans, marked must-haves, coverage, gaps and source links with check dates. No personal data; nothing is sent.</p>
@@ -129,7 +137,8 @@ No EU note is not a guarantee of availability.</p><ul>{definitions}</ul>
 <button type="button" class="btn" id="stack-copy" disabled>Copy for my agent</button><span id="stack-copy-status" role="status"></span></div>
 <div id="stack-copy-preview" hidden><label for="stack-copy-output">Export text</label><textarea id="stack-copy-output" rows="12" readonly spellcheck="false"></textarea></div></section>
 <div id="stack-results" hidden>
+<section><h3>Terms of your plans</h3><p class="muted">Price, billing and usage terms for context; they are not agent capabilities and are not counted as overlap.</p><div id="stack-terms"></div></section>
 <details open><summary>What your plans cover</summary><div id="stack-owned"></div></details>
-<section><h3>Where your stack has no documented coverage</h3><p class="muted">Only rows with neither verified nor conditional coverage in your picked plans. Other plans are shown for comparison, not as recommendations.</p><div id="stack-gaps"></div></section>
+<section><h3>Where your stack has no documented coverage</h3><p class="muted">Only agent capabilities with neither verified nor conditional coverage in your picked plans. Other plans are shown for comparison, not as recommendations.</p><div id="stack-gaps"></div></section>
 </div></div><noscript>Enable JavaScript to compare your plans locally.</noscript></section>
 <script src="subscriptions.js" defer></script>"""
