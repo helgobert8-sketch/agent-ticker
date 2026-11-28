@@ -18,9 +18,11 @@
     chips.forEach(function (c) {
       var on = c.hasAttribute("data-all") ? !state.agent && !state.cat : c.dataset.agent ? c.dataset.agent === state.agent : c.dataset.cat === state.cat;
       c.classList.toggle("on", on);
+      c.setAttribute("aria-pressed", String(on));
     });
   }
   chips.forEach(function (c) {
+    c.setAttribute("aria-pressed", String(c.classList.contains("on")));
     c.addEventListener("click", function () {
       if (c.hasAttribute("data-all")) state = { agent: null, cat: null };
       else if (c.dataset.agent) state.agent = state.agent === c.dataset.agent ? null : c.dataset.agent;
