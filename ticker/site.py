@@ -26,7 +26,7 @@ def nice_date(d, precision="day"):
     return dt.strftime("%B %Y") if precision == "month" else dt.strftime("%a, %b %-d, %Y")
 
 
-def page(title, body, active, description="What changed today at Devin, Claude Code, Codex, Cursor and Grok."):
+def page(title, body, active, description="What changed today at Devin, Claude Code, Codex, Cursor and Grok.", legal=False):
     nav = "".join(
         f'<a href="{href}"{" class=on" if key == active else ""}>{label}</a>'
         for key, href, label in [("home", "index.html", "Today"), ("subscriptions", "subscriptions.html", "Subscription map"), ("archive", "archive.html", "Archive"), ("pricing", "pricing.html", "Pricing"), ("autonomy", "autonomy.html", "How it runs")]
@@ -34,6 +34,7 @@ def page(title, body, active, description="What changed today at Devin, Claude C
     footer_intro = ("Subscription facts use a checked baseline and are not rewritten by daily scans."
                     if active == "subscriptions" else
                     "Agent-Ticker is collected and published every day without a human in the loop; items are written by an AI editor or its rule-based fallback.")
+    legal_link = ' · <a href="legal.html">Legal &amp; privacy</a>' if legal else ""
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E_(title)}</title><meta name="description" content="{E_(description)}">
@@ -46,7 +47,7 @@ def page(title, body, active, description="What changed today at Devin, Claude C
 <main class="wrap">{body}</main>
 <footer class="wrap"><p>{footer_intro}
 Not affiliated with any vendor. <a href="feed.xml">RSS</a> · <a href="data.json">JSON</a> · <a href="{REPO_URL}">Source</a> ·
-<a href="{REPO_URL}/issues/new?title=Sponsor%20Agent-Ticker">Sponsor a day</a></p></footer>
+<a href="sponsor.html">Sponsor</a>{legal_link}</p></footer>
 <script src="app.js"></script></body></html>"""
 
 
@@ -149,11 +150,63 @@ def agent_card(k, agent, latest, in_timeline):
             f'<small>{E_(agent["maker"])}</small><span class="last">{when}</span></a>')
 
 
+def markdown_html(text):
+    parts = []
+    for block in text.strip().split("\n\n"):
+        lines = [line.strip() for line in block.splitlines() if line.strip()]
+        if not lines:
+            continue
+        if lines[0].startswith("## "):
+            parts.append(f"<h2>{E_(lines[0][3:])}</h2>")
+            if len(lines) > 1:
+                parts.append(f"<p>{E_(' '.join(lines[1:]))}</p>")
+        elif lines[0].startswith("### "):
+            parts.append(f"<h3>{E_(lines[0][4:])}</h3>")
+            if len(lines) > 1:
+                parts.append(f"<p>{E_(' '.join(lines[1:]))}</p>")
+        elif all(line.startswith("- ") for line in lines):
+            parts.append("<ul>" + "".join(f"<li>{E_(line[2:])}</li>" for line in lines) + "</ul>")
+        else:
+            parts.append(f"<p>{E_(' '.join(lines))}</p>")
+    return "".join(parts)
+
+
+def sponsor_html(newsletter, runs):
+    campaigns = (newsletter or {}).get("campaigns") or {}
+    sent = [c for c in campaigns.values() if c.get("status") == "sent"]
+    latest = max(sent, key=lambda c: c.get("sentDate") or c.get("checked") or "", default=None)
+    recipients = (latest or {}).get("recipients")
+    if recipients is None:
+        reach = "No verified newsletter recipient count is available yet."
+    else:
+        reach = f"The most recent sent daily campaign reached {recipients} confirmed recipient{'s' if recipients != 1 else ''}."
+    scheduled = sum(1 for r in runs if r.get("trigger") == "schedule")
+    price = os.environ.get("SPONSOR_PRICE_LABEL", "").strip()
+    payment = os.environ.get("SPONSOR_PAYMENT_URL", "").strip()
+    if price and payment.startswith(("https://", "http://")):
+        cta = f'<p class="cta"><a class="btn" href="{E_(payment)}" rel="noopener">Sponsor a day · {E_(price)}</a></p>'
+    else:
+        cta = (f'<p class="cta"><a class="btn" href="{REPO_URL}/issues/new?title=Sponsor%20Agent-Ticker" rel="noopener">Ask about sponsoring</a></p>'
+               '<p class="muted">Price and checkout are being set up.</p>')
+    return f"""<h1>Sponsor a day</h1>
+<p>One clearly labeled sponsor slot in the daily brief on the site and in that day's newsletter, for one publication day.</p>
+<ul><li>Sponsors have no influence on the subscription map, the order of items, or the stack check.</li>
+<li>{E_(reach)}</li>
+<li>The run log currently records {scheduled} scheduled runs; publishing runs without a human in the loop.</li></ul>
+{cta}<p class="muted">Every sponsor block is marked as sponsored. Editorial collection and comparison remain source-based.</p>"""
+
+
+def legal_html(markdown):
+    return "<h1>Legal &amp; privacy</h1>" + markdown_html(markdown)
+
+
 def build(data_dir="data", out_dir="public"):
     entries = load_json(os.path.join(data_dir, "entries.json"), [])
     briefs = load_json(os.path.join(data_dir, "briefs.json"), {})
     plans = load_json(os.path.join(data_dir, "plans.json"), {})
     runs = load_json(os.path.join(data_dir, "runs.json"), [])
+    legal_path = os.path.join(data_dir, "legal.md")
+    legal_enabled = os.path.exists(legal_path)
     os.makedirs(out_dir, exist_ok=True)
     static = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "static")
     for name in os.listdir(static):
@@ -187,7 +240,7 @@ def build(data_dir="data", out_dir="public"):
     body += follow_html(signup_url)
     body += (f'<section class="cards">{cards}</section>{filters()}<p id="stale-note" class="stale"></p><div id="timeline">{"".join(timeline)}</div>'
              '<p class="muted archive-link"><a href="archive.html">See the full archive</a></p>')
-    write(out_dir, "index.html", page("Agent-Ticker · daily changes at AI coding agents", body, "home"))
+    write(out_dir, "index.html", page("Agent-Ticker · daily changes at AI coding agents", body, "home", legal=legal_enabled))
 
     archive_items = []
     for d in days:
@@ -199,9 +252,9 @@ def build(data_dir="data", out_dir="public"):
             if new_that_day and b and b.get("count"):
                 day_body += "<h4>Also spotted today</h4>" + "".join(entry_html(e) for e in new_that_day[:20])
             label = b["headline"] if b else f"{n} change{'s' if n != 1 else ''} published"
-            write(out_dir, f"day-{d}.html", page(f"Agent-Ticker · {nice_date(d)}", day_body, "archive", label))
+            write(out_dir, f"day-{d}.html", page(f"Agent-Ticker · {nice_date(d)}", day_body, "archive", label, legal=legal_enabled))
             archive_items.append(f'<li><a href="day-{d}.html"><time>{d}</time> {E_(label)}</a></li>')
-    write(out_dir, "archive.html", page("Agent-Ticker · Archive", f'<h1>Archive</h1><p class="muted">Every day with an official change. Days without a release are skipped; history starts with the 30 days loaded at launch.</p><ul class="archive">{"".join(archive_items[:400])}</ul>', "archive"))
+    write(out_dir, "archive.html", page("Agent-Ticker · Archive", f'<h1>Archive</h1><p class="muted">Every day with an official change. Days without a release are skipped; history starts with the 30 days loaded at launch.</p><ul class="archive">{"".join(archive_items[:400])}</ul>', "archive", legal=legal_enabled))
 
     rows = []
     for k, v in AGENTS.items():
@@ -215,12 +268,19 @@ def build(data_dir="data", out_dir="public"):
 {'<p class="muted">The pricing page changed; this summary is being refreshed.</p>' if (p or {}).get('stale') else ''}
 {f'<table>{plan_rows}</table>' if plan_rows else '<p class="muted">The plan table is filled in by the AI editor; until then, open the official pricing page.</p>'}</section>"""
         )
-    write(out_dir, "pricing.html", page("Agent-Ticker · Pricing watch", "<h1>Pricing watch</h1><p>Every day the ticker re-reads each official pricing page, compares it with yesterday and flags any price or plan line that changed.</p>" + "".join(rows), "pricing"))
+    write(out_dir, "pricing.html", page("Agent-Ticker · Pricing watch", "<h1>Pricing watch</h1><p>Every day the ticker re-reads each official pricing page, compares it with yesterday and flags any price or plan line that changed.</p>" + "".join(rows), "pricing", legal=legal_enabled))
 
     baseline, monitor = subscriptions.load(data_dir)
     write(out_dir, "subscriptions.html", page("Agent-Ticker · Subscription map", subscription_page.render(baseline, monitor), "subscriptions",
-                                            "Compare paid AI subscriptions from five vendors and check your stack privately."))
-    write(out_dir, "autonomy.html", page("Agent-Ticker · How it runs itself", autonomy_html(runs, entries, newsletter_state), "autonomy"))
+                                            "Compare paid AI subscriptions from five vendors and check your stack privately.", legal=legal_enabled))
+    write(out_dir, "autonomy.html", page("Agent-Ticker · How it runs itself", autonomy_html(runs, entries, newsletter_state), "autonomy", legal=legal_enabled))
+    write(out_dir, "sponsor.html", page("Agent-Ticker · Sponsor a day", sponsor_html(newsletter_state, runs), "", "Sponsor Agent-Ticker for one publication day.", legal=legal_enabled))
+    legal_out = os.path.join(out_dir, "legal.html")
+    if legal_enabled:
+        with open(legal_path, encoding="utf-8") as f:
+            write(out_dir, "legal.html", page("Agent-Ticker · Legal & privacy", legal_html(f.read()), "", "Legal and privacy information for Agent-Ticker.", legal=True))
+    elif os.path.exists(legal_out):
+        os.remove(legal_out)
     write(out_dir, "feed.xml", rss(entries, briefs))
     write(out_dir, "data.json", json.dumps({"generated": datetime.now(timezone.utc).isoformat(), "entries": entries[:300], "briefs": briefs, "plans": plans}, ensure_ascii=False))
     write(out_dir, ".nojekyll", "")

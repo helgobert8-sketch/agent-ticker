@@ -55,11 +55,12 @@ def campaign_name(day):
     return f"Agent-Ticker daily brief {day}"
 
 
-def campaign_html(day, brief, site_url):
+def campaign_html(day, brief, site_url, legal=False):
     bullets = "".join(f'<li style="margin:0 0 12px">{E_(b)}</li>' for b in brief.get("bullets", []))
     note = f'<p style="margin:0 0 18px;color:#8a6d1f;font-size:14px;line-height:1.45">{E_(brief["source_note"])}</p>' if brief.get("source_note") else ""
     count = brief.get("count") or len(brief.get("bullets", []))
     day_url = f"{site_url}/day-{day}.html"
+    legal_link = f' ·\n    <a href="{E_(site_url)}/legal.html" style="color:#665f51">Legal &amp; privacy</a>' if legal else ""
     return f"""<!doctype html>
 <html><body style="margin:0;padding:0;background:#f6f4ef;font-family:Arial,Helvetica,sans-serif;color:#1e1e1e">
 <div style="max-width:640px;margin:0 auto;padding:28px 18px">
@@ -73,7 +74,7 @@ def campaign_html(day, brief, site_url):
   </div>
   <p style="margin:18px 0 0;color:#8a8172;font-size:12px;line-height:1.5;text-align:center">
     <a href="{E_(site_url)}/" style="color:#665f51">Agent-Ticker</a> ·
-    <a href="{{{{ unsubscribe }}}}" style="color:#665f51">Unsubscribe</a>
+    <a href="{{{{ unsubscribe }}}}" style="color:#665f51">Unsubscribe</a>{legal_link}
   </p>
 </div>
 </body></html>"""
@@ -275,7 +276,7 @@ def send_daily_brief(data_dir="data", day=None, site_url="https://helgobert8-ske
                 "previewText": (brief.get("bullets") or ["What changed in your AI coding agents today"])[0][:140],
                 "sender": sender_payload,
                 "recipients": {"listIds": [contact_list["id"]]},
-                "htmlContent": campaign_html(day, brief, site_url.rstrip("/")),
+                "htmlContent": campaign_html(day, brief, site_url.rstrip("/"), legal=os.path.exists(os.path.join(data_dir, "legal.md"))),
                 "mirrorActive": True,
             }
             created = api(key, "POST", "/emailCampaigns", payload)

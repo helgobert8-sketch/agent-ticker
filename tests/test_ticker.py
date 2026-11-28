@@ -296,6 +296,51 @@ class TruthCorrectionTests(unittest.TestCase):
         self.assertIn("which corrections to flagged map cells are approved", html)
 
 
+class LegalSponsorTests(unittest.TestCase):
+    def write_data(self, data):
+        os.makedirs(data, exist_ok=True)
+        for name, value in {
+            "entries.json": [], "briefs.json": {}, "plans.json": {},
+            "runs.json": [{"date": "2026-11-24", "trigger": "schedule", "sources": {}}],
+            "newsletter.json": {"campaigns": {"2026-11-24": {"status": "sent", "recipients": 1, "sentDate": "2026-11-24"}}},
+            "seen.json": [],
+        }.items():
+            with open(os.path.join(data, name), "w") as f:
+                json.dump(value, f)
+
+    def test_legal_page_and_footer_link_are_conditional(self):
+        with tempfile.TemporaryDirectory() as d:
+            data, out = os.path.join(d, "data"), os.path.join(d, "public")
+            self.write_data(data)
+            site.build(data, out)
+            self.assertFalse(os.path.exists(os.path.join(out, "legal.html")))
+            index = open(os.path.join(out, "index.html")).read()
+            self.assertIn('href="sponsor.html">Sponsor</a>', index)
+            self.assertNotIn('href="legal.html"', index)
+            with open(os.path.join(data, "legal.md"), "w", encoding="utf-8") as f:
+                f.write("## Imprint\n\nDraft.\n\n## Privacy\n\nNo cookies.")
+            site.build(data, out)
+            legal = open(os.path.join(out, "legal.html")).read()
+            index = open(os.path.join(out, "index.html")).read()
+            self.assertIn("<h2>Imprint</h2>", legal)
+            self.assertIn("No cookies.", legal)
+            self.assertIn('href="legal.html">Legal &amp; privacy</a>', index)
+
+    def test_sponsor_page_is_honest_and_payment_is_conditional(self):
+        newsletter = {"campaigns": {"2026-11-24": {"status": "sent", "recipients": 1, "sentDate": "2026-11-24"}}}
+        runs = [{"trigger": "schedule"}, {"trigger": "push"}]
+        with mock.patch.dict(os.environ, {"SPONSOR_PRICE_LABEL": "", "SPONSOR_PAYMENT_URL": ""}):
+            html = site.sponsor_html(newsletter, runs)
+        self.assertIn("reached 1 confirmed recipient", html)
+        self.assertIn("records 1 scheduled runs", html)
+        self.assertIn("Ask about sponsoring", html)
+        self.assertIn("no influence on the subscription map", html)
+        with mock.patch.dict(os.environ, {"SPONSOR_PRICE_LABEL": "€25", "SPONSOR_PAYMENT_URL": "https://pay.example.com/x"}):
+            html = site.sponsor_html(newsletter, runs)
+        self.assertIn("Sponsor a day · €25", html)
+        self.assertIn('href="https://pay.example.com/x"', html)
+
+
 class HomepageTests(unittest.TestCase):
     def entry(self, section=None, agent="devin", category="feature"):
         return {
