@@ -310,11 +310,11 @@ def build(data_dir="data", out_dir="public"):
         last_price = next((e for e in entries if e["agent"] == k and e.get("category") == "pricing"), None)
         plan_rows = "".join(f"<tr><td>{E_(x['plan'])}</td><td><b>{E_(x['price'])}</b></td><td>{E_(x['note'])}</td></tr>" for x in (p or {}).get("plans", []))
         rows.append(
-            f"""<section class="pricebox a-border-{k}"><h3><span class="agent a-{k}">{E_(v['name'])}</span></h3>
+            f"""<details class="pricebox a-border-{k}" id="price-{k}"><summary><h3><span class="agent a-{k}">{E_(v['name'])}</span></h3></summary><div class="pricebox-body">
 <p class="muted">Checked {E_((p or {}).get('checked', 'daily'))} · <a href="{E_(PRICING_PAGES[k])}">official pricing page</a>
 {(' · last change: ' + nice_date(last_price['published'])) if last_price else ''}</p>
 {'<p class="muted">The pricing page changed; this summary is being refreshed.</p>' if (p or {}).get('stale') else ''}
-{f'<table>{plan_rows}</table>' if plan_rows else '<p class="muted">The plan table is filled in by the AI editor; until then, open the official pricing page.</p>'}</section>"""
+{f'<table>{plan_rows}</table>' if plan_rows else '<p class="muted">The plan table is filled in by the AI editor; until then, open the official pricing page.</p>'}</div></details>"""
         )
     write(out_dir, "pricing.html", page("Agent-Ticker · Price watch", "<h1>Price watch</h1><p>Every day the ticker re-reads each official pricing page, compares it with yesterday and flags any price or plan line that changed.</p>" + "".join(rows), "pricing", legal=legal_enabled))
 

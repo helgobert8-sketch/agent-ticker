@@ -574,6 +574,10 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual(briefs["2026-11-24"], brief)  # same-day rerun keeps the published brief
             for name in ("index.html", "archive.html", "pricing.html", "autonomy.html", "feed.xml", "data.json", "style.css"):
                 self.assertTrue(os.path.exists(os.path.join(out, name)), name)
+            pricing_html = open(os.path.join(out, "pricing.html")).read()
+            boxes = [pricing_html.index(f'<details class="pricebox a-border-{k}" id="price-{k}"><summary>') for k in ("claude-code", "codex", "gemini", "grok", "cursor", "devin")]
+            self.assertEqual(boxes, sorted(boxes))
+            self.assertNotIn("<details open", pricing_html)
             html = open(os.path.join(out, "index.html")).read()
             archive = open(os.path.join(out, "archive.html")).read()
             feed = open(os.path.join(out, "feed.xml")).read()
