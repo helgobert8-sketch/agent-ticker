@@ -98,6 +98,8 @@ button.btn{cursor:pointer;font-family:inherit;font-size:inherit;border:0}.brief 
 .stack-export{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:12px 0}
 .stack-export>p{margin:0 0 8px}
 .stack-export-actions{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
+.stack-export-actions label{display:grid;gap:4px;min-width:0;max-width:100%}
+.stack-export-actions select{min-width:0;max-width:100%}
 .stack-export-actions select,.stack-export textarea{background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:6px;font:inherit}
 .stack-export button:disabled{opacity:.55;cursor:default}
 #stack-copy-status{font-size:14px;color:var(--accent)}
