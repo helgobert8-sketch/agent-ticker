@@ -55,6 +55,19 @@
    "sentDate": "2026-11-28T18:13:30.000+01:00",
    "checked": "2026-11-28T21:48:50+00:00",
    "deduped": true
+  },
+  "2026-11-29": {
+   "id": 9,
+   "name": "Agent-Ticker daily brief 2026-11-29",
+   "status": "queued",
+   "created": "2026-11-29T17:08:35+00:00",
+   "listIds": [
+    3
+   ],
+   "sendRequested": "2026-11-29T17:08:35+00:00",
+   "recipients": 0,
+   "sentDate": null,
+   "checked": "2026-11-29T17:08:36+00:00"
   }
  },
  "list": {
