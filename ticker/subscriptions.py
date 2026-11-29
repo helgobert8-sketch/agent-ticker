@@ -30,7 +30,7 @@ def normalize_source(raw):
     return "\n".join(line for line in normalize(raw, prefer_article=True).splitlines() if not RELATIVE_UPDATE_LINE.fullmatch(line))
 
 
-LIST_MARKER = re.compile(r"^[-•*]\s*")
+LIST_MARKER = re.compile(r"^[-•*](?:\s+|$)")
 LINE_LIMIT = 160
 
 

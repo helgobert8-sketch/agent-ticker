@@ -104,6 +104,7 @@ class SubscriptionTests(unittest.TestCase):
     def test_source_changed_flag_links_source_and_holds_clean_new_lines(self):
         self.assertEqual(subscriptions.display_line("- Incident.io"), "Incident.io")
         self.assertEqual(subscriptions.display_line("-"), "")
+        self.assertEqual(subscriptions.display_line(subscriptions.display_line("- -15 % off")), "-15 % off")
         self.assertTrue(subscriptions.display_line("word " * 40).endswith("…"))
         baseline, _ = subscriptions.load(self.data)
         url = baseline["rows"]["always_on_agent"]["devin"]["source_url"]
