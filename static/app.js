@@ -9,7 +9,7 @@
   }
   function apply() {
     document.querySelectorAll("#timeline .item").forEach(function (el) {
-      var ok = (!state.agents.length || state.agents.indexOf(el.dataset.agent) >= 0) && (!state.cats.length || state.cats.indexOf(el.dataset.cat) >= 0);
+      var ok = (!state.agents.length || state.agents.indexOf(el.dataset.agent) >= 0) && (!state.cats.length || state.cats.indexOf(el.dataset.cat) >= 0 || (el.hasAttribute("data-admin") && state.cats.indexOf("admin") >= 0));
       el.classList.toggle("hidden", !ok);
     });
     var note = document.getElementById("stale-note");
@@ -17,9 +17,6 @@
       var card = document.querySelector('.card[data-jump="' + agent + '"]');
       return card && card.dataset.stale ? card.dataset.stale : "";
     }).filter(Boolean).join(" ");
-    document.querySelectorAll("#timeline .admin-items").forEach(function (group) {
-      group.classList.toggle("hidden", !group.querySelector(".item:not(.hidden)"));
-    });
     var reachBack = state.cats.some(function (c) { return c !== "feature"; });
     document.querySelectorAll("#timeline .day").forEach(function (d) {
       d.classList.toggle("hidden", (!reachBack && d.hasAttribute("data-older")) || !d.querySelector(".item:not(.hidden)"));

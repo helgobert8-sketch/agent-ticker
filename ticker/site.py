@@ -19,6 +19,7 @@ FILTER_WINDOW_DAYS = 30
 SITE_URL = os.environ.get("SITE_URL", "https://helgobert8-sketch.github.io/agent-ticker").rstrip("/")
 REPO_URL = "https://github.com/helgobert8-sketch/agent-ticker"
 CAT_LABEL = {"feature": "Feature", "model": "Model", "pricing": "Pricing", "deprecation": "Removed", "fix": "Fix"}
+ADMIN_LABEL = "Enterprise admin"
 ADMIN_SECTIONS = {"Enterprise & Settings", "Security", "Slack & Microsoft Teams"}
 E_ = html.escape
 
@@ -62,31 +63,29 @@ def entry_link(e):
     return e["url"]
 
 
+def is_admin(e):
+    return e["agent"] == "devin" and e.get("section") in ADMIN_SECTIONS
+
+
 def entry_html(e):
     a = AGENTS[e["agent"]]
     cat = e.get("category", "feature")
     when = nice_date(e["published"], e.get("date_precision", "day"))
     editor = {"ai": "AI editor", "rules": "rule-based", "pricing-watch": "price watch"}.get(e.get("editor"), e.get("editor") or "unmarked")
-    return f"""<article class="item" id="item-{E_(e['id'])}" data-agent="{e['agent']}" data-cat="{cat}">
-<div class="meta"><span class="agent a-{e['agent']}">{E_(a['name'])}</span><span class="cat c-{cat}">{CAT_LABEL.get(cat, cat)}</span><span class="cat editor">{E_(editor)}</span><time>{when}</time></div>
+    admin = is_admin(e)
+    return f"""<article class="item" id="item-{E_(e['id'])}" data-agent="{e['agent']}" data-cat="{cat}"{" data-admin" if admin else ""}>
+<div class="meta"><span class="agent a-{e['agent']}">{E_(a['name'])}</span><span class="cat c-{cat}">{CAT_LABEL.get(cat, cat)}</span>{'<span class="cat c-admin">' + ADMIN_LABEL + '</span>' if admin else ""}<span class="cat editor">{E_(editor)}</span><time>{when}</time></div>
 <h3><a href="{E_(entry_link(e))}" rel="noopener">{E_(e.get('headline') or e['title'])}</a></h3>
 <p>{E_(e.get('takeaway') or '')}</p></article>"""
 
 
 def day_items_html(items):
-    visible, admin = [], []
-    for e in items:
-        (admin if e["agent"] == "devin" and e.get("section") in ADMIN_SECTIONS else visible).append(e)
-    out = "".join(entry_html(e) for e in visible)
-    if admin:
-        label = f"{len(admin)} more for enterprise admins" if visible else f"{len(admin)} for enterprise admins"
-        out += f'<details class="admin-items"><summary>{label}</summary>{"".join(entry_html(e) for e in admin)}</details>'
-    return out
+    return "".join(entry_html(e) for e in items)
 
 
 def filters():
     agents = "".join(f'<button data-agent="{k}" class="chip a-{k}">{E_(v["name"])}</button>' for k, v in AGENTS.items())
-    cats = "".join(f'<button data-cat="{k}" class="chip">{v}</button>' for k, v in CAT_LABEL.items())
+    cats = "".join(f'<button data-cat="{k}" class="chip">{v}</button>' for k, v in {**CAT_LABEL, "admin": ADMIN_LABEL}.items())
     sep = '<span class="sep" aria-hidden="true"></span>'
     return f'<div class="filters"><button class="chip on" data-all>All</button>{sep}{agents}{sep}{cats}</div>'
 

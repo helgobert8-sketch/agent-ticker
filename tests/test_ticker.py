@@ -514,19 +514,25 @@ class HomepageTests(unittest.TestCase):
             "category": category, "editor": "rules", "takeaway": "What it means.", "section": section,
         }
 
-    def test_admin_sections_collapse_into_one_details_block(self):
-        visible = self.entry("Sessions & Workspace")
+    def test_admin_sections_stay_in_the_list_with_a_label(self):
         security = self.entry("Security")
+        visible = self.entry("Sessions & Workspace")
         enterprise = self.entry("Enterprise & Settings")
-        html = site.day_items_html([visible, security, enterprise])
-        self.assertIn('<details class="admin-items"><summary>2 more for enterprise admins</summary>', html)
-        self.assertLess(html.index('id="item-' + visible["id"]), html.index('class="admin-items"'))
+        html = site.day_items_html([security, visible, enterprise])
+        self.assertNotIn("<details", html)
+        self.assertEqual(html.count("data-admin"), 2)
+        self.assertEqual(html.count('<span class="cat c-admin">Enterprise admin</span>'), 2)
+        self.assertLess(html.index('id="item-' + security["id"]), html.index('id="item-' + visible["id"]))
 
-    def test_other_sections_and_agents_stay_visible(self):
+    def test_other_sections_and_agents_get_no_admin_label(self):
         normal = self.entry("Sessions & Workspace")
         grok = self.entry("Security", agent="grok")
         html = site.day_items_html([normal, grok])
-        self.assertNotIn("admin-items", html)
+        self.assertNotIn("data-admin", html)
+        self.assertNotIn("c-admin", html)
+
+    def test_enterprise_admin_is_a_category_chip(self):
+        self.assertIn('<button data-cat="admin" class="chip">Enterprise admin</button>', site.filters())
 
 
 class PipelineTests(unittest.TestCase):
@@ -595,8 +601,8 @@ class PipelineTests(unittest.TestCase):
             self.assertLess(html.index('id="timeline"'), html.index('id="follow"'))
             self.assertEqual(html.count('<section class="day">'), 3)
             self.assertIn('<a href="archive.html">See the full archive</a>', html)
-            self.assertIn('class="admin-items"', html)
-            self.assertIn('more for enterprise admins', html)
+            self.assertNotIn('class="admin-items"', html)
+            self.assertIn('<span class="cat c-admin">Enterprise admin</span>', html)
             self.assertIn('<a class="card a-border-cursor" href="day-2026-11-06.html"', html)
             self.assertNotIn('data-jump="cursor"', html)
             self.assertIn('data-jump="devin"', html)
