@@ -16,7 +16,7 @@ LABELS = {
     "price_plans": "Price & plans",
     "billing_model": "Billing model",
     "usage_limits": "Usage limits",
-    "top_model_access": "Top model access",
+    "top_model_access": "Model allowance",
     "coding_agent": "Local coding agent",
     "always_on_agent": "Scheduled cloud work",
     "cloud_coding_agent": "Cloud coding agent",
@@ -27,7 +27,7 @@ ROW_KINDS = {
     "price_plans": "terms",
     "billing_model": "terms",
     "usage_limits": "terms",
-    "top_model_access": "capability",
+    "top_model_access": "terms",
     "coding_agent": "capability",
     "always_on_agent": "capability",
     "cloud_coding_agent": "capability",
@@ -130,7 +130,8 @@ def render(baseline, state):
     rows = []
     row_links = []
     priorities = []
-    for row, cells in baseline["rows"].items():
+    for row in meta["rows"]:
+        cells = baseline["rows"][row]
         label = LABELS[row]
         row_links.append(f'<a class="chip" href="#{row}">{label}</a>')
         priorities.append(f'<label><input type="checkbox" data-priority="{row}" autocomplete="off"> {label}</label>')
@@ -139,7 +140,9 @@ def render(baseline, state):
                                   tier_evidence(row, vendor, cells[vendor]["status"], meta["tiers"][vendor], cells[vendor]),
                                   tier_values(vendor, cells[vendor], meta["tiers"][vendor]))
                         for vendor in meta["vendors"])
-        rows.append(f'<section class="map-row" id="{row}" data-label="{label}" data-kind="{ROW_KINDS[row]}"><h2>{label}</h2><div class="map-grid">{cards}</div></section>')
+        definition = meta.get("feature_definitions", {}).get(row, "")
+        explanation = f'<p class="muted">{esc(definition)}</p>' if definition else ""
+        rows.append(f'<section class="map-row" id="{row}" data-label="{label}" data-kind="{ROW_KINDS[row]}"><h2>{label}</h2>{explanation}<div class="map-grid">{cards}</div></section>')
     definitions = "".join(f'<li><b>{esc(status.capitalize())}:</b> {esc(text)}</li>' for status, text in meta["status_definitions"].items())
     intro = f"""<section class="hero map-hero"><div class="kicker">{len(meta['vendors'])} products / {len(baseline['rows'])} comparison rows / official sources</div>
 <h1>Your stack.<br><span>The full picture.</span></h1><p>Compare what individual paid AI subscriptions include, from price and limits to coding and scheduled agents.</p>
@@ -160,7 +163,7 @@ No EU note is not a guarantee of availability.</p><ul>{definitions}</ul>
 <fieldset><legend><span class="step-number">01</span> Your paid plans</legend><p class="muted">Open a vendor. Switch on the plans you have.</p><div class="plan-groups">{plan_groups(meta)}</div></fieldset>
 <fieldset><legend><span class="step-number">02</span> Matters to me <small id="priority-count" aria-live="polite">0 of 3</small></legend>
 <p class="muted">Optional: mark up to three things to put them first in your result.</p><div class="map-priorities">{"".join(priorities)}</div></fieldset>
-<details class="overlap-method"><summary>How overlap is counted</summary><p class="muted">The overlap count includes only capability rows and only verified, unflagged coverage. A capability counts once when two or more picked plans meet that bar; it doesn’t mean they offer the same product. Local coding, cloud coding, schedules, event triggers and ongoing personal agents are distinct. Price, billing and usage terms appear separately. Conditional coverage may depend on tier, region or rollout.</p></details>
+<details class="overlap-method"><summary>How overlap is counted</summary><p class="muted">The overlap count includes only capability rows and only verified, unflagged coverage. A capability counts once when two or more picked plans meet that bar; it doesn’t mean they offer the same product. Local coding, cloud coding, schedules, event triggers and ongoing personal agents are distinct. Price, billing, usage and named-model allowances appear as plan terms, not interchangeable capabilities. Conditional coverage may depend on tier, region or rollout.</p></details>
 <p id="stack-summary" role="status"></p>
 <div id="stack-results" hidden>
 <section class="stack-verdict" aria-labelledby="stack-verdict-title"><h3 id="stack-verdict-title">Your stack at a glance</h3><p id="stack-picked"></p><div id="stack-snapshot" class="stack-snapshot"></div><p id="stack-overlap"></p><p id="stack-next-step"></p><p class="muted">This is a dated source snapshot, not an account check. Unconfirmed does not mean missing. Matching capabilities do not mean identical tools or wasted subscriptions.</p></section>
@@ -171,10 +174,10 @@ No EU note is not a guarantee of availability.</p><ul>{definitions}</ul>
 <section><h3>Unconfirmed or missing capabilities</h3><p class="muted">Other plans are shown for comparison, not as purchase recommendations.</p><div id="stack-gaps"></div></section>
 </details>
 <section class="stack-export" aria-label="Export stack check">
-<h3>Want a plain-English explanation?</h3><p class="muted">Optional: copy a prompt into your preferred AI for a short explanation of what you have, what may be missing, and one next step. It is not a research audit. The prompt requests at most 250 words; responses can vary by model.</p>
-<p class="muted">Copying only uses your clipboard. Nothing is sent automatically. If you paste it into an AI service, you share your selected plans with that service.</p>
-<div class="stack-export-actions"><label>Format <select id="stack-format"><option value="markdown">AI explanation prompt (Markdown)</option><option value="json">Full evidence data (JSON)</option></select></label>
-<button type="button" class="btn" id="stack-copy" disabled>Copy explanation prompt</button><span id="stack-copy-status" role="status"></span></div>
+<h3>Keep your comparison</h3><p class="muted">Your result and alternatives are already above. Export the dated comparison for your records or your own workflow; no second AI is needed to finish the check.</p>
+<p class="muted">Copying only uses your clipboard. Nothing is sent automatically. If you paste it into another service, you share your selected plans with that service.</p>
+<div class="stack-export-actions"><label>Format <select id="stack-format"><option value="markdown">Comparison (Markdown)</option><option value="json">Full evidence data (JSON)</option></select></label>
+<button type="button" class="btn" id="stack-copy" disabled>Copy comparison</button><span id="stack-copy-status" role="status"></span></div>
 <div id="stack-copy-preview" hidden><label for="stack-copy-output">Export text</label><textarea id="stack-copy-output" rows="12" readonly spellcheck="false"></textarea></div></section>
 </div></div><noscript>Enable JavaScript to compare your plans locally.</noscript></section>"""
     return intro + stack + comparison + '<script src="subscriptions.js" defer></script>'

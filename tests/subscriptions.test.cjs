@@ -34,7 +34,7 @@ test("customer snapshot separates confirmed, conditional, flagged, unknown and e
     b: tierCell(["B Pro"], b, true),
   } });
   const sample = [
-    makeRow("top_model_access", "verified", "conditional"),
+    makeRow("cloud_coding_agent", "verified", "conditional"),
     makeRow("coding_agent", "verified", "not included", "2026-11-29"),
     makeRow("always_on_agent", "not included", "not included"),
   ];
@@ -81,7 +81,7 @@ test("all unselected plans are compared even when selected coverage is confirmed
   const verdict = compare.alternativeVerdict(comparison.alternatives[0]);
   assert.match(verdict, /Adds an explicitly missing capability: schedule/);
   assert.match(verdict, /not proof your plans lack it/);
-  assert.match(verdict, /Already covered in your stack: local/);
+  assert.match(verdict, /1 compared capability is already covered in your stack/);
 });
 
 test("unknown selected coverage is never called an added or missing capability", () => {
@@ -110,7 +110,8 @@ test("conditional coverage is never described as a confirmed result or missing c
   assert.equal(compare.customerSnapshot(comparison, new Set())[0].state, "Needs checking");
   assert.match(compare.summaryText(1, comparison), /0 confirmed · 1 to check · 0 missing/);
   const markdown = compare.agentExport([row], picked, new Set(), "markdown");
-  assert.ok(markdown.indexOf("## Your task") < markdown.indexOf("## Supporting evidence"));
+  assert.ok(markdown.indexOf("## My stack at a glance") < markdown.indexOf("## Plan facts and official evidence"));
+  assert.ok(!markdown.includes("## Your task"));
   assert.ok(markdown.includes("Conditional coverage is still unconfirmed"));
   assert.ok(!markdown.includes("None: verified or conditional coverage"));
 });
@@ -152,12 +153,12 @@ test("terms rows are separate from capability overlap and gaps", () => {
   ];
   const result = compare(capabilityRows, picks, new Set());
   assert.equal(result.overlap, 0);
-  assert.equal(result.capabilityCount, 3);
-  assert.deepEqual(result.terms.map(row => row.row.id), ["price_plans", "billing_model"]);
+  assert.equal(result.capabilityCount, 2);
+  assert.deepEqual(result.terms.map(row => row.row.id), ["price_plans", "billing_model", "top_model_access"]);
   assert.deepEqual(result.gaps.map(row => row.row.id), ["always_on_agent"]);
   assert.deepEqual(result.notIncludedGaps.map(row => row.row.id), []);
   assert.deepEqual(result.notCheckedGaps.map(row => row.row.id), ["always_on_agent"]);
-  assert.equal(compare.summaryText(2, result), "2 plans picked · 2 confirmed · 1 to check · 0 missing capabilities");
+  assert.equal(compare.summaryText(2, result), "2 plans picked · 1 confirmed · 1 to check · 0 missing capabilities");
 });
 
 test("summary gives a capability verdict independent of the number of picked plans", () => {
@@ -169,8 +170,8 @@ test("summary gives a capability verdict independent of the number of picked pla
   const capabilityRows = ["top_model_access", "coding_agent", "always_on_agent"].map(capability);
   const picks = ["A Pro", "B Pro", "C Pro"].map((name, index) => ({ name, vendor: "abc"[index], selected: true }));
   const result = compare(capabilityRows, picks, new Set());
-  assert.equal(compare.summaryText(1, result), "1 plan picked · 3 confirmed · 0 to check · 0 missing capabilities");
-  assert.equal(compare.summaryText(3, result), "3 plans picked · 3 confirmed · 0 to check · 0 missing capabilities");
+  assert.equal(compare.summaryText(1, result), "1 plan picked · 2 confirmed · 0 to check · 0 missing capabilities");
+  assert.equal(compare.summaryText(3, result), "3 plans picked · 2 confirmed · 0 to check · 0 missing capabilities");
 });
 
 test("gap titles bundle alternative plans by vendor", () => {
@@ -223,7 +224,7 @@ test("a conditional cell does not grant coverage to Grok tiers explicitly exclud
   assert.deepEqual(owned[0].conditional.map(plan => plan.name), ["The X Subscription Premium"]);
 });
 
-test("picking only SuperGrok Lite leaves top model access and coding agent gaps", () => {
+test("unverified model allowances remain terms rather than extra capability gaps", () => {
   const rows = ["top_model_access", "coding_agent"].map(id => ({
     id,
     cells: { grok: { tiers: { "SuperGrok Lite": "not checked", "The X Subscription Premium": "conditional" } } },
@@ -234,7 +235,7 @@ test("picking only SuperGrok Lite leaves top model access and coding agent gaps"
   ];
   const { owned, gaps, overlap } = compare(rows, picks, new Set());
   assert.ok(owned.every(result => !result.verified.length && !result.conditional.length));
-  assert.deepEqual(gaps.map(result => result.row.id), ["top_model_access", "coding_agent"]);
+  assert.deepEqual(gaps.map(result => result.row.id), ["coding_agent"]);
   assert.ok(gaps.every(result => result.conditional[0].name === "The X Subscription Premium"));
   assert.equal(overlap, 0);
 });
@@ -319,8 +320,7 @@ test("agent exports every picked plan in every row with values and review flags"
   assert.equal(review.status, "review needed");
   assert.equal(review.reviewSince, "2026-11-27");
   assert.deepEqual(data.gaps.map(gap => [gap.row, gap.mustHave, gap.bucket]), [["Always-on agent", true, "notChecked"]]);
-  assert.ok(data.prompt.includes("at most 250 words total"));
-  assert.ok(data.prompt.includes("Prioritize my marked must-haves"));
+  assert.equal("prompt" in data, false);
   assert.equal(data.snapshot[0].capability, "Always-on agent");
   assert.equal(data.snapshot[0].state, "Needs checking");
 
@@ -335,7 +335,8 @@ test("agent exports every picked plan in every row with values and review flags"
   assert.ok(markdown.includes("EU: EU price not checked."));
   assert.ok(markdown.includes("Sources: [official source](<https://docs.x.ai/grok>), [official source 2](<https://docs.x.ai/grok/faq>)"));
   const unmarked = compare.agentExport(exportRows, picked, new Set(), "markdown", context);
-  assert.ok(unmarked.includes("Explain my AI subscription stack to me as a customer"));
+  assert.ok(unmarked.includes("## My stack at a glance"));
+  assert.ok(!unmarked.includes("Explain my AI subscription stack to me as a customer"));
 });
 
 test("ChatGPT Codex Cloud tier differences survive grouped Markdown and JSON exports", () => {
@@ -368,7 +369,7 @@ test("ChatGPT Codex Cloud tier differences survive grouped Markdown and JSON exp
   const verified = groups.find(group => group.status === "verified");
   assert.deepEqual(verified.plans, ["ChatGPT Pro 500"]);
   assert.equal(verified.value, details["ChatGPT Pro 500"]);
-  assert.ok(data.prompt.includes("Do not browse, audit the research"));
+  assert.equal("prompt" in data,false);
 
   const markdown = compare.agentExport(rows, picked, new Set(), "markdown", context);
   assert.ok(markdown.includes("### Coding agent\n- ChatGPT Go, ChatGPT Plus: conditional (checked 2026-11-28)"));
@@ -377,7 +378,7 @@ test("ChatGPT Codex Cloud tier differences survive grouped Markdown and JSON exp
   assert.ok(markdown.includes(`- ChatGPT Pro 500: verified (checked 2026-11-28)\n  ${details["ChatGPT Pro 500"]}`));
   const row = markdown.slice(markdown.indexOf("### Coding agent"), markdown.indexOf("## Gaps"));
   assert.equal(row.split("https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan").length - 1, 1);
-  assert.ok(markdown.includes("Use exactly four short sections"));
+  assert.ok(!markdown.includes("Use exactly four short sections"));
 });
 
 test("a marked not-checked gap group comes before an unmarked exclusion group", () => {
@@ -400,7 +401,7 @@ test("a marked not-checked gap group comes before an unmarked exclusion group", 
 
 test("markdown export keeps every marked gap before unmarked gaps across buckets", () => {
   const testRows = [
-    { id: "top_model_access", label: "Top model access", cells: { grok: tierCell(["SuperGrok Lite"], "not checked") } },
+    { id: "cloud_coding_agent", label: "Cloud coding agent", cells: { grok: tierCell(["SuperGrok Lite"], "not checked") } },
     { id: "coding_agent", label: "Coding agent", cells: { grok: tierCell(["SuperGrok Lite"], "not checked") } },
     { id: "always_on_agent", label: "Always-on agent", cells: { grok: tierCell(["SuperGrok Lite"], "not included") } },
   ];
@@ -410,8 +411,8 @@ test("markdown export keeps every marked gap before unmarked gaps across buckets
   const gaps = markdown.slice(markdown.indexOf("## Gaps"));
   const coding = gaps.indexOf("- Coding agent (must-have)");
   const alwaysOn = gaps.indexOf("- Always-on agent (must-have)");
-  const topModel = gaps.indexOf("- Top model access");
-  assert.ok(coding > -1 && alwaysOn > coding && topModel > alwaysOn, gaps);
+  const cloud = gaps.indexOf("- Cloud coding agent");
+  assert.ok(coding > -1 && alwaysOn > coding && cloud > alwaysOn, gaps);
   assert.ok(gaps.includes("- Coding agent (must-have) — not checked for your plans"));
   assert.ok(gaps.includes("- Always-on agent (must-have) — not included in your plans"));
 });

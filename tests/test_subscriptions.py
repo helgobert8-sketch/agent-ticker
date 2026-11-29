@@ -3,13 +3,15 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+from collections import Counter
+from html.parser import HTMLParser
 from pathlib import Path
 from unittest.mock import patch
 
 from ticker import ai, pricing, run, site, sources, subscription_page, subscriptions, util
 
 ROOT = Path(__file__).resolve().parents[1]
-DAY = "2026-11-26"
+DAY = "2026-11-29"
 
 
 class SubscriptionTests(unittest.TestCase):
@@ -41,14 +43,14 @@ class SubscriptionTests(unittest.TestCase):
         baseline_path = self.data / subscriptions.BASELINE
         baseline_bytes = baseline_path.read_bytes()
         baseline, _ = subscriptions.load(self.data)
-        self.assertEqual(len(baseline["rows"]), 6)
-        self.assertTrue(all(len(row) == 5 for row in baseline["rows"].values()))
+        self.assertEqual(len(baseline["rows"]), 9)
+        self.assertTrue(all(len(row) == 6 for row in baseline["rows"].values()))
         url = baseline["rows"]["price_plans"]["claude"]["source_url"]
-        self.assertEqual(url, baseline["rows"]["usage_limits"]["claude"]["source_url"])
+        self.assertEqual(url, baseline["rows"]["coding_agent"]["claude"]["source_url"])
 
         with patch.object(subscriptions, "fetch", return_value="<p>Official plan</p>") as fetch:
             initial = subscriptions.refresh(self.data, [], DAY)
-        self.assertLess(initial["source_pages"], 30)
+        self.assertLess(initial["source_pages"], 54)
         self.assertEqual(fetch.call_count, initial["source_pages"])
         self.assertEqual([call.args[0] for call in fetch.call_args_list].count(url), 1)
         _, first = subscriptions.load(self.data)
@@ -63,19 +65,19 @@ class SubscriptionTests(unittest.TestCase):
             return "<p>Official plan</p><script>Noise</script>"
 
         with patch.object(subscriptions, "fetch", side_effect=fetch_page):
-            for day in ("2026-11-27", "2026-11-28"):
+            for day in ("2026-11-30", "2026-12-01"):
                 self.assertEqual(subscriptions.refresh(self.data, [], day)["failed"], 1)
         _, later = subscriptions.load(self.data)
-        self.assertEqual(later["sources"][url]["changed"], "2026-11-27")
-        self.assertEqual(later["sources"][url]["checked"], "2026-11-28")
+        self.assertEqual(later["sources"][url]["changed"], "2026-11-30")
+        self.assertEqual(later["sources"][url]["checked"], "2026-12-01")
         unavailable = baseline["rows"]["always_on_agent"]["chatgpt"]["source_url"]
         self.assertIn("RobotsDisallowed", later["sources"][unavailable]["error"])
         self.assertEqual(first["sources"][unavailable]["hash"], later["sources"][unavailable]["hash"])
         self.assertEqual(baseline_path.read_bytes(), baseline_bytes)
         site.build(self.data, self.out)
         page = (self.out / "subscriptions.html").read_text()
-        self.assertEqual(page.count("Source changed, check"), 2)
-        self.assertEqual(page.count("Source scan unavailable"), 1)
+        self.assertEqual(page.count("Source changed, check"), sum(cell["source_url"] == url for row in baseline["rows"].values() for cell in row.values()))
+        self.assertEqual(page.count("Source scan unavailable"), sum(cell["source_url"] == unavailable for row in baseline["rows"].values() for cell in row.values()))
         self.assertIn("data-scan-error=", page)
 
 
@@ -164,43 +166,43 @@ class SubscriptionTests(unittest.TestCase):
         self.assertEqual(subscriptions.normalize_source("<div><nav>Menu</nav><p>Plan facts</p></div>"), "Plan facts")
 
 
-    def test_chatgpt_always_on_cell_omits_unsupported_active_task_counts(self):
+    def test_chatgpt_schedules_have_dated_limits_without_inheriting_dots_region(self):
         baseline, _ = subscriptions.load(self.data)
         cell = baseline["rows"]["always_on_agent"]["chatgpt"]
-        self.assertNotIn("Go 3", cell["value"])
-        self.assertNotIn("Plus 5", cell["value"])
-        self.assertNotIn("Pro 15", cell["value"])
-        self.assertIn("one-time and recurring tasks", cell["value"])
-        self.assertIn("up to once hourly", cell["value"])
-        self.assertIn("Go cannot", cell["value"])
-        self.assertIn("outside the EEA, UK and Switzerland", cell["value"])
-        self.assertIn("30 times per hour and 720 times per day", cell["note"])
-        self.assertEqual(cell["checked"], "2026-11-28")
+        self.assertIn("10291617", cell["source_url"])
+        self.assertEqual(cell["tier_status"]["Go"], "verified")
+        for tier, count in (("Go",3),("Plus",5),("Pro 100",15)):
+            self.assertIn(f"{count} active scheduled tasks",cell["tier_values"][tier])
+        self.assertIsNone(cell["eu_note"])
+        self.assertEqual(cell["checked"], "2026-11-29")
+        dots = baseline["rows"]["persistent_agent"]["chatgpt"]
+        self.assertIn("EU account access has nevertheless been reported", dots["eu_note"])
+        self.assertEqual(dots["tier_status"]["Pro 100"], "conditional")
 
     def test_daily_pipeline_links_a_new_item_to_its_cell_only(self):
         linked = sources.entry("claude-code", "Scheduled tasks", "Set up your work.", "https://example.org/claude", DAY, "fixture")
-        ignored = sources.entry("cursor", "Scheduled tasks", "Not a map vendor.", "https://example.org/cursor", DAY, "fixture")
+        cursor = sources.entry("cursor", "Scheduled tasks", "A sixth tracked product.", "https://example.org/cursor", DAY, "fixture")
         unrelated = sources.entry("claude-code", "Shell bug", "Fixed a crash.", "https://example.org/other", DAY, "fixture")
-        with patch.object(sources, "collect", side_effect=[[linked, unrelated], [ignored], [], []]), \
+        with patch.object(sources, "collect", side_effect=[[linked, unrelated], [cursor], [], []]), \
              patch.object(pricing, "fetch", return_value="Pro $20"), \
              patch.object(subscriptions, "fetch", return_value="Official plan"), \
              patch.object(run, "today", return_value=DAY):
-            for expected in (1, 0):
+            for expected in (2, 0):
                 log = run.run(self.data, self.out, agents=["claude-code", "cursor"], editor=ai.Editor(token=""))
                 self.assertEqual(log["subscription_map"]["ticker_matches"], expected)
                 self.assertEqual(log["ai_calls"], 0)
 
         page = (self.out / "subscriptions.html").read_text()
         ticker_day = (self.out / f"day-{DAY}.html").read_text()
-        self.assertEqual(page.count('class="map-cell"'), 30)
-        self.assertEqual(page.count("New update, check"), 1)
+        self.assertEqual(page.count('class="map-cell"'), 54)
+        self.assertEqual(page.count("New update, check"), 2)
         self.assertIn(f'href="day-{DAY}.html#item-{linked["id"]}"', page)
         self.assertIn(f'id="item-{linked["id"]}"', ticker_day)
         self.assertIn('href="subscriptions.html"', ticker_day)
         self.assertIn('data-vendor="claude" data-status="verified" data-verified="false"', page)
         self.assertIn(f'data-review-date="{DAY}"', page)
-        self.assertIn('data-baseline-checked="2026-11-25"', page)
-        self.assertIn('data-value="Pro, Max and Ultra: Claude Code cloud scheduled tasks run without an open session."', page)
+        self.assertIn('data-baseline-checked="2026-11-29"', page)
+        self.assertIn('Cloud scheduled tasks run unattended', page)
         for url in ("https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
                     "https://openai.com/index/introducing-chatgpt-go/"):
             self.assertIn(f'data-map-source href="{url}"', page)
@@ -210,13 +212,15 @@ class SubscriptionTests(unittest.TestCase):
         tiers = baseline["meta"]["tiers"]["grok"]
         for row in ("top_model_access", "coding_agent"):
             status = baseline["rows"][row]["grok"]["status"]
-            evidence = subscription_page.tier_evidence(row, "grok", status, tiers)
+            evidence = subscription_page.tier_evidence(row, "grok", status, tiers, baseline["rows"][row]["grok"])
             self.assertTrue(all(evidence[tier] == "not checked" for tier in tiers["legacy"]))
-            self.assertEqual(evidence["The X Subscription Premium"], "conditional")
+            self.assertEqual(evidence["The X Subscription Premium"], "verified")
         status = baseline["rows"]["always_on_agent"]["grok"]["status"]
-        evidence = subscription_page.tier_evidence("always_on_agent", "grok", status, tiers)
-        self.assertEqual(evidence["SuperGrok Lite"], "not included")
-        self.assertEqual(evidence["SuperGrok Heavy"], "conditional")
+        evidence = subscription_page.tier_evidence("always_on_agent", "grok", status, tiers, baseline["rows"]["always_on_agent"]["grok"])
+        self.assertEqual(evidence["SuperGrok Lite"], "conditional")
+        self.assertEqual(evidence["SuperGrok Heavy"], "verified")
+        self.assertEqual(evidence["X Premium+"], "verified")
+        self.assertIn("account link", baseline["rows"]["persistent_agent"]["grok"]["tier_values"]["X Premium+"])
 
     def test_baseline_top_model_access_is_tier_scoped_from_official_entitlements(self):
         baseline, _ = subscriptions.load(self.data)
@@ -225,13 +229,15 @@ class SubscriptionTests(unittest.TestCase):
         gemini = subscription_page.tier_evidence("top_model_access", "gemini", row["gemini"]["status"], baseline["meta"]["tiers"]["gemini"], row["gemini"])
         chatgpt = subscription_page.tier_evidence("top_model_access", "chatgpt", row["chatgpt"]["status"], baseline["meta"]["tiers"]["chatgpt"], row["chatgpt"])
         values = subscription_page.tier_values("claude", row["claude"], baseline["meta"]["tiers"]["claude"])
-        self.assertEqual(claude["Claude Pro"], "not included")
-        self.assertIn("paid usage credits", values["Claude Pro"])
+        self.assertEqual(claude["Claude Pro"], "verified")
+        self.assertIn("require usage credits", values["Claude Pro"])
         self.assertEqual(claude["Claude Max (formerly Max 5×)"], "verified")
-        self.assertEqual(gemini["Google AI Plus"], "not included")
-        self.assertEqual(gemini["Google AI Pro"], "conditional")
-        self.assertEqual(chatgpt["ChatGPT Go"], "not included")
+        self.assertEqual(gemini["Google AI Plus"], "verified")
+        self.assertEqual(gemini["Google AI Pro"], "verified")
+        self.assertEqual(chatgpt["ChatGPT Go"], "verified")
         self.assertEqual(chatgpt["ChatGPT Plus"], "conditional")
+        self.assertEqual(chatgpt["ChatGPT Pro 100"], "verified")
+        self.assertEqual(subscription_page.ROW_KINDS["top_model_access"],"terms")
 
     def test_local_codex_is_included_without_promoting_its_cloud_caveats(self):
         baseline, _ = subscriptions.load(self.data)
@@ -242,12 +248,79 @@ class SubscriptionTests(unittest.TestCase):
         self.assertEqual(evidence["ChatGPT Go"], "verified")
         self.assertEqual(evidence["ChatGPT Plus"], "verified")
         self.assertEqual(evidence["ChatGPT Pro 500"], "verified")
-        self.assertIn("Codex Cloud is not included with Go", values["ChatGPT Go"])
-        self.assertIn("eligible Plus accounts", values["ChatGPT Plus"])
-        self.assertIn("Codex Cloud are included", values["ChatGPT Pro 500"])
-        for tier in ("ChatGPT Pro 100", "ChatGPT Pro 200", "ChatGPT Pro 500"):
-            self.assertIn("subject to rollout and workspace settings", values[tier])
-        self.assertEqual(cell["checked"], "2026-11-28")
+        cloud = baseline["rows"]["cloud_coding_agent"]["chatgpt"]
+        self.assertEqual(cloud["tier_status"]["Go"],"not included")
+        self.assertEqual(cloud["tier_status"]["Plus"],"conditional")
+        self.assertIn("rollout and workspace",cloud["tier_values"]["Plus"])
+        for tier in ("Pro 100", "Pro 200", "Pro 500"):
+            self.assertEqual(cloud["tier_status"][tier],"verified")
+            self.assertIn("rollout and workspace",cloud["tier_values"][tier])
+        self.assertEqual(cell["checked"], "2026-11-29")
+
+    def test_every_cell_has_dated_tier_level_evidence_and_cursor_is_not_a_second_bundle(self):
+        baseline,_ = subscriptions.load(self.data)
+        self.assertEqual(baseline["meta"]["vendors"],list(subscription_page.VENDORS))
+        for row,cells in baseline["rows"].items():
+            for vendor,cell in cells.items():
+                names = set(subscription_page.tier_names(baseline["meta"]["tiers"][vendor]))
+                self.assertEqual(set(cell["tier_status"]),names,(row,vendor))
+                self.assertEqual(set(cell["tier_values"]),names,(row,vendor))
+                self.assertEqual(cell["checked"],"2026-11-29")
+                self.assertTrue(cell["source_url"].startswith("https://"))
+                self.assertTrue(all(cell["tier_values"].values()))
+        self.assertEqual(set(baseline["meta"]["tiers"]["cursor"]),{"legacy"})
+        self.assertIn("select it once",baseline["meta"]["scope"])
+        self.assertEqual(baseline["meta"]["status_counts"],Counter(cell["status"] for cells in baseline["rows"].values() for cell in cells.values()))
+        start=baseline["rows"]["always_on_agent"]["cursor"]
+        self.assertEqual(start["tier_status"]["Start (India only)"],"conditional")
+        self.assertIn("Projects",start["tier_values"]["Start (India only)"])
+
+    @unittest.skipUnless(shutil.which("node"), "Node exercises the rendered comparison data")
+    def test_rendered_four_plan_stack_and_sparse_go_comparisons(self):
+        class Data(HTMLParser):
+            def __init__(self):
+                super().__init__(); self.rows=[]; self.plans=[]
+            def handle_starttag(self,tag,attributes):
+                a=dict(attributes)
+                if 'data-plan' in a:
+                    self.plans.append({'name':a['value'],'vendor':a['data-vendor']})
+                if tag=='section' and a.get('class')=='map-row':
+                    self.rows.append({'id':a['id'],'label':a['data-label'],'kind':a['data-kind'],'cells':{}})
+                if tag=='article' and a.get('class')=='map-cell':
+                    self.rows[-1]['cells'][a['data-vendor']] = {
+                        'tiers':json.loads(a['data-tier-evidence']),'details':json.loads(a['data-tier-values']),
+                        'status':a['data-status'],'verified':a['data-verified']=='true',
+                        'reviewDate':a['data-review-date'],'value':a['data-value'],
+                    }
+        baseline,_=subscriptions.load(self.data)
+        monitor=json.loads((ROOT/'data'/subscriptions.MONITOR).read_text())
+        parsed=Data(); parsed.feed(subscription_page.render(baseline,monitor))
+        script="""
+const assert=require('node:assert/strict');
+const compare=require('./static/subscriptions.js');
+const input=JSON.parse(require('node:fs').readFileSync(0,'utf8'));
+const selected=new Set(['Claude Max (formerly Max 5×)','ChatGPT Pro 100','X Premium+','Devin Max']);
+const plans=input.plans.map(p=>({...p,selected:selected.has(p.name)}));
+assert.equal(plans.filter(p=>p.selected).length,4);
+const result=compare(input.rows,plans,new Set());
+assert.equal(result.capabilityCount,5);
+assert.ok(compare.customerSnapshot(result,new Set()).every(r=>r.state==='Confirmed'));
+assert.equal(result.alternatives.length,plans.length-4);
+const google=result.alternatives.filter(p=>p.vendor==='gemini');
+assert.equal(google.length,4);
+assert.ok(google.every(p=>p.checks.length===5&&p.terms.length===4));
+assert.ok(google.every(p=>p.checks.every(c=>c.relationship!=='adds')));
+assert.ok(google.find(p=>p.plan==='Google AI Pro').terms.some(t=>t.value.includes('Carbon')));
+const data=JSON.parse(compare.agentExport(input.rows,plans,new Set(),'json'));
+assert.equal(data.unselectedPlans.length,plans.length-4);
+assert.equal(data.unselectedEvidence.length,9);
+assert.equal('prompt' in data,false);
+const sparse=plans.map(p=>({...p,selected:p.name==='ChatGPT Go'}));
+const go=compare(input.rows,sparse,new Set());
+assert.deepEqual(go.notIncludedGaps.map(g=>g.row.id).sort(),['cloud_coding_agent','event_triggered_agent','persistent_agent']);
+assert.ok(go.alternatives.find(p=>p.plan==='Devin Max').checks.some(c=>c.rowId==='persistent_agent'&&c.relationship==='adds'));
+"""
+        subprocess.run(["node","-e",script],cwd=ROOT,input=json.dumps({'rows':parsed.rows,'plans':parsed.plans}),text=True,check=True)
 
     @unittest.skipUnless(shutil.which("node"), "Node is needed to exercise the browser comparison rules")
     def test_stack_comparison(self):

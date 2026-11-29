@@ -1,13 +1,14 @@
 {
   "meta": {
     "title": "Agent-Ticker subscription map baseline",
-    "checked": "2026-11-25",
-    "scope": "Individual paid subscriptions only; products are listed as benefits of their plan. No free, team, enterprise, standalone Cursor, or API-only plans. Listed prices are standard public web rates, not promotional or app-store quotes; EU examples are country-specific.",
+    "checked": "2026-11-29",
+    "scope": "Individual paid subscriptions, including existing standalone Cursor plans. The new X Subscription includes Grok and Cursor: select it once under Grok / X, not twice. Free, team, enterprise and API-only plans are outside this comparison. Prices are standard public web rates, not promotional or app-store quotes; EU examples are country-specific.",
     "audience": "Vibe coders first; business decision-makers second.",
     "vendors": [
       "claude",
       "chatgpt",
       "grok",
+      "cursor",
       "devin",
       "gemini"
     ],
@@ -17,7 +18,10 @@
       "usage_limits",
       "top_model_access",
       "coding_agent",
-      "always_on_agent"
+      "cloud_coding_agent",
+      "always_on_agent",
+      "event_triggered_agent",
+      "persistent_agent"
     ],
     "statuses": [
       "verified",
@@ -32,10 +36,9 @@
       "not checked": "No cell-level claim was verified; the URL is the official starting point."
     },
     "status_counts": {
-      "verified": 14,
-      "conditional": 16,
-      "not included": 0,
-      "not checked": 0
+      "verified": 28,
+      "conditional": 25,
+      "not checked": 1
     },
     "tiers": {
       "claude": [
@@ -74,307 +77,345 @@
         "Google AI Pro",
         "Google AI Ultra 5×",
         "Google AI Ultra 20×"
-      ]
+      ],
+      "cursor": {
+        "legacy": [
+          "Pro",
+          "Pro+",
+          "Ultra",
+          "Start (India only)"
+        ]
+      }
     },
     "eu_note_null": "No specific EU qualification asserted; not a guarantee of feature availability.",
     "feature_definitions": {
-      "always_on_agent": "Can start scheduled work without an open user session; remote access or a one-off cloud run alone does not qualify."
+      "coding_agent": "An included agent can edit code and run tools on your computer. Chat-only coding advice is not enough.",
+      "cloud_coding_agent": "A hosted coding agent can keep working when your computer is off. Remote Control of your own awake computer is not cloud execution.",
+      "always_on_agent": "Scheduled work runs in the provider cloud without an open local session. This does not prove an ongoing personal agent.",
+      "event_triggered_agent": "An external event, not just a timer or manual message, can start agent work. Connections and trigger setup are required.",
+      "persistent_agent": "An ongoing agent or coordinator retains context across tasks and can keep responsibility between conversations; one-off cloud sessions alone do not qualify.",
+      "top_model_access": "Named models included in this plan versus paid-extra models, by surface. Model brands and speed modes are not interchangeable boolean capabilities, so this row is a buying term, not a capability gap."
+    },
+    "plan_notes": {
+      "grok": "Current X Subscription plans already include Cursor. Legacy X Premium+ / SuperGrok are different plans, not the new bundle.",
+      "cursor": "Existing standalone Cursor plans only. New customers use the X Subscription under Grok / X; do not select that bundle twice."
     }
   },
   "rows": {
     "price_plans": {
       "claude": {
-        "value": "US web: Pro USD $20/mo or $200/yr; Max $100/mo; Ultra $200/mo. Local pricing may differ; EU amount not checked.",
+        "value": "US web: Pro $20/mo or $200/yr; Max $100/mo; Ultra $200/mo, before tax.",
         "source_url": "https://claude.com/pricing",
-        "checked": "2026-11-25",
+        "checked": "2026-11-29",
         "status": "verified",
-        "eu_note": "Anthropic says Pro pricing varies by country and local currency where supported; no fixed EU-wide quote verified.",
-        "note": "Max is the former Max 5×; Ultra replaces Max 20× without a price change.",
-        "source_urls": [
-          "https://support.claude.com/en/articles/11049741-what-is-the-max-plan",
-          "https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan",
-          "https://support.claude.com/de/articles/8325606-was-ist-der-pro-plan"
-        ]
-      },
-      "chatgpt": {
-        "value": "US web: Go USD $8/mo, Plus $20/mo, Pro $100/$200/$500 per month. EEA bills in EUR; exact local rates not checked.",
-        "source_url": "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
-        "checked": "2026-11-28",
-        "status": "verified",
-        "eu_note": "OpenAI lists EUR billing for the EEA; the cited pages do not give EEA tier prices.",
-        "source_urls": [
-          "https://openai.com/index/introducing-chatgpt-go/",
-          "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus",
-          "https://help.openai.com/en/articles/10421635-multicurrency-billing"
-        ]
-      },
-      "grok": {
-        "value": "New X Subscription (USD, pre-tax): Plus $8, Premium $30, Super $100, Ultra $200/mo; $80/$300/$1,000/$2,000/yr. Legacy renewals and EUR quotes not checked.",
-        "source_url": "https://docs.x.ai/x-subscription/pricing",
-        "checked": "2026-11-25",
-        "status": "conditional",
-        "eu_note": "List prices exclude applicable VAT; EU checkout prices not checked.",
-        "note": "New self-serve customers start on The X Subscription. Existing SuperGrok and X Premium plans continue; account holders may switch. Legacy includes SuperGrok Lite, SuperGrok, SuperGrok Plus, SuperGrok Heavy and X Premium+; this cell does not quote their individual renewal prices.",
-        "source_urls": [
-          "https://x.ai/pricing",
-          "https://docs.x.ai/x-subscription/eligibility",
-          "https://docs.x.ai/grok-bot/faq"
-        ]
-      },
-      "devin": {
-        "value": "Pro USD $20/mo; Max USD $200/mo. EUR quote not checked.",
-        "source_url": "https://devin.ai/pricing",
-        "checked": "2026-11-25",
-        "status": "verified",
-        "eu_note": null,
-        "source_urls": [
-          "https://docs.devin.ai/admin/billing/self-serve"
-        ]
-      },
-      "gemini": {
-        "value": "US/mo: AI Plus USD $4.99, Pro $19.99, Ultra 5× $99.99, Ultra 20× $199.99. Germany/mo: €4.99 or €9.99, €21.99, €99.99, €219.99.",
-        "source_url": "https://one.google.com/intl/en_us/about/google-ai-plans/",
-        "checked": "2026-11-25",
-        "status": "verified",
-        "eu_note": "Germany amounts listed in tier order; Ireland lists AI Plus €4.99/mo and the same Pro and Ultra prices. These are local examples, not EU-wide quotes.",
-        "source_urls": [
-          "https://one.google.com/intl/de_de/about/google-ai-plans/",
-          "https://one.google.com/intl/en_ie/about/google-ai-plans/"
-        ]
-      }
-    },
-    "billing_model": {
-      "claude": {
-        "value": "Mixed: flat subscription plus optional usage credits at API rates; Pro pays from first Fable use outside promotions.",
-        "source_url": "https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans",
-        "checked": "2026-11-28",
-        "status": "verified",
-        "eu_note": null,
-        "note": "Model usage credits are distinct from the Max and Ultra monthly API-credit benefit.",
-        "source_urls": [
-          "https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan",
-          "https://claude.com/pricing"
-        ]
-      },
-      "chatgpt": {
-        "value": "Mixed on Plus/Pro: monthly fee plus optional credits for eligible overage. Go: monthly fee; overage credits only for selected accounts.",
-        "source_url": "https://help.openai.com/en/articles/12642688-using-credits-for-flexible-usage-in-chatgpt-personal-plans",
-        "checked": "2026-11-28",
-        "status": "conditional",
-        "eu_note": null,
-        "note": "Credits are not API credits. Eligible Plus/Pro accounts can also buy an instant allowance reset; availability varies by billing country.",
-        "source_urls": [
-          "https://help.openai.com/en/articles/20001507-paid-weekly-work-and-codex-rate-limit-resets",
-          "https://chatgpt.com/pricing/"
-        ]
-      },
-      "grok": {
-        "value": "Mixed: subscription plus prepaid top-ups past the weekly pool; third-party coding models are charged separately from first use.",
-        "source_url": "https://docs.x.ai/x-subscription/pricing",
-        "checked": "2026-11-25",
-        "status": "verified",
-        "eu_note": null,
-        "note": "Third-party model rule applies to the bundled coding editor. Legacy SuperGrok also documents optional pay-as-you-go after included usage.",
-        "source_urls": [
-          "https://docs.x.ai/grok/faq",
-          "https://docs.x.ai/x-subscription/usage-limits"
-        ]
-      },
-      "devin": {
-        "value": "Mixed: monthly fee with a usage allowance; optional prepaid overage credits billed at API rates.",
-        "source_url": "https://docs.devin.ai/admin/billing/self-serve",
-        "checked": "2026-11-25",
-        "status": "verified",
-        "eu_note": null,
-        "source_urls": [
-          "https://devin.ai/pricing"
-        ]
-      },
-      "gemini": {
-        "value": "AI Plus: flat fee for the core AI allowance; Pro/Ultra: mixed, with optional purchased AI credits after included usage.",
-        "source_url": "https://support.google.com/googleone/answer/16287445?hl=en",
-        "checked": "2026-11-28",
-        "status": "verified",
-        "eu_note": null,
-        "note": "Google says AI Plus cannot buy general Google One AI credits; separate product-specific credit systems (e.g. Flow Music) are not the general AI-credit balance.",
-        "source_urls": [
-          "https://support.google.com/googleone/answer/16882689?hl=en",
-          "https://one.google.com/intl/en_us/about/google-ai-plans/"
-        ]
-      }
-    },
-    "usage_limits": {
-      "claude": {
-        "value": "Chat + Code share caps: Pro 5-hour/weekly; Max 5× Pro in both; Ultra 10× weekly, no 5-hour cap once verified. Fable: up to half the weekly bucket on Max/Ultra.",
-        "source_url": "https://claude.com/pricing",
-        "checked": "2026-11-25",
-        "status": "conditional",
-        "eu_note": null,
-        "note": "Unverified Ultra accounts have a temporary 5-hour cap; task size, model and context change how quickly usage burns.",
-        "source_urls": [
-          "https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan",
-          "https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan"
-        ]
-      },
-      "chatgpt": {
-        "value": "Go: limited Codex; Plus: 5-hour and weekly Work/Codex caps; Pro: weekly allowance, currently no 5-hour Work/Codex cap. Chat caps are separate.",
-        "source_url": "https://help.openai.com/en/articles/20001516-managing-usage-with-gpt-6-astra-in-work-and-codex",
-        "checked": "2026-11-28",
-        "status": "conditional",
-        "eu_note": null,
-        "note": "Work/Codex use varies by task, model and settings. Pro 100/200/500 have different allowances; no single fixed message count applies. Go does not include Codex Cloud.",
-        "source_urls": [
-          "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
-          "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan",
-          "https://help.openai.com/en/articles/20001354-gpt-6-and-other-models-in-chatgpt",
-          "https://help.openai.com/en/articles/11989085-what-is-chatgpt-go"
-        ]
-      },
-      "grok": {
-        "value": "Shared weekly pool: Plus base, Premium 4×, Super 15×, Ultra 50×. Legacy SuperGrok also has a weekly pool; exact legacy allotments not checked.",
-        "source_url": "https://docs.x.ai/x-subscription/usage-limits",
-        "checked": "2026-11-25",
-        "status": "conditional",
-        "eu_note": null,
-        "note": "New pool is shared across eligible bundled tools, including Grok Bot where included. These are usage ratios, not message counts.",
-        "source_urls": [
-          "https://docs.x.ai/x-subscription/pricing",
-          "https://docs.x.ai/grok/faq"
-        ]
-      },
-      "devin": {
-        "value": "Pro: daily and weekly caps. Max: larger weekly allowance, no daily cap. Desktop, CLI and cloud draw from the same pool.",
-        "source_url": "https://docs.devin.ai/admin/billing/self-serve",
-        "checked": "2026-11-25",
-        "status": "verified",
-        "eu_note": null,
-        "note": "Public plan docs do not give fixed per-plan token or task totals."
-      },
-      "gemini": {
-        "value": "Gemini app usage: AI Plus 2× and Pro 4× standard; Ultra 5× or 20× Pro. Antigravity has its own limits.",
-        "source_url": "https://support.google.com/gemini/answer/16275805?hl=en-GB",
-        "checked": "2026-11-28",
-        "status": "conditional",
-        "eu_note": null,
-        "note": "Ratios are not fixed prompt counts; request complexity, feature and model affect usage.",
-        "source_urls": [
-          "https://antigravity.google/docs/plans/"
-        ]
-      }
-    },
-    "top_model_access": {
-      "claude": {
-        "value": "Fable 5.2 is a standard part of Max/Ultra; on Pro it runs on pay-as-you-go usage credits. Opus is included on all three.",
-        "source_url": "https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan",
-        "checked": "2026-11-28",
-        "status": "verified",
-        "eu_note": null,
-        "note": "Ignores temporary launch offers; update Claude Code for Fable 5.2. Pro access requires paid usage credits rather than being included in plan usage.",
-        "source_urls": [
-          "https://claude.com/pricing"
-        ],
+        "eu_note": "Local currency, tax and checkout prices can differ; no universal EUR price is asserted.",
         "tier_status": {
-          "Pro": "not included",
+          "Pro": "verified",
           "Max (formerly Max 5×)": "verified",
           "Ultra (formerly Max 20×)": "verified"
         },
         "tier_values": {
-          "Pro": "Fable 5.2 only through paid usage credits; Opus is included in the plan.",
-          "Max (formerly Max 5×)": "Fable 5.2 is a standard part of the plan.",
-          "Ultra (formerly Max 20×)": "Fable 5.2 is a standard part of the plan."
-        }
+          "Pro": "Pro: USD $20/month or $200/year before tax.",
+          "Max (formerly Max 5×)": "Max: USD $100/month before tax.",
+          "Ultra (formerly Max 20×)": "Ultra: USD $200/month before tax."
+        },
+        "reviewed_source_hash": "0349010e60933f3199f98921183ed9f4c5ae46d48ded1b3d32b9cc22686fd4ff"
       },
       "chatgpt": {
-        "value": "Go: GPT-5.6 Luna in Chat; Plus: GPT-6.2 reasoning where rolled out; Pro: GPT-6 Pro in Chat and GPT-6.2 Astra/Sol in eligible Work/Codex.",
-        "source_url": "https://help.openai.com/en/articles/20001354-gpt-6-and-other-models-in-chatgpt",
-        "checked": "2026-11-28",
-        "status": "conditional",
-        "eu_note": null,
-        "note": "Model choices vary by account and surface. Pro $200 has GPT-6.2 Sol Ultrafast in Codex only; Pro $500 offers GPT-6.2 Astra/Sol Ultrafast. Plus can have limited Astra usage in Work/Codex; check the model picker.",
-        "source_urls": [
-          "https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex",
-          "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
-          "https://chatgpt.com/pricing/"
-        ],
+        "value": "US web: Go $8/mo, Plus $20/mo, Pro $100/$200/$500 per month. Local currency and taxes differ.",
+        "source_url": "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
+        "checked": "2026-11-29",
+        "status": "verified",
+        "eu_note": "US prices are not EU quotes; check the local checkout for currency and tax.",
         "tier_status": {
-          "Go": "not included",
-          "Plus": "conditional",
-          "Pro 100": "conditional",
-          "Pro 200": "conditional",
+          "Go": "verified",
+          "Plus": "verified",
+          "Pro 100": "verified",
+          "Pro 200": "verified",
           "Pro 500": "verified"
         },
         "tier_values": {
-          "Go": "GPT-5.6 Luna in Chat; Sol/Pro models are not included.",
-          "Plus": "GPT-6.2 Medium/High where rolled out; no Pro or Extra High entitlement.",
-          "Pro 100": "GPT-6 Pro in Chat; Ultrafast models are not included.",
-          "Pro 200": "GPT-6 Pro in Chat; GPT-6.2 Sol Ultrafast only in Codex.",
-          "Pro 500": "GPT-6 Pro in Chat; GPT-6 Astra and GPT-6.1 Sol Ultrafast included."
-        }
+          "Go": "Go: USD $8/month US web.",
+          "Plus": "Plus: USD $20/month US web.",
+          "Pro 100": "Pro 100: USD $100/month.",
+          "Pro 200": "Pro 200: USD $200/month; open to new subscriptions again.",
+          "Pro 500": "Pro 500: USD $500/month."
+        },
+        "source_urls": [
+          "https://openai.com/index/introducing-chatgpt-go/",
+          "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus"
+        ],
+        "reviewed_source_hash": "d6bf388d3de569c3536bd42a84664894ed9ef5344318038195825979cace7ab6"
       },
       "grok": {
-        "value": "Premium/Super/Ultra promise the latest Grok models; Grok 4.7 is documented for Build. Exact Chat model access by tier and legacy plan: not checked.",
-        "source_url": "https://x.ai/pricing",
-        "checked": "2026-11-25",
+        "value": "New X Subscription US web: Plus $8, Premium $30, Super $100, Ultra $200/month, before tax. Existing legacy renewals continue; their account-specific price is not verified here.",
+        "source_url": "https://docs.x.ai/x-subscription/pricing",
+        "checked": "2026-11-29",
         "status": "conditional",
-        "eu_note": null,
-        "note": "Don't infer chat access from the API catalog or the Build rollout. Grok Bot routes models itself; there is no picker.",
-        "source_urls": [
-          "https://x.ai/news/grok-4-7",
-          "https://docs.x.ai/grok-bot/faq"
-        ]
+        "eu_note": "USD list prices exclude tax and are not an EU checkout quote.",
+        "tier_status": {
+          "The X Subscription Plus": "verified",
+          "The X Subscription Premium": "verified",
+          "The X Subscription Super": "verified",
+          "The X Subscription Ultra": "verified",
+          "SuperGrok Lite": "not checked",
+          "SuperGrok": "not checked",
+          "SuperGrok Plus": "not checked",
+          "SuperGrok Heavy": "not checked",
+          "X Premium+": "not checked"
+        },
+        "tier_values": {
+          "The X Subscription Plus": "Plus: USD $8/month or $80/year.",
+          "The X Subscription Premium": "Premium: USD $30/month or $300/year.",
+          "The X Subscription Super": "Super: USD $100/month or $1,000/year.",
+          "The X Subscription Ultra": "Ultra: USD $200/month or $2,000/year.",
+          "SuperGrok Lite": "Legacy renewal price is account-specific; the current X Subscription prices do not establish your existing invoice.",
+          "SuperGrok": "Legacy renewal price is account-specific; the current X Subscription prices do not establish your existing invoice.",
+          "SuperGrok Plus": "Legacy renewal price is account-specific; the current X Subscription prices do not establish your existing invoice.",
+          "SuperGrok Heavy": "Legacy renewal price is account-specific; the current X Subscription prices do not establish your existing invoice.",
+          "X Premium+": "Legacy renewal price is account-specific; the current X Subscription prices do not establish your existing invoice."
+        },
+        "reviewed_source_hash": "fae027cc80053a63f4027ec53a219f79136a4488e798b841f25c46aa61067471"
       },
       "devin": {
-        "value": "Pro/Max: frontier model picker and SWE-2.1 in Desktop/CLI; SWE-2.1 in cloud is a time-limited preview.",
-        "source_url": "https://docs.devin.ai/desktop/models",
-        "checked": "2026-11-25",
-        "status": "conditional",
-        "eu_note": null,
-        "note": "Cloud SWE-2.1 preview documented through December 22, 2026. The Desktop and cloud catalogs differ.",
-        "source_urls": [
-          "https://devin.ai/pricing"
-        ]
-      },
-      "gemini": {
-        "value": "Gemini app: Plus gets 4 Hydrogen, Pro gets 4 Neon, Ultra gets 4 Carbon. Paid Pro also gets Carbon in Antigravity.",
-        "source_url": "https://support.google.com/gemini/answer/18648722?co=GENIE.Platform%3DDesktop&hl=en",
-        "checked": "2026-11-28",
+        "value": "US web: Pro $20/month; Max $200/month. No universal EUR quote is asserted.",
+        "source_url": "https://devin.ai/pricing",
+        "checked": "2026-11-29",
         "status": "verified",
         "eu_note": null,
-        "note": "Highest documented selectable model per tier in Gemini Apps; Search AI Mode and Antigravity have separate entitlements.",
-        "source_urls": [
-          "https://antigravity.google/docs/plans/",
-          "https://support.google.com/googleone/answer/16105039?hl=en"
-        ],
         "tier_status": {
-          "Google AI Plus": "not included",
-          "Google AI Pro": "conditional",
+          "Pro": "verified",
+          "Max": "verified"
+        },
+        "tier_values": {
+          "Pro": "Pro: USD $20/month, individual plan.",
+          "Max": "Max: USD $200/month, individual plan."
+        },
+        "source_urls": [
+          "https://docs.devin.ai/admin/billing/self-serve"
+        ],
+        "reviewed_source_hash": "bc7a1be8d9055a735996d7792f7c3bcf97bafac1efc2013cc1b94da543b053f7"
+      },
+      "gemini": {
+        "value": "German public monthly table: AI Plus €4.99 or €9.99, Pro €21.99, Ultra 5× €99.99, Ultra 20× €219.99. These are country-specific quotes.",
+        "source_url": "https://one.google.com/intl/de_de/about/google-ai-plans/",
+        "checked": "2026-11-29",
+        "status": "conditional",
+        "eu_note": "German prices are country examples, not EU-wide quotes. The Plus table lists two prices without resolving the selected checkout here.",
+        "tier_status": {
+          "Google AI Plus": "conditional",
+          "Google AI Pro": "verified",
           "Google AI Ultra 5×": "verified",
           "Google AI Ultra 20×": "verified"
         },
         "tier_values": {
-          "Google AI Plus": "Highest documented Gemini app model is Hydrogen.",
-          "Google AI Pro": "Neon in the Gemini app; Carbon is documented for paid Pro in Antigravity.",
-          "Google AI Ultra 5×": "Carbon is documented in the Gemini app and Antigravity.",
-          "Google AI Ultra 20×": "Carbon is documented in the Gemini app and Antigravity."
-        }
+          "Google AI Plus": "AI Plus: Germany lists €4.99 or €9.99/month. The US page displays $4.99; confirm the selected checkout quote.",
+          "Google AI Pro": "AI Pro: Germany €21.99/month.",
+          "Google AI Ultra 5×": "AI Ultra 5×: Germany €99.99/month.",
+          "Google AI Ultra 20×": "AI Ultra 20×: Germany €219.99/month."
+        },
+        "source_urls": [
+          "https://one.google.com/intl/en_us/about/google-ai-plans/"
+        ],
+        "reviewed_update_id": "0e53863c57fe"
+      },
+      "cursor": {
+        "value": "Legacy Cursor: Pro $20/mo, Pro+ $60/mo, Ultra $200/mo. Start is India-only at INR 649/mo including tax. Existing subscribers keep their plan; new customers use The X Subscription.",
+        "source_url": "https://cursor.com/docs/account/pricing/legacy-cursor-plans",
+        "source_urls": [],
+        "checked": "2026-11-29",
+        "status": "verified",
+        "tier_status": {
+          "Pro": "verified",
+          "Pro+": "verified",
+          "Ultra": "verified",
+          "Start (India only)": "verified"
+        },
+        "tier_values": {
+          "Pro": "Legacy Pro: USD $20 per month.",
+          "Pro+": "Legacy Pro+: USD $60 per month.",
+          "Ultra": "Legacy Ultra: USD $200 per month.",
+          "Start (India only)": "Legacy Start: INR 649 per month including tax; India only."
+        },
+        "eu_note": null,
+        "note": "Legacy prices and features continue unless changed or cancelled. No EU-wide currency quote is asserted. New Cursor and Grok access share The X Subscription; select that subscription once under Grok / X."
       }
     },
-    "coding_agent": {
+    "billing_model": {
       "claude": {
-        "value": "All three include Claude Code: local terminal, IDE or Desktop; cloud work from web, Desktop or mobile.",
-        "source_url": "https://code.claude.com/docs/en/platforms",
-        "checked": "2026-11-25",
+        "value": "Monthly subscription plus optional usage credits beyond included usage; Max/Ultra API credit benefits are separate.",
+        "source_url": "https://claude.com/pricing",
+        "checked": "2026-11-29",
         "status": "verified",
         "eu_note": null,
+        "tier_status": {
+          "Pro": "verified",
+          "Max (formerly Max 5×)": "verified",
+          "Ultra (formerly Max 20×)": "verified"
+        },
+        "tier_values": {
+          "Pro": "Pro: subscription with optional usage credits; Fable is paid from first use outside temporary offers.",
+          "Max (formerly Max 5×)": "Max: subscription with optional usage credits, plus $100/month in separate API credits. API credits are not extra Claude app or Claude Code allowance.",
+          "Ultra (formerly Max 20×)": "Ultra: subscription with optional usage credits, plus $200/month in separate API credits. API credits are not extra Claude app or Claude Code allowance."
+        },
         "source_urls": [
-          "https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan",
-          "https://claude.com/pricing"
-        ]
+          "https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans"
+        ],
+        "reviewed_source_hash": "0349010e60933f3199f98921183ed9f4c5ae46d48ded1b3d32b9cc22686fd4ff"
       },
       "chatgpt": {
-        "value": "Codex local CLI/IDE/desktop is included on Go, Plus and Pro. Codex Cloud is not included on Go; it is available to eligible Plus accounts and all Pro tiers, subject to rollout and workspace settings.",
-        "source_url": "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan",
-        "checked": "2026-11-28",
+        "value": "Monthly fee with optional credits for eligible additional Work/Codex usage; Go credit access is account-specific. These are not API credits.",
+        "source_url": "https://help.openai.com/en/articles/12642688-using-credits-for-flexible-usage-in-chatgpt-personal-plans",
+        "checked": "2026-11-29",
+        "status": "conditional",
+        "eu_note": null,
+        "tier_status": {
+          "Go": "conditional",
+          "Plus": "verified",
+          "Pro 100": "verified",
+          "Pro 200": "verified",
+          "Pro 500": "verified"
+        },
+        "tier_values": {
+          "Go": "Go: monthly fee; additional-credit purchase is available only to selected eligible accounts.",
+          "Plus": "Plus: monthly fee plus optional credits for eligible Work/Codex overage.",
+          "Pro 100": "Pro 100: monthly fee plus optional credits; credits do not unlock Ultrafast.",
+          "Pro 200": "Pro 200: monthly fee plus optional credits; credits do not unlock Ultrafast on additional models.",
+          "Pro 500": "Pro 500: monthly fee plus optional credits; Ultrafast consumes allowance/credits faster."
+        },
+        "source_urls": [
+          "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
+          "https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex"
+        ],
+        "reviewed_source_hash": "a6a15917a589b9767321ebb4c81016bf045cd801db132d391968302997614695"
+      },
+      "grok": {
+        "value": "Current X plans have a monthly/annual fee plus optional prepaid top-ups. Third-party Cursor models are paid from first use. Legacy plans and Grok Bot account links do not merge or cancel subscriptions.",
+        "source_url": "https://docs.x.ai/x-subscription/pricing",
+        "checked": "2026-11-29",
+        "status": "conditional",
+        "eu_note": null,
+        "tier_status": {
+          "The X Subscription Plus": "verified",
+          "The X Subscription Premium": "verified",
+          "The X Subscription Super": "verified",
+          "The X Subscription Ultra": "verified",
+          "SuperGrok Lite": "conditional",
+          "SuperGrok": "conditional",
+          "SuperGrok Plus": "conditional",
+          "SuperGrok Heavy": "conditional",
+          "X Premium+": "conditional"
+        },
+        "tier_values": {
+          "The X Subscription Plus": "Subscription plus optional prepaid Additional Usage. Third-party Cursor models are charged at API list rates from first use, not included in the weekly pool.",
+          "The X Subscription Premium": "Subscription plus optional prepaid Additional Usage. Third-party Cursor models are charged at API list rates from first use, not included in the weekly pool.",
+          "The X Subscription Super": "Subscription plus optional prepaid Additional Usage. Third-party Cursor models are charged at API list rates from first use, not included in the weekly pool.",
+          "The X Subscription Ultra": "Subscription plus optional prepaid Additional Usage. Third-party Cursor models are charged at API list rates from first use, not included in the weekly pool.",
+          "SuperGrok Lite": "Legacy SuperGrok Lite keeps its existing billing; it cannot link to Grok Bot. Exact legacy renewal/overage settings are account-specific.",
+          "SuperGrok": "Existing legacy subscription keeps billing independently. Linking eligible Grok/X access grants Grok Bot usage, not a new Cursor plan; optional Bot on-demand usage is billed through Cursor.",
+          "SuperGrok Plus": "Existing legacy subscription keeps billing independently. Linking eligible Grok/X access grants Grok Bot usage, not a new Cursor plan; optional Bot on-demand usage is billed through Cursor.",
+          "SuperGrok Heavy": "Existing legacy subscription keeps billing independently. Linking eligible Grok/X access grants Grok Bot usage, not a new Cursor plan; optional Bot on-demand usage is billed through Cursor.",
+          "X Premium+": "Existing legacy subscription keeps billing independently. Linking eligible Grok/X access grants Grok Bot usage, not a new Cursor plan; optional Bot on-demand usage is billed through Cursor."
+        },
+        "note": "A Grok Bot link is permanent. Review the destination account before linking; a link does not cancel an unwanted second subscription.",
+        "source_urls": [
+          "https://docs.x.ai/x-subscription/usage-limits",
+          "https://docs.x.ai/grok-bot/faq"
+        ],
+        "reviewed_source_hash": "fae027cc80053a63f4027ec53a219f79136a4488e798b841f25c46aa61067471",
+        "reviewed_update_id": "e38865ba2c4f"
+      },
+      "devin": {
+        "value": "Monthly subscription with included usage; optional prepaid on-demand credits cover work past the allowance. Desktop, CLI and cloud share it.",
+        "source_url": "https://docs.devin.ai/admin/billing/self-serve",
+        "checked": "2026-11-29",
+        "status": "verified",
+        "eu_note": null,
+        "tier_status": {
+          "Pro": "verified",
+          "Max": "verified"
+        },
+        "tier_values": {
+          "Pro": "Monthly subscription with included usage; optional prepaid on-demand credits cover work past the allowance. Desktop, CLI and cloud share it.",
+          "Max": "Monthly subscription with included usage; optional prepaid on-demand credits cover work past the allowance. Desktop, CLI and cloud share it."
+        },
+        "note": "Purchased on-demand credits roll over and do not expire. Automations and review are metered; do not assume background runs are free.",
+        "reviewed_source_hash": "2a7cc163e564785f6ff22079c22a852a61765e79fb3ab40dd8f317d3cdfac45d"
+      },
+      "gemini": {
+        "value": "AI Plus has a subscription allowance. Pro/Ultra can optionally purchase AI credits for eligible Gemini, Flow and Antigravity usage after included limits.",
+        "source_url": "https://support.google.com/googleone/answer/16287445?hl=en",
+        "checked": "2026-11-29",
+        "status": "verified",
+        "eu_note": null,
+        "tier_status": {
+          "Google AI Plus": "verified",
+          "Google AI Pro": "verified",
+          "Google AI Ultra 5×": "verified",
+          "Google AI Ultra 20×": "verified"
+        },
+        "tier_values": {
+          "Google AI Plus": "AI Plus: subscription allowance; the cited credit-purchase option is for Pro/Ultra, not Plus.",
+          "Google AI Pro": "AI Pro: monthly fee plus optional purchased AI credits after included usage, subject to country/product and billing eligibility.",
+          "Google AI Ultra 5×": "AI Ultra 5×: monthly fee plus optional purchased AI credits after included usage, subject to country/product and billing eligibility.",
+          "Google AI Ultra 20×": "AI Ultra 20×: monthly fee plus optional purchased AI credits after included usage, subject to country/product and billing eligibility."
+        },
+        "note": "Each product has its own usage limits. Credit purchasing has country, age and billing-channel restrictions; it is not unlimited shared access to every product.",
+        "source_urls": [
+          "https://one.google.com/intl/en_us/about/google-ai-plans/",
+          "https://antigravity.google/docs/plans/"
+        ],
+        "reviewed_source_hash": "35cfac05dd9ab89998ab6d8986847c4eea2cf4b6445ab54c8041edd0f2fc2231",
+        "reviewed_update_id": "88babf55479a"
+      },
+      "cursor": {
+        "value": "Pro/Pro+/Ultra include two monthly usage pools, plus optional on-demand usage billed monthly in arrears. Start has no on-demand overage.",
+        "source_url": "https://cursor.com/docs/account/pricing/legacy-cursor-plans",
+        "source_urls": [],
+        "checked": "2026-11-29",
+        "status": "verified",
+        "tier_status": {
+          "Pro": "verified",
+          "Pro+": "verified",
+          "Ultra": "verified",
+          "Start (India only)": "verified"
+        },
+        "tier_values": {
+          "Pro": "Monthly subscription with Cursor Models and Other Models pools. Optional on-demand overage at per-model rates, billed monthly in arrears; off until enabled with a spend limit.",
+          "Pro+": "Monthly subscription with Cursor Models and Other Models pools. Optional on-demand overage at per-model rates, billed monthly in arrears; off until enabled with a spend limit.",
+          "Ultra": "Monthly subscription with Cursor Models and Other Models pools. Optional on-demand overage at per-model rates, billed monthly in arrears; off until enabled with a spend limit.",
+          "Start (India only)": "Monthly subscription with a Cursor Models pool only. No on-demand overage; AI pauses when the included pool runs out."
+        },
+        "eu_note": null,
+        "note": ""
+      }
+    },
+    "usage_limits": {
+      "claude": {
+        "value": "Pro: five-hour and weekly limits. Max: 5× Pro. Ultra: 10× Pro weekly and no five-hour cap once verified.",
+        "source_url": "https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans",
+        "checked": "2026-11-29",
+        "status": "verified",
+        "eu_note": null,
+        "tier_status": {
+          "Pro": "verified",
+          "Max (formerly Max 5×)": "verified",
+          "Ultra (formerly Max 20×)": "verified"
+        },
+        "tier_values": {
+          "Pro": "Pro: five-hour and weekly usage limits; capacity varies by model and task.",
+          "Max (formerly Max 5×)": "Max: 5× Pro five-hour and weekly allowance; model and task affect consumption.",
+          "Ultra (formerly Max 20×)": "Ultra: 10× Pro weekly allowance; no five-hour limit once the account is verified."
+        },
+        "source_urls": [
+          "https://claude.com/pricing"
+        ],
+        "reviewed_source_hash": "68528bd56c987b5cd64090cf7fc16cddea70d115d53967bfc628b5c6b5b976a0"
+      },
+      "chatgpt": {
+        "value": "Go has limited Codex. Plus has five-hour and weekly Work/Codex limits; Pro has a weekly allowance and currently no five-hour Work/Codex cap. Chat limits are separate.",
+        "source_url": "https://help.openai.com/en/articles/20001516-managing-usage-with-gpt-6-astra-in-work-and-codex",
+        "checked": "2026-11-29",
         "status": "verified",
         "eu_note": null,
         "tier_status": {
@@ -385,110 +426,1001 @@
           "Pro 500": "verified"
         },
         "tier_values": {
-          "Go": "Local Codex CLI/IDE/desktop is included. Codex Cloud is not included with Go.",
-          "Plus": "Local Codex CLI/IDE/desktop is included. Codex Cloud is available to eligible Plus accounts, subject to rollout and workspace settings.",
-        "Pro 100": "Local Codex CLI/IDE/desktop and Codex Cloud are included. Cloud access is subject to rollout and workspace settings.",
-        "Pro 200": "Local Codex CLI/IDE/desktop and Codex Cloud are included. Cloud access is subject to rollout and workspace settings.",
-        "Pro 500": "Local Codex CLI/IDE/desktop and Codex Cloud are included. Cloud access is subject to rollout and workspace settings."
+          "Go": "Go: limited local Codex; no Codex Cloud. Exact capacity depends on model and task.",
+          "Plus": "Plus: five-hour and weekly Work/Codex allowance. GPT Chat limits are separate.",
+          "Pro 100": "Pro 100: weekly Work/Codex allowance, currently no five-hour cap; lower allowance than Pro 200/500.",
+          "Pro 200": "Pro 200: more Work/Codex allowance than Pro 100; all Pro 200 accounts now have the same allowance.",
+          "Pro 500": "Pro 500: largest included Work/Codex allowance of these Pro tiers; faster modes consume it faster."
+        },
+        "note": "No fixed number of coding tasks is promised. Usage varies by task, model, reasoning level and speed.",
+        "source_urls": [
+          "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
+          "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan",
+          "https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex"
+        ],
+        "reviewed_source_hash": "7ce5a551bb9e813ac41a831cd3a02c51e63144ade0db7836cd142af27a274d36"
+      },
+      "grok": {
+        "value": "New X plans share one weekly first-party Grok/Cursor pool: Plus base, Premium 4×, Super 15×, Ultra 50×. Legacy Grok Bot links use the higher eligible allowance, never the sum.",
+        "source_url": "https://docs.x.ai/x-subscription/usage-limits",
+        "checked": "2026-11-29",
+        "status": "conditional",
+        "eu_note": null,
+        "tier_status": {
+          "The X Subscription Plus": "verified",
+          "The X Subscription Premium": "verified",
+          "The X Subscription Super": "verified",
+          "The X Subscription Ultra": "verified",
+          "SuperGrok Lite": "conditional",
+          "SuperGrok": "verified",
+          "SuperGrok Plus": "verified",
+          "SuperGrok Heavy": "verified",
+          "X Premium+": "verified"
+        },
+        "tier_values": {
+          "The X Subscription Plus": "Plus: one base weekly pool across eligible first-party Grok/Cursor usage.",
+          "The X Subscription Premium": "Premium: 4× base weekly pool across eligible first-party Grok/Cursor usage.",
+          "The X Subscription Super": "Super: 15× base weekly pool across eligible first-party Grok/Cursor usage.",
+          "The X Subscription Ultra": "Ultra: 50× base weekly pool across eligible first-party Grok/Cursor usage.",
+          "SuperGrok Lite": "SuperGrok Lite: exact legacy Grok allowance is account-specific; Grok Bot linking is excluded.",
+          "SuperGrok": "SuperGrok: eligible Grok Bot link grants the same Bot weekly tier as legacy Cursor Pro; allowances do not add together.",
+          "SuperGrok Plus": "SuperGrok Plus: eligible Grok Bot link matches legacy Cursor Pro+ weekly usage; allowances do not add together.",
+          "SuperGrok Heavy": "SuperGrok Heavy: eligible Grok Bot link matches legacy Cursor Ultra weekly usage; allowances do not add together.",
+          "X Premium+": "X Premium+: eligible Grok Bot link grants the same Bot weekly tier as legacy Cursor Pro; allowances do not add together."
+        },
+        "note": "Grok Bot and legacy Grok app usage have separate meters; Bot desktop/mobile share the Cursor-account meter. Exact legacy pool sizes are not published in this comparison.",
+        "source_urls": [
+          "https://docs.x.ai/x-subscription/pricing",
+          "https://docs.x.ai/grok-bot/faq"
+        ],
+        "reviewed_source_hash": "15b0a5e222f31f35d5369000cffcbfd7274a22ad05f28352bf36df2325230fa9",
+        "reviewed_update_id": "a9318fcd9eed"
+      },
+      "devin": {
+        "value": "Pro has daily and weekly caps; Max has a larger weekly allowance and no daily cap. Desktop, CLI, cloud sessions and Bot work share the creator's plan usage.",
+        "source_url": "https://docs.devin.ai/admin/billing/self-serve",
+        "checked": "2026-11-29",
+        "status": "verified",
+        "eu_note": null,
+        "tier_status": {
+          "Pro": "verified",
+          "Max": "verified"
+        },
+        "tier_values": {
+          "Pro": "Pro: daily and weekly quota shared across Desktop, CLI and cloud sessions; task/model complexity changes consumption.",
+          "Max": "Max: larger weekly quota and no daily cap. Bot work uses the creator's included quota, then optional on-demand credits; no separate Max Bot cap."
+        },
+        "source_urls": [
+          "https://docs.devin.ai/work-with-devin/bots/usage-limits"
+        ],
+        "reviewed_source_hash": "2a7cc163e564785f6ff22079c22a852a61765e79fb3ab40dd8f317d3cdfac45d"
+      },
+      "gemini": {
+        "value": "Gemini app allowance: Plus 2× and Pro 4× standard; Ultra 5×/20× Pro. Antigravity has separate five-hour/weekly or weekly quotas, not an identical app pool.",
+        "source_url": "https://support.google.com/gemini/answer/16275805?hl=en-GB",
+        "checked": "2026-11-29",
+        "status": "verified",
+        "eu_note": null,
+        "tier_status": {
+          "Google AI Plus": "verified",
+          "Google AI Pro": "verified",
+          "Google AI Ultra 5×": "verified",
+          "Google AI Ultra 20×": "verified"
+        },
+        "tier_values": {
+          "Google AI Plus": "AI Plus: 2× standard Gemini app allowance. Antigravity has a weekly baseline quota.",
+          "Google AI Pro": "AI Pro: 4× standard Gemini app allowance. Paid Pro Antigravity quota refreshes every five hours until the weekly limit.",
+          "Google AI Ultra 5×": "AI Ultra 5×: 5× Pro Gemini app allowance. Antigravity has its own highest-tier five-hour/weekly quota.",
+          "Google AI Ultra 20×": "AI Ultra 20×: 20× Pro Gemini app allowance. Antigravity has its own highest-tier five-hour/weekly quota."
+        },
+        "note": "Task complexity, model and conversation length determine consumption. Ultra app multipliers are not promised Antigravity task multipliers.",
+        "source_urls": [
+          "https://one.google.com/intl/en_us/about/google-ai-plans/",
+          "https://antigravity.google/docs/plans/"
+        ],
+        "reviewed_source_hash": "da40dd10291ec9a4345a0e2688e1c991c14ccbbeee2df97a6607a54b620e970b",
+        "reviewed_update_id": "613a3a0bfa15"
+      },
+      "cursor": {
+        "value": "Usage resets with the monthly billing cycle. Pro/Pro+/Ultra have separate Cursor Models and Other Models pools; Pro+ and Ultra include more than Pro. Start includes Cursor Models only.",
+        "source_url": "https://cursor.com/docs/account/pricing/legacy-cursor-plans",
+        "source_urls": [],
+        "checked": "2026-11-29",
+        "status": "verified",
+        "tier_status": {
+          "Pro": "verified",
+          "Pro+": "verified",
+          "Ultra": "verified",
+          "Start (India only)": "verified"
+        },
+        "tier_values": {
+          "Pro": "Two separate pools reset monthly with the billing cycle. Model choice determines consumption; third-party subagent requests also use Other Models. Pro+ and Ultra include larger pools than Pro.",
+          "Pro+": "Two separate pools reset monthly with the billing cycle. Model choice determines consumption; third-party subagent requests also use Other Models. Pro+ and Ultra include larger pools than Pro.",
+          "Ultra": "Two separate pools reset monthly with the billing cycle. Model choice determines consumption; third-party subagent requests also use Other Models. Pro+ and Ultra include larger pools than Pro.",
+          "Start (India only)": "One Cursor Models pool, reset monthly; no Other Models pool or on-demand overage."
+        },
+        "eu_note": null,
+        "note": "The cited legacy guide does not publish exact numeric pool amounts; none are invented."
+      }
+    },
+    "top_model_access": {
+      "claude": {
+        "value": "Max/Ultra include Fable usage up to its weekly allowance; Pro uses paid usage credits for Fable. Opus remains included on Pro.",
+        "source_url": "https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan",
+        "checked": "2026-11-29",
+        "status": "conditional",
+        "eu_note": null,
+        "tier_status": {
+          "Pro": "verified",
+          "Max (formerly Max 5×)": "verified",
+          "Ultra (formerly Max 20×)": "verified"
+        },
+        "tier_values": {
+          "Pro": "Pro: Opus is included; Fable 5.2, 5.1 and 5 require usage credits outside temporary offers.",
+          "Max (formerly Max 5×)": "Max: Fable 5.2, 5.1 and 5 can use up to 50% of the weekly allowance; Opus is also included.",
+          "Ultra (formerly Max 20×)": "Ultra: Fable 5.2, 5.1 and 5 can use up to 50% of the weekly allowance; Opus is also included."
+        },
+        "source_urls": [
+          "https://claude.com/pricing"
+        ],
+        "reviewed_source_hash": "049410a92bf05975624971ec94c4ef7a02c1910a638a3c0f89ffa2a21e29cb68"
+      },
+      "chatgpt": {
+        "value": "Go uses Luna; Plus has advanced reasoning and limited Astra in Work/Codex. All Pro tiers include GPT-6 Pro in Chat; speed modes differ.",
+        "source_url": "https://help.openai.com/en/articles/20001354-gpt-6-and-other-models-in-chatgpt",
+        "checked": "2026-11-29",
+        "status": "conditional",
+        "eu_note": null,
+        "tier_status": {
+          "Go": "verified",
+          "Plus": "conditional",
+          "Pro 100": "verified",
+          "Pro 200": "verified",
+          "Pro 500": "verified"
+        },
+        "tier_values": {
+          "Go": "Go: GPT-5.6 Luna in Chat; Sol and Pro are not included.",
+          "Plus": "Plus: GPT-6.2 Medium/High where rolled out, limited Astra in Work/Codex; GPT-6 Pro in Chat is not included.",
+          "Pro 100": "Pro 100: GPT-6 Pro in Chat and Astra in Work/Codex; Ultrafast is not included.",
+          "Pro 200": "Pro 200: GPT-6 Pro in Chat; GPT-6.2 Sol Ultrafast is available only in Codex.",
+          "Pro 500": "Pro 500: GPT-6 Pro in Chat and broader Astra/Sol Ultrafast availability in Work/Codex."
+        },
+        "note": "Ultrafast is an inference-speed option, not a different entitlement to the standard flagship model. GPT-6.2 availability depends on rollout and surface.",
+        "source_urls": [
+          "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
+          "https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex"
+        ],
+        "reviewed_source_hash": "b1168837a25bade7d119363eca41abf8e4624654ac5d7dbb224cb63c1707003a",
+        "reviewed_update_id": "f2dfb326d0b5"
+      },
+      "grok": {
+        "value": "Current X plans include Grok models in Cursor; Premium and above advertise the latest Grok Chat models. Third-party models are paid separately. Exact legacy Chat model entitlements are not established by current bundle docs.",
+        "source_url": "https://cursor.com/docs/models-and-pricing",
+        "checked": "2026-11-29",
+        "status": "conditional",
+        "eu_note": null,
+        "tier_status": {
+          "The X Subscription Plus": "verified",
+          "The X Subscription Premium": "verified",
+          "The X Subscription Super": "verified",
+          "The X Subscription Ultra": "verified",
+          "SuperGrok Lite": "not checked",
+          "SuperGrok": "not checked",
+          "SuperGrok Plus": "not checked",
+          "SuperGrok Heavy": "not checked",
+          "X Premium+": "not checked"
+        },
+        "tier_values": {
+          "The X Subscription Plus": "Plus: Grok 4.7/4.6/4.5 and Composer 2.5 in Cursor, with fixed standard settings; third-party models are extra usage.",
+          "The X Subscription Premium": "Latest Grok models are advertised for the current plan. Third-party Cursor models cost extra from first use; Grok Bot chooses its own model without a picker.",
+          "The X Subscription Super": "Latest Grok models are advertised for the current plan. Third-party Cursor models cost extra from first use; Grok Bot chooses its own model without a picker.",
+          "The X Subscription Ultra": "Latest Grok models are advertised for the current plan. Third-party Cursor models cost extra from first use; Grok Bot chooses its own model without a picker.",
+          "SuperGrok Lite": "Exact model allowance for this legacy Chat plan is not verified by the new bundle pricing. Grok Bot model routing is automatic, not a named-model entitlement.",
+          "SuperGrok": "Exact model allowance for this legacy Chat plan is not verified by the new bundle pricing. Grok Bot model routing is automatic, not a named-model entitlement.",
+          "SuperGrok Plus": "Exact model allowance for this legacy Chat plan is not verified by the new bundle pricing. Grok Bot model routing is automatic, not a named-model entitlement.",
+          "SuperGrok Heavy": "Exact model allowance for this legacy Chat plan is not verified by the new bundle pricing. Grok Bot model routing is automatic, not a named-model entitlement.",
+          "X Premium+": "Exact model allowance for this legacy Chat plan is not verified by the new bundle pricing. Grok Bot model routing is automatic, not a named-model entitlement."
+        },
+        "source_urls": [
+          "https://x.ai/pricing",
+          "https://docs.x.ai/x-subscription/pricing",
+          "https://docs.x.ai/grok-bot/faq"
+        ],
+        "reviewed_update_id": "99556d62b054"
+      },
+      "devin": {
+        "value": "SWE-2.1 is available in Desktop/CLI; the picker also offers third-party models. Cloud SWE-2.1 is a time-limited preview; Fable 5.2 rolls out to paid, non-trial accounts.",
+        "source_url": "https://docs.devin.ai/desktop/models",
+        "checked": "2026-11-29",
+        "status": "verified",
+        "eu_note": null,
+        "tier_status": {
+          "Pro": "verified",
+          "Max": "verified"
+        },
+        "tier_values": {
+          "Pro": "SWE-2.1 is available in Desktop/CLI; the picker also offers third-party models. Cloud SWE-2.1 is a time-limited preview; Fable 5.2 rolls out to paid, non-trial accounts.",
+          "Max": "SWE-2.1 is available in Desktop/CLI; the picker also offers third-party models. Cloud SWE-2.1 is a time-limited preview; Fable 5.2 rolls out to paid, non-trial accounts."
+        },
+        "note": "These are surface-specific model entitlements, not unlimited usage. Model selection and Fusion pairings consume quota at different rates; temporary free-model offers are not a permanent plan benefit.",
+        "reviewed_source_hash": "5376abafc5ff284856869b9392d4722215857556fdecd48d7159feddfbe7a17f",
+        "reviewed_update_id": "86f57f3687b4"
+      },
+      "gemini": {
+        "value": "The app and coding surfaces differ: Plus has Hydrogen, Pro has Neon in the app and Carbon in paid Antigravity, Ultra has Carbon in both.",
+        "source_url": "https://support.google.com/gemini/answer/18648722?co=GENIE.Platform%3DDesktop&hl=en",
+        "checked": "2026-11-29",
+        "status": "verified",
+        "eu_note": null,
+        "tier_status": {
+          "Google AI Plus": "verified",
+          "Google AI Pro": "verified",
+          "Google AI Ultra 5×": "verified",
+          "Google AI Ultra 20×": "verified"
+        },
+        "tier_values": {
+          "Google AI Plus": "AI Plus: Gemini 4 Hydrogen in the app and Antigravity; no paid-tier Carbon allowance.",
+          "Google AI Pro": "Paid AI Pro: Gemini 4 Neon in the app; Carbon, Neon, Argon and Hydrogen are included in Antigravity. Standard free/promo Pro trials have lesser entitlements.",
+          "Google AI Ultra 5×": "AI Ultra 5×: Gemini 4 Carbon in the app and Antigravity, subject to supported-country/product access.",
+          "Google AI Ultra 20×": "AI Ultra 20×: Gemini 4 Carbon in the app and Antigravity, subject to supported-country/product access."
+        },
+        "source_urls": [
+          "https://antigravity.google/docs/plans/",
+          "https://one.google.com/intl/en_us/about/google-ai-plans/"
+        ],
+        "reviewed_source_hash": "6334310aee77335fb814f6c4ff60e4e5bbaecd58fd7be82c0d8ad0f40379dd21",
+        "reviewed_update_id": "652fa57ab0de"
+      },
+      "cursor": {
+        "value": "Legacy Pro/Pro+/Ultra include a third-party model allowance, unlike current X plans. Fable 5.2 is supported subject to data-retention approval; Start does not include third-party models.",
+        "source_url": "https://cursor.com/docs/models-and-pricing",
+        "source_urls": [
+          "https://cursor.com/docs/account/pricing/legacy-cursor-plans"
+        ],
+        "checked": "2026-11-29",
+        "status": "conditional",
+        "tier_status": {
+          "Pro": "conditional",
+          "Pro+": "conditional",
+          "Ultra": "conditional",
+          "Start (India only)": "verified"
+        },
+        "tier_values": {
+          "Pro": "Third-party models use the included Other Models pool. Fable 5.2 is supported but requires data-retention approval when Privacy Mode is enabled.",
+          "Pro+": "Third-party models use the included Other Models pool. Fable 5.2 is supported but requires data-retention approval when Privacy Mode is enabled.",
+          "Ultra": "Third-party models use the included Other Models pool. Fable 5.2 is supported but requires data-retention approval when Privacy Mode is enabled.",
+          "Start (India only)": "No Other Models allowance. Start includes Grok 4.7/4.6/4.5 and Composer 2.5 with fixed standard settings, not third-party flagship model usage."
+        },
+        "eu_note": null,
+        "note": ""
+      }
+    },
+    "coding_agent": {
+      "claude": {
+        "value": "Claude Code local terminal/IDE use is included on Pro, Max and Ultra.",
+        "source_url": "https://claude.com/pricing",
+        "checked": "2026-11-29",
+        "status": "verified",
+        "eu_note": null,
+        "tier_status": {
+          "Pro": "verified",
+          "Max (formerly Max 5×)": "verified",
+          "Ultra (formerly Max 20×)": "verified"
+        },
+        "tier_values": {
+          "Pro": "Claude Code local terminal/IDE use is included on Pro, Max and Ultra.",
+          "Max (formerly Max 5×)": "Claude Code local terminal/IDE use is included on Pro, Max and Ultra.",
+          "Ultra (formerly Max 20×)": "Claude Code local terminal/IDE use is included on Pro, Max and Ultra."
+        },
+        "reviewed_source_hash": "0349010e60933f3199f98921183ed9f4c5ae46d48ded1b3d32b9cc22686fd4ff"
+      },
+      "chatgpt": {
+        "value": "Local Codex CLI/IDE/desktop is included on Go, Plus and all Pro tiers.",
+        "source_url": "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan",
+        "checked": "2026-11-29",
+        "status": "verified",
+        "eu_note": null,
+        "tier_status": {
+          "Go": "verified",
+          "Plus": "verified",
+          "Pro 100": "verified",
+          "Pro 200": "verified",
+          "Pro 500": "verified"
+        },
+        "tier_values": {
+          "Go": "Go: local Codex CLI/IDE/desktop is included; Codex Cloud is not.",
+          "Plus": "Plus: local Codex CLI/IDE/desktop is included; cloud eligibility is a separate check.",
+          "Pro 100": "Pro 100: local Codex CLI/IDE/desktop is included.",
+          "Pro 200": "Pro 200: local Codex CLI/IDE/desktop is included.",
+          "Pro 500": "Pro 500: local Codex CLI/IDE/desktop is included."
         },
         "source_urls": [
           "https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex"
-        ]
+        ],
+        "reviewed_source_hash": "59d95f7e5c6d9cb47a370118f50e41e77fc0a44970de6d973132a5e93d50865c"
       },
       "grok": {
-        "value": "Grok Build runs in your terminal on every new X tier; cloud coding agents on Premium+. Legacy Build entitlements by tier not checked.",
+        "value": "Current X Subscription paid tiers include local Cursor Agent / Grok Build. The current bundle documentation does not verify legacy Grok/X coding entitlements.",
         "source_url": "https://x.ai/pricing",
-        "checked": "2026-11-25",
+        "checked": "2026-11-29",
         "status": "conditional",
         "eu_note": null,
-        "note": "The X Subscription inherently bundles Cursor; no standalone Cursor subscription is mapped. Grok Build supports macOS/Linux and Windows shells.",
+        "tier_status": {
+          "The X Subscription Plus": "verified",
+          "The X Subscription Premium": "verified",
+          "The X Subscription Super": "verified",
+          "The X Subscription Ultra": "verified",
+          "SuperGrok Lite": "not checked",
+          "SuperGrok": "not checked",
+          "SuperGrok Plus": "not checked",
+          "SuperGrok Heavy": "not checked",
+          "X Premium+": "not checked"
+        },
+        "tier_values": {
+          "The X Subscription Plus": "Local Cursor Agent / Grok Build is included with this current X Subscription tier.",
+          "The X Subscription Premium": "Local Cursor Agent / Grok Build is included with this current X Subscription tier.",
+          "The X Subscription Super": "Local Cursor Agent / Grok Build is included with this current X Subscription tier.",
+          "The X Subscription Ultra": "Local Cursor Agent / Grok Build is included with this current X Subscription tier.",
+          "SuperGrok Lite": "This is a legacy Grok/X plan, not the new Cursor bundle. Its local coding-agent entitlement is not verified here; a Grok Bot link is not a Cursor plan.",
+          "SuperGrok": "This is a legacy Grok/X plan, not the new Cursor bundle. Its local coding-agent entitlement is not verified here; a Grok Bot link is not a Cursor plan.",
+          "SuperGrok Plus": "This is a legacy Grok/X plan, not the new Cursor bundle. Its local coding-agent entitlement is not verified here; a Grok Bot link is not a Cursor plan.",
+          "SuperGrok Heavy": "This is a legacy Grok/X plan, not the new Cursor bundle. Its local coding-agent entitlement is not verified here; a Grok Bot link is not a Cursor plan.",
+          "X Premium+": "This is a legacy Grok/X plan, not the new Cursor bundle. Its local coding-agent entitlement is not verified here; a Grok Bot link is not a Cursor plan."
+        },
         "source_urls": [
           "https://docs.x.ai/build/overview",
-          "https://docs.x.ai/grok/faq"
-        ]
+          "https://docs.x.ai/x-subscription/pricing",
+          "https://docs.x.ai/grok-bot/faq"
+        ],
+        "reviewed_source_hash": "af5756131d046093e67e24d8bb0cc078d16da2521bb35ee1462a883db5854791",
+        "reviewed_update_id": "e631ed38d7d3"
       },
       "devin": {
-        "value": "Pro and Max: local Devin CLI/Desktop agents; delegate to Devin's cloud machine from web or Desktop.",
-        "source_url": "https://docs.devin.ai/desktop/devin",
-        "checked": "2026-11-25",
-        "status": "conditional",
+        "value": "Pro and Max include local Devin CLI/Desktop agents that can edit files and run tools.",
+        "source_url": "https://devin.ai/pricing",
+        "checked": "2026-11-29",
+        "status": "verified",
         "eu_note": null,
-        "note": "Devin Cloud access in Desktop is documented as rolling out gradually.",
+        "tier_status": {
+          "Pro": "verified",
+          "Max": "verified"
+        },
+        "tier_values": {
+          "Pro": "Pro and Max include local Devin CLI/Desktop agents that can edit files and run tools.",
+          "Max": "Pro and Max include local Devin CLI/Desktop agents that can edit files and run tools."
+        },
         "source_urls": [
-          "https://docs.devin.ai/admin/billing/self-serve"
-        ]
+          "https://docs.devin.ai/admin/billing/self-serve",
+          "https://docs.devin.ai/desktop/models"
+        ],
+        "reviewed_source_hash": "bc7a1be8d9055a735996d7792f7c3bcf97bafac1efc2013cc1b94da543b053f7"
       },
       "gemini": {
-        "value": "Antigravity desktop/IDE + CLI; Google-hosted Remote Agents roll out to Pro/Ultra, not Plus.",
-        "source_url": "https://antigravity.google/docs/remote-agents/",
-        "checked": "2026-11-25",
-        "status": "conditional",
+        "value": "Antigravity local App/IDE and CLI are available on all these individual paid plans, including AI Plus.",
+        "source_url": "https://antigravity.google/docs/plans/",
+        "checked": "2026-11-29",
+        "status": "verified",
         "eu_note": null,
+        "tier_status": {
+          "Google AI Plus": "verified",
+          "Google AI Pro": "verified",
+          "Google AI Ultra 5×": "verified",
+          "Google AI Ultra 20×": "verified"
+        },
+        "tier_values": {
+          "Google AI Plus": "Antigravity local App/IDE and CLI are available on all these individual paid plans, including AI Plus.",
+          "Google AI Pro": "Antigravity local App/IDE and CLI are available on all these individual paid plans, including AI Plus.",
+          "Google AI Ultra 5×": "Antigravity local App/IDE and CLI are available on all these individual paid plans, including AI Plus.",
+          "Google AI Ultra 20×": "Antigravity local App/IDE and CLI are available on all these individual paid plans, including AI Plus."
+        },
+        "note": "Uses a personal Google Account. Local App/CLI entitlement does not imply access to Google-hosted Remote Agents.",
         "source_urls": [
-          "https://antigravity.google/docs/plans/",
           "https://antigravity.google/docs/features/"
-        ]
+        ],
+        "reviewed_update_id": "048821a6341a"
+      },
+      "cursor": {
+        "value": "Cursor Agent is included on legacy paid plans: it edits files, runs terminal commands and uses a browser on your machine.",
+        "source_url": "https://cursor.com/docs/agent/overview",
+        "source_urls": [
+          "https://cursor.com/docs/account/pricing/legacy-cursor-plans"
+        ],
+        "checked": "2026-11-29",
+        "status": "verified",
+        "tier_status": {
+          "Pro": "verified",
+          "Pro+": "verified",
+          "Ultra": "verified",
+          "Start (India only)": "verified"
+        },
+        "tier_values": {
+          "Pro": "Cursor Agent is included on legacy paid plans: it edits files, runs terminal commands and uses a browser on your machine.",
+          "Pro+": "Cursor Agent is included on legacy paid plans: it edits files, runs terminal commands and uses a browser on your machine.",
+          "Ultra": "Cursor Agent is included on legacy paid plans: it edits files, runs terminal commands and uses a browser on your machine.",
+          "Start (India only)": "Cursor Agent is included on legacy paid plans: it edits files, runs terminal commands and uses a browser on your machine."
+        },
+        "eu_note": null,
+        "note": ""
       }
     },
     "always_on_agent": {
       "claude": {
-        "value": "Pro, Max and Ultra: Claude Code cloud scheduled tasks run without an open session.",
+        "value": "Cloud scheduled tasks run unattended on Pro, Max and Ultra, without an open session or awake laptop.",
         "source_url": "https://code.claude.com/docs/en/routines",
-        "checked": "2026-11-25",
+        "checked": "2026-11-29",
         "status": "verified",
         "eu_note": null,
-        "note": "Cloud runs draw from account usage; local scheduled tasks are separate."
+        "tier_status": {
+          "Pro": "verified",
+          "Max (formerly Max 5×)": "verified",
+          "Ultra (formerly Max 20×)": "verified"
+        },
+        "tier_values": {
+          "Pro": "Cloud scheduled tasks run unattended on Pro, Max and Ultra, without an open session or awake laptop.",
+          "Max (formerly Max 5×)": "Cloud scheduled tasks run unattended on Pro, Max and Ultra, without an open session or awake laptop.",
+          "Ultra (formerly Max 20×)": "Cloud scheduled tasks run unattended on Pro, Max and Ultra, without an open session or awake laptop."
+        },
+        "reviewed_source_hash": "3ff7c1ebc7ac406e5ebed05eb4be58b9851c739d7b15e2841e9241d88989919d"
       },
       "chatgpt": {
-        "value": "ChatGPT Scheduled supports one-time and recurring tasks; eligible paid plans can schedule them up to once hourly. Eligible Plus/Pro users can create Gmail, Slack or GitHub event-triggered tasks, while Go cannot. Dots are always-on cloud agents for Pro and selected Plus users aged 18+ outside the EEA, UK and Switzerland.",
+        "value": "Scheduled supports one-time and recurring cloud tasks on Go, Plus and Pro. Active-task limits are 3 on Go, 5 on Plus and 15 on Pro.",
         "source_url": "https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt",
-        "checked": "2026-11-28",
-        "status": "conditional",
-        "eu_note": "Dots are available to Pro and selected Plus users aged 18+ only outside the EEA (including the EU), Switzerland and the UK.",
-        "note": "Scheduled availability depends on account, app and app version; model availability and usage limits depend on the task, plan and workspace. Event-triggered tasks can run up to 30 times per hour and 720 times per day across all event-triggered tasks.",
-        "source_urls": [
-          "https://help.openai.com/en/articles/20001530-getting-started-with-your-dot"
-        ]
-      },
-      "grok": {
-        "value": "Grok Bot runs cloud routines on Premium/Super/Ultra, not Plus. Legacy SuperGrok, Plus, Heavy and X Premium+ need account linking; Lite can't link.",
-        "source_url": "https://docs.x.ai/grok-bot/skills-routines-and-automations",
-        "checked": "2026-11-25",
-        "status": "conditional",
-        "eu_note": null,
-        "note": "Legacy 'Plus' in the second sentence means SuperGrok Plus, not The X Subscription Plus.",
-        "source_urls": [
-          "https://docs.x.ai/x-subscription/grok-bot",
-          "https://docs.x.ai/grok-bot/faq",
-          "https://docs.x.ai/grok-bot/get-started"
-        ]
-      },
-      "devin": {
-        "value": "Pro/Max: scheduled Automations start cloud sessions. Max adds Devin Bots that can own recurring work.",
-        "source_url": "https://docs.devin.ai/product-guides/automations",
-        "checked": "2026-11-25",
+        "checked": "2026-11-29",
         "status": "verified",
         "eu_note": null,
-        "note": "Automations and Devin Bots are distinct. Runs depend on usage balance and connected tools as applicable.",
+        "tier_status": {
+          "Go": "verified",
+          "Plus": "verified",
+          "Pro 100": "verified",
+          "Pro 200": "verified",
+          "Pro 500": "verified"
+        },
+        "tier_values": {
+          "Go": "Go: up to 3 active scheduled tasks; eligible paid accounts support exact times/hourly schedules.",
+          "Plus": "Plus: up to 5 active scheduled tasks; eligible paid accounts support exact times/hourly schedules.",
+          "Pro 100": "Pro 100: up to 15 active scheduled tasks; eligible paid accounts support exact times/hourly schedules.",
+          "Pro 200": "Pro 200: up to 15 active scheduled tasks; eligible paid accounts support exact times/hourly schedules.",
+          "Pro 500": "Pro 500: up to 15 active scheduled tasks; eligible paid accounts support exact times/hourly schedules."
+        },
+        "note": "These are scheduled tasks, not Dots. Account/workspace settings and supported models still apply; the Dots regional restriction is not a restriction on all scheduling.",
+        "reviewed_source_hash": "5f0040df1c12ffcf1679095af2477afb2cfee63e01ca0d9cd8947389cb8b59bb"
+      },
+      "grok": {
+        "value": "Current Premium/Super/Ultra and eligible legacy Grok/X account links include Grok Bot routines. Grok app Automations are separate; their Plus/Lite tier entitlement is not specified by the launch article.",
+        "source_url": "https://docs.x.ai/grok-bot/skills-routines-and-automations",
+        "checked": "2026-11-29",
+        "status": "conditional",
+        "eu_note": null,
+        "tier_status": {
+          "The X Subscription Plus": "conditional",
+          "The X Subscription Premium": "verified",
+          "The X Subscription Super": "verified",
+          "The X Subscription Ultra": "verified",
+          "SuperGrok Lite": "conditional",
+          "SuperGrok": "verified",
+          "SuperGrok Plus": "verified",
+          "SuperGrok Heavy": "verified",
+          "X Premium+": "verified"
+        },
+        "tier_values": {
+          "The X Subscription Plus": "Grok Bot / Cursor cloud routines are excluded. Grok app Automations document scheduled cloud routines, but do not specify this tier's entitlement.",
+          "The X Subscription Premium": "Schedules keep running while your laptop is closed.",
+          "The X Subscription Super": "Schedules keep running while your laptop is closed.",
+          "The X Subscription Ultra": "Schedules keep running while your laptop is closed.",
+          "SuperGrok Lite": "SuperGrok Lite cannot link Grok Bot. The Grok app Automations article does not specify Lite entitlement.",
+          "SuperGrok": "SuperGrok is eligible for Grok Bot through a Grok account link; no second Bot subscription is required. Schedules keep running while your laptop is closed.",
+          "SuperGrok Plus": "SuperGrok Plus is eligible for Grok Bot through a Grok account link; no second Bot subscription is required. Schedules keep running while your laptop is closed.",
+          "SuperGrok Heavy": "SuperGrok Heavy is eligible for Grok Bot through a Grok account link; no second Bot subscription is required. Schedules keep running while your laptop is closed.",
+          "X Premium+": "Legacy X Premium+ is eligible for Grok Bot through a Grok account link; it is not automatically the new X/Cursor bundle. Schedules keep running while your laptop is closed."
+        },
         "source_urls": [
-          "https://docs.devin.ai/admin/billing/self-serve",
-          "https://devin.ai/pricing",
-          "https://docs.devin.ai/work-with-devin/bots",
-          "https://docs.devin.ai/work-with-devin/bots/usage-limits"
-        ]
+          "https://docs.x.ai/grok-bot/faq",
+          "https://docs.x.ai/x-subscription/pricing",
+          "https://x.ai/news/grok-automations"
+        ],
+        "reviewed_source_hash": "2af0f5102a0ebee4de206bfa66ec40debe4c6e70b2a39f89f1c783c707095a7c",
+        "reviewed_update_id": "10835d5e8026"
+      },
+      "devin": {
+        "value": "Pro and Max self-serve plans support Automations that start cloud sessions on a schedule without an open local session.",
+        "source_url": "https://docs.devin.ai/product-guides/automations",
+        "checked": "2026-11-29",
+        "status": "verified",
+        "eu_note": null,
+        "tier_status": {
+          "Pro": "verified",
+          "Max": "verified"
+        },
+        "tier_values": {
+          "Pro": "Pro and Max self-serve plans support Automations that start cloud sessions on a schedule without an open local session.",
+          "Max": "Pro and Max self-serve plans support Automations that start cloud sessions on a schedule without an open local session."
+        },
+        "note": "Runs consume metered usage and need a configured schedule; lack of a Devin Bot on Pro does not exclude ordinary scheduled Automations.",
+        "source_urls": [
+          "https://docs.devin.ai/admin/billing/self-serve"
+        ],
+        "reviewed_source_hash": "e426a642735a0c7620c7ad878515f78720fdae6234b13c87cd06fc9bba2b4ebc"
       },
       "gemini": {
-        "value": "Gemini Tasks runs background schedules in eligible countries (not EU/EEA). Separate in-chat scheduled actions run in the background, with rollout availability.",
-        "source_url": "https://support.google.com/gemini/answer/17094710?co=GENIE.Platform%3DDesktop&hl=en",
-        "checked": "2026-11-28",
+        "value": "In-chat schedules prepare recurring work in the background and are rolling out to all personal accounts. Gemini Tasks schedules are a separate product with regional/plan limits.",
+        "source_url": "https://support.google.com/gemini/answer/16316416",
+        "checked": "2026-11-29",
         "status": "conditional",
-        "eu_note": "Tasks in Gemini is unavailable in the EEA (incl. EU), Nigeria, Switzerland and the UK. Google’s separate in-chat schedules page does not give an EEA-specific availability guarantee.",
-        "note": "In eligible markets Pro/Ultra get time-, Gmail- and topic-triggered Tasks schedules; Plus uses a daily time window where the feature is otherwise available. Antigravity has separate background automations; offline device requirements not checked here.",
+        "eu_note": "Google excludes EEA, UK and Switzerland (also Nigeria) from the cited paid Tasks scheduling offer; its separate in-chat schedules article does not state that blanket exclusion.",
+        "tier_status": {
+          "Google AI Plus": "conditional",
+          "Google AI Pro": "conditional",
+          "Google AI Ultra 5×": "conditional",
+          "Google AI Ultra 20×": "conditional"
+        },
+        "tier_values": {
+          "Google AI Plus": "AI Plus: in-chat schedules roll out to personal accounts (up to 10 active). Tasks schedules, where available, are limited to a daily time window.",
+          "Google AI Pro": "AI Pro: in-chat schedules roll out to personal accounts (up to 10 active). Separate Tasks scheduling has the regional restrictions below.",
+          "Google AI Ultra 5×": "AI Ultra 5×: in-chat schedules roll out to personal accounts (up to 10 active). Separate Tasks scheduling has the regional restrictions below.",
+          "Google AI Ultra 20×": "AI Ultra 20×: in-chat schedules roll out to personal accounts (up to 10 active). Separate Tasks scheduling has the regional restrictions below."
+        },
+        "note": "In-chat schedules require History on and account rollout. Local Antigravity /automation alone is not proof of provider-hosted scheduling.",
         "source_urls": [
-          "https://support.google.com/gemini/answer/16316416",
-          "https://one.google.com/intl/en_us/about/google-ai-plans/",
+          "https://support.google.com/gemini/answer/17094710?co=GENIE.Platform%3DDesktop&hl=en",
           "https://antigravity.google/docs/commands/automation/"
         ]
+      },
+      "cursor": {
+        "value": "Legacy Pro/Pro+/Ultra include Automations that start cloud agents on a schedule. Start explicitly excludes Automations.",
+        "source_url": "https://cursor.com/docs/cloud-agent/automations",
+        "source_urls": [
+          "https://cursor.com/docs/account/pricing/legacy-cursor-plans",
+          "https://cursor.com/docs/cloud-agent",
+          "https://cursor.com/docs/agent/projects"
+        ],
+        "checked": "2026-11-29",
+        "status": "conditional",
+        "tier_status": {
+          "Pro": "verified",
+          "Pro+": "verified",
+          "Ultra": "verified",
+          "Start (India only)": "conditional"
+        },
+        "tier_values": {
+          "Pro": "Cursor Automations run cloud agents in the background on schedules; cloud-agent usage is billed against plan usage.",
+          "Pro+": "Cursor Automations run cloud agents in the background on schedules; cloud-agent usage is billed against plan usage.",
+          "Ultra": "Cursor Automations run cloud agents in the background on schedules; cloud-agent usage is billed against plan usage.",
+          "Start (India only)": "Standalone Automations are excluded. The general Projects guide describes recurring work on Cloud Agents plans, but does not resolve Start's exception; not a proven absence of all cloud schedules."
+        },
+        "eu_note": null,
+        "note": ""
+      }
+    },
+    "cloud_coding_agent": {
+      "claude": {
+        "value": "Claude Code cloud sessions are included on Pro, Max and Ultra, share plan usage, and keep running after your laptop closes.",
+        "source_url": "https://code.claude.com/docs/en/claude-code-on-the-web",
+        "checked": "2026-11-29",
+        "status": "verified",
+        "eu_note": null,
+        "tier_status": {
+          "Pro": "verified",
+          "Max (formerly Max 5×)": "verified",
+          "Ultra (formerly Max 20×)": "verified"
+        },
+        "tier_values": {
+          "Pro": "Claude Code cloud sessions are included on Pro, Max and Ultra, share plan usage, and keep running after your laptop closes.",
+          "Max (formerly Max 5×)": "Claude Code cloud sessions are included on Pro, Max and Ultra, share plan usage, and keep running after your laptop closes.",
+          "Ultra (formerly Max 20×)": "Claude Code cloud sessions are included on Pro, Max and Ultra, share plan usage, and keep running after your laptop closes."
+        }
+      },
+      "chatgpt": {
+        "value": "Codex Cloud runs on OpenAI-managed computers. It is excluded on Go, eligible-account access on Plus, and included on Pro subject to rollout/workspace controls.",
+        "source_url": "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan",
+        "checked": "2026-11-29",
+        "status": "conditional",
+        "eu_note": null,
+        "tier_status": {
+          "Go": "not included",
+          "Plus": "conditional",
+          "Pro 100": "verified",
+          "Pro 200": "verified",
+          "Pro 500": "verified"
+        },
+        "tier_values": {
+          "Go": "Go does not include Codex Cloud.",
+          "Plus": "Plus: Codex Cloud is available to eligible accounts; confirm rollout and workspace access.",
+          "Pro 100": "Pro 100: Codex Cloud is included; rollout and workspace controls can affect access.",
+          "Pro 200": "Pro 200: Codex Cloud is included; rollout and workspace controls can affect access.",
+          "Pro 500": "Pro 500: Codex Cloud is included; rollout and workspace controls can affect access."
+        },
+        "source_urls": [
+          "https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex"
+        ],
+        "reviewed_source_hash": "59d95f7e5c6d9cb47a370118f50e41e77fc0a44970de6d973132a5e93d50865c"
+      },
+      "grok": {
+        "value": "Current X Premium/Super/Ultra include Cursor Cloud Agents; Plus explicitly does not. A legacy Grok Bot link is not proof of a Cursor Cloud Agents entitlement.",
+        "source_url": "https://cursor.com/docs/cloud-agent",
+        "checked": "2026-11-29",
+        "status": "conditional",
+        "eu_note": null,
+        "tier_status": {
+          "The X Subscription Plus": "not included",
+          "The X Subscription Premium": "verified",
+          "The X Subscription Super": "verified",
+          "The X Subscription Ultra": "verified",
+          "SuperGrok Lite": "not checked",
+          "SuperGrok": "not checked",
+          "SuperGrok Plus": "not checked",
+          "SuperGrok Heavy": "not checked",
+          "X Premium+": "not checked"
+        },
+        "tier_values": {
+          "The X Subscription Plus": "X Subscription Plus does not include Cursor Cloud Agents.",
+          "The X Subscription Premium": "Cursor Cloud Agents run in isolated hosted environments without keeping your computer awake; usage draws from the shared plan pool.",
+          "The X Subscription Super": "Cursor Cloud Agents run in isolated hosted environments without keeping your computer awake; usage draws from the shared plan pool.",
+          "The X Subscription Ultra": "Cursor Cloud Agents run in isolated hosted environments without keeping your computer awake; usage draws from the shared plan pool.",
+          "SuperGrok Lite": "Grok Bot has a cloud computer, but linking this legacy subscription does not itself establish a Cursor Cloud Agents entitlement.",
+          "SuperGrok": "Grok Bot has a cloud computer, but linking this legacy subscription does not itself establish a Cursor Cloud Agents entitlement.",
+          "SuperGrok Plus": "Grok Bot has a cloud computer, but linking this legacy subscription does not itself establish a Cursor Cloud Agents entitlement.",
+          "SuperGrok Heavy": "Grok Bot has a cloud computer, but linking this legacy subscription does not itself establish a Cursor Cloud Agents entitlement.",
+          "X Premium+": "Grok Bot has a cloud computer, but linking this legacy subscription does not itself establish a Cursor Cloud Agents entitlement."
+        },
+        "source_urls": [
+          "https://docs.x.ai/x-subscription/pricing",
+          "https://docs.x.ai/grok-bot/faq"
+        ]
+      },
+      "cursor": {
+        "value": "Cloud Agents are included on legacy paid Cursor plans. They run in isolated cloud VMs and do not need your local computer to stay connected.",
+        "source_url": "https://cursor.com/docs/cloud-agent",
+        "source_urls": [
+          "https://cursor.com/docs/account/pricing/legacy-cursor-plans"
+        ],
+        "checked": "2026-11-29",
+        "status": "verified",
+        "tier_status": {
+          "Pro": "verified",
+          "Pro+": "verified",
+          "Ultra": "verified",
+          "Start (India only)": "verified"
+        },
+        "tier_values": {
+          "Pro": "Cloud Agents are included on legacy paid Cursor plans. They run in isolated cloud VMs and do not need your local computer to stay connected.",
+          "Pro+": "Cloud Agents are included on legacy paid Cursor plans. They run in isolated cloud VMs and do not need your local computer to stay connected.",
+          "Ultra": "Cloud Agents are included on legacy paid Cursor plans. They run in isolated cloud VMs and do not need your local computer to stay connected.",
+          "Start (India only)": "Cloud Agents are included on legacy paid Cursor plans. They run in isolated cloud VMs and do not need your local computer to stay connected."
+        },
+        "eu_note": null,
+        "note": "Connect source control or start from scratch. Cloud work consumes plan usage; Privacy Mode (Legacy) is not supported."
+      },
+      "devin": {
+        "value": "Pro and Max include autonomous cloud sessions with their own VM/browser, sharing plan quota and continuing after your laptop closes.",
+        "source_url": "https://docs.devin.ai/desktop/devin",
+        "checked": "2026-11-29",
+        "status": "verified",
+        "eu_note": null,
+        "tier_status": {
+          "Pro": "verified",
+          "Max": "verified"
+        },
+        "tier_values": {
+          "Pro": "Pro and Max include autonomous cloud sessions with their own VM/browser, sharing plan quota and continuing after your laptop closes.",
+          "Max": "Pro and Max include autonomous cloud sessions with their own VM/browser, sharing plan quota and continuing after your laptop closes."
+        },
+        "note": "The Desktop entry point to Devin Cloud is rolling out gradually; the included plan entitlement is not a guarantee that this button is visible in every account.",
+        "source_urls": [
+          "https://docs.devin.ai/admin/billing/self-serve",
+          "https://devin.ai/pricing"
+        ],
+        "reviewed_source_hash": "0ee6c1aa056d6fb41575a6f0da3d40bab6221cc66289d10ad6bee2b153d1e5c5"
+      },
+      "gemini": {
+        "value": "Google-hosted Antigravity Remote Agents roll out to personal paid Pro/Ultra accounts. AI Plus explicitly does not include Remote Agents.",
+        "source_url": "https://antigravity.google/docs/remote-agents/",
+        "checked": "2026-11-29",
+        "status": "conditional",
+        "eu_note": null,
+        "tier_status": {
+          "Google AI Plus": "not included",
+          "Google AI Pro": "conditional",
+          "Google AI Ultra 5×": "conditional",
+          "Google AI Ultra 20×": "conditional"
+        },
+        "tier_values": {
+          "Google AI Plus": "AI Plus does not include Google-hosted Remote Agents.",
+          "Google AI Pro": "AI Pro: personal-account Remote Agents access is rolling out gradually; paid plan eligibility does not guarantee the account has it yet.",
+          "Google AI Ultra 5×": "AI Ultra 5×: personal-account Remote Agents access is rolling out gradually.",
+          "Google AI Ultra 20×": "AI Ultra 20×: personal-account Remote Agents access is rolling out gradually."
+        },
+        "note": "Remote Agents keep working while your laptop sleeps. Remote Control of your own machine is separate and still requires that machine to be awake.",
+        "source_urls": [
+          "https://antigravity.google/docs/plans/"
+        ],
+        "reviewed_source_hash": "bfe633a708e4ecaa0dd72010b3c76e802b4618fea4647eaee39a20e49181cd04"
+      }
+    },
+    "event_triggered_agent": {
+      "claude": {
+        "value": "Cloud scheduled tasks can also start from GitHub events or API calls on Pro, Max and Ultra.",
+        "source_url": "https://code.claude.com/docs/en/routines",
+        "checked": "2026-11-29",
+        "status": "verified",
+        "eu_note": null,
+        "tier_status": {
+          "Pro": "verified",
+          "Max (formerly Max 5×)": "verified",
+          "Ultra (formerly Max 20×)": "verified"
+        },
+        "tier_values": {
+          "Pro": "Cloud scheduled tasks can also start from GitHub events or API calls on Pro, Max and Ultra.",
+          "Max (formerly Max 5×)": "Cloud scheduled tasks can also start from GitHub events or API calls on Pro, Max and Ultra.",
+          "Ultra (formerly Max 20×)": "Cloud scheduled tasks can also start from GitHub events or API calls on Pro, Max and Ultra."
+        },
+        "note": "Connect the repository and configure a trigger; local scheduled tasks and local cron are a different execution mode.",
+        "reviewed_source_hash": "3ff7c1ebc7ac406e5ebed05eb4be58b9851c739d7b15e2841e9241d88989919d"
+      },
+      "chatgpt": {
+        "value": "Eligible Plus/Pro accounts with Work can run Gmail, Slack or GitHub event-triggered tasks. Go cannot create them.",
+        "source_url": "https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt",
+        "checked": "2026-11-29",
+        "status": "conditional",
+        "eu_note": null,
+        "tier_status": {
+          "Go": "not included",
+          "Plus": "conditional",
+          "Pro 100": "conditional",
+          "Pro 200": "conditional",
+          "Pro 500": "conditional"
+        },
+        "tier_values": {
+          "Go": "Go cannot create event-triggered tasks.",
+          "Plus": "Eligible Plus/Pro accounts need Work, a supported app connection and an authorized trigger.",
+          "Pro 100": "Eligible Plus/Pro accounts need Work, a supported app connection and an authorized trigger.",
+          "Pro 200": "Eligible Plus/Pro accounts need Work, a supported app connection and an authorized trigger.",
+          "Pro 500": "Eligible Plus/Pro accounts need Work, a supported app connection and an authorized trigger."
+        },
+        "reviewed_source_hash": "5f0040df1c12ffcf1679095af2477afb2cfee63e01ca0d9cd8947389cb8b59bb"
+      },
+      "grok": {
+        "value": "Current Premium/Super/Ultra and eligible legacy Grok/X account links include Grok Bot routines. Grok app Automations are separate; their Plus/Lite tier entitlement is not specified by the launch article.",
+        "source_url": "https://docs.x.ai/grok-bot/skills-routines-and-automations",
+        "checked": "2026-11-29",
+        "status": "conditional",
+        "eu_note": null,
+        "tier_status": {
+          "The X Subscription Plus": "conditional",
+          "The X Subscription Premium": "verified",
+          "The X Subscription Super": "verified",
+          "The X Subscription Ultra": "verified",
+          "SuperGrok Lite": "conditional",
+          "SuperGrok": "verified",
+          "SuperGrok Plus": "verified",
+          "SuperGrok Heavy": "verified",
+          "X Premium+": "verified"
+        },
+        "tier_values": {
+          "The X Subscription Plus": "Grok Bot / Cursor cloud routines are excluded. Grok app Automations document event-triggered cloud routines, but do not specify this tier's entitlement.",
+          "The X Subscription Premium": "Triggers include Slack, GitHub, Linear, Sentry, PagerDuty, email and webhooks; connect and configure the relevant integration.",
+          "The X Subscription Super": "Triggers include Slack, GitHub, Linear, Sentry, PagerDuty, email and webhooks; connect and configure the relevant integration.",
+          "The X Subscription Ultra": "Triggers include Slack, GitHub, Linear, Sentry, PagerDuty, email and webhooks; connect and configure the relevant integration.",
+          "SuperGrok Lite": "SuperGrok Lite cannot link Grok Bot. The Grok app Automations article does not specify Lite entitlement.",
+          "SuperGrok": "SuperGrok is eligible for Grok Bot through a Grok account link; no second Bot subscription is required. Triggers include Slack, GitHub, Linear, Sentry, PagerDuty, email and webhooks; connect and configure the relevant integration.",
+          "SuperGrok Plus": "SuperGrok Plus is eligible for Grok Bot through a Grok account link; no second Bot subscription is required. Triggers include Slack, GitHub, Linear, Sentry, PagerDuty, email and webhooks; connect and configure the relevant integration.",
+          "SuperGrok Heavy": "SuperGrok Heavy is eligible for Grok Bot through a Grok account link; no second Bot subscription is required. Triggers include Slack, GitHub, Linear, Sentry, PagerDuty, email and webhooks; connect and configure the relevant integration.",
+          "X Premium+": "Legacy X Premium+ is eligible for Grok Bot through a Grok account link; it is not automatically the new X/Cursor bundle. Triggers include Slack, GitHub, Linear, Sentry, PagerDuty, email and webhooks; connect and configure the relevant integration."
+        },
+        "source_urls": [
+          "https://docs.x.ai/grok-bot/faq",
+          "https://docs.x.ai/x-subscription/pricing",
+          "https://x.ai/news/grok-automations"
+        ],
+        "reviewed_source_hash": "2af0f5102a0ebee4de206bfa66ec40debe4c6e70b2a39f89f1c783c707095a7c"
+      },
+      "cursor": {
+        "value": "Legacy Pro/Pro+/Ultra include Automations for source-control events, Slack, webhooks, Linear and more. Start excludes Automations.",
+        "source_url": "https://cursor.com/docs/cloud-agent/automations",
+        "source_urls": [
+          "https://cursor.com/docs/account/pricing/legacy-cursor-plans",
+          "https://cursor.com/docs/agent/projects"
+        ],
+        "checked": "2026-11-29",
+        "status": "conditional",
+        "tier_status": {
+          "Pro": "verified",
+          "Pro+": "verified",
+          "Ultra": "verified",
+          "Start (India only)": "conditional"
+        },
+        "tier_values": {
+          "Pro": "Automations react to source-control, Slack, webhook and Linear events. Each starts a cloud-agent run and consumes plan usage.",
+          "Pro+": "Automations react to source-control, Slack, webhook and Linear events. Each starts a cloud-agent run and consumes plan usage.",
+          "Ultra": "Automations react to source-control, Slack, webhook and Linear events. Each starts a cloud-agent run and consumes plan usage.",
+          "Start (India only)": "Standalone Automations are excluded. Projects also documents app-event subscriptions for Cloud Agents plans, but Start-specific entitlement is not unambiguous."
+        },
+        "eu_note": null,
+        "note": ""
+      },
+      "devin": {
+        "value": "Automations start cloud sessions from Slack, Teams, GitHub, Linear or custom webhook events on self-serve plans.",
+        "source_url": "https://docs.devin.ai/product-guides/automations",
+        "checked": "2026-11-29",
+        "status": "verified",
+        "eu_note": null,
+        "tier_status": {
+          "Pro": "verified",
+          "Max": "verified"
+        },
+        "tier_values": {
+          "Pro": "Automations start cloud sessions from Slack, Teams, GitHub, Linear or custom webhook events on self-serve plans.",
+          "Max": "Automations start cloud sessions from Slack, Teams, GitHub, Linear or custom webhook events on self-serve plans."
+        },
+        "note": "Connect and authorize the service, choose a trigger and set any required conditions. These are event triggers, not just recurring timers.",
+        "source_urls": [
+          "https://docs.devin.ai/admin/billing/self-serve"
+        ],
+        "reviewed_source_hash": "e426a642735a0c7620c7ad878515f78720fdae6234b13c87cd06fc9bba2b4ebc"
+      },
+      "gemini": {
+        "value": "Gemini Tasks Pro/Ultra supports Gmail and topic monitors in eligible regions. AI Plus has daily time windows, not those paid event monitors.",
+        "source_url": "https://support.google.com/gemini/answer/17094710?co=GENIE.Platform%3DDesktop&hl=en",
+        "checked": "2026-11-29",
+        "status": "conditional",
+        "eu_note": "The cited paid Tasks offer excludes EEA, UK, Switzerland and Nigeria. This is not an exclusion of every Gemini scheduled-chat feature.",
+        "tier_status": {
+          "Google AI Plus": "not included",
+          "Google AI Pro": "conditional",
+          "Google AI Ultra 5×": "conditional",
+          "Google AI Ultra 20×": "conditional"
+        },
+        "tier_values": {
+          "Google AI Plus": "AI Plus does not include the Pro/Ultra Gmail and topic monitors; daily time-window schedules are a separate feature.",
+          "Google AI Pro": "AI Pro: Gmail and topic monitors require Tasks availability, a personal account, supported region and setup.",
+          "Google AI Ultra 5×": "AI Ultra 5×: Gmail and topic monitors require Tasks availability, a personal account, supported region and setup.",
+          "Google AI Ultra 20×": "AI Ultra 20×: Gmail and topic monitors require Tasks availability, a personal account, supported region and setup."
+        },
+        "reviewed_source_hash": "b0c087b9b4a54cd2224ff9fafb9c63c136d911fb09aef9d1a5bd29a7b76f449c"
+      }
+    },
+    "persistent_agent": {
+      "claude": {
+        "value": "Claude Projects coordinates ongoing work with shared instructions and memory; public beta rolls out gradually on Pro, Max and Ultra.",
+        "source_url": "https://code.claude.com/docs/en/claude-projects",
+        "checked": "2026-11-29",
+        "status": "conditional",
+        "eu_note": null,
+        "tier_status": {
+          "Pro": "conditional",
+          "Max (formerly Max 5×)": "conditional",
+          "Ultra (formerly Max 20×)": "conditional"
+        },
+        "tier_values": {
+          "Pro": "Claude Projects coordinates ongoing work with shared instructions and memory; public beta rolls out gradually on Pro, Max and Ultra.",
+          "Max (formerly Max 5×)": "Claude Projects coordinates ongoing work with shared instructions and memory; public beta rolls out gradually on Pro, Max and Ultra.",
+          "Ultra (formerly Max 20×)": "Claude Projects coordinates ongoing work with shared instructions and memory; public beta rolls out gradually on Pro, Max and Ultra."
+        },
+        "note": "A project starts and coordinates parallel cloud threads. If Projects is absent from the account, its rollout has not reached that account; this does not negate included cloud scheduled tasks."
+      },
+      "chatgpt": {
+        "value": "Dots are always-on cloud agents with memory and connected apps. Official eligibility remains region/account-specific, not a blanket account-access verdict.",
+        "source_url": "https://help.openai.com/en/articles/20001530-getting-started-with-your-dot",
+        "checked": "2026-11-29",
+        "status": "conditional",
+        "eu_note": "Checked 29 Nov: OpenAI still lists EEA (including EU), UK and Switzerland as excluded for individual Dots access. EU account access has nevertheless been reported; the general rollout is not confirmed by this source.",
+        "tier_status": {
+          "Go": "not included",
+          "Plus": "conditional",
+          "Pro 100": "conditional",
+          "Pro 200": "conditional",
+          "Pro 500": "conditional"
+        },
+        "tier_values": {
+          "Go": "Go does not include Dots.",
+          "Plus": "Plus: Dots is a gradual rollout to selected eligible adults; official individual-account regional exclusions still apply.",
+          "Pro 100": "Pro 100: Dots is a plan benefit for eligible adults, but official individual-account regional exclusions still apply.",
+          "Pro 200": "Pro 200: Dots is a plan benefit for eligible adults, but official individual-account regional exclusions still apply.",
+          "Pro 500": "Pro 500: Dots is a plan benefit for eligible adults, but official individual-account regional exclusions still apply."
+        },
+        "note": "The source and observed EU account access conflict. An account that already shows Dots is not disproved by this map, but one account does not establish a general EU rollout. This restriction does not apply to every scheduled task."
+      },
+      "grok": {
+        "value": "Grok Bot uses a persistent cloud computer and retains role context across tasks. Current Premium/Super/Ultra include it; eligible legacy Grok/X plans can link without buying a second subscription.",
+        "source_url": "https://docs.x.ai/grok-bot/faq",
+        "checked": "2026-11-29",
+        "status": "conditional",
+        "eu_note": null,
+        "tier_status": {
+          "The X Subscription Plus": "not included",
+          "The X Subscription Premium": "verified",
+          "The X Subscription Super": "verified",
+          "The X Subscription Ultra": "verified",
+          "SuperGrok Lite": "not included",
+          "SuperGrok": "verified",
+          "SuperGrok Plus": "verified",
+          "SuperGrok Heavy": "verified",
+          "X Premium+": "verified"
+        },
+        "tier_values": {
+          "The X Subscription Plus": "X Subscription Plus excludes Grok Bot and Cursor Projects/Cloud Agents.",
+          "The X Subscription Premium": "Grok Bot is included, with its persistent cloud computer and role context.",
+          "The X Subscription Super": "Grok Bot is included, with its persistent cloud computer and role context.",
+          "The X Subscription Ultra": "Grok Bot is included, with its persistent cloud computer and role context.",
+          "SuperGrok Lite": "SuperGrok Lite cannot link to Grok Bot.",
+          "SuperGrok": "SuperGrok is eligible for Grok Bot through a Grok account link; no second Bot subscription is required.",
+          "SuperGrok Plus": "SuperGrok Plus is eligible for Grok Bot through a Grok account link; no second Bot subscription is required.",
+          "SuperGrok Heavy": "SuperGrok Heavy is eligible for Grok Bot through a Grok account link; no second Bot subscription is required.",
+          "X Premium+": "Legacy X Premium+ is eligible for Grok Bot through a Grok account link; it is not automatically the new X/Cursor bundle."
+        },
+        "note": "An account link is permanent and does not cancel either subscription. Legacy Cursor and Grok/X Bot allowances do not add together.",
+        "source_urls": [
+          "https://docs.x.ai/grok-bot/get-started",
+          "https://docs.x.ai/x-subscription/pricing"
+        ]
+      },
+      "cursor": {
+        "value": "Cursor Projects maintain context over months, coordinate worker agents and can subscribe to schedules or app events. Available on plans with Cloud Agents, including legacy paid plans.",
+        "source_url": "https://cursor.com/docs/agent/projects",
+        "source_urls": [
+          "https://cursor.com/docs/account/pricing/legacy-cursor-plans",
+          "https://cursor.com/docs/cloud-agent"
+        ],
+        "checked": "2026-11-29",
+        "status": "conditional",
+        "tier_status": {
+          "Pro": "verified",
+          "Pro+": "verified",
+          "Ultra": "verified",
+          "Start (India only)": "conditional"
+        },
+        "tier_values": {
+          "Pro": "Cursor Projects maintain context over months, coordinate worker agents and can subscribe to schedules or app events. Available on plans with Cloud Agents, including legacy paid plans.",
+          "Pro+": "Cursor Projects maintain context over months, coordinate worker agents and can subscribe to schedules or app events. Available on plans with Cloud Agents, including legacy paid plans.",
+          "Ultra": "Cursor Projects maintain context over months, coordinate worker agents and can subscribe to schedules or app events. Available on plans with Cloud Agents, including legacy paid plans.",
+          "Start (India only)": "The general Projects guide includes legacy paid Cloud Agents plans, but Start excludes standalone Automations; recurring/event entitlement for this low-cost plan needs clarification."
+        },
+        "eu_note": null,
+        "note": "Projects run in the cloud; they are not available with Privacy Mode (Legacy). Shared multiplayer Projects require a team account; individual Projects do not."
+      },
+      "devin": {
+        "value": "Max includes Devin Bots: ongoing owners with memory, tool connections and child sessions. Pro does not include Bots.",
+        "source_url": "https://devin.ai/pricing",
+        "checked": "2026-11-29",
+        "status": "conditional",
+        "eu_note": null,
+        "tier_status": {
+          "Pro": "not included",
+          "Max": "verified"
+        },
+        "tier_values": {
+          "Pro": "Pro does not include Devin Bots; ordinary cloud sessions and scheduled/event Automations remain available.",
+          "Max": "Max includes Devin Bots that retain memory, own an outcome, start/follow child sessions, and run on schedules or tool events."
+        },
+        "source_urls": [
+          "https://docs.devin.ai/work-with-devin/bots",
+          "https://docs.devin.ai/work-with-devin/bots/usage-limits"
+        ],
+        "reviewed_source_hash": "bc7a1be8d9055a735996d7792f7c3bcf97bafac1efc2013cc1b94da543b053f7"
+      },
+      "gemini": {
+        "value": "Antigravity documents remote projects and long-running sessions, but these sources do not establish an ongoing personal coordinator comparable to a Bot or Dot.",
+        "source_url": "https://antigravity.google/docs/remote-agents/",
+        "checked": "2026-11-29",
+        "status": "not checked",
+        "eu_note": null,
+        "tier_status": {
+          "Google AI Plus": "not checked",
+          "Google AI Pro": "not checked",
+          "Google AI Ultra 5×": "not checked",
+          "Google AI Ultra 20×": "not checked"
+        },
+        "tier_values": {
+          "Google AI Plus": "Antigravity documents remote projects and long-running sessions, but these sources do not establish an ongoing personal coordinator comparable to a Bot or Dot.",
+          "Google AI Pro": "Antigravity documents remote projects and long-running sessions, but these sources do not establish an ongoing personal coordinator comparable to a Bot or Dot.",
+          "Google AI Ultra 5×": "Antigravity documents remote projects and long-running sessions, but these sources do not establish an ongoing personal coordinator comparable to a Bot or Dot.",
+          "Google AI Ultra 20×": "Antigravity documents remote projects and long-running sessions, but these sources do not establish an ongoing personal coordinator comparable to a Bot or Dot."
+        },
+        "note": "Not confirmed is not an exclusion. Project resources, a long cloud task or a fresh scheduled run do not alone prove responsibility and memory across separate tasks.",
+        "source_urls": [
+          "https://antigravity.google/docs/features/",
+          "https://antigravity.google/docs/commands/automation/"
+        ],
+        "reviewed_source_hash": "bfe633a708e4ecaa0dd72010b3c76e802b4618fea4647eaee39a20e49181cd04"
       }
     }
   }

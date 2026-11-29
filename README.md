@@ -39,7 +39,9 @@ Manual newsletter runs use the `Daily ticker` workflow's `brevo_action` input: `
 
 ## Local run
 
-The **Subscription map** starts from the checked baseline in `data/subscription_map_baseline_2026-11-25.json`. Each daily run fetches the primary official sources using the ticker's robots-aware fetcher and stores normalized text fingerprints and ticker matches in `data/subscription_map_monitor.json`. This uses no AI. The first successful scan is a fingerprint baseline, not a fact-check. To clear a review flag, verify the cell and update its editorial check date (or acknowledge a same-day review by clearing the corresponding monitor flag). The stack check runs in the browser and does not save or transmit selections.
+The **Subscription map** starts from the checked baseline in `data/subscription_map_baseline_2026-11-25.json`. Each daily run fetches the primary official sources using the ticker's robots-aware fetcher and stores normalized text fingerprints and ticker matches in `data/subscription_map_monitor.json`. This uses no AI. The first successful scan is a fingerprint baseline, not a fact-check. After verifying a cell, update its editorial check date. For a same-day review, acknowledge the exact source `hash` in the cell's `reviewed_source_hash` and the reviewed ticker item's `id` in `reviewed_update_id`; do not clear monitor history. A later different fingerprint or item still flags the cell.
+
+The map covers six products, with current Grok/Cursor bundles selected once under Grok / X and existing standalone Cursor plans listed separately. It distinguishes local coding, hosted coding, cloud schedules, event triggers and ongoing agents. Named-model allowances are buying terms, not interchangeable cross-vendor capabilities. Every unselected plan is compared, including when selected coverage is confirmed or conditional. The comparison is complete on the page; Markdown and JSON are dated data exports, not prompts asking another AI to finish the research. The stack check runs in the browser and does not save or transmit selections.
 
 ```
 python -m ticker.run --data-dir data --out-dir public
