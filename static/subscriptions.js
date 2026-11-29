@@ -14,7 +14,7 @@
   function planStatus(plan, row) {
     const cell = row.cells[plan.vendor];
     const status = cell?.tiers[plan.name] ?? "not checked";
-    const flagged = cell?.reviewDate || (!cell?.verified && (cell?.status === "verified" || cell?.status === undefined));
+    const flagged = cell?.reviewDate || (!cell?.verified && (cell?.status === "verified" || (cell?.status === undefined && status === "verified")));
     return ["verified", "not included"].includes(status) && flagged ? "review needed" : status;
   }
 
