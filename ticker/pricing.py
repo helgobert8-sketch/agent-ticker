@@ -12,7 +12,7 @@ PRICING_PAGES = {
     "claude-code": "https://claude.com/pricing",
     "codex": "https://developers.openai.com/codex/pricing.md",
     "cursor": "https://cursor.com/pricing",
-    "gemini": "https://antigravity.google/docs/plans.md",
+    "gemini": "https://gemini.google/subscriptions/",  # Google AI plan prices; Antigravity quotas depend on those plans
     "grok": "https://docs.x.ai/docs/models.md",
 }
 
