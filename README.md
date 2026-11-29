@@ -48,4 +48,17 @@ python -m unittest discover -s tests
 
 No dependencies beyond the Python 3.10+ standard library.
 
+### Offline build
+
+Build only from checked-in data, without fetching sources, calling AI or sending email:
+
+```
+python -m ticker.run --build-only --data-dir data --out-dir public
+python -m http.server 8000 --directory public
+```
+
+The chosen bold control-room design is used for local and published builds.
+The local build does not change stored data. Push-triggered builds publish the
+stored data without collecting sources, calling AI or sending the newsletter.
+
 Not affiliated with Cognition, Anthropic, OpenAI, Anysphere or xAI; every item links to its official source.

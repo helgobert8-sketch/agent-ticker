@@ -28,7 +28,7 @@ def nice_date(d, precision="day"):
 
 def page(title, body, active, description="What changed today at Devin, Claude Code, Codex, Cursor and Grok.", legal=False):
     nav = "".join(
-        f'<a href="{href}"{" class=on" if key == active else ""}>{label}</a>'
+        f'<a href="{href}"{" class=on aria-current=page" if key == active else ""}>{label}</a>'
         for key, href, label in [("home", "index.html", "Today"), ("subscriptions", "subscriptions.html", "Subscription map"), ("archive", "archive.html", "Archive"), ("pricing", "pricing.html", "Pricing"), ("autonomy", "autonomy.html", "How it runs")]
     )
     footer_intro = ("Subscription facts use a checked baseline and are not rewritten by daily scans."
@@ -42,9 +42,9 @@ def page(title, body, active, description="What changed today at Devin, Claude C
 <meta property="og:type" content="website"><meta property="og:url" content="{SITE_URL}/"><meta property="og:image" content="{SITE_URL}/og.png">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE_URL}/og.png">
 <link rel="alternate" type="application/rss+xml" title="Agent-Ticker" href="feed.xml">
-<link rel="stylesheet" href="style.css"></head>
-<body><header><div class="wrap bar"><a class="logo" href="index.html"><span class="dot"></span>Agent-Ticker</a><nav>{nav}</nav></div></header>
-<main class="wrap">{body}</main>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="control-room.css"></head>
+<body class="page-{E_(active)}"><a class="skip-link" href="#main">Skip to content</a><header><div class="wrap bar"><a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i></span>Agent<span class="logo-dash">—</span>Ticker</a><nav aria-label="Main navigation">{nav}</nav></div></header>
+<main class="wrap" id="main">{body}</main>
 <footer class="wrap"><p>{footer_intro}
 Not affiliated with any vendor. <a href="feed.xml">RSS</a> · <a href="data.json">JSON</a> · <a href="{REPO_URL}">Source</a> ·
 <a href="sponsor.html">Sponsor</a>{legal_link}</p></footer>
@@ -136,6 +136,23 @@ def last_change_by_agent(entries):
     for e in entries:
         out.setdefault(e["agent"], e)
     return out
+
+
+def telemetry_html(runs):
+    """Show the last collection, never confuse a code rebuild with a source scan."""
+    last = next((r for r in reversed(runs) if r.get("trigger") != "push" and r.get("sources")), None)
+    if not last:
+        return '<section class="telemetry" aria-label="Collection status"><p>No collection run recorded yet. <a href="autonomy.html">How it runs</a></p></section>'
+    sources = last["sources"]
+    ok = sum(bool(s.get("ok")) for s in sources.values())
+    warning = any(s.get("warning") for s in sources.values())
+    condition = "Sources read" if ok == len(sources) and not warning else "Sources · check run log"
+    return f'''<section class="telemetry" aria-label="Last recorded collection">
+<div class="telemetry-label"><span class="eyebrow">Recorded telemetry</span><a href="autonomy.html#run-log">View run log ↗</a></div>
+<dl><div><dt>Last collection · UTC</dt><dd class="telemetry-date">{E_((last.get('started') or last['date']).replace('T', ' ')[:16])}</dd></div>
+<div><dt>{condition}</dt><dd>{ok}<span> / {len(sources)}</span></dd></div>
+<div><dt>New in that run</dt><dd>{last.get('new', 0):02d}<span> changes</span></dd></div>
+<div><dt>Run trigger</dt><dd class="telemetry-mode">{E_(TRIGGERS.get(last.get('trigger'), last.get('trigger') or 'unrecorded'))}</dd></div></dl></section>'''
 
 
 def agent_card(k, agent, latest, in_timeline):
@@ -240,17 +257,23 @@ def build(data_dir="data", out_dir="public"):
     for d, items in timeline_days:
         precision = items[0].get("date_precision", "day")
         timeline.append(f'<section class="day"><h4>{nice_date(d, precision)}</h4>{day_items_html(items)}</section>')
-    hero = f"""<section class="hero"><h1>What your AI subscriptions include, and what changed today.</h1>
+    hero = f"""<section class="hero home-hero"><div class="hero-copy"><div class="kicker">Your AI stack. In focus.</div>
+<h1>What your AI subscriptions include, and what changed today.</h1>
 <p>Compare what <b>Claude</b>, <b>ChatGPT</b>, <b>Grok</b>, <b>Devin</b> and <b>Gemini</b> plans include, check your own stack in your browser, and get one daily brief of official changes.</p>
-<p class="cta"><a class="btn" href="subscriptions.html#stack-check">Check my stack</a><a class="btn ghost" href="#follow">Get the daily brief</a></p></section>"""
+<p class="cta"><a class="btn" href="subscriptions.html#stack-check">Check my stack <span aria-hidden="true">↗</span></a><a class="text-link" href="#daily-brief">Read the daily brief <span aria-hidden="true">↓</span></a></p>
+<div class="hero-note">Official sources. Local stack check. No account.</div></div>
+<a class="signal-console" href="autonomy.html" aria-label="See how Agent-Ticker collects, checks and publishes official changes">
+<div class="console-top"><span>AT / SIGNAL ARRAY</span><span>01—05</span></div>
+<div class="signal-dial" aria-hidden="true"><div class="dial-core"><b>05</b><span>changelog feeds</span></div><i class="dial-node n1"></i><i class="dial-node n2"></i><i class="dial-node n3"></i><i class="dial-node n4"></i><i class="dial-node n5"></i></div>
+<div class="console-bottom"><span>Collect <i>→</i> Diff <i>→</i> Edit <i>→</i> Publish</span><strong>Inspect the system ↗</strong></div></a></section>"""
     newsletter_state = load_json(os.path.join(data_dir, "newsletter.json"), {})
     signup_url = os.environ.get("BREVO_SIGNUP_URL") or newsletter_state.get("signup_url")
-    body = hero + (tape(entries) if entries else "")
+    body = hero + telemetry_html(runs) + (tape(entries) if entries else "")
     if latest_brief_day:
-        body += brief_html(latest_brief_day, briefs[latest_brief_day])
-    body += follow_html(signup_url)
-    body += (f'<section class="cards">{cards}</section>{filters()}<p id="stale-note" class="stale"></p><div id="timeline">{"".join(timeline)}</div>'
+        body += '<div class="section-heading" id="daily-brief"><span class="eyebrow">01 / Daily intelligence</span><span>One brief. Official changes.</span></div>' + brief_html(latest_brief_day, briefs[latest_brief_day])
+    body += (f'<div class="section-heading"><span class="eyebrow">02 / Agent activity</span><a href="archive.html">Full archive ↗</a></div><section class="cards" aria-label="Filter by agent">{cards}</section>{filters()}<p id="stale-note" class="stale"></p><div id="timeline">{"".join(timeline)}</div>'
              '<p class="muted archive-link"><a href="archive.html">See the full archive</a></p>')
+    body += follow_html(signup_url)
     write(out_dir, "index.html", page("Agent-Ticker · what your AI subscriptions include, and what changed", body, "home", "Compare AI subscription plans, check your stack privately, and follow one daily brief of official changes.", legal=legal_enabled))
 
     archive_items = []
@@ -353,12 +376,14 @@ def autonomy_html(runs, entries, newsletter=None):
         ("Send", "The daily brief goes to the newsletter list once per day."),
         ("Report", "Every collection run is logged below with what started it, source failures, and a warning when a source suddenly returns far fewer items."),
     ]
-    step_html = "".join(f"<li><b>{E_(a)}</b> {E_(b)}</li>" for a, b in steps)
-    return f"""<h1>How Agent-Ticker runs itself</h1>
+    step_html = "".join(f"<li><b>{E_(a)}</b><p>{E_(b)}</p></li>" for a, b in steps)
+    return f"""<section class="hero autonomy-hero"><div class="kicker">Behind the signal</div><h1>How Agent-Ticker<br><span>runs itself.</span></h1><p>From official source to daily brief. A visible trail, not a black box.</p></section>
+{telemetry_html(runs)}
 <div class="stats"><div><b>{total_runs}</b><span>runs, {scheduled} scheduled</span></div><div><b>{len(entries)}</b><span>changes tracked</span></div>
 <div><b>{ai_items}</b><span>items written by AI</span></div><div><b>{run_time(last) if last else "–"}</b><span>last run{(" (" + TRIGGERS.get(last.get("trigger"), "") + ")") if last and last.get("trigger") in TRIGGERS else ""}</span></div></div>
-<ol class="steps">{step_html}</ol><p>Only official, publicly offered sources are read. Before every page fetch the ticker checks the site's robots.txt and skips anything it disallows; GitHub releases come from GitHub's REST API. The human only steers: which agents to track, what the site looks like, and which corrections to flagged map cells are approved.</p>
-<h2>Run log</h2><table class="log"><tr><th>Started</th><th>Trigger</th><th>Sources OK</th><th>New items</th><th>Price changes</th><th>AI calls/attempts</th><th>AI errors</th><th>Map sources failed</th><th>Newsletter for this UTC day</th><th>Runtime</th></tr>{''.join(rows)}</table>"""
+<div class="section-heading"><span class="eyebrow">The daily pipeline</span><span>Automated, with a rule-based fallback</span></div>
+<ol class="steps">{step_html}</ol><p class="system-note">Only official, publicly offered sources are read. Before every page fetch the ticker checks the site's robots.txt and skips anything it disallows; GitHub releases come from GitHub's REST API. The human only steers: which agents to track, what the site looks like, and which corrections to flagged map cells are approved.</p>
+<div class="section-heading" id="run-log"><h2>Run log</h2><span>Recorded history · scroll for all columns →</span></div><div class="table-scroll" tabindex="0" role="region" aria-label="Run log, scroll horizontally for all columns"><table class="log"><tr><th>Started</th><th>Trigger</th><th>Sources OK</th><th>New items</th><th>Price changes</th><th>AI calls/attempts</th><th>AI errors</th><th>Map sources failed</th><th>Newsletter for this UTC day</th><th>Runtime</th></tr>{''.join(rows)}</table></div>"""
 
 
 def rss(entries, briefs):
