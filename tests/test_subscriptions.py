@@ -314,7 +314,8 @@ assert.ok(google.find(p=>p.plan==='Google AI Pro').terms.some(t=>t.value.include
 const data=JSON.parse(compare.agentExport(input.rows,plans,new Set(),'json'));
 assert.equal(data.unselectedPlans.length,plans.length-4);
 assert.equal(data.unselectedEvidence.length,9);
-assert.equal('prompt' in data,false);
+assert.match(data.prompt,/What another plan changes/);
+assert.match(data.prompt,/Never transfer current X bundle rights/);
 const sparse=plans.map(p=>({...p,selected:p.name==='ChatGPT Go'}));
 const go=compare(input.rows,sparse,new Set());
 assert.deepEqual(go.notIncludedGaps.map(g=>g.row.id).sort(),['cloud_coding_agent','event_triggered_agent','persistent_agent']);

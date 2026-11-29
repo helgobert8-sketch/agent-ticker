@@ -174,10 +174,10 @@ No EU note is not a guarantee of availability.</p><ul>{definitions}</ul>
 <section><h3>Unconfirmed or missing capabilities</h3><p class="muted">Other plans are shown for comparison, not as purchase recommendations.</p><div id="stack-gaps"></div></section>
 </details>
 <section class="stack-export" aria-label="Export stack check">
-<h3>Keep your comparison</h3><p class="muted">Your result and alternatives are already above. Export the dated comparison for your records or your own workflow; no second AI is needed to finish the check.</p>
-<p class="muted">Copying only uses your clipboard. Nothing is sent automatically. If you paste it into another service, you share your selected plans with that service.</p>
-<div class="stack-export-actions"><label>Format <select id="stack-format"><option value="markdown">Comparison (Markdown)</option><option value="json">Full evidence data (JSON)</option></select></label>
-<button type="button" class="btn" id="stack-copy" disabled>Copy comparison</button><span id="stack-copy-status" role="status"></span></div>
+<h3>Put your stack to use</h3><p class="muted">Optional: copy this comparison into your preferred AI for useful things your plans already enable, one concrete alternative, and a practical next move. The facts are supplied; it should not send you away to research them. The prompt requests at most 250 words; responses can vary by model.</p>
+<p class="muted">Copying only uses your clipboard. Nothing is sent automatically. If you paste it into an AI service, you share your selected plans with that service.</p>
+<div class="stack-export-actions"><label>Format <select id="stack-format"><option value="markdown">AI explanation prompt (Markdown)</option><option value="json">Full evidence data (JSON)</option></select></label>
+<button type="button" class="btn" id="stack-copy" disabled>Copy explanation prompt</button><span id="stack-copy-status" role="status"></span></div>
 <div id="stack-copy-preview" hidden><label for="stack-copy-output">Export text</label><textarea id="stack-copy-output" rows="12" readonly spellcheck="false"></textarea></div></section>
 </div></div><noscript>Enable JavaScript to compare your plans locally.</noscript></section>"""
     return intro + stack + comparison + '<script src="subscriptions.js" defer></script>'

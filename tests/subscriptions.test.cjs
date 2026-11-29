@@ -320,7 +320,10 @@ test("agent exports every picked plan in every row with values and review flags"
   assert.equal(review.status, "review needed");
   assert.equal(review.reviewSince, "2026-11-27");
   assert.deepEqual(data.gaps.map(gap => [gap.row, gap.mustHave, gap.bucket]), [["Always-on agent", true, "notChecked"]]);
-  assert.equal("prompt" in data, false);
+  assert.match(data.prompt,/at most 250 words/);
+  assert.match(data.prompt,/Use what you own/);
+  assert.match(data.prompt,/vendor I do not already pay for/);
+  assert.match(data.prompt,/Do not merely repeat my subscription list/);
   assert.equal(data.snapshot[0].capability, "Always-on agent");
   assert.equal(data.snapshot[0].state, "Needs checking");
 
@@ -369,7 +372,7 @@ test("ChatGPT Codex Cloud tier differences survive grouped Markdown and JSON exp
   const verified = groups.find(group => group.status === "verified");
   assert.deepEqual(verified.plans, ["ChatGPT Pro 500"]);
   assert.equal(verified.value, details["ChatGPT Pro 500"]);
-  assert.equal("prompt" in data,false);
+  assert.match(data.prompt,/Do not browse or ask me to research/);
 
   const markdown = compare.agentExport(rows, picked, new Set(), "markdown", context);
   assert.ok(markdown.includes("### Coding agent\n- ChatGPT Go, ChatGPT Plus: conditional (checked 2026-11-28)"));
