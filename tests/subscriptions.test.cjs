@@ -50,6 +50,20 @@ test("customer snapshot separates confirmed, conditional, flagged, unknown and e
   assert.equal(comparison.overlap, 0);
 });
 
+test("two selected tiers from one vendor get independent evidence cards", () => {
+  const cloned = [];
+  const row = { cells: { a: { card: { cloneNode: () => {
+    const card = {};
+    cloned.push(card);
+    return card;
+  } } } } };
+  const picked = [{ name: "A Pro", vendor: "a" }, { name: "A Ultra", vendor: "a" }];
+  const cards = compare.evidenceCards(row, picked);
+  assert.equal(cards.length, 2);
+  assert.deepEqual(cards.map(item => item.plans), [[picked[0]], [picked[1]]]);
+  assert.notEqual(cards[0].card, cards[1].card);
+});
+
 test("conditional coverage is never described as a confirmed result or missing capability", () => {
   const row = { id: "coding_agent", label: "Coding agent", cells: { a: tierCell(["A Pro"], "conditional") } };
   const picked = [{ name: "A Pro", vendor: "a", selected: true }];

@@ -84,14 +84,9 @@
   }
 
   function evidenceCards(row, evidence) {
-    const grouped = new Map();
-    for (const plan of evidence) {
-      if (!grouped.has(plan.vendor)) grouped.set(plan.vendor, []);
-      grouped.get(plan.vendor).push(plan);
-    }
-    return Array.from(grouped, ([vendor, plans]) => ({
-      card: row.cells[vendor].card.cloneNode(true),
-      plans,
+    return evidence.map(plan => ({
+      card: row.cells[plan.vendor].card.cloneNode(true),
+      plans: [plan],
     }));
   }
 
@@ -446,23 +441,22 @@
     }
     const cards = node("div", null, "stack-evidence");
     for (const { card, plans } of evidenceCards(row, evidence)) {
-      const label = node("p", plans.map(plan => plan.name).join(", "), "stack-plan-label");
-      card.querySelector("h3").after(label);
-      const cell = row.cells[plans[0].vendor] || {};
-      const tierLines = plans.map(plan => {
-        const info = detailInfoFor(plan, row);
-        return { plan, status: planStatus(plan, row), detail: scopedDetailFor(plan, row), tierScoped: info.scope === "tier" };
-      });
-      if (new Set(tierLines.map(line => line.status)).size > 1 || tierLines.some(line => line.tierScoped || line.status !== cell.status)) {
-        const list = node("ul", null, "stack-tier-details");
-        for (const line of tierLines) {
-          const detail = line.tierScoped && line.detail ? ` — ${line.detail}` : "";
-          list.append(node("li", `${line.plan.name}: ${line.status}${detail}`));
-        }
-        label.after(list);
-      }
-      if (plans.some(plan => planStatus(plan, row) !== "verified")) {
-        card.append(node("small", "Vendor-level source and notes; see the status for your tier above."));
+      const plan = plans[0];
+      const status = planStatus(plan, row);
+      const info = detailInfoFor(plan, row);
+      const value = card.querySelector(":scope > p");
+      card.classList.add("stack-plan-card");
+      card.dataset.status = status;
+      card.dataset.verified = String(status === "verified");
+      card.querySelector("h3").after(node("p", plan.name, "stack-plan-label"));
+      card.querySelector(".map-status").textContent = status[0].toUpperCase() + status.slice(1);
+      if (value) {
+        const unconfirmed = ["conditional", "not checked", "review needed"].includes(status);
+        value.textContent = info.scope === "vendor" && unconfirmed
+          ? `Vendor-wide information, not confirmed for this plan: ${info.value}`
+          : info.value;
+        // Keep the same name / plan / status / text order even when a source is flagged.
+        value.after(...card.querySelectorAll(":scope > .map-flag, :scope > .map-flag-detail"));
       }
       cards.append(card);
     }
