@@ -253,7 +253,7 @@ class SubscriptionTests(unittest.TestCase):
         self.assertEqual(cloud["tier_status"]["Plus"],"conditional")
         self.assertIn("rollout and workspace",cloud["tier_values"]["Plus"])
         for tier in ("Pro 100", "Pro 200", "Pro 500"):
-            self.assertEqual(cloud["tier_status"][tier],"verified")
+            self.assertEqual(cloud["tier_status"][tier],"conditional")
             self.assertIn("rollout and workspace",cloud["tier_values"][tier])
         self.assertEqual(cell["checked"], "2026-11-29")
 
@@ -320,6 +320,7 @@ const sparse=plans.map(p=>({...p,selected:p.name==='ChatGPT Go'}));
 const go=compare(input.rows,sparse,new Set());
 assert.deepEqual(go.notIncludedGaps.map(g=>g.row.id).sort(),['cloud_coding_agent','event_triggered_agent','persistent_agent']);
 assert.ok(go.alternatives.find(p=>p.plan==='Devin Max').checks.some(c=>c.rowId==='persistent_agent'&&c.relationship==='adds'));
+assert.equal(go.alternatives.find(p=>p.plan==='ChatGPT Pro 100').checks.find(c=>c.rowId==='cloud_coding_agent').relationship,'conditional');
 """
         subprocess.run(["node","-e",script],cwd=ROOT,input=json.dumps({'rows':parsed.rows,'plans':parsed.plans}),text=True,check=True)
 

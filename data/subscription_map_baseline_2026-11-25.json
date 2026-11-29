@@ -1018,9 +1018,9 @@
         "tier_status": {
           "Go": "not included",
           "Plus": "conditional",
-          "Pro 100": "verified",
-          "Pro 200": "verified",
-          "Pro 500": "verified"
+          "Pro 100": "conditional",
+          "Pro 200": "conditional",
+          "Pro 500": "conditional"
         },
         "tier_values": {
           "Go": "Go does not include Codex Cloud.",
