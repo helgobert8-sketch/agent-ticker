@@ -21,6 +21,22 @@ class SubscriptionTests(unittest.TestCase):
         self.out = Path(tmp.name) / "site"
         shutil.copy(ROOT / "data" / subscriptions.BASELINE, self.data)
 
+    def test_editorial_review_acknowledges_only_the_exact_source_and_update(self):
+        cell = {"checked": "2026-11-29", "status": "verified", "value": "Scheduled work is included.",
+                "source_url": "https://example.org/official", "reviewed_source_hash": "reviewed-hash", "reviewed_update_id": "reviewed-item"}
+        source = {"changed": "2026-11-29", "hash": "reviewed-hash"}
+        update = {"date": "2026-11-29", "id": "reviewed-item", "published": "2026-11-29", "title": "Scheduled work"}
+        render = lambda: subscription_page.cell_html("claude", cell, source, update, {}, {})
+        self.assertIn('data-verified="true"', render())
+        self.assertNotIn("Source changed, check", render())
+        self.assertNotIn("New update, check", render())
+        source["hash"] = "new-source-content"
+        self.assertIn("Source changed, check", render())
+        self.assertIn('data-verified="false"', render())
+        source["hash"] = "reviewed-hash"
+        update["id"] = "new-update"
+        self.assertIn("New update, check", render())
+
     def test_watch_dedupes_primary_urls_and_preserves_the_baseline(self):
         baseline_path = self.data / subscriptions.BASELINE
         baseline_bytes = baseline_path.read_bytes()

@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const CAPABILITY_ROWS = new Set(["top_model_access", "coding_agent", "always_on_agent"]);
+  const CAPABILITY_ROWS = new Set(["top_model_access", "coding_agent", "always_on_agent", "cloud_coding_agent", "event_triggered_agent", "persistent_agent"]);
   const TERM_ROWS = new Set(["price_plans", "billing_model", "usage_limits"]);
 
   function rowKind(row) {
@@ -70,6 +70,22 @@
     });
     gaps.sort((a, b) => Number(priorities.has(b.row.id)) - Number(priorities.has(a.row.id)));
     const overlapping = capabilities.filter(result => result.verified.length >= 2);
+    const alternatives = others.map(plan => ({
+      plan: plan.name,
+      vendor: plan.vendor,
+      vendorLabel: vendorLabel(plan, rows[0] || { cells: {} }),
+      checks: capabilities.map(result => {
+        const status = planStatus(plan, result.row);
+        const selectedState = capabilityState(result);
+        let relationship = status;
+        if (status === "verified") relationship = selectedState === "Not included" ? "adds" :
+          selectedState === "Confirmed" ? "overlap" : "confirmed alternative";
+        return {
+          rowId: result.row.id, capability: result.row.label, status, selectedState, relationship,
+          ...detailInfoFor(plan, result.row),
+        };
+      }),
+    }));
     return {
       owned,
       capabilities,
@@ -80,6 +96,7 @@
       overlap: overlapping.length,
       overlapRows: overlapping.map(result => result.row.label),
       capabilityCount: capabilities.length,
+      alternatives,
     };
   }
 
@@ -110,6 +127,7 @@
         mustHave: marked.has(result.row.id),
         state: capabilityState(result),
         confirmedIn: result.verified.map(plan => plan.name),
+        confirmedFacts: result.verified.map(plan => ({ plan: plan.name, detail: detailFor(plan, result.row) })),
         checkAccessFor: unconfirmed.map(plan => plan.name),
         notIncludedIn: excluded.map(plan => plan.name),
       };
@@ -127,6 +145,30 @@
       return `${unresolved.row.label} is not included in any picked plan. Decide whether you need it before comparing other plans below.`;
     }
     return `Check ${unresolved.row.label.toLowerCase()} in your account and the official plan details below before paying for another tool. Access may depend on tier, region or rollout.`;
+  }
+
+  function alternativeVerdict(alternative) {
+    const labels = relationship => alternative.checks.filter(check => check.relationship === relationship).map(check => check.capability);
+    const adds = labels("adds");
+    const options = labels("confirmed alternative");
+    const overlap = labels("overlap");
+    const parts = [];
+    if (adds.length) parts.push(`Adds an explicitly missing capability: ${adds.join(", ")}.`);
+    if (options.length) parts.push(`Documented option where your coverage is unconfirmed: ${options.join(", ")}; this is not proof your plans lack it.`);
+    if (overlap.length) parts.push(`Already covered in your stack: ${overlap.join(", ")}.`);
+    const uncertain = alternative.checks.filter(check => ["conditional", "not checked", "review needed"].includes(check.status));
+    if (uncertain.length) parts.push(`Not confirmed in this plan: ${uncertain.map(check => check.capability).join(", ")}.`);
+    if (!adds.length && !options.length) parts.unshift("No additional confirmed capability in the categories compared.");
+    return parts.join(" ");
+  }
+
+  function alternativesSummary(comparison) {
+    const adds = comparison.alternatives.filter(plan => plan.checks.some(check => check.relationship === "adds"));
+    const options = comparison.alternatives.filter(plan => plan.checks.some(check => check.relationship === "confirmed alternative"));
+    const count = comparison.alternatives.length;
+    if (adds.length) return `${count} unselected plans compared. ${adds.length} offer at least one capability explicitly excluded from all your selected plans. See which below.`;
+    if (options.length) return `${count} unselected plans compared. None fills a proven gap, but ${options.length} have documented coverage where your plans are unconfirmed. Unconfirmed is not missing.`;
+    return `${count} unselected plans compared. No additional confirmed capability in these categories. That does not mean these products are identical or have no other benefits.`;
   }
 
   function detailInfoFor(plan, row) {
@@ -303,6 +345,8 @@
     const checkedDates = [...new Set(rows.flatMap(row => selected.map(plan => row.cells[plan.vendor]?.checked || "")).filter(Boolean))].sort();
     const cellsChecked = checkedDates.length ? (checkedDates[0] === checkedDates.at(-1) ? checkedDates[0] : `${checkedDates[0]} to ${checkedDates.at(-1)}`) : baselineChecked;
     const rowData = exportRows(rows, selected, marked);
+    const otherPlans = plans.filter(plan => !plan.selected);
+    const otherPlanRows = exportRows(rows, otherPlans, marked);
     const gaps = comparison.gaps.map(result => exportGap(result, selected, marked));
     const prompt = exportPrompt();
     const data = {
@@ -313,6 +357,9 @@
       rows: rowData,
       gaps,
       snapshot: customerSnapshot(comparison, marked),
+      unselectedPlans: comparison.alternatives,
+      unselectedEvidence: otherPlanRows,
+      comparisonSummary: alternativesSummary(comparison),
       nextStep: nextStep(comparison, marked),
       prompt,
     };
@@ -351,6 +398,14 @@
       "## Gaps",
       ...gapLines,
       "",
+      "## Compared but not selected",
+      data.comparisonSummary,
+      ...comparison.alternatives.map(plan => `- ${plan.plan}: ${alternativeVerdict(plan)}`),
+      "",
+      "## Official evidence for unselected plans",
+      "These are alternatives, not purchases we recommend. An unconfirmed selected feature is not a missing feature.",
+      ...(otherPlans.length ? otherPlanRows.flatMap(markdownRow) : ["No unselected plans remain."]),
+      "",
       "Now write only the four-section customer explanation, at most 250 words. Do not return a research audit.",
     ].join("\n");
   }
@@ -365,6 +420,8 @@
     module.exports.gapGroups = gapGroups;
     module.exports.customerSnapshot = customerSnapshot;
     module.exports.nextStep = nextStep;
+    module.exports.alternativeVerdict = alternativeVerdict;
+    module.exports.alternativesSummary = alternativesSummary;
     return;
   }
 
@@ -515,7 +572,13 @@
       const card = node("article", null, "stack-capability");
       card.append(node("h4", item.capability + (item.mustHave ? " · Your priority" : "")), node("p", item.state, "stack-state"));
       if (item.confirmedIn.length) card.append(node("p", `You have this in: ${item.confirmedIn.join(", ")}.`));
-      if (item.checkAccessFor.length) card.append(node("p", `Not confirmed for: ${item.checkAccessFor.join(", ")}. Check plan, region or rollout details.`));
+      if (item.confirmedFacts.some(fact => fact.detail)) {
+        const facts = node("details", null);
+        facts.append(node("summary", "Included products & conditions"));
+        facts.append(...item.confirmedFacts.filter(fact => fact.detail).map(fact => node("p", `${fact.plan}: ${fact.detail}`)));
+        card.append(facts);
+      }
+      if (!item.confirmedIn.length && item.checkAccessFor.length) card.append(node("p", "The sources do not confirm this category for your selected plans. This is not an exclusion; the detail below explains the limitation."));
       if (item.notIncludedIn.length) card.append(node("p", `Not included in: ${item.notIncludedIn.join(", ")}.`));
       const link = node("a", "See official evidence ↓");
       link.href = `#${comparison.capabilities.find(result => result.row.label === item.capability).row.id}`;
@@ -526,6 +589,28 @@
       ? `Where your plans overlap: ${comparison.overlapRows.join(", ")}. Confirmed in at least two picked plans; not a reason by itself to cancel one.`
       : "No overlap confirmed between your picked plans in these capabilities.";
     document.querySelector("#stack-next-step").textContent = `Next step: ${nextStep(comparison, marked)}`;
+    document.querySelector("#stack-alternatives-summary").textContent = alternativesSummary(comparison);
+    const vendors = [...new Set(comparison.alternatives.map(plan => plan.vendor))];
+    document.querySelector("#stack-alternatives").replaceChildren(...vendors.map(vendor => {
+      const candidates = comparison.alternatives.filter(plan => plan.vendor === vendor);
+      const group = node("details", null, "stack-other-vendor");
+      group.append(node("summary", `${candidates[0].vendorLabel} · ${candidates.length} unselected plans`));
+      for (const candidate of candidates) {
+        const entry = node("section", null, "stack-other-plan");
+        entry.append(node("h5", candidate.plan), node("p", alternativeVerdict(candidate)));
+        const facts = node("ul");
+        for (const check of candidate.checks) {
+          const li = node("li", `${check.capability}: ${check.status}. ${check.scope === "vendor" ? "Vendor-wide context: " : ""}${check.value} `);
+          const link = node("a", "Official evidence");
+          link.href = `#${check.rowId}`;
+          li.append(link);
+          facts.append(li);
+        }
+        entry.append(facts);
+        group.append(entry);
+      }
+      return group;
+    }));
     document.querySelector("#stack-terms").replaceChildren(...(comparison.terms.length
       ? comparison.terms.map(result => rowDetails(result, false))
       : [node("p", "No terms rows are available in this build.")]));

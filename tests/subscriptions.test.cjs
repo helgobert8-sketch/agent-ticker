@@ -64,6 +64,33 @@ test("two selected tiers from one vendor get independent evidence cards", () => 
   assert.notEqual(cards[0].card, cards[1].card);
 });
 
+test("all unselected plans are compared even when selected coverage is confirmed or conditional", () => {
+  const picked = [{ name: "A Pro", vendor: "a", selected: true }, { name: "B Pro", vendor: "b", selected: false }];
+  const makeRow = (id, a, b) => ({ id, label: id, cells: {
+    a: tierCell(["A Pro"], a, true), b: tierCell(["B Pro"], b, true),
+  } });
+  const comparison = compare([
+    makeRow("local", "verified", "verified"),
+    makeRow("cloud", "conditional", "verified"),
+    makeRow("schedule", "not included", "verified"),
+    makeRow("persistent", "not checked", "conditional"),
+  ], picked, new Set());
+  assert.equal(comparison.alternatives.length, 1);
+  assert.deepEqual(comparison.alternatives[0].checks.map(check => check.relationship),
+    ["overlap", "confirmed alternative", "adds", "conditional"]);
+  const verdict = compare.alternativeVerdict(comparison.alternatives[0]);
+  assert.match(verdict, /Adds an explicitly missing capability: schedule/);
+  assert.match(verdict, /not proof your plans lack it/);
+  assert.match(verdict, /Already covered in your stack: local/);
+});
+
+test("unknown selected coverage is never called an added or missing capability", () => {
+  const sample = [{ id: "agent", label: "Agent", cells: { a: tierCell(["A Pro"], "not checked"), b: bVerified } }];
+  const comparison = compare(sample, [{ name: "A Pro", vendor: "a", selected: true }, { name: "B Pro", vendor: "b", selected: false }], new Set());
+  assert.equal(comparison.alternatives[0].checks[0].relationship, "confirmed alternative");
+  assert.match(compare.alternativesSummary(comparison), /None fills a proven gap/);
+});
+
 test("conditional coverage is never described as a confirmed result or missing capability", () => {
   const row = { id: "coding_agent", label: "Coding agent", cells: { a: tierCell(["A Pro"], "conditional") } };
   const picked = [{ name: "A Pro", vendor: "a", selected: true }];
