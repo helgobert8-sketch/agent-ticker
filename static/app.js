@@ -1,14 +1,22 @@
 (function () {
-  var state = { agent: null, cat: null };
+  var state = { agents: [], cats: [] };
   var chips = document.querySelectorAll(".filters .chip");
+  function list(value) {
+    return value ? value.split(",").filter(Boolean) : [];
+  }
+  function toggle(values, value) {
+    return values.indexOf(value) < 0 ? values.concat(value) : values.filter(function (v) { return v !== value; });
+  }
   function apply() {
     document.querySelectorAll("#timeline .item").forEach(function (el) {
-      var ok = (!state.agent || el.dataset.agent === state.agent) && (!state.cat || el.dataset.cat === state.cat);
+      var ok = (!state.agents.length || state.agents.indexOf(el.dataset.agent) >= 0) && (!state.cats.length || state.cats.indexOf(el.dataset.cat) >= 0);
       el.classList.toggle("hidden", !ok);
     });
     var note = document.getElementById("stale-note");
-    var card = state.agent && document.querySelector('.card[data-jump="' + state.agent + '"]');
-    if (note) note.textContent = card && card.dataset.stale ? card.dataset.stale : "";
+    if (note) note.textContent = state.agents.map(function (agent) {
+      var card = document.querySelector('.card[data-jump="' + agent + '"]');
+      return card && card.dataset.stale ? card.dataset.stale : "";
+    }).filter(Boolean).join(" ");
     document.querySelectorAll("#timeline .admin-items").forEach(function (group) {
       group.classList.toggle("hidden", !group.querySelector(".item:not(.hidden)"));
     });
@@ -16,24 +24,31 @@
       d.classList.toggle("hidden", !d.querySelector(".item:not(.hidden)"));
     });
     chips.forEach(function (c) {
-      var on = c.hasAttribute("data-all") ? !state.agent && !state.cat : c.dataset.agent ? c.dataset.agent === state.agent : c.dataset.cat === state.cat;
+      var on = c.hasAttribute("data-all") ? !state.agents.length && !state.cats.length : c.dataset.agent ? state.agents.indexOf(c.dataset.agent) >= 0 : state.cats.indexOf(c.dataset.cat) >= 0;
       c.classList.toggle("on", on);
       c.setAttribute("aria-pressed", String(on));
     });
   }
+  function remember() {
+    var q = new URLSearchParams();
+    if (state.agents.length) q.set("agent", state.agents.join(","));
+    if (state.cats.length) q.set("cat", state.cats.join(","));
+    var search = q.toString();
+    history.replaceState(null, "", location.pathname + (search ? "?" + search.replace(/%2C/g, ",") : "") + location.hash);
+  }
   chips.forEach(function (c) {
     c.setAttribute("aria-pressed", String(c.classList.contains("on")));
     c.addEventListener("click", function () {
-      if (c.hasAttribute("data-all")) state = { agent: null, cat: null };
-      else if (c.dataset.agent) state.agent = state.agent === c.dataset.agent ? null : c.dataset.agent;
-      else state.cat = state.cat === c.dataset.cat ? null : c.dataset.cat;
+      if (c.hasAttribute("data-all")) state = { agents: [], cats: [] };
+      else if (c.dataset.agent) state.agents = toggle(state.agents, c.dataset.agent);
+      else state.cats = toggle(state.cats, c.dataset.cat);
       apply();
-      document.getElementById("timeline").scrollIntoView({ behavior: "smooth", block: "start" });
+      remember();
     });
   });
   var q = new URLSearchParams(location.search);
   if (q.get("agent") || q.get("cat")) {
-    state = { agent: q.get("agent"), cat: q.get("cat") };
+    state = { agents: list(q.get("agent")), cats: list(q.get("cat")) };
     apply();
   }
   document.querySelectorAll("[data-copy]").forEach(function (b) {
@@ -48,7 +63,7 @@
   document.querySelectorAll("[data-jump]").forEach(function (a) {
     a.addEventListener("click", function (ev) {
       ev.preventDefault();
-      state = { agent: a.dataset.jump, cat: null };
+      state = { agents: [a.dataset.jump], cats: [] };
       apply();
       history.replaceState(null, "", "?agent=" + a.dataset.jump + "#timeline");
       document.querySelector(".filters").scrollIntoView({ behavior: "smooth" });

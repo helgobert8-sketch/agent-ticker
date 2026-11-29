@@ -85,7 +85,8 @@ def day_items_html(items):
 def filters():
     agents = "".join(f'<button data-agent="{k}" class="chip a-{k}">{E_(v["name"])}</button>' for k, v in AGENTS.items())
     cats = "".join(f'<button data-cat="{k}" class="chip">{v}</button>' for k, v in CAT_LABEL.items())
-    return f'<div class="filters"><button class="chip on" data-all>All</button>{agents}<span class="sep"></span>{cats}</div>'
+    sep = '<span class="sep" aria-hidden="true"></span>'
+    return f'<div class="filters"><button class="chip on" data-all>All</button>{sep}{agents}{sep}{cats}</div>'
 
 
 def brief_html(day, brief, link=False):
