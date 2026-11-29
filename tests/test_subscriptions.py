@@ -312,7 +312,7 @@ const resident=compare.customerSnapshot(result,new Set()).find(r=>r.rowId==='per
 assert.deepEqual(resident.confirmedIn.slice().sort(),['Devin Max','X Premium+']);
 assert.match(resident.unconfirmedFacts.find(f=>f.plan.startsWith('Claude Max')).detail,/public beta rolls out gradually/);
 assert.match(resident.unconfirmedFacts.find(f=>f.plan==='ChatGPT Pro 100').euNote,/EEA.*EU.*reported/);
-assert.ok(resident.unconfirmedFacts.find(f=>f.plan==='ChatGPT Pro 100').source.startsWith('https://help.openai.com/'));
+assert.ok(resident.unconfirmedFacts.find(f=>f.plan==='ChatGPT Pro 100').sources.some(url=>url.startsWith('https://help.openai.com/')));
 assert.equal(result.alternatives.length,plans.length-4);
 const google=result.alternatives.filter(p=>p.vendor==='gemini');
 assert.equal(google.length,4);
@@ -329,6 +329,12 @@ const go=compare(input.rows,sparse,new Set());
 assert.deepEqual(go.notIncludedGaps.map(g=>g.row.id).sort(),['cloud_coding_agent','event_triggered_agent','persistent_agent']);
 assert.ok(go.alternatives.find(p=>p.plan==='Devin Max').checks.some(c=>c.rowId==='persistent_agent'&&c.relationship==='adds'));
 assert.equal(go.alternatives.find(p=>p.plan==='ChatGPT Pro 100').checks.find(c=>c.rowId==='cloud_coding_agent').relationship,'conditional');
+const xPlus=plans.map(p=>({...p,selected:p.name==='The X Subscription Plus'}));
+const plusSnapshot=compare.customerSnapshot(compare(input.rows,xPlus,new Set()),new Set());
+for(const rowId of ['always_on_agent','event_triggered_agent']) {
+  const fact=plusSnapshot.find(r=>r.rowId===rowId).unconfirmedFacts[0];
+  assert.ok(fact.sources.includes('https://x.ai/news/grok-automations'));
+}
 """
         subprocess.run(["node","-e",script],cwd=ROOT,input=json.dumps({'rows':parsed.rows,'plans':parsed.plans}),text=True,check=True)
 

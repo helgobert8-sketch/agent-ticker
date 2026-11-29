@@ -141,7 +141,7 @@
           status: planStatus(plan, result.row),
           detail: detailFor(plan, result.row),
           euNote: result.row.cells[plan.vendor]?.euNote || "",
-          source: result.row.cells[plan.vendor]?.sources?.[0] || "",
+          sources: result.row.cells[plan.vendor]?.sources || [],
         })),
         notIncludedIn: excluded.map(plan => plan.name),
       };
@@ -590,9 +590,10 @@
         card.append(node("h5", "Selected-plan limits"));
         for (const fact of item.unconfirmedFacts) {
           const warning = node("p", `${fact.plan} · ${fact.status}: ${fact.detail}${fact.euNote ? " " + fact.euNote : ""} `);
-          if (fact.source) {
-            const source = node("a", "Official source");
-            source.href = fact.source;
+          for (const [index,url] of fact.sources.entries()) {
+            warning.append(index ? " · " : "Official sources: ");
+            const source = node("a", `Source ${index + 1}`);
+            source.href = url;
             source.target = "_blank";
             source.rel = "noopener noreferrer";
             warning.append(source);
