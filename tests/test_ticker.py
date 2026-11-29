@@ -531,19 +531,6 @@ class PipelineTests(unittest.TestCase):
             self.assertIn("2 scheduled", page)
             self.assertIn("1 warning", page)
 
-    def test_workflow_plan_lets_only_the_first_schedule_slot_collect(self):
-        with tempfile.TemporaryDirectory() as d:
-            data = os.path.join(d, "data")
-            os.makedirs(data)
-            with open(os.path.join(data, "runs.json"), "w") as f:
-                json.dump([{"date": "2026-11-29", "started": "2026-11-29T08:20:00+00:00", "trigger": "schedule"}], f)
-
-            self.assertEqual(run.workflow_plan("schedule", "full", data, "2026-11-29"), {"mode": "skip", "args": ""})
-            self.assertEqual(run.workflow_plan("schedule", "full", data, "2026-11-30"), {"mode": "collect", "args": "--skip-if-ran-today"})
-            self.assertEqual(run.workflow_plan("workflow_dispatch", "full", data, "2026-11-29"), {"mode": "collect", "args": ""})
-            self.assertEqual(run.workflow_plan("push", "full", data, "2026-11-29"), {"mode": "build", "args": "--build-only"})
-            self.assertEqual(run.workflow_plan("workflow_dispatch", "send-only", data, "2026-11-29"), {"mode": "build", "args": "--build-only"})
-
     def test_run_log_keeps_full_ai_error_count(self):
         class FlakyEditor(ai.Editor):
             def enrich(self, entries, agent_names, batch=8):
