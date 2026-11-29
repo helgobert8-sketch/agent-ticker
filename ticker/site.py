@@ -4,7 +4,7 @@ import json
 import os
 import shutil
 from collections import OrderedDict
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from email.utils import format_datetime
 
 from urllib.parse import quote
@@ -92,7 +92,7 @@ def brief_html(day, brief, link=False):
     bullets = "".join(f"<li>{E_(b)}</li>" for b in brief.get("bullets", []))
     shown, count = len(brief.get("bullets", [])), brief.get("count") or 0
     if count > shown and shown:
-        bullets += f'<li class="more"><a href="day-{day}.html">Top {shown} of {count}: see all {count} changes</a></li>'
+        bullets += f'<li class="more"><a href="day-{day}.html#brief-changes">Top {shown} of {count}: see all {count} changes</a></li>'
     title = f'<a href="day-{day}.html">{E_(brief["headline"])}</a>' if link else E_(brief["headline"])
     by = "AI editor" if brief.get("editor") == "ai" else "rule-based editor"
     note = f'<p class="muted source-note">{E_(brief["source_note"])}</p>' if brief.get("source_note") else ""
@@ -283,10 +283,21 @@ def build(data_dir="data", out_dir="public"):
         b = briefs.get(d)
         n = len([e for e in by_day.get(d, [])])
         if b or n:
-            day_body = (brief_html(d, b) if b else f"<h1>{nice_date(d)}</h1>") + "".join(entry_html(e) for e in by_day.get(d, []))
-            new_that_day = [e for e in entries if e.get("first_seen") == d and e["published"] != d]
-            if new_that_day and b and b.get("count"):
-                day_body += "<h4>Also spotted today</h4>" + "".join(entry_html(e) for e in new_that_day[:20])
+            day_body = brief_html(d, b) if b else f"<h1>{nice_date(d)}</h1>"
+            published = by_day.get(d, [])
+            if b:
+                # Match the brief's input: first seen that day, excluding old backfill.
+                cutoff = (date.fromisoformat(d) - timedelta(days=3)).isoformat()
+                included = [e for e in entries if e.get("first_seen") == d and (e.get("pricing") or e["published"] >= cutoff)]
+                heading = f"All {len(included)} changes in this brief" if included else "No new changes in this brief"
+                day_body += (f'<section id="brief-changes" aria-labelledby="brief-changes-title"><h2 id="brief-changes-title">{heading}</h2>'
+                             f'<p class="muted">Found by Agent-Ticker on {nice_date(d)}. Each entry shows its source publication date, which may be earlier.</p>'
+                             + "".join(entry_html(e) for e in included) + '</section>')
+                included_ids = {e["id"] for e in included}
+                published = [e for e in published if e["id"] not in included_ids]
+                if published:
+                    day_body += f"<h2>Other changes published on {nice_date(d)}</h2>"
+            day_body += "".join(entry_html(e) for e in published)
             label = b["headline"] if b else f"{n} change{'s' if n != 1 else ''} published"
             write(out_dir, f"day-{d}.html", page(f"Agent-Ticker · {nice_date(d)}", day_body, "archive", label, legal=legal_enabled))
             archive_items.append(f'<li><a href="day-{d}.html"><time>{d}</time> {E_(label)}</a></li>')
