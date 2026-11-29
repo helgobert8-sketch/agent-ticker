@@ -48,17 +48,17 @@ python -m unittest discover -s tests
 
 No dependencies beyond the Python 3.10+ standard library.
 
-### Offline design preview
+### Offline build
 
 Build only from checked-in data, without fetching sources, calling AI or sending email:
 
 ```
-SITE_PREVIEW=bold python -m ticker.run --build-only --data-dir data --out-dir public
+python -m ticker.run --build-only --data-dir data --out-dir public
 python -m http.server 8000 --directory public
 ```
 
-`SITE_PREVIEW` adds a visible preview label and a `noindex,nofollow` meta tag.
-The bold control-room design is a proposed branch-only preview; do not merge or
-deploy it before the design is chosen. The local build does not change stored data.
+The chosen bold control-room design is used for local and published builds.
+The local build does not change stored data. Push-triggered builds publish the
+stored data without collecting sources, calling AI or sending the newsletter.
 
 Not affiliated with Cognition, Anthropic, OpenAI, Anysphere or xAI; every item links to its official source.

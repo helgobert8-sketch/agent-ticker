@@ -35,8 +35,6 @@ def page(title, body, active, description="What changed today at Devin, Claude C
                     if active == "subscriptions" else
                     "Agent-Ticker is collected and published every day without a human in the loop; items are written by an AI editor or its rule-based fallback.")
     legal_link = ' · <a href="legal.html">Legal &amp; privacy</a>' if legal else ""
-    preview = bool(os.environ.get("SITE_PREVIEW"))
-    preview_note = '<div class="preview-note">Design preview <span>Bold control room · stored data, not a live feed</span></div>' if preview else ""
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E_(title)}</title><meta name="description" content="{E_(description)}">
@@ -44,10 +42,9 @@ def page(title, body, active, description="What changed today at Devin, Claude C
 <meta property="og:type" content="website"><meta property="og:url" content="{SITE_URL}/"><meta property="og:image" content="{SITE_URL}/og.png">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE_URL}/og.png">
 <link rel="alternate" type="application/rss+xml" title="Agent-Ticker" href="feed.xml">
-{'<meta name="robots" content="noindex,nofollow">' if preview else ''}
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="control-room.css"></head>
 <body class="page-{E_(active)}"><a class="skip-link" href="#main">Skip to content</a><header><div class="wrap bar"><a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i></span>Agent<span class="logo-dash">—</span>Ticker</a><nav aria-label="Main navigation">{nav}</nav></div></header>
-{preview_note}<main class="wrap" id="main">{body}</main>
+<main class="wrap" id="main">{body}</main>
 <footer class="wrap"><p>{footer_intro}
 Not affiliated with any vendor. <a href="feed.xml">RSS</a> · <a href="data.json">JSON</a> · <a href="{REPO_URL}">Source</a> ·
 <a href="sponsor.html">Sponsor</a>{legal_link}</p></footer>
