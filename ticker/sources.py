@@ -10,12 +10,12 @@ ATOM = {"a": "http://www.w3.org/2005/Atom"}
 CONTENT = "{http://purl.org/rss/1.0/modules/content/}encoded"
 
 AGENTS = {
-    "devin": {"name": "Devin", "maker": "Cognition", "home": "https://devin.ai"},
     "claude-code": {"name": "Claude Code", "maker": "Anthropic", "home": "https://claude.com/product/claude-code"},
     "codex": {"name": "Codex", "maker": "OpenAI", "home": "https://developers.openai.com/codex"},
-    "cursor": {"name": "Cursor", "maker": "Anysphere (SpaceX)", "home": "https://cursor.com"},
     "gemini": {"name": "Gemini", "maker": "Google", "home": "https://antigravity.google"},
     "grok": {"name": "Grok", "maker": "xAI", "home": "https://docs.x.ai"},
+    "cursor": {"name": "Cursor", "maker": "Anysphere (SpaceX)", "home": "https://cursor.com"},
+    "devin": {"name": "Devin", "maker": "Cognition", "home": "https://devin.ai"},
 }
 
 SOURCES = {
