@@ -20,8 +20,9 @@
     document.querySelectorAll("#timeline .admin-items").forEach(function (group) {
       group.classList.toggle("hidden", !group.querySelector(".item:not(.hidden)"));
     });
+    var reachBack = state.cats.some(function (c) { return c !== "feature"; });
     document.querySelectorAll("#timeline .day").forEach(function (d) {
-      d.classList.toggle("hidden", !d.querySelector(".item:not(.hidden)"));
+      d.classList.toggle("hidden", (!reachBack && d.hasAttribute("data-older")) || !d.querySelector(".item:not(.hidden)"));
     });
     var empty = document.getElementById("filter-empty");
     if (empty) empty.hidden = !(state.agents.length || state.cats.length) || !!document.querySelector("#timeline .item:not(.hidden)");
