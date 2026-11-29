@@ -29,7 +29,7 @@ def nice_date(d, precision="day"):
 def page(title, body, active, description="What changed today at Devin, Claude Code, Codex, Cursor, Gemini and Grok.", legal=False):
     nav = "".join(
         f'<a href="{href}"{" class=on aria-current=page" if key == active else ""}>{label}</a>'
-        for key, href, label in [("home", "index.html", "Today"), ("subscriptions", "subscriptions.html", "Subscription map"), ("archive", "archive.html", "Archive"), ("pricing", "pricing.html", "Pricing"), ("autonomy", "autonomy.html", "How it runs")]
+        for key, href, label in [("home", "index.html", "Today"), ("subscriptions", "subscriptions.html", "Subscription map"), ("archive", "archive.html", "Archive"), ("pricing", "pricing.html", "Price watch"), ("autonomy", "autonomy.html", "How it runs")]
     )
     footer_intro = ("Subscription facts use a checked baseline and are not rewritten by daily scans."
                     if active == "subscriptions" else
@@ -64,7 +64,7 @@ def entry_html(e):
     a = AGENTS[e["agent"]]
     cat = e.get("category", "feature")
     when = nice_date(e["published"], e.get("date_precision", "day"))
-    editor = {"ai": "AI editor", "rules": "rule-based", "pricing-watch": "pricing watch"}.get(e.get("editor"), e.get("editor") or "unmarked")
+    editor = {"ai": "AI editor", "rules": "rule-based", "pricing-watch": "price watch"}.get(e.get("editor"), e.get("editor") or "unmarked")
     return f"""<article class="item" id="item-{E_(e['id'])}" data-agent="{e['agent']}" data-cat="{cat}">
 <div class="meta"><span class="agent a-{e['agent']}">{E_(a['name'])}</span><span class="cat c-{cat}">{CAT_LABEL.get(cat, cat)}</span><span class="cat editor">{E_(editor)}</span><time>{when}</time></div>
 <h3><a href="{E_(entry_link(e))}" rel="noopener">{E_(e.get('headline') or e['title'])}</a></h3>
@@ -316,7 +316,7 @@ def build(data_dir="data", out_dir="public"):
 {'<p class="muted">The pricing page changed; this summary is being refreshed.</p>' if (p or {}).get('stale') else ''}
 {f'<table>{plan_rows}</table>' if plan_rows else '<p class="muted">The plan table is filled in by the AI editor; until then, open the official pricing page.</p>'}</section>"""
         )
-    write(out_dir, "pricing.html", page("Agent-Ticker · Pricing watch", "<h1>Pricing watch</h1><p>Every day the ticker re-reads each official pricing page, compares it with yesterday and flags any price or plan line that changed.</p>" + "".join(rows), "pricing", legal=legal_enabled))
+    write(out_dir, "pricing.html", page("Agent-Ticker · Price watch", "<h1>Price watch</h1><p>Every day the ticker re-reads each official pricing page, compares it with yesterday and flags any price or plan line that changed.</p>" + "".join(rows), "pricing", legal=legal_enabled))
 
     baseline, monitor = subscriptions.load(data_dir)
     write(out_dir, "subscriptions.html", page("Agent-Ticker · Subscription map", subscription_page.render(baseline, monitor), "subscriptions",
