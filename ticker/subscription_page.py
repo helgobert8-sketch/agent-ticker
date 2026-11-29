@@ -2,6 +2,8 @@
 import json
 from html import escape as esc
 
+from .subscriptions import display_line
+
 VENDORS = {
     "claude": ("Claude", "claude-code"),
     "chatgpt": ("ChatGPT", "codex"),
@@ -74,10 +76,11 @@ def cell_html(vendor, cell, source, update, evidence, values):
         link = esc(f'day-{update["published"]}.html#item-{update["id"]}')
         flags.append(f'<a class="map-flag" href="{link}" title="{esc(update["title"])}">New update, check</a>')
     if changed:
-        flags.append(f'<span class="map-flag">Source changed, check <time>{esc(source["changed"])}</time></span>')
-        if source.get("changed_lines"):
-            lines = "".join(f"<li>{esc(line)}</li>" for line in source["changed_lines"][:5])
-            flags.append(f'<details class="map-flag-detail"><summary>New source lines</summary><ul>{lines}</ul></details>')
+        link = f'<a href="{esc(cell["source_url"])}" title="Open the official source">Source changed, check <time>{esc(source["changed"])}</time></a>'
+        shown = [line for line in map(display_line, source.get("changed_lines", [])) if line][:5]
+        lines = "".join(f"<li>{esc(line)}</li>" for line in shown)
+        detail = f'<details class="map-flag-detail"><summary>New source lines</summary><ul>{lines}</ul></details>' if shown else ""
+        flags.append(f'<div class="map-flag map-flag-source">{link}{detail}</div>')
     if "error" in source:
         flags.append('<span class="map-flag">Source scan unavailable</span>')
     primary = cell["source_url"]
