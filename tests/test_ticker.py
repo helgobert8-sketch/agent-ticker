@@ -204,13 +204,18 @@ class PricingTests(unittest.TestCase):
     def test_gemini_pricing_reads_subscription_prices_and_antigravity_quotas(self):
         pages = {
             pricing.PRICING_PAGES["gemini"]: "Choose a plan\n$19.99/ month",
-            pricing.EXTRA_PRICING_PAGES["gemini"][0]: "# Plans\nA meaningful quota, refreshed weekly",
+            pricing.EXTRA_PRICING_PAGES["gemini"][0]: "# Plans\nHigh rate limit refreshed weekly",
         }
         with tempfile.TemporaryDirectory() as d:
             with mock.patch.object(pricing, "fetch", side_effect=lambda url: pages[url]):
                 res = pricing.check("gemini", d)
+                pages[pricing.EXTRA_PRICING_PAGES["gemini"][0]] = "# Plans\nHigher rate limit refreshed weekly"
+                changed = pricing.check("gemini", d)
         self.assertIn("$19.99/ month", res["text"])
-        self.assertIn("A meaningful quota, refreshed weekly", res["text"])
+        self.assertIn("High rate limit refreshed weekly", res["text"])
+        self.assertTrue(changed["changed"])
+        self.assertEqual(changed["url"], pricing.EXTRA_PRICING_PAGES["gemini"][0])
+        self.assertIn("Higher rate limit refreshed weekly", changed["added"])
 
     def test_x_money_only_diff_is_not_a_pricing_alert_but_real_price_is(self):
         with tempfile.TemporaryDirectory() as d:

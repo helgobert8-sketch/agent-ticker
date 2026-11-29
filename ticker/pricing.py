@@ -40,7 +40,7 @@ def normalize(raw, prefer_article=False):
 
 def price_lines(text):
     """Lines that carry prices or plan limits; the part of a pricing page worth diffing."""
-    pat = re.compile(r"(\$\s?\d|€\s?\d|\d+\s?(?:USD|EUR)|per (?:month|user|seat|year)|/\s?(?:mo|month|1M|million)|credits?|quota|free|plan|tier|tokens?)", re.I)
+    pat = re.compile(r"(\$\s?\d|€\s?\d|\d+\s?(?:USD|EUR)|per (?:month|user|seat|year)|/\s?(?:mo|month|1M|million)|credits?|quota|free|plan|tier|tokens?|rate limits?|usage limits?)", re.I)
     return [line for line in text.splitlines() if pat.search(line)]
 
 
@@ -61,11 +61,13 @@ def snapshot_path(data_dir, agent):
 
 def check(agent, data_dir, raw=None):
     """Return dict(changed, added, removed, text). First snapshot is never a change."""
+    page_texts = []
     if raw is not None:
         text = normalize(raw)
     else:
         pages = [PRICING_PAGES[agent], *EXTRA_PRICING_PAGES.get(agent, [])]
-        text = "\n".join(normalize(fetch(page)) for page in pages)
+        page_texts = [(page, normalize(fetch(page))) for page in pages]
+        text = "\n".join(page_text for _, page_text in page_texts)
     path = snapshot_path(data_dir, agent)
     vpath = os.path.join(data_dir, "pricing", "versions.json")
     versions = load_json(vpath, None)
@@ -81,5 +83,17 @@ def check(agent, data_dir, raw=None):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w") as f:
         f.write(text + "\n")
+    extra_url = None
+    for index, (page, page_text) in enumerate(page_texts[1:], 1):
+        extra_path = snapshot_path(data_dir, f"{agent}-extra-{index}")
+        old_extra = open(extra_path).read() if os.path.exists(extra_path) else None
+        if old_extra is not None:
+            extra_added, extra_removed = diff(old_extra, page_text)
+            if extra_added or extra_removed:
+                extra_url = page
+        with open(extra_path, "w") as f:
+            f.write(page_text + "\n")
+    if extra_url and result.get("changed"):
+        result["url"] = extra_url
     save_json(vpath, {**(versions or {}), agent: NORMALIZE_VERSION})
     return result
