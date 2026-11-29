@@ -6,7 +6,7 @@ Live: https://helgobert8-sketch.github.io/agent-ticker/
 
 ## How it runs itself
 
-A GitHub Actions cron (`.github/workflows/daily.yml`, 08:30 UTC, right after the Gemini daily quota resets, with a 14:30 UTC backup slot that skips itself if the first one ran) does the daily work with no human in the loop. A push to `main` only rebuilds the site from the stored data, so it never uses up the AI quota:
+A fence of off-peak GitHub Actions cron slots (`.github/workflows/daily.yml`, starting at 08:17 UTC, right after the Gemini daily quota resets) does the daily work with no human in the loop. GitHub can delay or drop individual scheduled events; the first available slot collects, while later slots rebuild without collecting and can retry the newsletter or deployment. A push to `main` only rebuilds the site from the stored data, so it never uses up the AI quota:
 
 1. **Collect** official sources only: release notes, RSS feeds, GitHub releases via the REST API and pricing pages (see `ticker/sources.py`). Every page fetch checks the site's robots.txt first.
 2. **Dedupe** against everything seen before (`data/entries.json`, `data/seen.json`).

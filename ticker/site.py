@@ -380,7 +380,7 @@ def autonomy_html(runs, entries, newsletter=None):
             f"<td>{E_(newsletter_status)}</td><td>{r.get('seconds', '')}s</td></tr>"
         )
     steps = [
-        ("Every day", "A GitHub Actions schedule set for 08:30 UTC starts the job, with a backup slot at 14:30 UTC in case GitHub starts it late or skips it. No server, no human."),
+        ("Every day", "A fence of off-peak GitHub Actions schedule slots starts the job from 08:17 UTC. GitHub can delay or drop one slot, so the first available slot collects and the others rebuild without collecting. No server, no human."),
         ("Collect", "It reads the official changelogs: Devin release notes, Claude Code and Codex GitHub releases, Cursor's changelog feed and xAI's release notes."),
         ("Watch prices", "It re-reads each official pricing page and diffs the price and plan lines against yesterday's snapshot."),
         ("Watch the map", "Each run re-reads the map's sources and flags cells whose source changed. Related ticker items can also mark a cell as worth checking. It never rewrites a cell; a flagged cell waits for a check."),

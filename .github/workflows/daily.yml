@@ -1,8 +1,16 @@
 name: Daily ticker
 on:
   schedule:
-    - cron: "30 8 * * *"  # Gemini RPD quota resets at midnight Pacific (08:00 UTC)
-    - cron: "30 14 * * *"  # backup: GitHub can start schedules hours late or drop them
+    # Gemini's RPD quota resets at midnight Pacific (08:00 UTC). GitHub delays
+    # or drops individual cron events under load, so several off-peak slots form
+    # a fence; the first available slot collects and later ones only rebuild,
+    # retry the newsletter and redeploy if an earlier step failed.
+    - cron: "17,43 8 * * *"
+    - cron: "11,47 9 * * *"
+    - cron: "23 10 * * *"
+    - cron: "19 12 * * *"
+    - cron: "37 14 * * *"
+    - cron: "29 16 * * *"
   workflow_dispatch:
     inputs:
       brevo_action:
