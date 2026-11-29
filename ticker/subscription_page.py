@@ -151,8 +151,8 @@ No EU note is not a guarantee of availability.</p><ul>{definitions}</ul>
 <div id="stack-results" hidden>
 <section class="stack-verdict" aria-labelledby="stack-verdict-title"><h3 id="stack-verdict-title">Your stack at a glance</h3><p id="stack-picked"></p><div id="stack-snapshot" class="stack-snapshot"></div><p id="stack-overlap"></p><p id="stack-next-step"></p><p class="muted">This is a dated source snapshot, not an account check. Unconfirmed does not mean missing. Matching capabilities do not mean identical tools or wasted subscriptions.</p></section>
 <details><summary>Plan details &amp; official sources</summary>
-<section><h3>Price, billing &amp; limits</h3><div id="stack-terms"></div></section>
-<section><h3>Capabilities by plan</h3><div id="stack-owned"></div></section>
+<details class="stack-detail-section"><summary>Terms of your plans</summary><div id="stack-terms"></div></details>
+<details class="stack-detail-section"><summary>What your plans cover</summary><div id="stack-owned"></div></details>
 <section><h3>Unconfirmed or missing capabilities</h3><p class="muted">Other plans are shown for comparison, not as purchase recommendations.</p><div id="stack-gaps"></div></section>
 </details>
 <section class="stack-export" aria-label="Export stack check">
