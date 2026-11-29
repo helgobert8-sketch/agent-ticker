@@ -42,6 +42,8 @@ def page(title, body, active, description="What changed today at Devin, Claude C
 <meta property="og:type" content="website"><meta property="og:url" content="{SITE_URL}/"><meta property="og:image" content="{SITE_URL}/og.png">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE_URL}/og.png">
 <link rel="alternate" type="application/rss+xml" title="Agent-Ticker" href="feed.xml">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="control-room.css"></head>
 <body class="page-{E_(active)}"><a class="skip-link" href="#main">Skip to content</a><header><div class="wrap bar"><a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i></span>Agent<span class="logo-dash">—</span>Ticker</a><nav aria-label="Main navigation">{nav}</nav></div></header>
 <main class="wrap" id="main">{body}</main>
