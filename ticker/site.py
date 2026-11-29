@@ -14,6 +14,8 @@ from .pricing import PRICING_PAGES
 from .sources import AGENTS
 from .util import load_json
 
+FILTER_WINDOW_DAYS = 30
+
 SITE_URL = os.environ.get("SITE_URL", "https://helgobert8-sketch.github.io/agent-ticker").rstrip("/")
 REPO_URL = "https://github.com/helgobert8-sketch/agent-ticker"
 CAT_LABEL = {"feature": "Feature", "model": "Model", "pricing": "Pricing", "deprecation": "Removed", "fix": "Fix"}
@@ -260,6 +262,16 @@ def build(data_dir="data", out_dir="public"):
     for d, items in timeline_days:
         precision = items[0].get("date_precision", "day")
         timeline.append(f'<section class="day"><h4>{nice_date(d, precision)}</h4>{day_items_html(items)}</section>')
+    if timeline_days:  # rarer categories reach back further; those days stay hidden until such a filter is on
+        cutoff = (date.fromisoformat(timeline_days[0][0][:10]) - timedelta(days=FILTER_WINDOW_DAYS)).isoformat()
+        for d, items in sorted(by_day.items(), reverse=True)[len(timeline_days):]:
+            if d < cutoff:
+                break
+            items = [e for e in items if e.get("category", "feature") != "feature"]
+            if not items:
+                continue
+            precision = items[0].get("date_precision", "day")
+            timeline.append(f'<section class="day hidden" data-older><h4>{nice_date(d, precision)}</h4>{day_items_html(items)}</section>')
     hero = f"""<section class="hero home-hero"><div class="hero-copy"><div class="kicker">Your AI stack. In focus.</div>
 <h1>What your AI subscriptions include, and what changed today.</h1>
 <p>Compare what <b>Claude</b>, <b>ChatGPT</b>, <b>Grok</b>, <b>Devin</b> and <b>Gemini</b> plans include, check your own stack in your browser, and get one daily brief of official changes.</p>

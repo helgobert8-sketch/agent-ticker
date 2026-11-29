@@ -1,4 +1,5 @@
 """Filter chips: All, then the agents, then the categories, each group fenced off by a divider."""
+import json
 from pathlib import Path
 import re
 import tempfile
@@ -27,6 +28,25 @@ class FilterMarkupTests(unittest.TestCase):
             site.build(str(data), str(out))
             html = (out / "index.html").read_text()
         self.assertIn('<p id="filter-empty" class="stale" hidden>No changes match these filters.</p>', html)
+
+    def test_rarer_categories_reach_back_past_the_latest_three_days(self):
+        def entry(i, day, cat):
+            return {"id": f"e{i}", "agent": "codex", "title": f"Change {i}", "body": "", "url": "https://example.com",
+                    "published": day, "category": cat, "editor": "rules"}
+        entries = [entry(1, "2026-11-29", "feature"), entry(2, "2026-11-28", "feature"), entry(3, "2026-11-27", "feature"),
+                   entry(4, "2026-11-20", "fix"), entry(5, "2026-11-19", "feature"), entry(6, "2026-10-01", "model")]
+        with tempfile.TemporaryDirectory() as folder:
+            data, out = Path(folder) / "data", Path(folder) / "public"
+            data.mkdir()
+            (data / "entries.json").write_text(json.dumps(entries))
+            site.build(str(data), str(out))
+            html = (out / "index.html").read_text()
+        timeline = html[html.index('id="timeline"'):]
+        self.assertIn('<section class="day hidden" data-older><h4>', timeline)
+        self.assertIn('id="item-e4"', timeline)
+        self.assertNotIn('id="item-e5"', timeline)
+        self.assertNotIn('id="item-e6"', timeline)
+        self.assertEqual(timeline.count("data-older"), 1)
 
 
 if __name__ == "__main__":
