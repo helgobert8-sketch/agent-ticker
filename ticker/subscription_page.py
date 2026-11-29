@@ -8,6 +8,7 @@ VENDORS = {
     "claude": ("Claude", "claude-code"),
     "chatgpt": ("ChatGPT", "codex"),
     "grok": ("Grok / X", "grok"),
+    "cursor": ("Cursor", "cursor"),
     "devin": ("Devin", "devin"),
     "gemini": ("Google / Gemini", "gemini"),
 }
@@ -15,17 +16,23 @@ LABELS = {
     "price_plans": "Price & plans",
     "billing_model": "Billing model",
     "usage_limits": "Usage limits",
-    "top_model_access": "Top model access",
-    "coding_agent": "Coding agent",
-    "always_on_agent": "Always-on agent",
+    "top_model_access": "Model allowance",
+    "coding_agent": "Local coding agent",
+    "always_on_agent": "Scheduled cloud work",
+    "cloud_coding_agent": "Cloud coding agent",
+    "event_triggered_agent": "Event-triggered automation",
+    "persistent_agent": "Ongoing personal agent",
 }
 ROW_KINDS = {
     "price_plans": "terms",
     "billing_model": "terms",
     "usage_limits": "terms",
-    "top_model_access": "capability",
+    "top_model_access": "terms",
     "coding_agent": "capability",
     "always_on_agent": "capability",
+    "cloud_coding_agent": "capability",
+    "event_triggered_agent": "capability",
+    "persistent_agent": "capability",
 }
 GROK_CURRENT = ("The X Subscription Plus", "The X Subscription Premium", "The X Subscription Super", "The X Subscription Ultra")
 GROK_ROUTINES = (*GROK_CURRENT[1:], "SuperGrok", "SuperGrok Plus", "SuperGrok Heavy", "X Premium+")
@@ -66,8 +73,10 @@ def tier_values(vendor, cell, tiers):
 
 def cell_html(vendor, cell, source, update, evidence, values):
     name, color = VENDORS[vendor]
-    changed = source.get("changed", "") >= cell["checked"]
-    update = update if update.get("date", "") >= cell["checked"] else None
+    reviewed_hash = cell.get("reviewed_source_hash")
+    changed = source.get("changed", "") >= cell["checked"] and not (reviewed_hash and source.get("hash") == reviewed_hash)
+    reviewed_update = cell.get("reviewed_update_id")
+    update = update if update.get("date", "") >= cell["checked"] and not (reviewed_update and update.get("id") == reviewed_update) else None
     verified = cell["status"] == "verified" and not changed and not update
     review_dates = [date for date in ((update or {}).get("date", ""), source["changed"] if changed else "") if date]
     review_date = max(review_dates) if review_dates else ""
@@ -103,6 +112,8 @@ def plan_groups(meta):
         label, color = VENDORS[vendor]
         tiers = meta["tiers"][vendor]
         groups.append(f'<details class="plan-group"><summary class="a-{color}">{label}</summary>')
+        if note := meta.get("plan_notes", {}).get(vendor):
+            groups.append(f'<p class="muted">{esc(note)}</p>')
         for group, names in (tiers.items() if isinstance(tiers, dict) else [("current", tiers)]):
             for name in names:
                 plan = plan_label(vendor, name)
@@ -119,7 +130,8 @@ def render(baseline, state):
     rows = []
     row_links = []
     priorities = []
-    for row, cells in baseline["rows"].items():
+    for row in meta["rows"]:
+        cells = baseline["rows"][row]
         label = LABELS[row]
         row_links.append(f'<a class="chip" href="#{row}">{label}</a>')
         priorities.append(f'<label><input type="checkbox" data-priority="{row}" autocomplete="off"> {label}</label>')
@@ -128,19 +140,21 @@ def render(baseline, state):
                                   tier_evidence(row, vendor, cells[vendor]["status"], meta["tiers"][vendor], cells[vendor]),
                                   tier_values(vendor, cells[vendor], meta["tiers"][vendor]))
                         for vendor in meta["vendors"])
-        rows.append(f'<section class="map-row" id="{row}" data-label="{label}" data-kind="{ROW_KINDS[row]}"><h2>{label}</h2><div class="map-grid">{cards}</div></section>')
+        definition = meta.get("feature_definitions", {}).get(row, "")
+        explanation = f'<p class="muted">{esc(definition)}</p>' if definition else ""
+        rows.append(f'<section class="map-row" id="{row}" data-label="{label}" data-kind="{ROW_KINDS[row]}"><h2>{label}</h2>{explanation}<div class="map-grid">{cards}</div></section>')
     definitions = "".join(f'<li><b>{esc(status.capitalize())}:</b> {esc(text)}</li>' for status, text in meta["status_definitions"].items())
-    intro = f"""<section class="hero map-hero"><div class="kicker">5 vendors / 6 comparison rows / official sources</div>
+    intro = f"""<section class="hero map-hero"><div class="kicker">{len(meta['vendors'])} products / {len(baseline['rows'])} comparison rows / official sources</div>
 <h1>Your stack.<br><span>The full picture.</span></h1><p>Compare what individual paid AI subscriptions include, from price and limits to coding and scheduled agents.</p>
 <p class="cta"><a class="btn" href="#stack-check">Check my stack <span aria-hidden="true">↗</span></a><a class="text-link" href="#price_plans">Explore the evidence ↓</a></p></section>
 <div class="evidence-legend" aria-label="Evidence status key"><span><i class="status-light verified"></i>Verified</span><span><i class="status-light conditional"></i>Conditional</span><span><i class="status-light off"></i>Not included / not checked</span><a href="#map-method">What these mean ↗</a></div>
 <section class="map-guide"><p>{esc(meta['scope'])}</p>
 <details id="map-method"><summary>What is checked and what is automated?</summary>
-<p>The baseline was checked on <time>{esc(meta['checked'])}</time>. Always-on means a plan can start scheduled work without an open user session.
+<p>The baseline was checked on <time>{esc(meta['checked'])}</time>. Scheduled cloud work can start without an open user session. Event-triggered work and an ongoing personal agent are checked separately; a one-off remote coding run does not establish either.
 No EU note is not a guarantee of availability.</p><ul>{definitions}</ul>
 <p>Daily runs look for related new ticker items using keywords where the ticker covers the vendor. They also compare readable text from each cell’s primary source against the last successful scan, without AI. A first scan only sets a comparison point; an unavailable scan is reported separately.</p>
 <p>Flags are review prompts: the page or topic may have changed without any plan entitlement changing. Automation never updates a cell’s claim, evidence status or editorial check date.</p></details></section>"""
-    comparison = f'''<div class="section-heading"><span class="eyebrow">The evidence / All five vendors</span><a href="#stack-check">Back to your stack ↑</a></div>
+    comparison = f'''<div class="section-heading"><span class="eyebrow">The evidence / All {len(meta['vendors'])} products</span><a href="#stack-check">Back to your stack ↑</a></div>
 <div class="map-jumps" aria-label="Jump to comparison row">{"".join(row_links)}</div>{''.join(rows)}'''
     stack = f"""<section class="stack-check" id="stack-check" data-baseline-checked="{esc(meta['checked'])}"><div class="kicker">Personal console / browser only</div><h2>Stack check</h2>
 <p>Pick the subscriptions you pay for. No account: your choices stay on this page and are not sent or saved.</p>
@@ -149,17 +163,18 @@ No EU note is not a guarantee of availability.</p><ul>{definitions}</ul>
 <fieldset><legend><span class="step-number">01</span> Your paid plans</legend><p class="muted">Open a vendor. Switch on the plans you have.</p><div class="plan-groups">{plan_groups(meta)}</div></fieldset>
 <fieldset><legend><span class="step-number">02</span> Matters to me <small id="priority-count" aria-live="polite">0 of 3</small></legend>
 <p class="muted">Optional: mark up to three things to put them first in your result.</p><div class="map-priorities">{"".join(priorities)}</div></fieldset>
-<details class="overlap-method"><summary>How overlap is counted</summary><p class="muted">The overlap count includes only the three agent capabilities and only verified, unflagged coverage. A capability counts once when two or more picked plans meet that bar; it doesn’t mean they offer the same thing. Price, billing and usage terms appear separately and are not counted as overlap. Conditional coverage is shown separately and may depend on tier, region or rollout.</p></details>
+<details class="overlap-method"><summary>How overlap is counted</summary><p class="muted">The overlap count includes only capability rows and only verified, unflagged coverage. A capability counts once when two or more picked plans meet that bar; it doesn’t mean they offer the same product. Local coding, cloud coding, schedules, event triggers and ongoing personal agents are distinct. Price, billing, usage and named-model allowances appear as plan terms, not interchangeable capabilities. Conditional coverage may depend on tier, region or rollout.</p></details>
 <p id="stack-summary" role="status"></p>
 <div id="stack-results" hidden>
-<section class="stack-verdict" aria-labelledby="stack-verdict-title"><h3 id="stack-verdict-title">Your stack at a glance</h3><p id="stack-picked"></p><div id="stack-snapshot" class="stack-snapshot"></div><p id="stack-overlap"></p><p id="stack-next-step"></p><p class="muted">This is a dated source snapshot, not an account check. Unconfirmed does not mean missing. Matching capabilities do not mean identical tools or wasted subscriptions.</p></section>
+<section class="stack-verdict" aria-labelledby="stack-verdict-title"><h3 id="stack-verdict-title">Your stack at a glance</h3><p id="stack-picked"></p><div id="stack-snapshot" class="stack-snapshot"></div><p id="stack-overlap"></p><p id="stack-next-step"></p><p class="muted">This is a dated source snapshot, not an account check. A confirmed category needs one qualifying plan, not every selected plan. Unconfirmed does not mean missing. Matching capabilities do not mean identical tools or wasted subscriptions.</p></section>
+<section class="stack-other-plans" aria-labelledby="stack-other-title"><h3 id="stack-other-title">What unselected plans would change</h3><p id="stack-alternatives-summary"></p><p class="muted">Every unselected plan is compared, even when your plans already cover a category. Only an explicit exclusion counts as a missing capability; an alternative can also offer firmer evidence or a different product in a category you already cover.</p><div id="stack-alternatives"></div></section>
 <details><summary>Plan details &amp; official sources</summary>
 <details class="stack-detail-section"><summary>Terms of your plans</summary><div id="stack-terms"></div></details>
 <details class="stack-detail-section"><summary>What your plans cover</summary><div id="stack-owned"></div></details>
 <section><h3>Unconfirmed or missing capabilities</h3><p class="muted">Other plans are shown for comparison, not as purchase recommendations.</p><div id="stack-gaps"></div></section>
 </details>
 <section class="stack-export" aria-label="Export stack check">
-<h3>Want a plain-English explanation?</h3><p class="muted">Optional: copy a prompt into your preferred AI for a short explanation of what you have, what may be missing, and one next step. It is not a research audit. The prompt requests at most 250 words; responses can vary by model.</p>
+<h3>Put your stack to use</h3><p class="muted">Optional: copy this comparison into your preferred AI for useful things your plans already enable, one concrete alternative, and a practical next move. The facts are supplied; it should not send you away to research them. The prompt requests at most 250 words; responses can vary by model.</p>
 <p class="muted">Copying only uses your clipboard. Nothing is sent automatically. If you paste it into an AI service, you share your selected plans with that service.</p>
 <div class="stack-export-actions"><label>Format <select id="stack-format"><option value="markdown">AI explanation prompt (Markdown)</option><option value="json">Full evidence data (JSON)</option></select></label>
 <button type="button" class="btn" id="stack-copy" disabled>Copy explanation prompt</button><span id="stack-copy-status" role="status"></span></div>
