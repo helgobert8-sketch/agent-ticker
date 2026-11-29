@@ -22,6 +22,7 @@ header{background:#0c1218f5;border-bottom:1px solid #455965;box-shadow:0 1px 0 #
 .logo-mark i{display:block;height:16px;width:6px;border-radius:1px;background:var(--accent);box-shadow:0 0 10px #82edff35}.logo-mark i:nth-child(2){height:29px}.logo-mark i:nth-child(3){height:23px}
 nav{display:flex;gap:22px;align-self:stretch}nav a{position:relative;display:flex;align-items:center;margin:0;font-size:13px;font-weight:600;white-space:nowrap}nav a.on{color:var(--accent)}
 nav a.on::after{content:"";position:absolute;inset:auto 0 0;height:2px;background:var(--accent);box-shadow:0 -3px 14px #82edff66}
+@media(min-width:761px){nav{margin-inline:auto}}
 .preview-note{display:flex;justify-content:space-between;gap:16px;max-width:1136px;margin:18px auto 0;padding:8px 12px;border:1px dashed #445b69;color:#bfccd3;font:10px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.8px}.preview-note span{color:var(--muted)}
 main{min-height:60vh}main>h1{font-size:clamp(32px,5vw,56px);margin:42px 0 16px;line-height:1.15;letter-spacing:-1.6px}
 h1,h2,h3,h4,p{overflow-wrap:break-word}
