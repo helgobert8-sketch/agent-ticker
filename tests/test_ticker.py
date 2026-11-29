@@ -147,6 +147,15 @@ Adds another editor integration fix.
         self.assertIn("• Open CSV files as tables", items[0]["body"])
         self.assertNotIn("#", items[0]["body"])
 
+    def test_codex_changelog_keeps_cli_releases_missing_from_github_window(self):
+        xml = """<?xml version='1.0'?><rss version='2.0'><channel>
+        <item><title>Codex CLI Release: 0.166.0</title><link>https://x/cli</link><pubDate>Thu, 06 Nov 2026 00:00:00 GMT</pubDate><description>CLI release notes with enough detail.</description></item>
+        </channel></rss>"""
+        items = sources.parse_codex_changelog(xml, {"0.172.0"})
+        self.assertEqual([e["title"] for e in items], ["Codex CLI 0.166.0"])
+        payload = json.dumps([{"tag_name": "0.166.0", "prerelease": False, "body": "CLI release notes with enough detail for a real release.", "html_url": "u", "url": "a", "published_at": "2026-11-06T00:00:00Z"}])
+        self.assertEqual(items[0]["id"], sources.parse_github_api("codex", payload)[0]["id"])
+
     def test_extra_rss_html_is_converted_to_text(self):
         xml = """<?xml version='1.0'?><rss version='2.0' xmlns:content='http://purl.org/rss/1.0/modules/content/'><channel>
         <item><title>Cursor IDE: 3.31</title><link>https://x</link><pubDate>Thu, 20 Nov 2026 00:00:00 GMT</pubDate><content:encoded><![CDATA[<h3>Agent and chat</h3><ul><li>Fewer failed tool calls</li></ul>]]></content:encoded></item>

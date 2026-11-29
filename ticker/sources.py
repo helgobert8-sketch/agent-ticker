@@ -152,10 +152,22 @@ def parse_cursor(xml_text):
     return parse_rss("cursor", xml_text, SOURCES["cursor"], "https://cursor.com/changelog")
 
 
-def parse_codex_changelog(xml_text):
-    """The ChatGPT/Codex feed repeats every CLI GitHub release; those stay covered by the API."""
+def parse_codex_changelog(xml_text, github_versions=()):
+    """Keep product updates and CLI releases missing from GitHub's limited release window."""
     items = parse_rss("codex", xml_text, EXTRA_RSS_SOURCES["codex"][0], "https://developers.openai.com/codex/changelog", guid_ids=True)
-    return [e for e in items if not re.match(r"Codex CLI Release:", e["title"], re.I)]
+    out = []
+    for e in items:
+        match = re.match(r"Codex CLI Release:\s*([\w.-]+)\s*$", e["title"], re.I)
+        if not match:
+            out.append(e)
+            continue
+        version = match.group(1)
+        if not github_versions or version in github_versions:
+            continue
+        e["title"] = f"Codex CLI {version}"
+        e["id"] = stable_id("codex", e["title"], e["published"] or "")  # same identity as the GitHub release
+        out.append(e)
+    return out
 
 
 ANTIGRAVITY_VERSION = re.compile(r"^### \[v?([^\]]+)\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)\s*$", re.M)
@@ -251,9 +263,13 @@ def collect(agent, year_hint=None, month_hint=None):
     if agent not in AGENTS:
         raise KeyError(agent)
     calls = []
+    github_versions = set()
 
     def github():
-        return parse_github_api(agent, fetch(GITHUB_RELEASES_API[agent], headers=github_headers()))  # github.com's robots.txt disallows *.atom
+        items = parse_github_api(agent, fetch(GITHUB_RELEASES_API[agent], headers=github_headers()))  # github.com's robots.txt disallows *.atom
+        if agent == "codex":
+            github_versions.update(e["title"].removeprefix("Codex CLI ") for e in items)
+        return items
 
     if agent == "devin":
         calls.append((SOURCES[agent], lambda: parse_devin(fetch(SOURCES[agent]))))
@@ -261,7 +277,7 @@ def collect(agent, year_hint=None, month_hint=None):
         calls.append((GITHUB_RELEASES_API[agent], github))
     elif agent == "codex":
         calls.append((GITHUB_RELEASES_API[agent], github))
-        calls.extend((url, lambda url=url: parse_codex_changelog(fetch(url))) for url in EXTRA_RSS_SOURCES[agent])
+        calls.extend((url, lambda url=url: parse_codex_changelog(fetch(url), github_versions)) for url in EXTRA_RSS_SOURCES[agent])
     elif agent == "cursor":
         calls.append((SOURCES[agent], lambda: parse_cursor(fetch(SOURCES[agent]))))
         calls.extend((url, lambda url=url: parse_rss(agent, fetch(url), url, "https://cursor.com/docs/release-notes", guid_ids=True)) for url in EXTRA_RSS_SOURCES[agent])
