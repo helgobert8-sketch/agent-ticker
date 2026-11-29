@@ -1,6 +1,6 @@
 # Agent-Ticker
 
-What changed today at **Devin, Claude Code, Codex, Cursor and Grok**: features, models and pricing, in one daily briefing for vibe coders.
+What changed today at **Devin, Claude Code, Codex, Cursor, Gemini and Grok**: features, models and pricing, in one daily briefing for vibe coders.
 
 Live: https://helgobert8-sketch.github.io/agent-ticker/
 
@@ -61,4 +61,4 @@ The chosen bold control-room design is used for local and published builds.
 The local build does not change stored data. Push-triggered builds publish the
 stored data without collecting sources, calling AI or sending the newsletter.
 
-Not affiliated with Cognition, Anthropic, OpenAI, Anysphere or xAI; every item links to its official source.
+Not affiliated with Cognition, Anthropic, OpenAI, Anysphere, Google or xAI; every item links to its official source.

@@ -26,7 +26,7 @@ def nice_date(d, precision="day"):
     return dt.strftime("%B %Y") if precision == "month" else dt.strftime("%a, %b %-d, %Y")
 
 
-def page(title, body, active, description="What changed today at Devin, Claude Code, Codex, Cursor and Grok.", legal=False):
+def page(title, body, active, description="What changed today at Devin, Claude Code, Codex, Cursor, Gemini and Grok.", legal=False):
     nav = "".join(
         f'<a href="{href}"{" class=on aria-current=page" if key == active else ""}>{label}</a>'
         for key, href, label in [("home", "index.html", "Today"), ("subscriptions", "subscriptions.html", "Subscription map"), ("archive", "archive.html", "Archive"), ("pricing", "pricing.html", "Pricing"), ("autonomy", "autonomy.html", "How it runs")]
@@ -265,8 +265,8 @@ def build(data_dir="data", out_dir="public"):
 <p class="cta"><a class="btn" href="subscriptions.html#stack-check">Check my stack <span aria-hidden="true">↗</span></a><a class="text-link" href="#daily-brief">Read the daily brief <span aria-hidden="true">↓</span></a></p>
 <div class="hero-note">Official sources. Local stack check. No account.</div></div>
 <a class="signal-console" href="autonomy.html" aria-label="See how Agent-Ticker collects, checks and publishes official changes">
-<div class="console-top"><span>AT / SIGNAL ARRAY</span><span>01—05</span></div>
-<div class="signal-dial" aria-hidden="true"><div class="dial-core"><b>05</b><span>changelog feeds</span></div><i class="dial-node n1"></i><i class="dial-node n2"></i><i class="dial-node n3"></i><i class="dial-node n4"></i><i class="dial-node n5"></i></div>
+<div class="console-top"><span>AT / SIGNAL ARRAY</span><span>01—06</span></div>
+<div class="signal-dial" aria-hidden="true"><div class="dial-core"><b>06</b><span>tracked agents</span></div><i class="dial-node n1"></i><i class="dial-node n2"></i><i class="dial-node n3"></i><i class="dial-node n4"></i><i class="dial-node n5"></i><i class="dial-node n6"></i></div>
 <div class="console-bottom"><span>Collect <i>→</i> Diff <i>→</i> Edit <i>→</i> Publish</span><strong>Inspect the system ↗</strong></div></a></section>"""
     newsletter_state = load_json(os.path.join(data_dir, "newsletter.json"), {})
     signup_url = os.environ.get("BREVO_SIGNUP_URL") or newsletter_state.get("signup_url")
@@ -381,7 +381,7 @@ def autonomy_html(runs, entries, newsletter=None):
         )
     steps = [
         ("Every day", "A fence of off-peak GitHub Actions schedule slots starts the job from 08:17 UTC. GitHub can delay or drop one slot, so the first available slot collects and the others rebuild without collecting. No server, no human."),
-        ("Collect", "It reads the official changelogs: Devin release notes, Claude Code and Codex GitHub releases, Cursor's changelog feed and xAI's release notes."),
+        ("Collect", "It reads the official changelogs: Devin release notes, Claude Code and Codex GitHub releases, the ChatGPT/Codex changelog, Cursor's changelog and product release feeds, Google Antigravity releases, and xAI's API, Grok Build and Grok Bot notes."),
         ("Watch prices", "It re-reads each official pricing page and diffs the price and plan lines against yesterday's snapshot."),
         ("Watch the map", "Each run re-reads the map's sources and flags cells whose source changed. Related ticker items can also mark a cell as worth checking. It never rewrites a cell; a flagged cell waits for a check."),
         ("Edit", "An AI editor (Google Gemini, on its free tier) tags every new item as feature, model, pricing, removal or fix, writes a one-line takeaway and the daily brief. If the AI is unavailable, rule-based editing takes over so the site never stalls."),
@@ -421,7 +421,7 @@ def rss(entries, briefs):
     items = out
     return f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel><title>Agent-Ticker</title><link>{SITE_URL}/</link>
-<description>Daily changes at Devin, Claude Code, Codex, Cursor and Grok, from official sources.</description><language>en</language>
+<description>Daily changes at Devin, Claude Code, Codex, Cursor, Gemini and Grok, from official sources.</description><language>en</language>
 {''.join(items)}</channel></rss>
 """
 

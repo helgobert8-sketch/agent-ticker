@@ -1,5 +1,5 @@
 :root{--bg:#0b0d12;--panel:#12151d;--line:#232837;--text:#e7e9ee;--muted:#8b93a7;--accent:#7cf29c;
---devin:#4ea1ff;--claude-code:#e08b5a;--codex:#c9d1d9;--cursor:#b48cff;--grok:#ffd166}
+--devin:#4ea1ff;--claude-code:#e08b5a;--codex:#c9d1d9;--cursor:#b48cff;--gemini:#d5e8ee;--grok:#ffd166}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 a{color:inherit}.wrap{max-width:980px;margin:0 auto;padding:0 20px}
 header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(11,13,18,.92);backdrop-filter:blur(8px);z-index:5}
@@ -19,8 +19,8 @@ header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:18px 0}
 .card{background:var(--panel);border:1px solid var(--line);border-top:3px solid;border-radius:10px;padding:12px;text-decoration:none;display:flex;flex-direction:column}
 .card small{color:var(--muted)}.card .last{font-size:13px;color:var(--muted);margin-top:6px}
-.agent{font-weight:700}.a-devin{color:var(--devin)}.a-claude-code{color:var(--claude-code)}.a-codex{color:var(--codex)}.a-cursor{color:var(--cursor)}.a-grok{color:var(--grok)}
-.a-border-devin{border-top-color:var(--devin)}.a-border-claude-code{border-top-color:var(--claude-code)}.a-border-codex{border-top-color:var(--codex)}.a-border-cursor{border-top-color:var(--cursor)}.a-border-grok{border-top-color:var(--grok)}
+.agent{font-weight:700}.a-devin{color:var(--devin)}.a-claude-code{color:var(--claude-code)}.a-codex{color:var(--codex)}.a-cursor{color:var(--cursor)}.a-gemini{color:var(--gemini)}.a-grok{color:var(--grok)}
+.a-border-devin{border-top-color:var(--devin)}.a-border-claude-code{border-top-color:var(--claude-code)}.a-border-codex{border-top-color:var(--codex)}.a-border-cursor{border-top-color:var(--cursor)}.a-border-gemini{border-top-color:var(--gemini)}.a-border-grok{border-top-color:var(--grok)}
 .filters{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px;position:sticky;top:58px;background:var(--bg);padding:8px 0;z-index:4}
 .chip{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:5px 12px;font-size:14px;cursor:pointer}
 .chip.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}.sep{width:12px}

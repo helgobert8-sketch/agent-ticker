@@ -19,6 +19,7 @@ FAKE = {
     "devin": lambda: sources.parse_devin(fixture("devin_release_notes.md")),
     "grok": lambda: sources.parse_xai(fixture("xai_release_notes.md"), year_hint=2026),
     "cursor": lambda: sources.parse_cursor(fixture("cursor_rss.xml")),
+    "gemini": lambda: sources.parse_antigravity(fixture("antigravity_changelog.md")),
     "claude-code": lambda: sources.parse_github_atom("claude-code", fixture("claude_code_releases.atom")),
     "codex": lambda: sources.parse_github_atom("codex", fixture("codex_releases.atom")),
 }
@@ -95,6 +96,85 @@ class ParserTests(unittest.TestCase):
         items = sources.parse_github_api("codex", payload)
         self.assertEqual([e["title"] for e in items], ["Codex CLI 1.0.0"])
 
+    def test_antigravity_releases_are_grouped_by_product(self):
+        items = FAKE["gemini"]()
+        self.assertEqual([e["title"] for e in items], ["Antigravity App 2.36.0", "Antigravity App 2.35.2", "Antigravity CLI 1.5.16", "Antigravity IDE Extensions 1.20.0"])
+        self.assertEqual(items[0]["published"], "2026-11-22")
+        self.assertEqual(items[0]["url"], "https://antigravity.google/releases?tab=hub&version=2.36.0")
+        self.assertIn("floating composer", items[0]["body"])
+        cli = next(e for e in items if e["title"] == "Antigravity CLI 1.5.16")
+        payload = json.dumps([{"tag_name": "1.5.16", "prerelease": False, "body": "## New\n- Added a long enough feature description here", "html_url": "u", "url": "a", "published_at": "2026-11-20T10:00:00Z"}])
+        self.assertEqual(sources.parse_github_api("gemini", payload)[0]["id"], cli["id"])
+
+    def test_antigravity_ide_versions_are_unique_per_platform_link(self):
+        md = """## IDE Extensions
+
+### [v1.5.0](/docs/ide/extensions/vscode)
+
+November 10, 2026
+
+### VS Code release
+
+Adds one editor integration fix.
+
+### [v1.5.0](/docs/ide/extensions/jetbrains)
+
+November 10, 2026
+
+### JetBrains release
+
+Adds another editor integration fix.
+"""
+        items = sources.parse_antigravity(md)
+        self.assertEqual(len(items), 2)
+        self.assertNotEqual(items[0]["id"], items[1]["id"])
+
+    def test_extra_rss_uses_guid_so_same_day_updates_do_not_collide(self):
+        xml = """<?xml version='1.0'?><rss version='2.0'><channel>
+        <item><title>Origin CLI: October 28, 2026 release</title><link>https://x#one</link><guid>origin-cli:one</guid><pubDate>Wed, 28 Oct 2026 00:00:00 GMT</pubDate><description>First update.</description></item>
+        <item><title>Origin CLI: October 28, 2026 release</title><link>https://x#two</link><guid>origin-cli:two</guid><pubDate>Wed, 28 Oct 2026 00:00:00 GMT</pubDate><description>Second update.</description></item>
+        </channel></rss>"""
+        items = sources.parse_rss("cursor", xml, "source", "https://x", guid_ids=True)
+        self.assertNotEqual(items[0]["id"], items[1]["id"])
+
+    def test_codex_changelog_drops_duplicate_cli_releases(self):
+        xml = """<?xml version='1.0'?><rss version='2.0' xmlns:content='http://purl.org/rss/1.0/modules/content/'><channel>
+        <item><title>Codex CLI Release: 0.172.0</title><link>https://x/cli</link><pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate><content:encoded># CLI\n- Duplicate release notes</content:encoded></item>
+        <item><title>Codex app</title><link>https://x/app</link><pubDate>Mon, 23 Nov 2026 00:00:00 GMT</pubDate><content:encoded># Codex app\n## New features\n- Open CSV files as tables</content:encoded></item>
+        </channel></rss>"""
+        items = sources.parse_codex_changelog(xml)
+        self.assertEqual([e["title"] for e in items], ["Codex app"])
+        self.assertIn("• Open CSV files as tables", items[0]["body"])
+        self.assertNotIn("#", items[0]["body"])
+
+    def test_codex_changelog_keeps_cli_releases_missing_from_github_window(self):
+        xml = """<?xml version='1.0'?><rss version='2.0'><channel>
+        <item><title>Codex CLI Release: 0.166.0</title><link>https://x/cli</link><pubDate>Thu, 06 Nov 2026 00:00:00 GMT</pubDate><description>CLI release notes with enough detail.</description></item>
+        </channel></rss>"""
+        items = sources.parse_codex_changelog(xml, {"0.172.0"})
+        self.assertEqual([e["title"] for e in items], ["Codex CLI 0.166.0"])
+        payload = json.dumps([{"tag_name": "0.166.0", "prerelease": False, "body": "CLI release notes with enough detail for a real release.", "html_url": "u", "url": "a", "published_at": "2026-11-06T00:00:00Z"}])
+        self.assertEqual(items[0]["id"], sources.parse_github_api("codex", payload)[0]["id"])
+
+    def test_extra_rss_html_is_converted_to_text(self):
+        xml = """<?xml version='1.0'?><rss version='2.0' xmlns:content='http://purl.org/rss/1.0/modules/content/'><channel>
+        <item><title>Cursor IDE: 3.31</title><link>https://x</link><pubDate>Thu, 20 Nov 2026 00:00:00 GMT</pubDate><content:encoded><![CDATA[<h3>Agent and chat</h3><ul><li>Fewer failed tool calls</li></ul>]]></content:encoded></item>
+        </channel></rss>"""
+        item = sources.parse_rss("cursor", xml, "source", "https://x")[0]
+        self.assertEqual(item["body"], "Agent and chat\n- Fewer failed tool calls")
+
+    def test_extra_source_failure_keeps_primary_entries(self):
+        def fake_fetch(url, headers=None):
+            if url == sources.SOURCES["cursor"]:
+                return fixture("cursor_rss.xml")
+            raise RuntimeError("feed down")
+
+        with mock.patch.object(sources, "fetch", side_effect=fake_fetch):
+            with self.assertRaises(sources.PartialSourceError) as raised:
+                sources.collect("cursor")
+        self.assertGreater(len(raised.exception.entries), 0)
+        self.assertIn("feed down", raised.exception.failures[0])
+
 
 class PricingTests(unittest.TestCase):
     def test_change_detection(self):
@@ -120,6 +200,22 @@ class PricingTests(unittest.TestCase):
         self.assertEqual(ai.explicit_price_change(["Pro$25/month"], ["Pro$20/month"]), ("Pro", "$20/month", "$25/month"))
         self.assertIsNone(ai.explicit_price_change(["Pro $20/month with annual billing"], ["Pro $20/month with monthly billing"]))
         self.assertIsNone(ai.explicit_price_change(["Up to $500/month"], ["Up to $400/month"]))
+
+    def test_gemini_pricing_reads_subscription_prices_and_antigravity_quotas(self):
+        pages = {
+            pricing.PRICING_PAGES["gemini"]: "Choose a plan\n$19.99/ month",
+            pricing.EXTRA_PRICING_PAGES["gemini"][0]: "# Plans\nHigh rate limit refreshed weekly",
+        }
+        with tempfile.TemporaryDirectory() as d:
+            with mock.patch.object(pricing, "fetch", side_effect=lambda url: pages[url]):
+                res = pricing.check("gemini", d)
+                pages[pricing.EXTRA_PRICING_PAGES["gemini"][0]] = "# Plans\nHigher rate limit refreshed weekly"
+                changed = pricing.check("gemini", d)
+        self.assertIn("$19.99/ month", res["text"])
+        self.assertIn("High rate limit refreshed weekly", res["text"])
+        self.assertTrue(changed["changed"])
+        self.assertEqual(changed["url"], pricing.EXTRA_PRICING_PAGES["gemini"][0])
+        self.assertIn("Higher rate limit refreshed weekly", changed["added"])
 
     def test_x_money_only_diff_is_not_a_pricing_alert_but_real_price_is(self):
         with tempfile.TemporaryDirectory() as d:

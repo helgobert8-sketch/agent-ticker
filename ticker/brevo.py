@@ -70,7 +70,7 @@ def campaign_html(day, brief, site_url, legal=False):
     <ul style="margin:0 0 22px;padding-left:22px;font-size:16px;line-height:1.45">{bullets}</ul>
     {note}
     <p style="margin:0 0 22px"><a style="display:inline-block;background:#1f5eff;color:#ffffff;text-decoration:none;border-radius:8px;padding:11px 16px;font-weight:bold" href="{E_(day_url)}">Read all {count} changes</a></p>
-    <p style="margin:0;color:#746c5c;font-size:13px">Official changelogs, release notes and pricing pages for Devin, Claude Code, Codex, Cursor and Grok.</p>
+    <p style="margin:0;color:#746c5c;font-size:13px">Official changelogs, release notes and pricing pages for Devin, Claude Code, Codex, Cursor, Gemini and Grok.</p>
   </div>
   <p style="margin:18px 0 0;color:#8a8172;font-size:12px;line-height:1.5;text-align:center">
     <a href="{E_(site_url)}/" style="color:#665f51">Agent-Ticker</a> ·
