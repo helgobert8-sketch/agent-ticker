@@ -91,6 +91,18 @@ test("unknown selected coverage is never called an added or missing capability",
   assert.match(compare.alternativesSummary(comparison), /None fills a proven gap/);
 });
 
+test("flagged exclusions are not proof that another plan adds a missing capability", () => {
+  const sample = [{ id: "model", label: "Model", cells: {
+    a: { ...tierCell(["A Pro"], "not included", true), reviewDate: "2026-11-29" }, b: bVerified,
+  } }];
+  const picked = [{ name: "A Pro", vendor: "a", selected: true }, { name: "B Pro", vendor: "b", selected: false }];
+  const comparison = compare(sample, picked, new Set());
+  assert.equal(compare.planStatus(picked[0], sample[0]), "review needed");
+  assert.equal(comparison.alternatives[0].checks[0].relationship, "confirmed alternative");
+  assert.match(compare.summaryText(1, comparison), /0 missing/);
+  assert.equal(compare.customerSnapshot(comparison, new Set())[0].state, "Needs checking");
+});
+
 test("conditional coverage is never described as a confirmed result or missing capability", () => {
   const row = { id: "coding_agent", label: "Coding agent", cells: { a: tierCell(["A Pro"], "conditional") } };
   const picked = [{ name: "A Pro", vendor: "a", selected: true }];

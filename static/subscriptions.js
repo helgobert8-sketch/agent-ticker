@@ -15,7 +15,7 @@
     const cell = row.cells[plan.vendor];
     const status = cell?.tiers[plan.name] ?? "not checked";
     const flagged = cell?.reviewDate || (!cell?.verified && (cell?.status === "verified" || cell?.status === undefined));
-    return status === "verified" && flagged ? "review needed" : status;
+    return ["verified", "not included"].includes(status) && flagged ? "review needed" : status;
   }
 
   function coverage(row, plans) {
