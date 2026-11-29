@@ -201,6 +201,17 @@ class PricingTests(unittest.TestCase):
         self.assertIsNone(ai.explicit_price_change(["Pro $20/month with annual billing"], ["Pro $20/month with monthly billing"]))
         self.assertIsNone(ai.explicit_price_change(["Up to $500/month"], ["Up to $400/month"]))
 
+    def test_gemini_pricing_reads_subscription_prices_and_antigravity_quotas(self):
+        pages = {
+            pricing.PRICING_PAGES["gemini"]: "Choose a plan\n$19.99/ month",
+            pricing.EXTRA_PRICING_PAGES["gemini"][0]: "# Plans\nA meaningful quota, refreshed weekly",
+        }
+        with tempfile.TemporaryDirectory() as d:
+            with mock.patch.object(pricing, "fetch", side_effect=lambda url: pages[url]):
+                res = pricing.check("gemini", d)
+        self.assertIn("$19.99/ month", res["text"])
+        self.assertIn("A meaningful quota, refreshed weekly", res["text"])
+
     def test_x_money_only_diff_is_not_a_pricing_alert_but_real_price_is(self):
         with tempfile.TemporaryDirectory() as d:
             old = "Cursor pricing\nPlus $20/month\n𝕏 Money APY 6.00% by seat tier\n𝕏 Money cashback by seat tier"

@@ -16,6 +16,10 @@ PRICING_PAGES = {
     "grok": "https://docs.x.ai/docs/models.md",
 }
 
+EXTRA_PRICING_PAGES = {
+    "gemini": ["https://antigravity.google/docs/plans.md"],  # Antigravity quotas sit outside the consumer subscription price page
+}
+
 HTML_TAG = re.compile(r"</?[a-z][a-z0-9]*\b[^>]*>")  # lowercase only: MDX components carry prices in props
 NOISE = re.compile(r"(dpl_[A-Za-z0-9]+|\?[^ )]*&w=\d+[^ )]*|\b\d{10,}\b)")
 IGNORED_PRICE_TEXT = re.compile(r"(?:𝕏\s*Money|\bAPY\b|cashback)", re.I)
@@ -57,8 +61,11 @@ def snapshot_path(data_dir, agent):
 
 def check(agent, data_dir, raw=None):
     """Return dict(changed, added, removed, text). First snapshot is never a change."""
-    raw = raw if raw is not None else fetch(PRICING_PAGES[agent])
-    text = normalize(raw)
+    if raw is not None:
+        text = normalize(raw)
+    else:
+        pages = [PRICING_PAGES[agent], *EXTRA_PRICING_PAGES.get(agent, [])]
+        text = "\n".join(normalize(fetch(page)) for page in pages)
     path = snapshot_path(data_dir, agent)
     vpath = os.path.join(data_dir, "pricing", "versions.json")
     versions = load_json(vpath, None)
