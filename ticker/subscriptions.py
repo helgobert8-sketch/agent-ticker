@@ -5,10 +5,10 @@ import re
 from collections import Counter
 
 from .pricing import normalize
-from .util import fetch, load_json, save_json
+from .util import clip, fetch, load_json, save_json
 
 BASELINE = "subscription_map_baseline_2026-11-25.json"
-SOURCE_WATCH_VERSION = 3  # independent of pricing snapshots: bump when source-watch normalization or line hashes change
+SOURCE_WATCH_VERSION = 4  # independent of pricing snapshots: bump when source-watch normalization or line hashes change
 MONITOR = "subscription_map_monitor.json"
 TICKER_VENDOR = {"claude-code": "claude", "codex": "chatgpt", "grok": "grok", "devin": "devin", "gemini": "gemini"}
 ROW_TERMS = {
@@ -30,6 +30,20 @@ def normalize_source(raw):
     return "\n".join(line for line in normalize(raw, prefer_article=True).splitlines() if not RELATIVE_UPDATE_LINE.fullmatch(line))
 
 
+LIST_MARKER = re.compile(r"^[-•*](?:\s+|$)")
+LINE_LIMIT = 160
+
+
+def display_line(line):
+    """A changed source line as shown on the map: no list marker, no punctuation-only lines, cut on a word."""
+    line = LIST_MARKER.sub("", line.strip())
+    if not re.search(r"\w", line):
+        return ""
+    if len(line) == LINE_LIMIT and not line.endswith("…"):  # stored before word-boundary clipping
+        return line.rsplit(" ", 1)[0] + "…"
+    return clip(line, LINE_LIMIT)
+
+
 def line_hashes(text):
     return [hashlib.sha256(line.encode()).hexdigest()[:16] for line in text.splitlines()]
 
@@ -42,7 +56,8 @@ def added_lines(text, before, hashes):
     for line, digest in zip(text.splitlines(), hashes):
         if added[digest]:
             added[digest] -= 1
-            lines.append(line[:160])
+            if shown := display_line(line):
+                lines.append(shown)
         if len(lines) == 5:
             break
     return lines
@@ -86,9 +101,6 @@ def refresh(data_dir, items, day):
                 record["changed_lines"] = changed_lines
             else:
                 record.pop("changed_lines", None)
-        if not same_version:
-            record.pop("changed", None)
-            record.pop("changed_lines", None)
         record.update(hash=digest, checked=day, version=SOURCE_WATCH_VERSION, line_hashes=hashes)
 
     updates = state.get("updates", {})

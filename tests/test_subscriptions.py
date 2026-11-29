@@ -101,12 +101,34 @@ class SubscriptionTests(unittest.TestCase):
         self.assertTrue(all(source.get("changed") == "2026-11-28" for source in state["sources"].values()))
         self.assertIn("Now includes hourly scheduled tasks", next(iter(state["sources"].values()))["changed_lines"])
 
-    def test_source_watch_version_rebase_clears_stale_change_flags(self):
+    def test_source_changed_flag_links_source_and_holds_clean_new_lines(self):
+        self.assertEqual(subscriptions.display_line("- Incident.io"), "Incident.io")
+        self.assertEqual(subscriptions.display_line("-"), "")
+        self.assertEqual(subscriptions.display_line(subscriptions.display_line("- -15 % off")), "-15 % off")
+        self.assertTrue(subscriptions.display_line("word " * 40).endswith("…"))
+        baseline, _ = subscriptions.load(self.data)
+        url = baseline["rows"]["always_on_agent"]["devin"]["source_url"]
+        monitor = {"sources": {url: {
+            "hash": "h", "checked": "2026-11-29", "changed": "2026-11-29",
+            "changed_lines": ["-", "- A new trigger", "x" * 155 + " cut here"],
+        }}}
+        (self.data / subscriptions.MONITOR).write_text(json.dumps(monitor))
+        site.build(self.data, self.out)
+        page = (self.out / "subscriptions.html").read_text()
+        flag = page[page.index('<div class="map-flag map-flag-source">'):]
+        flag = flag[:flag.index("</div>")]
+        self.assertIn(f'<a href="{url}"', flag)
+        self.assertIn("<summary>New source lines</summary>", flag)
+        self.assertIn("<li>A new trigger</li>", flag)
+        self.assertIn("…</li>", flag)
+        self.assertNotIn("<li>-", flag)
+
+    def test_source_watch_version_rebase_keeps_open_change_flags(self):
         baseline, _ = subscriptions.load(self.data)
         url = baseline["rows"]["price_plans"]["claude"]["source_url"]
         monitor = {"sources": {url: {
             "hash": "old-hash", "checked": "2026-11-27", "version": 0,
-            "changed": "2026-11-27", "changed_lines": ["stale line"],
+            "changed": "2026-11-27", "changed_lines": ["open line"],
         }}}
         (self.data / subscriptions.MONITOR).write_text(json.dumps(monitor))
 
@@ -115,9 +137,15 @@ class SubscriptionTests(unittest.TestCase):
 
         _, state = subscriptions.load(self.data)
         source = state["sources"][url]
-        self.assertNotIn("changed", source)
-        self.assertNotIn("changed_lines", source)
+        self.assertEqual(source["changed"], "2026-11-27")
+        self.assertEqual(source["changed_lines"], ["open line"])
         self.assertEqual(source["version"], subscriptions.SOURCE_WATCH_VERSION)
+
+    def test_source_watch_ignores_page_navigation(self):
+        page = "<nav>{}</nav><main><nav>On this page</nav><p>Plan facts</p></main><nav>Footer</nav>"
+        self.assertEqual(subscriptions.normalize_source(page.format("Databricks")), "Plan facts")
+        self.assertEqual(subscriptions.normalize_source(page.format("Databricks<li>Incident.io</li>")), "Plan facts")
+        self.assertEqual(subscriptions.normalize_source("<div><nav>Menu</nav><p>Plan facts</p></div>"), "Plan facts")
 
 
     def test_chatgpt_always_on_cell_omits_unsupported_active_task_counts(self):

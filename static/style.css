@@ -69,6 +69,10 @@ button.btn{cursor:pointer;font-family:inherit;font-size:inherit;border:0}.brief 
 .map-cell[data-status="verified"] .map-status{color:var(--accent);border-color:#2b5a3b}
 .map-flag{color:#ffd166;border-color:#5a4b22}
 .map-flag time{white-space:nowrap}
+.map-flag-source{display:flex;flex-direction:column;align-self:stretch;gap:4px}
+.map-flag-source a{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;color:inherit}
+.map-flag-source details,.map-flag-source summary{color:inherit;font-size:inherit}
+.map-flag-source ul{margin:4px 0 2px}
 .stack-check{margin-top:36px}
 .stack-check h2{margin:0;font-size:28px}
 .stack-check fieldset{min-width:0;border:1px solid var(--line);border-radius:8px;margin:12px 0;padding:8px 12px 12px}

@@ -113,6 +113,8 @@ class _TextExtractor(HTMLParser):
         self.parts = []
         self.article_parts = []
         self.article_depth = 0
+        self.main_parts = []
+        self.main_depth = 0
         self.prefer_article = prefer_article
         self.skip = 0
 
@@ -120,11 +122,15 @@ class _TextExtractor(HTMLParser):
         self.parts.append(text)
         if self.article_depth:
             self.article_parts.append(text)
+        if self.main_depth:
+            self.main_parts.append(text)
 
     def handle_starttag(self, tag, attrs):
         if self.prefer_article and tag == "article" and not self.skip:
             self.article_depth += 1
-        if tag in self.SKIP:
+        if self.prefer_article and tag == "main" and not self.skip:
+            self.main_depth += 1
+        if tag in self.SKIP or (self.prefer_article and tag == "nav"):
             self.skip += 1
         elif tag in self.BLOCK:
             self.append("\n")
@@ -132,12 +138,14 @@ class _TextExtractor(HTMLParser):
             self.append("- ")
 
     def handle_endtag(self, tag):
-        if tag in self.SKIP and self.skip:
+        if (tag in self.SKIP or (self.prefer_article and tag == "nav")) and self.skip:
             self.skip -= 1
         elif tag in self.BLOCK:
             self.append("\n")
         if self.prefer_article and tag == "article" and self.article_depth:
             self.article_depth -= 1
+        if self.prefer_article and tag == "main" and self.main_depth:
+            self.main_depth -= 1
 
     def handle_data(self, data):
         if not self.skip:
@@ -147,7 +155,9 @@ class _TextExtractor(HTMLParser):
 def html_to_text(markup, prefer_article=False):
     p = _TextExtractor(prefer_article=prefer_article)
     p.feed(markup)
-    parts = p.article_parts if prefer_article and "".join(p.article_parts).strip() else p.parts
+    parts = p.parts
+    if prefer_article:  # article, else main, else the whole page; navigation is left out
+        parts = next((c for c in (p.article_parts, p.main_parts) if "".join(c).strip()), p.parts)
     text = "".join(parts)
     lines = [re.sub(r"[ \t\xa0]+", " ", line).strip() for line in text.splitlines()]
     out, blank = [], False
