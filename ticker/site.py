@@ -266,7 +266,7 @@ def build(data_dir="data", out_dir="public"):
         for d, items in sorted(by_day.items(), reverse=True)[len(timeline_days):]:
             if d < cutoff:
                 break
-            items = [e for e in items if e.get("category", "feature") != "feature"]
+            items = [e for e in items if e.get("category", "feature") != "feature" or is_admin(e)]
             if not items:
                 continue
             precision = items[0].get("date_precision", "day")

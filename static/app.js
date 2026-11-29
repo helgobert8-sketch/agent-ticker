@@ -9,7 +9,9 @@
   }
   function apply() {
     document.querySelectorAll("#timeline .item").forEach(function (el) {
-      var ok = (!state.agents.length || state.agents.indexOf(el.dataset.agent) >= 0) && (!state.cats.length || state.cats.indexOf(el.dataset.cat) >= 0 || (el.hasAttribute("data-admin") && state.cats.indexOf("admin") >= 0));
+      var older = !!el.closest("[data-older]");
+      var catOk = state.cats.indexOf(el.dataset.cat) >= 0 && !(older && el.dataset.cat === "feature");
+      var ok = (!state.agents.length || state.agents.indexOf(el.dataset.agent) >= 0) && (!state.cats.length || catOk || (el.hasAttribute("data-admin") && state.cats.indexOf("admin") >= 0));
       el.classList.toggle("hidden", !ok);
     });
     var note = document.getElementById("stale-note");
