@@ -1,8 +1,15 @@
 name: Daily ticker
 on:
   schedule:
-    - cron: "30 8 * * *"  # Gemini RPD quota resets at midnight Pacific (08:00 UTC)
-    - cron: "30 14 * * *"  # backup: GitHub can start schedules hours late or drop them
+    # Gemini's RPD quota resets at midnight Pacific (08:00 UTC). GitHub delays
+    # or drops individual cron events under load, so several off-peak slots form
+    # a fence; the gate below lets only the first available slot collect.
+    - cron: "17,43 8 * * *"
+    - cron: "11,47 9 * * *"
+    - cron: "23 10 * * *"
+    - cron: "19 12 * * *"
+    - cron: "37 14 * * *"
+    - cron: "29 16 * * *"
   workflow_dispatch:
     inputs:
       brevo_action:
@@ -22,7 +29,22 @@ concurrency:
   group: daily-ticker
   cancel-in-progress: false
 jobs:
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      mode: ${{ steps.plan.outputs.mode }}
+      args: ${{ steps.plan.outputs.args }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}  # branch tip, not the queued SHA: the gate must see the data the run before it committed
+      - id: plan
+        env:
+          BREVO_ACTION: ${{ inputs.brevo_action || 'full' }}
+        run: python3 -m ticker.run --data-dir data --workflow-plan >> "$GITHUB_OUTPUT"
   run:
+    needs: gate
+    if: ${{ needs.gate.outputs.mode != 'skip' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -41,12 +63,7 @@ jobs:
           BREVO_SIGNUP_URL: ${{ vars.BREVO_SIGNUP_URL }}
           SPONSOR_PRICE_LABEL: ${{ vars.SPONSOR_PRICE_LABEL }}
           SPONSOR_PAYMENT_URL: ${{ vars.SPONSOR_PAYMENT_URL }}
-        run: |
-          args="${{ github.event_name == 'schedule' && '--skip-if-ran-today' || '' }}"
-          if [ "$GITHUB_EVENT_NAME" = "push" ] || [ "$BREVO_ACTION" != "full" ]; then
-            args="--build-only"  # push and newsletter-only runs never spend Gemini quota
-          fi
-          python -m ticker.run --data-dir data --out-dir public $args
+        run: python -m ticker.run --data-dir data --out-dir public ${{ needs.gate.outputs.args }}
       - name: Send daily Brevo newsletter
         if: ${{ github.event_name != 'push' && inputs.brevo_action != 'verify-only' && inputs.brevo_action != 'list-status' }}
         env:

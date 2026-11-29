@@ -196,6 +196,15 @@ def ran_on_schedule(data_dir, day):
     return any(r.get("date") == day and r.get("trigger") == "schedule" and r.get("started", "") >= after_reset for r in runs)
 
 
+def workflow_plan(event_name, brevo_action, data_dir, day=None):
+    """Decide what a workflow invocation may do before it spends runner time."""
+    if event_name == "schedule" and ran_on_schedule(data_dir, day or today()):
+        return {"mode": "skip", "args": ""}
+    if event_name == "push" or brevo_action != "full":
+        return {"mode": "build", "args": "--build-only"}
+    return {"mode": "collect", "args": "--skip-if-ran-today" if event_name == "schedule" else ""}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data-dir", default="data")
@@ -203,7 +212,17 @@ def main():
     ap.add_argument("--build-only", action="store_true")
     ap.add_argument("--backfill-days", type=int, default=30)
     ap.add_argument("--skip-if-ran-today", action="store_true", help="for the backup schedule slot")
+    ap.add_argument("--workflow-plan", action="store_true", help="print GitHub Actions mode/output variables")
     args = ap.parse_args()
+    if args.workflow_plan:
+        plan = workflow_plan(
+            os.environ.get("GITHUB_EVENT_NAME") or "local",
+            os.environ.get("BREVO_ACTION") or "full",
+            args.data_dir,
+        )
+        print(f"mode={plan['mode']}")
+        print(f"args={plan['args']}")
+        return
     if args.skip_if_ran_today and ran_on_schedule(args.data_dir, today()):
         print("a scheduled run already finished today; rebuilding only")
         args.build_only = True
