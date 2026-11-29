@@ -263,7 +263,7 @@ def build(data_dir="data", out_dir="public"):
     hero = f"""<section class="hero home-hero"><div class="hero-copy"><div class="kicker">Your AI stack. In focus.</div>
 <h1>What your AI subscriptions include, and what changed today.</h1>
 <p>Compare what <b>Claude</b>, <b>ChatGPT</b>, <b>Grok</b>, <b>Devin</b> and <b>Gemini</b> plans include, check your own stack in your browser, and get one daily brief of official changes.</p>
-<p class="cta"><a class="btn" href="subscriptions.html#stack-check">Check my stack <span aria-hidden="true">↗</span></a><a class="text-link" href="#daily-brief">Read the daily brief <span aria-hidden="true">↓</span></a></p>
+<p class="cta"><a class="btn" href="subscriptions.html#stack-check">Check my stack <span aria-hidden="true">↗</span></a><a class="btn btn-quiet" href="#daily-brief">Read the daily brief <span aria-hidden="true">↓</span></a><a class="btn btn-faint" href="#follow">Follow <span aria-hidden="true">↓</span></a></p>
 <div class="hero-note">Official sources. Local stack check. No account.</div></div>
 <a class="signal-console" href="autonomy.html" aria-label="See how Agent-Ticker collects, checks and publishes official changes">
 <div class="console-top"><span>AT / SIGNAL ARRAY</span><span>01—06</span></div>
