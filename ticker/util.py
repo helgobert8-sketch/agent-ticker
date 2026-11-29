@@ -108,34 +108,47 @@ class _TextExtractor(HTMLParser):
     BLOCK = {"p", "div", "li", "h1", "h2", "h3", "h4", "h5", "h6", "tr", "br", "section", "ul", "ol", "table"}
     SKIP = {"script", "style", "noscript", "svg", "head", "template"}
 
-    def __init__(self):
+    def __init__(self, prefer_article=False):
         super().__init__(convert_charrefs=True)
         self.parts = []
+        self.article_parts = []
+        self.article_depth = 0
+        self.prefer_article = prefer_article
         self.skip = 0
 
+    def append(self, text):
+        self.parts.append(text)
+        if self.article_depth:
+            self.article_parts.append(text)
+
     def handle_starttag(self, tag, attrs):
+        if self.prefer_article and tag == "article" and not self.skip:
+            self.article_depth += 1
         if tag in self.SKIP:
             self.skip += 1
         elif tag in self.BLOCK:
-            self.parts.append("\n")
+            self.append("\n")
         if tag == "li" and not self.skip:
-            self.parts.append("- ")
+            self.append("- ")
 
     def handle_endtag(self, tag):
         if tag in self.SKIP and self.skip:
             self.skip -= 1
         elif tag in self.BLOCK:
-            self.parts.append("\n")
+            self.append("\n")
+        if self.prefer_article and tag == "article" and self.article_depth:
+            self.article_depth -= 1
 
     def handle_data(self, data):
         if not self.skip:
-            self.parts.append(data)
+            self.append(data)
 
 
-def html_to_text(markup):
-    p = _TextExtractor()
+def html_to_text(markup, prefer_article=False):
+    p = _TextExtractor(prefer_article=prefer_article)
     p.feed(markup)
-    text = "".join(p.parts)
+    parts = p.article_parts if prefer_article and "".join(p.article_parts).strip() else p.parts
+    text = "".join(parts)
     lines = [re.sub(r"[ \t\xa0]+", " ", line).strip() for line in text.splitlines()]
     out, blank = [], False
     for line in lines:
