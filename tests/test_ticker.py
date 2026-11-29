@@ -587,6 +587,7 @@ class PipelineTests(unittest.TestCase):
             self.assertIn("plans include, check your own stack in your browser, and get one daily brief of official changes.", html)
             self.assertIn('href="subscriptions.html#stack-check">Check my stack', html)
             self.assertIn('href="#daily-brief">Read the daily brief', html)
+            self.assertIn('href="#follow">Follow', html)
             self.assertLess(html.index('id="timeline"'), html.index('id="follow"'))
             self.assertEqual(html.count('<section class="day">'), 3)
             self.assertIn('<a href="archive.html">See the full archive</a>', html)
