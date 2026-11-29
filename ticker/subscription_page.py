@@ -141,20 +141,25 @@ No EU note is not a guarantee of availability.</p><ul>{definitions}</ul>
 <div class="map-jumps" aria-label="Jump to comparison row">{"".join(row_links)}</div>{''.join(rows)}'''
     stack = f"""<section class="stack-check" id="stack-check" data-baseline-checked="{esc(meta['checked'])}"><div class="kicker">Personal console / browser only</div><h2>Stack check</h2>
 <p>Pick the subscriptions you pay for. No account: your choices stay on this page and are not sent or saved.</p>
+<p>Get a quick picture of what your stack covers, where plans overlap, and what still needs checking. No AI or export needed.</p>
 <div id="stack-controls" hidden>
 <fieldset><legend><span class="step-number">01</span> Your paid plans</legend><p class="muted">Open a vendor. Switch on the plans you have.</p><div class="plan-groups">{plan_groups(meta)}</div></fieldset>
 <fieldset><legend><span class="step-number">02</span> Matters to me <small id="priority-count" aria-live="polite">0 of 3</small></legend>
-<p class="muted">Optional: mark up to three rows to put them first in the gap view.</p><div class="map-priorities">{"".join(priorities)}</div></fieldset>
+<p class="muted">Optional: mark up to three things to put them first in your result.</p><div class="map-priorities">{"".join(priorities)}</div></fieldset>
 <details class="overlap-method"><summary>How overlap is counted</summary><p class="muted">The overlap count includes only the three agent capabilities and only verified, unflagged coverage. A capability counts once when two or more picked plans meet that bar; it doesn’t mean they offer the same thing. Price, billing and usage terms appear separately and are not counted as overlap. Conditional coverage is shown separately and may depend on tier, region or rollout.</p></details>
 <p id="stack-summary" role="status"></p>
-<section class="stack-export" aria-label="Export stack check">
-<p class="muted">Includes picked plans, marked must-haves, per-row status, cell notes, gaps and source links with check dates. No personal data; nothing is sent.</p>
-<div class="stack-export-actions"><label>Format <select id="stack-format"><option value="markdown">Markdown</option><option value="json">JSON</option></select></label>
-<button type="button" class="btn" id="stack-copy" disabled>Copy for my agent</button><span id="stack-copy-status" role="status"></span></div>
-<div id="stack-copy-preview" hidden><label for="stack-copy-output">Export text</label><textarea id="stack-copy-output" rows="12" readonly spellcheck="false"></textarea></div></section>
 <div id="stack-results" hidden>
-<section><h3>Terms of your plans</h3><p class="muted">Price, billing and usage terms for context; they are not agent capabilities and are not counted as overlap.</p><div id="stack-terms"></div></section>
-<details open><summary>What your plans cover</summary><div id="stack-owned"></div></details>
-<section><h3>Where your stack has no documented coverage</h3><p class="muted">Only agent capabilities with neither verified nor conditional coverage in your picked plans. Other plans are shown for comparison, not as recommendations.</p><div id="stack-gaps"></div></section>
+<section class="stack-verdict" aria-labelledby="stack-verdict-title"><h3 id="stack-verdict-title">Your stack at a glance</h3><p id="stack-picked"></p><div id="stack-snapshot" class="stack-snapshot"></div><p id="stack-overlap"></p><p id="stack-next-step"></p><p class="muted">This is a dated source snapshot, not an account check. Unconfirmed does not mean missing. Matching capabilities do not mean identical tools or wasted subscriptions.</p></section>
+<details><summary>Plan details &amp; official sources</summary>
+<section><h3>Price, billing &amp; limits</h3><div id="stack-terms"></div></section>
+<section><h3>Capabilities by plan</h3><div id="stack-owned"></div></section>
+<section><h3>Unconfirmed or missing capabilities</h3><p class="muted">Other plans are shown for comparison, not as purchase recommendations.</p><div id="stack-gaps"></div></section>
+</details>
+<section class="stack-export" aria-label="Export stack check">
+<h3>Want a plain-English explanation?</h3><p class="muted">Optional: copy a prompt into your preferred AI for a short explanation of what you have, what may be missing, and one next step. It is not a research audit. The prompt requests at most 250 words; responses can vary by model.</p>
+<p class="muted">Copying only uses your clipboard. Nothing is sent automatically. If you paste it into an AI service, you share your selected plans with that service.</p>
+<div class="stack-export-actions"><label>Format <select id="stack-format"><option value="markdown">AI explanation prompt (Markdown)</option><option value="json">Full evidence data (JSON)</option></select></label>
+<button type="button" class="btn" id="stack-copy" disabled>Copy explanation prompt</button><span id="stack-copy-status" role="status"></span></div>
+<div id="stack-copy-preview" hidden><label for="stack-copy-output">Export text</label><textarea id="stack-copy-output" rows="12" readonly spellcheck="false"></textarea></div></section>
 </div></div><noscript>Enable JavaScript to compare your plans locally.</noscript></section>"""
     return intro + stack + comparison + '<script src="subscriptions.js" defer></script>'
