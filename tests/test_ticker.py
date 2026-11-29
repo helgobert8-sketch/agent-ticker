@@ -106,6 +106,37 @@ class ParserTests(unittest.TestCase):
         payload = json.dumps([{"tag_name": "1.5.16", "prerelease": False, "body": "## New\n- Added a long enough feature description here", "html_url": "u", "url": "a", "published_at": "2026-11-20T10:00:00Z"}])
         self.assertEqual(sources.parse_github_api("gemini", payload)[0]["id"], cli["id"])
 
+    def test_antigravity_ide_versions_are_unique_per_platform_link(self):
+        md = """## IDE Extensions
+
+### [v1.5.0](/docs/ide/extensions/vscode)
+
+November 10, 2026
+
+### VS Code release
+
+Adds one editor integration fix.
+
+### [v1.5.0](/docs/ide/extensions/jetbrains)
+
+November 10, 2026
+
+### JetBrains release
+
+Adds another editor integration fix.
+"""
+        items = sources.parse_antigravity(md)
+        self.assertEqual(len(items), 2)
+        self.assertNotEqual(items[0]["id"], items[1]["id"])
+
+    def test_extra_rss_uses_guid_so_same_day_updates_do_not_collide(self):
+        xml = """<?xml version='1.0'?><rss version='2.0'><channel>
+        <item><title>Origin CLI: October 28, 2026 release</title><link>https://x#one</link><guid>origin-cli:one</guid><pubDate>Wed, 28 Oct 2026 00:00:00 GMT</pubDate><description>First update.</description></item>
+        <item><title>Origin CLI: October 28, 2026 release</title><link>https://x#two</link><guid>origin-cli:two</guid><pubDate>Wed, 28 Oct 2026 00:00:00 GMT</pubDate><description>Second update.</description></item>
+        </channel></rss>"""
+        items = sources.parse_rss("cursor", xml, "source", "https://x", guid_ids=True)
+        self.assertNotEqual(items[0]["id"], items[1]["id"])
+
     def test_codex_changelog_drops_duplicate_cli_releases(self):
         xml = """<?xml version='1.0'?><rss version='2.0' xmlns:content='http://purl.org/rss/1.0/modules/content/'><channel>
         <item><title>Codex CLI Release: 0.172.0</title><link>https://x/cli</link><pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate><content:encoded># CLI\n- Duplicate release notes</content:encoded></item>

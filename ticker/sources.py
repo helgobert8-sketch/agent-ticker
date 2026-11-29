@@ -133,7 +133,7 @@ def feed_body(text):
     return html_to_text(text) if re.match(r"\s*<[a-z][a-z0-9]*[\s>]", text or "", re.I) else md_to_text(md_structure(text or ""))
 
 
-def parse_rss(agent, xml_text, source, default_link):
+def parse_rss(agent, xml_text, source, default_link, guid_ids=False):
     out = []
     root = ET.fromstring(xml_text)
     for item in root.iter("item"):
@@ -141,7 +141,10 @@ def parse_rss(agent, xml_text, source, default_link):
         link = item.findtext("link") or default_link
         published = parse_date(item.findtext("pubDate") or "")
         body = item.findtext(CONTENT) or item.findtext("description") or ""
-        out.append(entry(agent, title, feed_body(body), link, published, source))
+        e = entry(agent, title, feed_body(body), link, published, source)
+        if guid_ids:
+            e["id"] = stable_id(agent, item.findtext("guid") or link)
+        out.append(e)
     return out
 
 
@@ -151,7 +154,7 @@ def parse_cursor(xml_text):
 
 def parse_codex_changelog(xml_text):
     """The ChatGPT/Codex feed repeats every CLI GitHub release; those stay covered by the API."""
-    items = parse_rss("codex", xml_text, EXTRA_RSS_SOURCES["codex"][0], "https://developers.openai.com/codex/changelog")
+    items = parse_rss("codex", xml_text, EXTRA_RSS_SOURCES["codex"][0], "https://developers.openai.com/codex/changelog", guid_ids=True)
     return [e for e in items if not re.match(r"Codex CLI Release:", e["title"], re.I)]
 
 
@@ -189,8 +192,10 @@ def parse_antigravity(md, url="https://antigravity.google/docs/changelog"):
             product = surface if surface.startswith("Antigravity") else f"Antigravity {surface}"
             version = match.group(1).strip().lstrip("v")
             title = f"{product} {version}"
-            e = entry("gemini", title, md_to_text(body), urljoin(url, match.group(2)), parse_date(date_match.group(1)), SOURCES["gemini"])
-            e["id"] = stable_id("gemini", title)  # match the GitHub CLI release even when the docs page lags by days
+            link = urljoin(url, match.group(2))
+            e = entry("gemini", title, md_to_text(body), link, parse_date(date_match.group(1)), SOURCES["gemini"])
+            # CLI releases match the faster GitHub release; other surfaces need their link because IDE platforms reuse versions.
+            e["id"] = stable_id("gemini", title) if product == "Antigravity CLI" else stable_id("gemini", title, link)
             out.append(e)
     return out
 
@@ -259,13 +264,13 @@ def collect(agent, year_hint=None, month_hint=None):
         calls.extend((url, lambda url=url: parse_codex_changelog(fetch(url))) for url in EXTRA_RSS_SOURCES[agent])
     elif agent == "cursor":
         calls.append((SOURCES[agent], lambda: parse_cursor(fetch(SOURCES[agent]))))
-        calls.extend((url, lambda url=url: parse_rss(agent, fetch(url), url, "https://cursor.com/docs/release-notes")) for url in EXTRA_RSS_SOURCES[agent])
+        calls.extend((url, lambda url=url: parse_rss(agent, fetch(url), url, "https://cursor.com/docs/release-notes", guid_ids=True)) for url in EXTRA_RSS_SOURCES[agent])
     elif agent == "gemini":
         calls.append((GITHUB_RELEASES_API[agent], github))
         calls.append((SOURCES[agent], lambda: parse_antigravity(fetch(SOURCES[agent]))))
     elif agent == "grok":
         calls.append((SOURCES[agent], lambda: parse_xai(fetch(SOURCES[agent]), year_hint=year_hint, month_hint=month_hint)))
-        calls.extend((url, lambda url=url: parse_rss(agent, fetch(url), url, url.removesuffix("/rss.xml"))) for url in EXTRA_RSS_SOURCES[agent])
+        calls.extend((url, lambda url=url: parse_rss(agent, fetch(url), url, url.removesuffix("/rss.xml"), guid_ids=True)) for url in EXTRA_RSS_SOURCES[agent])
 
     entries, failures = [], []
     for label, call in calls:
