@@ -122,12 +122,12 @@ class SubscriptionTests(unittest.TestCase):
         self.assertIn("…</li>", flag)
         self.assertNotIn("<li>-", flag)
 
-    def test_source_watch_version_rebase_clears_stale_change_flags(self):
+    def test_source_watch_version_rebase_keeps_open_change_flags(self):
         baseline, _ = subscriptions.load(self.data)
         url = baseline["rows"]["price_plans"]["claude"]["source_url"]
         monitor = {"sources": {url: {
             "hash": "old-hash", "checked": "2026-11-27", "version": 0,
-            "changed": "2026-11-27", "changed_lines": ["stale line"],
+            "changed": "2026-11-27", "changed_lines": ["open line"],
         }}}
         (self.data / subscriptions.MONITOR).write_text(json.dumps(monitor))
 
@@ -136,9 +136,15 @@ class SubscriptionTests(unittest.TestCase):
 
         _, state = subscriptions.load(self.data)
         source = state["sources"][url]
-        self.assertNotIn("changed", source)
-        self.assertNotIn("changed_lines", source)
+        self.assertEqual(source["changed"], "2026-11-27")
+        self.assertEqual(source["changed_lines"], ["open line"])
         self.assertEqual(source["version"], subscriptions.SOURCE_WATCH_VERSION)
+
+    def test_source_watch_ignores_page_navigation(self):
+        page = "<nav>{}</nav><main><nav>On this page</nav><p>Plan facts</p></main><nav>Footer</nav>"
+        self.assertEqual(subscriptions.normalize_source(page.format("Databricks")), "Plan facts")
+        self.assertEqual(subscriptions.normalize_source(page.format("Databricks<li>Incident.io</li>")), "Plan facts")
+        self.assertEqual(subscriptions.normalize_source("<div><nav>Menu</nav><p>Plan facts</p></div>"), "Plan facts")
 
 
     def test_chatgpt_always_on_cell_omits_unsupported_active_task_counts(self):

@@ -8,7 +8,7 @@ from .pricing import normalize
 from .util import clip, fetch, load_json, save_json
 
 BASELINE = "subscription_map_baseline_2026-11-25.json"
-SOURCE_WATCH_VERSION = 3  # independent of pricing snapshots: bump when source-watch normalization or line hashes change
+SOURCE_WATCH_VERSION = 4  # independent of pricing snapshots: bump when source-watch normalization or line hashes change
 MONITOR = "subscription_map_monitor.json"
 TICKER_VENDOR = {"claude-code": "claude", "codex": "chatgpt", "grok": "grok", "devin": "devin", "gemini": "gemini"}
 ROW_TERMS = {
@@ -101,9 +101,6 @@ def refresh(data_dir, items, day):
                 record["changed_lines"] = changed_lines
             else:
                 record.pop("changed_lines", None)
-        if not same_version:
-            record.pop("changed", None)
-            record.pop("changed_lines", None)
         record.update(hash=digest, checked=day, version=SOURCE_WATCH_VERSION, line_hashes=hashes)
 
     updates = state.get("updates", {})
