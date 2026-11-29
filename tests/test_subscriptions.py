@@ -233,14 +233,14 @@ class SubscriptionTests(unittest.TestCase):
         self.assertEqual(chatgpt["ChatGPT Go"], "not included")
         self.assertEqual(chatgpt["ChatGPT Plus"], "conditional")
 
-    def test_baseline_chatgpt_codex_cloud_evidence_is_tier_scoped(self):
+    def test_local_codex_is_included_without_promoting_its_cloud_caveats(self):
         baseline, _ = subscriptions.load(self.data)
         tiers = baseline["meta"]["tiers"]["chatgpt"]
         cell = baseline["rows"]["coding_agent"]["chatgpt"]
         evidence = subscription_page.tier_evidence("coding_agent", "chatgpt", cell["status"], tiers, cell)
         values = subscription_page.tier_values("chatgpt", cell, tiers)
-        self.assertEqual(evidence["ChatGPT Go"], "conditional")
-        self.assertEqual(evidence["ChatGPT Plus"], "conditional")
+        self.assertEqual(evidence["ChatGPT Go"], "verified")
+        self.assertEqual(evidence["ChatGPT Plus"], "verified")
         self.assertEqual(evidence["ChatGPT Pro 500"], "verified")
         self.assertIn("Codex Cloud is not included with Go", values["ChatGPT Go"])
         self.assertIn("eligible Plus accounts", values["ChatGPT Plus"])

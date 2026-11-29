@@ -375,11 +375,11 @@
         "value": "Codex local CLI/IDE/desktop is included on Go, Plus and Pro. Codex Cloud is not included on Go; it is available to eligible Plus accounts and all Pro tiers, subject to rollout and workspace settings.",
         "source_url": "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan",
         "checked": "2026-11-28",
-        "status": "conditional",
+        "status": "verified",
         "eu_note": null,
         "tier_status": {
-          "Go": "conditional",
-          "Plus": "conditional",
+          "Go": "verified",
+          "Plus": "verified",
           "Pro 100": "verified",
           "Pro 200": "verified",
           "Pro 500": "verified"
