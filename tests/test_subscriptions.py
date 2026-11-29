@@ -201,6 +201,8 @@ class SubscriptionTests(unittest.TestCase):
         self.assertIn("Codex Cloud is not included with Go", values["ChatGPT Go"])
         self.assertIn("eligible Plus accounts", values["ChatGPT Plus"])
         self.assertIn("Codex Cloud are included", values["ChatGPT Pro 500"])
+        for tier in ("ChatGPT Pro 100", "ChatGPT Pro 200", "ChatGPT Pro 500"):
+            self.assertIn("subject to rollout and workspace settings", values[tier])
         self.assertEqual(cell["checked"], "2026-11-28")
 
     @unittest.skipUnless(shutil.which("node"), "Node is needed to exercise the browser comparison rules")

@@ -387,9 +387,9 @@
         "tier_values": {
           "Go": "Local Codex CLI/IDE/desktop is included. Codex Cloud is not included with Go.",
           "Plus": "Local Codex CLI/IDE/desktop is included. Codex Cloud is available to eligible Plus accounts, subject to rollout and workspace settings.",
-          "Pro 100": "Local Codex CLI/IDE/desktop and Codex Cloud are included.",
-          "Pro 200": "Local Codex CLI/IDE/desktop and Codex Cloud are included.",
-          "Pro 500": "Local Codex CLI/IDE/desktop and Codex Cloud are included."
+        "Pro 100": "Local Codex CLI/IDE/desktop and Codex Cloud are included. Cloud access is subject to rollout and workspace settings.",
+        "Pro 200": "Local Codex CLI/IDE/desktop and Codex Cloud are included. Cloud access is subject to rollout and workspace settings.",
+        "Pro 500": "Local Codex CLI/IDE/desktop and Codex Cloud are included. Cloud access is subject to rollout and workspace settings."
         },
         "source_urls": [
           "https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex"
