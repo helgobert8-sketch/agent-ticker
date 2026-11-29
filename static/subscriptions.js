@@ -136,6 +136,13 @@
         confirmedIn: result.verified.map(plan => plan.name),
         confirmedFacts: result.verified.map(plan => ({ plan: plan.name, detail: detailFor(plan, result.row) })),
         checkAccessFor: unconfirmed.map(plan => plan.name),
+        unconfirmedFacts: unconfirmed.map(plan => ({
+          plan: plan.name,
+          status: planStatus(plan, result.row),
+          detail: detailFor(plan, result.row),
+          euNote: result.row.cells[plan.vendor]?.euNote || "",
+          source: result.row.cells[plan.vendor]?.sources?.[0] || "",
+        })),
         notIncludedIn: excluded.map(plan => plan.name),
       };
     });
@@ -389,7 +396,10 @@
       "## My stack at a glance",
       data.prompt,
       "",
-      ...data.snapshot.map(item => `- ${item.capability}${item.mustHave ? " (must-have)" : ""}: ${item.state}. Confirmed in: ${item.confirmedIn.join(", ") || "none"}. Check access for: ${item.checkAccessFor.join(", ") || "none"}. Not included in: ${item.notIncludedIn.join(", ") || "none"}.`),
+      ...data.snapshot.flatMap(item => [
+        `- ${item.capability}${item.mustHave ? " (must-have)" : ""}: ${item.state}. Confirmed in: ${item.confirmedIn.join(", ") || "none"}. Check access for: ${item.checkAccessFor.join(", ") || "none"}. Not included in: ${item.notIncludedIn.join(", ") || "none"}.`,
+        ...item.unconfirmedFacts.map(fact => `  - ${fact.plan} (${fact.status}): ${fact.detail}${fact.euNote ? " " + fact.euNote : ""}`),
+      ]),
       `Next step: ${data.nextStep}`,
       `Verified overlap: ${comparison.overlapRows.join(", ") || "none"}. This does not mean the tools are interchangeable.`,
       "",
@@ -574,9 +584,22 @@
     document.querySelector("#stack-picked").textContent = picked.filter(plan => plan.selected).map(plan => plan.name).join(" · ");
     document.querySelector("#stack-snapshot").replaceChildren(...customerSnapshot(comparison, marked).map(item => {
       const card = node("article", null, "stack-capability");
-      card.append(node("h4", item.capability + (item.mustHave ? " · Your priority" : "")), node("p", item.state, "stack-state"));
+      card.append(node("h4", item.capability + (item.mustHave ? " · Your priority" : "")), node("p", item.state === "Confirmed" ? "Confirmed in this stack" : item.state, "stack-state"));
       if (item.confirmedIn.length) card.append(node("p", `${item.kind === "terms" ? "Documented for" : "You have this in"}: ${item.confirmedIn.join(", ")}.`));
-      if (item.kind === "terms" && item.checkAccessFor.length) card.append(node("p", `Terms still need checking for: ${item.checkAccessFor.join(", ")}.`));
+      if (item.unconfirmedFacts.length) {
+        card.append(node("h5", "Selected-plan limits"));
+        for (const fact of item.unconfirmedFacts) {
+          const warning = node("p", `${fact.plan} · ${fact.status}: ${fact.detail}${fact.euNote ? " " + fact.euNote : ""} `);
+          if (fact.source) {
+            const source = node("a", "Official source");
+            source.href = fact.source;
+            source.target = "_blank";
+            source.rel = "noopener noreferrer";
+            warning.append(source);
+          }
+          card.append(warning);
+        }
+      }
       if (item.confirmedFacts.some(fact => fact.detail)) {
         const facts = node("details", null);
         facts.append(node("summary", item.kind === "terms" ? "Plan allowances & conditions" : "Included products & conditions"));

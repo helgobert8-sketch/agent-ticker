@@ -287,11 +287,14 @@ class SubscriptionTests(unittest.TestCase):
                 if tag=='section' and a.get('class')=='map-row':
                     self.rows.append({'id':a['id'],'label':a['data-label'],'kind':a['data-kind'],'cells':{}})
                 if tag=='article' and a.get('class')=='map-cell':
-                    self.rows[-1]['cells'][a['data-vendor']] = {
+                    self.cell = self.rows[-1]['cells'][a['data-vendor']] = {
                         'tiers':json.loads(a['data-tier-evidence']),'details':json.loads(a['data-tier-values']),
                         'status':a['data-status'],'verified':a['data-verified']=='true',
                         'reviewDate':a['data-review-date'],'value':a['data-value'],
+                        'euNote':a['data-eu-note'],'sources':[],
                     }
+                if tag=='a' and 'data-map-source' in a:
+                    self.cell['sources'].append(a['href'])
         baseline,_=subscriptions.load(self.data)
         monitor=json.loads((ROOT/'data'/subscriptions.MONITOR).read_text())
         parsed=Data(); parsed.feed(subscription_page.render(baseline,monitor))
@@ -305,6 +308,11 @@ assert.equal(plans.filter(p=>p.selected).length,4);
 const result=compare(input.rows,plans,new Set());
 assert.equal(result.capabilityCount,5);
 assert.ok(compare.customerSnapshot(result,new Set()).every(r=>r.state==='Confirmed'));
+const resident=compare.customerSnapshot(result,new Set()).find(r=>r.rowId==='persistent_agent');
+assert.deepEqual(resident.confirmedIn.slice().sort(),['Devin Max','X Premium+']);
+assert.match(resident.unconfirmedFacts.find(f=>f.plan.startsWith('Claude Max')).detail,/public beta rolls out gradually/);
+assert.match(resident.unconfirmedFacts.find(f=>f.plan==='ChatGPT Pro 100').euNote,/EEA.*EU.*reported/);
+assert.ok(resident.unconfirmedFacts.find(f=>f.plan==='ChatGPT Pro 100').source.startsWith('https://help.openai.com/'));
 assert.equal(result.alternatives.length,plans.length-4);
 const google=result.alternatives.filter(p=>p.vendor==='gemini');
 assert.equal(google.length,4);
