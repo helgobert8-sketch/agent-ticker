@@ -1252,5 +1252,78 @@
   "ai_errors": [],
   "ai_model": "gemini-4-hydrogen",
   "seconds": 130.1
+ },
+ {
+  "date": "2026-11-29",
+  "started": "2026-11-29T17:33:45+00:00",
+  "trigger": "workflow_dispatch",
+  "sources": {
+   "devin": {
+    "ok": true,
+    "items": 1227
+   },
+   "claude-code": {
+    "ok": true,
+    "items": 30
+   },
+   "codex": {
+    "ok": true,
+    "items": 204
+   },
+   "cursor": {
+    "ok": true,
+    "items": 150
+   },
+   "gemini": {
+    "ok": true,
+    "items": 301
+   },
+   "grok": {
+    "ok": true,
+    "items": 327
+   }
+  },
+  "pricing": {
+   "devin": {
+    "ok": true,
+    "changed": false
+   },
+   "claude-code": {
+    "ok": true,
+    "changed": false
+   },
+   "codex": {
+    "ok": true,
+    "changed": false
+   },
+   "cursor": {
+    "ok": true,
+    "changed": false
+   },
+   "gemini": {
+    "ok": true,
+    "changed": false
+   },
+   "grok": {
+    "ok": true,
+    "changed": false
+   }
+  },
+  "new": 212,
+  "subscription_map": {
+   "source_pages": 26,
+   "failed": 0,
+   "ticker_matches": 45
+  },
+  "pricing_changes": 0,
+  "ai_calls": 6,
+  "ai_attempts": 9,
+  "ai_error_count": 2,
+  "ai_errors": [
+   "TimeoutError: The read operation timed out",
+   "HTTP 429: RESOURCE_EXHAUSTED: Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-4-hydrogen, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits."
+  ],
+  "ai_model": "gemini-4-hydrogen",
+  "seconds": 366.0
  }
 ]

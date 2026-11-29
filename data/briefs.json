@@ -58,9 +58,14 @@
   "count": 12
  },
  "2026-11-29": {
-  "headline": "Quiet day: no official changes detected.",
-  "bullets": [],
+  "headline": "4 changes across Gemini",
+  "bullets": [
+   "Gemini: Antigravity CLI 1.5.20",
+   "Gemini: Antigravity CLI 1.5.19",
+   "Gemini: Antigravity App 2.36.0",
+   "Gemini: Antigravity CLI 1.5.18"
+  ],
   "editor": "rules",
-  "count": 0
+  "count": 4
  }
 }

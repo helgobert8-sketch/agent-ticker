@@ -3,5 +3,6 @@
  "claude-code": 2,
  "codex": 2,
  "cursor": 2,
- "grok": 2
+ "grok": 2,
+ "gemini": 2
 }

@@ -7282,6 +7282,82 @@
     "id": "86f57f3687b4",
     "published": "2026-11-27",
     "title": "Model availability and security profiles redesigned as searchable settings lists"
+   },
+   "chatgpt": {
+    "date": "2026-11-29",
+    "id": "f2dfb326d0b5",
+    "published": "2026-10-26",
+    "title": "GPT-6.1 Terra in Work and Codex"
+   },
+   "gemini": {
+    "date": "2026-11-29",
+    "id": "652fa57ab0de",
+    "published": "2026-10-26",
+    "title": "Antigravity IDE 2.6.0"
+   },
+   "grok": {
+    "date": "2026-11-29",
+    "id": "99556d62b054",
+    "published": "2026-11-12",
+    "title": "Grok Build 1.0.84"
+   }
+  },
+  "usage_limits": {
+   "gemini": {
+    "date": "2026-11-29",
+    "id": "613a3a0bfa15",
+    "published": "2026-10-30",
+    "title": "Antigravity CLI 1.4.12"
+   },
+   "grok": {
+    "date": "2026-11-29",
+    "id": "a9318fcd9eed",
+    "published": "2026-11-06",
+    "title": "Shared page themes and call card fixes (0.79.3)"
+   }
+  },
+  "coding_agent": {
+   "gemini": {
+    "date": "2026-11-29",
+    "id": "048821a6341a",
+    "published": "2026-11-03",
+    "title": "Antigravity App 2.29.0"
+   },
+   "grok": {
+    "date": "2026-11-29",
+    "id": "e631ed38d7d3",
+    "published": "2026-10-27",
+    "title": "Shopping cards and subscription templates (0.78.1)"
+   }
+  },
+  "billing_model": {
+   "gemini": {
+    "date": "2026-11-29",
+    "id": "88babf55479a",
+    "published": "2026-11-09",
+    "title": "Antigravity App 2.31.0"
+   },
+   "grok": {
+    "date": "2026-11-29",
+    "id": "e38865ba2c4f",
+    "published": "2026-11-03",
+    "title": "Refund requests and smoother checkout (0.78.4)"
+   }
+  },
+  "price_plans": {
+   "gemini": {
+    "date": "2026-11-29",
+    "id": "0e53863c57fe",
+    "published": "2026-10-16",
+    "title": "Antigravity IDE Extensions 1.4.1"
+   }
+  },
+  "always_on_agent": {
+   "grok": {
+    "date": "2026-11-29",
+    "id": "10835d5e8026",
+    "published": "2026-10-24",
+    "title": "Auto-review rule cards and smarter connectors (0.75.8)"
    }
   }
  }
