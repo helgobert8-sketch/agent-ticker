@@ -53,7 +53,8 @@
   function compare(rows, plans, priorities) {
     const selected = plans.filter(plan => plan.selected);
     const others = plans.filter(plan => !plan.selected);
-    const owned = rows.map(row => ({ ...coverage(row, selected), evidence: selected }));
+    const owned = rows.map(row => ({ ...coverage(row, selected), evidence: selected }))
+      .sort((a,b) => Number(priorities.has(b.row.id)) - Number(priorities.has(a.row.id)));
     const capabilities = owned.filter(result => rowKind(result.row) === "capability");
     const terms = owned.filter(result => rowKind(result.row) === "terms");
     const gaps = capabilities.filter(result => !result.verified.length && !result.conditional.length).map(({ row }) => {
@@ -120,13 +121,18 @@
   }
 
   function customerSnapshot(comparison, marked) {
-    return [...comparison.capabilities].sort((a, b) => Number(marked.has(b.row.id)) - Number(marked.has(a.row.id))).map(result => {
+    return [...comparison.capabilities, ...comparison.terms.filter(result => marked.has(result.row.id))]
+      .sort((a, b) => Number(marked.has(b.row.id)) - Number(marked.has(a.row.id))).map(result => {
       const unconfirmed = result.evidence.filter(plan => !["verified", "not included"].includes(planStatus(plan, result.row)));
       const excluded = result.evidence.filter(plan => planStatus(plan, result.row) === "not included");
+      const kind = rowKind(result.row);
+      const state = kind === "terms" ? (unconfirmed.length ? "Terms need checking" : "Terms documented") : capabilityState(result);
       return {
+        rowId: result.row.id,
+        kind,
         capability: result.row.label,
         mustHave: marked.has(result.row.id),
-        state: capabilityState(result),
+        state,
         confirmedIn: result.verified.map(plan => plan.name),
         confirmedFacts: result.verified.map(plan => ({ plan: plan.name, detail: detailFor(plan, result.row) })),
         checkAccessFor: unconfirmed.map(plan => plan.name),
@@ -345,7 +351,7 @@
     const baselineChecked = context.baselineChecked || "not dated";
     const checkedDates = [...new Set(rows.flatMap(row => selected.map(plan => row.cells[plan.vendor]?.checked || "")).filter(Boolean))].sort();
     const cellsChecked = checkedDates.length ? (checkedDates[0] === checkedDates.at(-1) ? checkedDates[0] : `${checkedDates[0]} to ${checkedDates.at(-1)}`) : baselineChecked;
-    const rowData = exportRows(rows, selected, marked);
+    const rowData = exportRows(comparison.owned.map(result => result.row), selected, marked);
     const otherPlans = plans.filter(plan => !plan.selected);
     const otherPlanRows = exportRows(rows, otherPlans, marked);
     const gaps = comparison.gaps.map(result => exportGap(result, selected, marked));
@@ -569,17 +575,18 @@
     document.querySelector("#stack-snapshot").replaceChildren(...customerSnapshot(comparison, marked).map(item => {
       const card = node("article", null, "stack-capability");
       card.append(node("h4", item.capability + (item.mustHave ? " · Your priority" : "")), node("p", item.state, "stack-state"));
-      if (item.confirmedIn.length) card.append(node("p", `You have this in: ${item.confirmedIn.join(", ")}.`));
+      if (item.confirmedIn.length) card.append(node("p", `${item.kind === "terms" ? "Documented for" : "You have this in"}: ${item.confirmedIn.join(", ")}.`));
+      if (item.kind === "terms" && item.checkAccessFor.length) card.append(node("p", `Terms still need checking for: ${item.checkAccessFor.join(", ")}.`));
       if (item.confirmedFacts.some(fact => fact.detail)) {
         const facts = node("details", null);
-        facts.append(node("summary", "Included products & conditions"));
+        facts.append(node("summary", item.kind === "terms" ? "Plan allowances & conditions" : "Included products & conditions"));
         facts.append(...item.confirmedFacts.filter(fact => fact.detail).map(fact => node("p", `${fact.plan}: ${fact.detail}`)));
         card.append(facts);
       }
       if (!item.confirmedIn.length && item.checkAccessFor.length) card.append(node("p", "The sources do not confirm this category for your selected plans. This is not an exclusion; the detail below explains the limitation."));
       if (item.notIncludedIn.length) card.append(node("p", `Not included in: ${item.notIncludedIn.join(", ")}.`));
       const link = node("a", "See official evidence ↓");
-      link.href = `#${comparison.capabilities.find(result => result.row.label === item.capability).row.id}`;
+      link.href = `#${item.rowId}`;
       card.append(link);
       return card;
     }));

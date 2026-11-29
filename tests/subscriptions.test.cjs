@@ -126,6 +126,29 @@ test("marked uncertain plan terms inform the next action ahead of unmarked capab
   assert.match(compare.nextStep(compare(rows, picked, marked), marked), /^Check usage limits/);
 });
 
+test("marked model allowance is visible first without becoming a capability or gap", () => {
+  const rows = [
+    { id: "price_plans", label: "Price", cells: { a: tierCell(["A Pro"], "verified", true) } },
+    { id: "coding_agent", label: "Local coding", cells: { a: tierCell(["A Pro"], "verified", true) } },
+    { id: "top_model_access", label: "Model allowance", cells: { a: tierCell(["A Pro"], "verified", true) } },
+  ];
+  const plans = [{ name: "A Pro", vendor: "a", selected: true }];
+  const marked = new Set(["top_model_access"]);
+  const result = compare(rows, plans, marked);
+  assert.equal(result.terms[0].row.id,"top_model_access");
+  const snapshot = compare.customerSnapshot(result,marked);
+  assert.equal(snapshot[0].rowId,"top_model_access");
+  assert.equal(snapshot[0].kind,"terms");
+  assert.equal(snapshot[0].state,"Terms documented");
+  assert.equal(result.capabilityCount,1);
+  assert.equal(result.gaps.length,0);
+  assert.match(compare.summaryText(1,result),/1 confirmed/);
+  rows[2].cells.a.tiers["A Pro"]="conditional";
+  const uncertain = compare(rows,plans,marked);
+  assert.equal(compare.customerSnapshot(uncertain,marked)[0].state,"Terms need checking");
+  assert.equal(uncertain.gaps.length,0);
+});
+
 test("terms rows are separate from capability overlap and gaps", () => {
   const bothVerified = {
     a: { ...tierCell(["Devin Pro"], "verified", true), vendorLabel: "Devin" },
