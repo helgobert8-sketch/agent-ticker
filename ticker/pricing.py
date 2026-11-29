@@ -12,6 +12,7 @@ PRICING_PAGES = {
     "claude-code": "https://claude.com/pricing",
     "codex": "https://developers.openai.com/codex/pricing.md",
     "cursor": "https://cursor.com/pricing",
+    "gemini": "https://antigravity.google/docs/plans.md",
     "grok": "https://docs.x.ai/docs/models.md",
 }
 

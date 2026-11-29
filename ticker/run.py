@@ -79,6 +79,10 @@ def run(data_dir="data", out_dir="public", backfill_days=30, agents=None, editor
             before = previous.get(agent, {}).get("items") or 0
             if not got or len(got) < before / 2:
                 log["sources"][agent]["warning"] = f"{len(got)} items, {before} on the previous run"
+        except sources.PartialSourceError as exc:
+            got = exc.entries
+            fresh.extend(got)
+            log["sources"][agent] = {"ok": True, "items": len(got), "warning": "partial source failure: " + "; ".join(exc.failures)[:160]}
         except Exception as exc:
             log["sources"][agent] = {"ok": False, "error": f"{type(exc).__name__}: {exc}"[:200]}
 

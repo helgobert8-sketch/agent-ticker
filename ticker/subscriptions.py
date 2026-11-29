@@ -10,12 +10,12 @@ from .util import fetch, load_json, save_json
 BASELINE = "subscription_map_baseline_2026-11-25.json"
 SOURCE_WATCH_VERSION = 3  # independent of pricing snapshots: bump when source-watch normalization or line hashes change
 MONITOR = "subscription_map_monitor.json"
-TICKER_VENDOR = {"claude-code": "claude", "codex": "chatgpt", "grok": "grok", "devin": "devin"}
+TICKER_VENDOR = {"claude-code": "claude", "codex": "chatgpt", "grok": "grok", "devin": "devin", "gemini": "gemini"}
 ROW_TERMS = {
     "price_plans": r"\b(?:pricing|price changes?|subscription tiers?|plan pricing|monthly price)\b",
     "billing_model": r"\b(?:billing|overage|top[ -]?ups?|pay.as.you.go|prepaid credits|usage.based)\b",
     "usage_limits": r"\b(?:rate limits?|usage limits?|quotas?|allowances?|weekly (?:cap|pool|limit))\b",
-    "top_model_access": r"\b(?:model (?:access|availability|picker|selection|support)|(?:adds? support|now available) for [^.\n]{0,25}(?:model|opus|sonnet|gpt|grok|swe)|(?:opus|sonnet|fable|gpt|grok|swe)[ -]\d+(?:\.\d+)*\b[^.\n]{0,30}\b(?:available|support|launch|preview))\b",
+    "top_model_access": r"\b(?:model (?:access|availability|picker|selection|support)|(?:adds? support|now available) for [^.\n]{0,25}(?:model|opus|sonnet|gpt|grok|gemini|swe)|(?:opus|sonnet|fable|gpt|grok|gemini|swe)[ -]\d+(?:\.\d+)*\b[^.\n]{0,30}\b(?:available|support|launch|preview))\b",
     "coding_agent": r"\b(?:coding agents?|remote agents?|cloud (?:agents?|sessions?|coding)|local agents?|agent (?:in|for) (?:your |the )?(?:IDE|terminal))\b",
     "always_on_agent": r"\b(?:scheduled (?:tasks?|actions?|runs?|sessions?|automations?|routines?)|scheduling|recurring (?:tasks?|runs?|work)|cloud routines?)\b",
 }

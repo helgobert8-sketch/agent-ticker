@@ -2,6 +2,7 @@
 import json
 import re
 import xml.etree.ElementTree as ET
+from urllib.parse import urljoin
 
 from .util import clip, clip_lines, fetch, github_headers, html_to_text, md_structure, md_to_text, parse_date, stable_id
 
@@ -13,6 +14,7 @@ AGENTS = {
     "claude-code": {"name": "Claude Code", "maker": "Anthropic", "home": "https://claude.com/product/claude-code"},
     "codex": {"name": "Codex", "maker": "OpenAI", "home": "https://developers.openai.com/codex"},
     "cursor": {"name": "Cursor", "maker": "Anysphere (SpaceX)", "home": "https://cursor.com"},
+    "gemini": {"name": "Gemini", "maker": "Google", "home": "https://antigravity.google"},
     "grok": {"name": "Grok", "maker": "xAI", "home": "https://docs.x.ai"},
 }
 
@@ -21,12 +23,23 @@ SOURCES = {
     "claude-code": "https://github.com/anthropics/claude-code/releases.atom",
     "codex": "https://github.com/openai/codex/releases.atom",
     "cursor": "https://cursor.com/changelog/rss.xml",
+    "gemini": "https://antigravity.google/docs/changelog.md",
     "grok": "https://docs.x.ai/docs/release-notes.md",
+}
+
+EXTRA_RSS_SOURCES = {
+    "codex": ["https://learn.chatgpt.com/docs/changelog/rss.xml"],
+    "cursor": ["https://cursor.com/docs/release-notes/rss.xml"],
+    "grok": [
+        "https://x.ai/changelog/build/rss.xml",
+        "https://x.ai/changelog/bot/rss.xml",
+    ],
 }
 
 GITHUB_RELEASES_API = {
     "claude-code": "https://api.github.com/repos/anthropics/claude-code/releases?per_page=30",
     "codex": "https://api.github.com/repos/openai/codex/releases?per_page=60",
+    "gemini": "https://api.github.com/repos/google-antigravity/antigravity-cli/releases?per_page=30",
 }
 
 PRERELEASE = re.compile(r"(alpha|beta|rc|preview|nightly)", re.I)
@@ -116,20 +129,74 @@ def parse_xai(md, url="https://docs.x.ai/docs/release-notes", year_hint=None, mo
     return out
 
 
-def parse_cursor(xml_text):
+def feed_body(text):
+    return html_to_text(text) if re.match(r"\s*<[a-z][a-z0-9]*[\s>]", text or "", re.I) else md_to_text(md_structure(text or ""))
+
+
+def parse_rss(agent, xml_text, source, default_link):
     out = []
     root = ET.fromstring(xml_text)
     for item in root.iter("item"):
         title = item.findtext("title") or ""
-        link = item.findtext("link") or "https://cursor.com/changelog"
+        link = item.findtext("link") or default_link
         published = parse_date(item.findtext("pubDate") or "")
-        html_body = item.findtext(CONTENT) or item.findtext("description") or ""
-        out.append(entry("cursor", title, html_to_text(html_body), link, published, SOURCES["cursor"]))
+        body = item.findtext(CONTENT) or item.findtext("description") or ""
+        out.append(entry(agent, title, feed_body(body), link, published, source))
+    return out
+
+
+def parse_cursor(xml_text):
+    return parse_rss("cursor", xml_text, SOURCES["cursor"], "https://cursor.com/changelog")
+
+
+def parse_codex_changelog(xml_text):
+    """The ChatGPT/Codex feed repeats every CLI GitHub release; those stay covered by the API."""
+    items = parse_rss("codex", xml_text, EXTRA_RSS_SOURCES["codex"][0], "https://developers.openai.com/codex/changelog")
+    return [e for e in items if not re.match(r"Codex CLI Release:", e["title"], re.I)]
+
+
+ANTIGRAVITY_VERSION = re.compile(r"^### \[v?([^\]]+)\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)\s*$", re.M)
+ANTIGRAVITY_DATE = re.compile(r"^([A-Z][a-z]+ \d{1,2}, \d{4})$", re.M)
+
+
+def parse_antigravity(md, url="https://antigravity.google/docs/changelog"):
+    """One entry per Antigravity product release; the page groups releases under product sections."""
+    sections, surface, lines = [], None, []
+    for line in md.splitlines():
+        if line.startswith("## "):
+            if surface:
+                sections.append((surface, "\n".join(lines)))
+            surface, lines = line[3:].strip(), []
+        elif surface:
+            lines.append(line)
+    if surface:
+        sections.append((surface, "\n".join(lines)))
+
+    out = []
+    for surface, text in sections:
+        matches = list(ANTIGRAVITY_VERSION.finditer(text))
+        for i, match in enumerate(matches):
+            end = matches[i + 1].start() if i + 1 < len(matches) else len(text)
+            chunk = text[match.end() : end]
+            date_match = ANTIGRAVITY_DATE.search(chunk)
+            if not date_match:
+                continue
+            rest = chunk[date_match.end() :]
+            title_match = re.search(r"^### +(.+)$", rest, re.M)
+            headline = title_match.group(1).strip() if title_match else ""
+            body = rest[title_match.end() :] if title_match else rest
+            body = re.sub(r"\n?---\s*$", "", (headline + "\n" + body).strip())
+            product = surface if surface.startswith("Antigravity") else f"Antigravity {surface}"
+            version = match.group(1).strip().lstrip("v")
+            title = f"{product} {version}"
+            e = entry("gemini", title, md_to_text(body), urljoin(url, match.group(2)), parse_date(date_match.group(1)), SOURCES["gemini"])
+            e["id"] = stable_id("gemini", title)  # match the GitHub CLI release even when the docs page lags by days
+            out.append(e)
     return out
 
 
 def _release_title(agent, tag):
-    name = {"claude-code": "Claude Code", "codex": "Codex CLI"}[agent]
+    name = {"claude-code": "Claude Code", "codex": "Codex CLI", "gemini": "Antigravity CLI"}[agent]
     version = re.sub(r"^(rust-)?v?", "", tag)
     return f"{name} {version}"
 
@@ -158,18 +225,56 @@ def parse_github_api(agent, json_text):
         if len(body) < 40:
             continue
         published = parse_date(r.get("published_at") or r.get("created_at") or "")
-        out.append(entry(agent, _release_title(agent, r["tag_name"]), body, r["html_url"], published, r["url"]))
+        e = entry(agent, _release_title(agent, r["tag_name"]), body, r["html_url"], published, r["url"])
+        if agent == "gemini":
+            e["id"] = stable_id(agent, e["title"])
+        out.append(e)
     return out
 
 
+class PartialSourceError(Exception):
+    """One source failed while another source for the same agent still produced entries."""
+
+    def __init__(self, entries, failures):
+        super().__init__("; ".join(failures))
+        self.entries = entries
+        self.failures = failures
+
+
 def collect(agent, year_hint=None, month_hint=None):
-    """Fetch one agent's official changelog. Raises on network/parse failure."""
-    if agent == "devin":
-        return parse_devin(fetch(SOURCES[agent]))
-    if agent == "grok":
-        return parse_xai(fetch(SOURCES[agent]), year_hint=year_hint, month_hint=month_hint)
-    if agent == "cursor":
-        return parse_cursor(fetch(SOURCES[agent]))
-    if agent in GITHUB_RELEASES_API:
+    """Fetch one agent's official changelogs. Raises on network/parse failure."""
+    if agent not in AGENTS:
+        raise KeyError(agent)
+    calls = []
+
+    def github():
         return parse_github_api(agent, fetch(GITHUB_RELEASES_API[agent], headers=github_headers()))  # github.com's robots.txt disallows *.atom
-    raise KeyError(agent)
+
+    if agent == "devin":
+        calls.append((SOURCES[agent], lambda: parse_devin(fetch(SOURCES[agent]))))
+    elif agent == "claude-code":
+        calls.append((GITHUB_RELEASES_API[agent], github))
+    elif agent == "codex":
+        calls.append((GITHUB_RELEASES_API[agent], github))
+        calls.extend((url, lambda url=url: parse_codex_changelog(fetch(url))) for url in EXTRA_RSS_SOURCES[agent])
+    elif agent == "cursor":
+        calls.append((SOURCES[agent], lambda: parse_cursor(fetch(SOURCES[agent]))))
+        calls.extend((url, lambda url=url: parse_rss(agent, fetch(url), url, "https://cursor.com/docs/release-notes")) for url in EXTRA_RSS_SOURCES[agent])
+    elif agent == "gemini":
+        calls.append((GITHUB_RELEASES_API[agent], github))
+        calls.append((SOURCES[agent], lambda: parse_antigravity(fetch(SOURCES[agent]))))
+    elif agent == "grok":
+        calls.append((SOURCES[agent], lambda: parse_xai(fetch(SOURCES[agent]), year_hint=year_hint, month_hint=month_hint)))
+        calls.extend((url, lambda url=url: parse_rss(agent, fetch(url), url, url.removesuffix("/rss.xml"))) for url in EXTRA_RSS_SOURCES[agent])
+
+    entries, failures = [], []
+    for label, call in calls:
+        try:
+            entries.extend(call())
+        except Exception as exc:
+            failures.append(f"{label}: {type(exc).__name__}: {exc}"[:200])
+    if failures and entries:
+        raise PartialSourceError(entries, failures)
+    if failures:
+        raise RuntimeError(failures[0])
+    return entries

@@ -20,7 +20,7 @@ RULES = [
     ("model", r"\b(models?|gpt-?\d[\w.-]*|o\d-[\w-]+|grok[- ](\d|code|voice|imagine)[\w.-]*|claude (opus|sonnet|haiku)|(opus|sonnet|haiku) \d[\d.]*|gemini|context window)\b"),
     ("fix", r"^(fixed|fixes|fix|bug ?fix(es)?)\b"),
 ]
-RELEASE_TITLE = re.compile(r"^(Claude Code|Codex CLI) \d")
+RELEASE_TITLE = re.compile(r"^(?:(Claude Code|Codex CLI|Antigravity [A-Za-z ]+|Grok Build) \d|(Cursor IDE|Cursor SDK|Agents Window|Bugbot): v?\d)")
 
 
 def heuristic_category(title, body, section=None):
