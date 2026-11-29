@@ -274,7 +274,7 @@ def build(data_dir="data", out_dir="public"):
     body = hero + telemetry_html(runs) + (tape(entries) if entries else "")
     if latest_brief_day:
         body += '<div class="section-heading" id="daily-brief"><span class="eyebrow">01 / Daily intelligence</span><span>One brief. Official changes.</span></div>' + brief_html(latest_brief_day, briefs[latest_brief_day])
-    body += (f'<div class="section-heading"><span class="eyebrow">02 / Agent activity</span><a href="archive.html">Full archive ↗</a></div><section class="cards" aria-label="Filter by agent">{cards}</section>{filters()}<p id="stale-note" class="stale"></p><div id="timeline">{"".join(timeline)}</div>'
+    body += (f'<div class="section-heading"><span class="eyebrow">02 / Agent activity</span><a href="archive.html">Full archive ↗</a></div><section class="cards" aria-label="Filter by agent">{cards}</section>{filters()}<p id="stale-note" class="stale"></p><p id="filter-empty" class="stale" hidden>No changes match these filters.</p><div id="timeline">{"".join(timeline)}</div>'
              '<p class="muted archive-link"><a href="archive.html">See the full archive</a></p>')
     body += follow_html(signup_url)
     write(out_dir, "index.html", page("Agent-Ticker · what your AI subscriptions include, and what changed", body, "home", "Compare AI subscription plans, check your stack privately, and follow one daily brief of official changes.", legal=legal_enabled))
