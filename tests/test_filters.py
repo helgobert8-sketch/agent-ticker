@@ -1,5 +1,7 @@
 """Filter chips: All, then the agents, then the categories, each group fenced off by a divider."""
+from pathlib import Path
 import re
+import tempfile
 import unittest
 
 from ticker import site
@@ -16,6 +18,15 @@ class FilterMarkupTests(unittest.TestCase):
         self.assertEqual(agents[0], "claude-code")
         self.assertEqual(agents[-1], "devin")
         self.assertEqual(tokens.count("sep"), 2)
+
+    def test_empty_filter_message_starts_hidden(self):
+        with tempfile.TemporaryDirectory() as folder:
+            data, out = Path(folder) / "data", Path(folder) / "public"
+            data.mkdir()
+            (data / "entries.json").write_text("[]")
+            site.build(str(data), str(out))
+            html = (out / "index.html").read_text()
+        self.assertIn('<p id="filter-empty" class="stale" hidden>No changes match these filters.</p>', html)
 
 
 if __name__ == "__main__":

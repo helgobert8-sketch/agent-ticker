@@ -23,6 +23,8 @@
     document.querySelectorAll("#timeline .day").forEach(function (d) {
       d.classList.toggle("hidden", !d.querySelector(".item:not(.hidden)"));
     });
+    var empty = document.getElementById("filter-empty");
+    if (empty) empty.hidden = !(state.agents.length || state.cats.length) || !!document.querySelector("#timeline .item:not(.hidden)");
     chips.forEach(function (c) {
       var on = c.hasAttribute("data-all") ? !state.agents.length && !state.cats.length : c.dataset.agent ? state.agents.indexOf(c.dataset.agent) >= 0 : state.cats.indexOf(c.dataset.cat) >= 0;
       c.classList.toggle("on", on);
