@@ -27,6 +27,51 @@ const plans = [
   { name: "D Legacy", vendor: "d", selected: false },
 ];
 
+test("customer snapshot separates confirmed, conditional, flagged, unknown and excluded access", () => {
+  const picked = ["A Pro", "B Pro"].map((name, i) => ({ name, vendor: "ab"[i], selected: true }));
+  const makeRow = (id, a, b, reviewDate = "") => ({ id, label: id, cells: {
+    a: { ...tierCell(["A Pro"], a, true), reviewDate },
+    b: tierCell(["B Pro"], b, true),
+  } });
+  const sample = [
+    makeRow("top_model_access", "verified", "conditional"),
+    makeRow("coding_agent", "verified", "not included", "2026-11-29"),
+    makeRow("always_on_agent", "not included", "not included"),
+  ];
+  const marked = new Set(["always_on_agent"]);
+  const comparison = compare(sample, picked, marked);
+  const snapshot = compare.customerSnapshot(comparison, marked);
+  assert.deepEqual(snapshot.map(item => item.state), ["Not included", "Confirmed", "Needs checking"]);
+  assert.equal(snapshot[0].mustHave, true);
+  assert.deepEqual(snapshot[1].confirmedIn, ["A Pro"]);
+  assert.deepEqual(snapshot[1].checkAccessFor, ["B Pro"]);
+  assert.deepEqual(snapshot[2].checkAccessFor, ["A Pro"]);
+  assert.match(compare.nextStep(comparison, marked), /always_on_agent is not included in any picked plan/);
+  assert.equal(comparison.overlap, 0);
+});
+
+test("conditional coverage is never described as a confirmed result or missing capability", () => {
+  const row = { id: "coding_agent", label: "Coding agent", cells: { a: tierCell(["A Pro"], "conditional") } };
+  const picked = [{ name: "A Pro", vendor: "a", selected: true }];
+  const comparison = compare([row], picked, new Set());
+  assert.equal(compare.customerSnapshot(comparison, new Set())[0].state, "Needs checking");
+  assert.match(compare.summaryText(1, comparison), /0 confirmed · 1 to check · 0 missing/);
+  const markdown = compare.agentExport([row], picked, new Set(), "markdown");
+  assert.ok(markdown.indexOf("## Your task") < markdown.indexOf("## Supporting evidence"));
+  assert.ok(markdown.includes("Conditional coverage is still unconfirmed"));
+  assert.ok(!markdown.includes("None: verified or conditional coverage"));
+});
+
+test("marked uncertain plan terms inform the next action ahead of unmarked capabilities", () => {
+  const rows = [
+    { id: "coding_agent", label: "Coding agent", cells: { a: tierCell(["A Pro"], "not checked") } },
+    { id: "usage_limits", label: "Usage limits", cells: { a: tierCell(["A Pro"], "conditional") } },
+  ];
+  const picked = [{ name: "A Pro", vendor: "a", selected: true }];
+  const marked = new Set(["usage_limits"]);
+  assert.match(compare.nextStep(compare(rows, picked, marked), marked), /^Check usage limits/);
+});
+
 test("terms rows are separate from capability overlap and gaps", () => {
   const bothVerified = {
     a: { ...tierCell(["Devin Pro"], "verified", true), vendorLabel: "Devin" },
@@ -57,11 +102,12 @@ test("terms rows are separate from capability overlap and gaps", () => {
   assert.equal(result.capabilityCount, 3);
   assert.deepEqual(result.terms.map(row => row.row.id), ["price_plans", "billing_model"]);
   assert.deepEqual(result.gaps.map(row => row.row.id), ["always_on_agent"]);
-  assert.deepEqual(result.notIncludedGaps.map(row => row.row.id), ["always_on_agent"]);
-  assert.equal(compare.summaryText(2, result), "2 plans picked · Verified in two or more of them: none yet (0 of 3 capabilities)");
+  assert.deepEqual(result.notIncludedGaps.map(row => row.row.id), []);
+  assert.deepEqual(result.notCheckedGaps.map(row => row.row.id), ["always_on_agent"]);
+  assert.equal(compare.summaryText(2, result), "2 plans picked · 2 confirmed · 1 to check · 0 missing capabilities");
 });
 
-test("summary names overlapping capabilities and explains a single pick", () => {
+test("summary gives a capability verdict independent of the number of picked plans", () => {
   const capability = id => ({ id, label: { top_model_access: "Top model access", coding_agent: "Coding agent", always_on_agent: "Always-on agent" }[id], cells: {
     a: tierCell(["A Pro"], "verified", true),
     b: tierCell(["B Pro"], id === "top_model_access" ? "not checked" : "verified", true),
@@ -70,8 +116,8 @@ test("summary names overlapping capabilities and explains a single pick", () => 
   const capabilityRows = ["top_model_access", "coding_agent", "always_on_agent"].map(capability);
   const picks = ["A Pro", "B Pro", "C Pro"].map((name, index) => ({ name, vendor: "abc"[index], selected: true }));
   const result = compare(capabilityRows, picks, new Set());
-  assert.equal(compare.summaryText(1, result), "1 plan picked. Pick a second one to see where they overlap.");
-  assert.equal(compare.summaryText(3, result), "3 plans picked · Verified in two or more of them: Coding agent, Always-on agent (2 of 3 capabilities)");
+  assert.equal(compare.summaryText(1, result), "1 plan picked · 3 confirmed · 0 to check · 0 missing capabilities");
+  assert.equal(compare.summaryText(3, result), "3 plans picked · 3 confirmed · 0 to check · 0 missing capabilities");
 });
 
 test("gap titles bundle alternative plans by vendor", () => {
@@ -220,7 +266,10 @@ test("agent exports every picked plan in every row with values and review flags"
   assert.equal(review.status, "review needed");
   assert.equal(review.reviewSince, "2026-11-27");
   assert.deepEqual(data.gaps.map(gap => [gap.row, gap.mustHave, gap.bucket]), [["Always-on agent", true, "notChecked"]]);
-  assert.equal(data.prompt, "Check my marked gaps first, then the others. Cite current original sources and distinguish documented product feature, plan entitlement and unknown usage.");
+  assert.ok(data.prompt.includes("at most 250 words total"));
+  assert.ok(data.prompt.includes("Prioritize my marked must-haves"));
+  assert.equal(data.snapshot[0].capability, "Always-on agent");
+  assert.equal(data.snapshot[0].state, "Needs checking");
 
   const markdown = compare.agentExport(exportRows, picked, marked, "markdown", context);
   assert.ok(markdown.includes(`Export date: 2026-11-28\nSource: [Agent-Ticker subscription map](<${context.pageUrl}>) · cells checked 2026-11-25`));
@@ -233,7 +282,7 @@ test("agent exports every picked plan in every row with values and review flags"
   assert.ok(markdown.includes("EU: EU price not checked."));
   assert.ok(markdown.includes("Sources: [official source](<https://docs.x.ai/grok>), [official source 2](<https://docs.x.ai/grok/faq>)"));
   const unmarked = compare.agentExport(exportRows, picked, new Set(), "markdown", context);
-  assert.ok(unmarked.includes("Check the gaps listed. Cite current original sources"));
+  assert.ok(unmarked.includes("Explain my AI subscription stack to me as a customer"));
 });
 
 test("ChatGPT Codex Cloud tier differences survive grouped Markdown and JSON exports", () => {
@@ -266,7 +315,7 @@ test("ChatGPT Codex Cloud tier differences survive grouped Markdown and JSON exp
   const verified = groups.find(group => group.status === "verified");
   assert.deepEqual(verified.plans, ["ChatGPT Pro 500"]);
   assert.equal(verified.value, details["ChatGPT Pro 500"]);
-  assert.equal(data.prompt, "Verify the conditional and flagged cells for my plans against the linked sources. Distinguish documented product feature, plan entitlement and unknown usage.");
+  assert.ok(data.prompt.includes("Do not browse, audit the research"));
 
   const markdown = compare.agentExport(rows, picked, new Set(), "markdown", context);
   assert.ok(markdown.includes("### Coding agent\n- ChatGPT Go, ChatGPT Plus: conditional (checked 2026-11-28)"));
@@ -275,7 +324,7 @@ test("ChatGPT Codex Cloud tier differences survive grouped Markdown and JSON exp
   assert.ok(markdown.includes(`- ChatGPT Pro 500: verified (checked 2026-11-28)\n  ${details["ChatGPT Pro 500"]}`));
   const row = markdown.slice(markdown.indexOf("### Coding agent"), markdown.indexOf("## Gaps"));
   assert.equal(row.split("https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan").length - 1, 1);
-  assert.ok(markdown.includes("Verify the conditional and flagged cells for my plans against the linked sources."));
+  assert.ok(markdown.includes("Use exactly four short sections"));
 });
 
 test("a marked not-checked gap group comes before an unmarked exclusion group", () => {

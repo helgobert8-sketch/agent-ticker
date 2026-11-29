@@ -82,6 +82,15 @@ button.btn{cursor:pointer;font-family:inherit;font-size:inherit;border:0}.brief 
 .map-priorities{display:flex;gap:4px 20px;flex-wrap:wrap}
 .stack-check fieldset p{margin:0}
 #stack-summary{color:var(--accent);font-weight:700}
+.stack-snapshot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.stack-capability{border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:8px;padding:14px;overflow-wrap:anywhere}
+.stack-capability h4{font-size:18px;margin:0 0 8px}
+.stack-capability p{font-size:14px;margin:8px 0}
+.stack-capability .stack-state{font-weight:700;color:var(--accent)}
+.stack-verdict>h3{font-size:24px;margin-bottom:8px}
+#stack-picked{color:var(--muted)}
+#stack-next-step{border-left:3px solid var(--accent);padding-left:12px}
+@media(max-width:700px){.stack-snapshot{grid-template-columns:1fr}}
 .stack-row{padding:7px 0;border-bottom:1px solid var(--line)}
 .stack-evidence{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:8px;margin:8px 0}
 .stack-plan-label{color:var(--muted);font-weight:700}
