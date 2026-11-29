@@ -67,7 +67,9 @@ class BrevoTests(unittest.TestCase):
             self.write_brief(d)
             with mock.patch.object(brevo, "api", side_effect=fake_api):
                 first = brevo.send_daily_brief(d, "2026-11-25", key="k")
+                state_after_first = open(os.path.join(d, "newsletter.json")).read()
                 second = brevo.send_daily_brief(d, "2026-11-25", key="k")
+            self.assertEqual(open(os.path.join(d, "newsletter.json")).read(), state_after_first)  # backup slots must not create timestamp-only commits
             self.assertEqual((first["status"], first["id"], first["recipients"]), ("sent", 42, 1))
             self.assertEqual(second["status"], "skipped")
             self.assertEqual(second["reason"], "campaign already exists")

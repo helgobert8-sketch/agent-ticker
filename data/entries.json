@@ -2879,9 +2879,9 @@
   "section": null,
   "first_seen": "2026-11-24",
   "category": "feature",
-  "headline": "Enterprise MCP Editor Asks for a Required OAuth Client",
-  "takeaway": "When adding an MCP server from the catalog that needs your own OAuth client (such as Google Calendar) for the whole enterprise, the form opens the OAuth credentials section, shows the setup steps…",
-  "editor": "rules"
+  "headline": "Enterprise MCP editor prompts for required OAuth client IDs",
+  "takeaway": "Adding an enterprise MCP server that needs your own OAuth client now opens the credentials form with setup steps instead of failing silently.",
+  "editor": "ai"
  },
  {
   "id": "44244df8e7b0",
@@ -2893,10 +2893,10 @@
   "date_precision": "day",
   "source": "https://api.github.com/repos/anthropics/claude-code/releases/444686509",
   "first_seen": "2026-11-24",
-  "category": "feature",
-  "headline": "Claude Code 2.1.325",
-  "takeaway": "Added a spinner tip in VS Code and similar integrated terminals about re-running a notebook cell, shown once Claude has read or edited a Jupyter notebook",
-  "editor": "rules"
+  "category": "fix",
+  "headline": "Claude Code 2.1.325 fixes zstd security and subagent model bugs",
+  "takeaway": "Patches a zstd decompression security issue, keeps subagents on their own models under opusplan or haiku, and fixes git worktree errors.",
+  "editor": "ai"
  },
  {
   "id": "245b1005dff4",
@@ -2909,9 +2909,9 @@
   "source": "https://api.github.com/repos/openai/codex/releases/443990865",
   "first_seen": "2026-11-24",
   "category": "feature",
-  "headline": "Codex CLI 0.169.0",
-  "takeaway": "The opt-in terminal workspace supports multiple side-chat tabs. Switch between them with the keyboard or mouse, and reopen saved local side chats after restarting Codex. (#59784, #60152, #60181)",
-  "editor": "rules"
+  "headline": "Codex CLI 0.169.0 adds multi-tab side chats and task search",
+  "takeaway": "Run multiple persistent side-chat tabs, search older tasks, fold turn details in transcripts, and configure custom model providers in the terminal.",
+  "editor": "ai"
  },
  {
   "id": "c069a0baf179",
@@ -2924,9 +2924,9 @@
   "source": "https://api.github.com/repos/openai/codex/releases/443793906",
   "first_seen": "2026-11-24",
   "category": "feature",
-  "headline": "Codex CLI 0.168.0",
-  "takeaway": "Browse model providers under Sessions → Model providers and choose the default for new chats. (#59541, #59722)",
-  "editor": "rules"
+  "headline": "Codex CLI 0.168.0 adds side-by-side chats and audio attachments",
+  "takeaway": "Enable features.tui_workspace for split-pane side chats, attach audio recordings, browse model providers, and generate GIFs with features.image_generation_animation.",
+  "editor": "ai"
  },
  {
   "id": "7248365931ad",
@@ -2940,9 +2940,9 @@
   "section": "Sessions & Workspace",
   "first_seen": "2026-11-24",
   "category": "feature",
-  "headline": "Same-kind requests merge into one card",
-  "takeaway": "When Devin asks for several things of the same kind at once (credentials, approvals, network access), they appear together in one compact card instead of a stack of cards.",
-  "editor": "rules"
+  "headline": "Devin merges same-kind requests into a single card",
+  "takeaway": "Multiple simultaneous requests for credentials, approvals, or network access now group into one compact card instead of cluttering your session.",
+  "editor": "ai"
  },
  {
   "id": "68ae6c4aa579",
@@ -2956,9 +2956,9 @@
   "section": "Sessions & Workspace",
   "first_seen": "2026-11-24",
   "category": "feature",
-  "headline": "\"Reminder set\" row",
-  "takeaway": "When Devin sets itself a reminder, the session shows a \"Reminder set\" row with the time or schedule and a link to the reminder.",
-  "editor": "rules"
+  "headline": "Devin sessions show a \"Reminder set\" row with schedule links",
+  "takeaway": "When Devin schedules a reminder for itself, you can see the time or schedule inline and jump directly to it.",
+  "editor": "ai"
  },
  {
   "id": "95ab6a1919ee",
@@ -2972,9 +2972,9 @@
   "section": "Sessions & Workspace",
   "first_seen": "2026-11-24",
   "category": "feature",
-  "headline": "Repo file links show as pills",
-  "takeaway": "Bare links to a file on github.com or gitlab.com appear in chat as a short pill naming the file, lines and commit instead of the full URL.",
-  "editor": "rules"
+  "headline": "Devin formats GitHub and GitLab file links as compact pills",
+  "takeaway": "Bare github.com and gitlab.com file URLs in chat now render as short pills showing the file name, lines, and commit.",
+  "editor": "ai"
  },
  {
   "id": "fa6ea4da87b6",
@@ -2988,9 +2988,9 @@
   "section": "Sessions & Workspace",
   "first_seen": "2026-11-24",
   "category": "feature",
-  "headline": "Drag an open session by its header",
-  "takeaway": "Drag an open session by its pane header onto a sidebar folder, Recent or another session, with the same result as dragging its sidebar row.",
-  "editor": "rules"
+  "headline": "Drag open Devin sessions by their pane header",
+  "takeaway": "Move an open session into a sidebar folder, Recent, or another session by dragging its header instead of its sidebar row.",
+  "editor": "ai"
  },
  {
   "id": "e4839072e9b6",
@@ -3003,10 +3003,10 @@
   "source": "https://docs.devin.ai/release-notes/overview.md",
   "section": "Sessions & Workspace",
   "first_seen": "2026-11-24",
-  "category": "feature",
-  "headline": "Clearer upload and folder-attach errors",
-  "takeaway": "Attaching a folder no longer fails when one file cannot be read (the rest is attached and you are told what was left out), and uploads blocked by your network's security policy say so with the reason.",
-  "editor": "rules"
+  "category": "fix",
+  "headline": "Devin handles unreadable files and blocked uploads more clearly",
+  "takeaway": "Folder attaches won't fail over one unreadable file, and blocked uploads now explain why, making it easier to debug context issues.",
+  "editor": "ai"
  },
  {
   "id": "cc480b135b8d",
@@ -3020,9 +3020,9 @@
   "section": "Devin Review",
   "first_seen": "2026-11-24",
   "category": "feature",
-  "headline": "Redesigned Devin Review page",
-  "takeaway": "The redesigned Devin Review page is now available to all organizations: merge controls, the actions menu and the diff-size pill live in the top bar, the sidebar collapses out of the way, and…",
-  "editor": "rules"
+  "headline": "Redesigned Devin Review page rolls out to all organizations",
+  "takeaway": "Top-bar merge controls, a collapsible sidebar, and updated finding cards make reviewing and merging PRs from Devin cleaner.",
+  "editor": "ai"
  },
  {
   "id": "8a6892e5cdbc",
@@ -3036,9 +3036,9 @@
   "section": "Devin Review",
   "first_seen": "2026-11-24",
   "category": "feature",
-  "headline": "\"Automatically fix Devin Review findings\" setting",
-  "takeaway": "Whether Devin fixes Devin Review findings on pull requests from its sessions is now its own setting, separate from Responding to bots. Each organization's default is in Settings > Devin, under Pull…",
-  "editor": "rules"
+  "headline": "Separate setting for auto-fixing Devin Review findings",
+  "takeaway": "You can now toggle auto-fixing review findings independently of bot responses, at both the org and personal session level.",
+  "editor": "ai"
  },
  {
   "id": "6fb445beeaea",
@@ -3052,9 +3052,9 @@
   "section": "Security",
   "first_seen": "2026-11-24",
   "category": "feature",
-  "headline": "Scan syncs with several connections",
-  "takeaway": "When starting a Security scan you can pick several connections so its findings sync to more than one external destination.",
-  "editor": "rules"
+  "headline": "Security scans can now sync to multiple connections",
+  "takeaway": "When running a security scan, you can select several external destinations to receive findings at once.",
+  "editor": "ai"
  },
  {
   "id": "dfcbac43be44",
@@ -3068,9 +3068,9 @@
   "section": "Security",
   "first_seen": "2026-11-24",
   "category": "feature",
-  "headline": "Source filter lists each connection",
-  "takeaway": "The Source filter on the Findings page lists each connection separately, so findings can be filtered to a single scanner connection.",
-  "editor": "rules"
+  "headline": "Filter security findings by individual scanner connection",
+  "takeaway": "The Findings page Source filter now lists each connection separately, letting you isolate results from a single scanner.",
+  "editor": "ai"
  },
  {
   "id": "cb0be9c091aa",
@@ -3084,9 +3084,9 @@
   "section": "Security",
   "first_seen": "2026-11-24",
   "category": "feature",
-  "headline": "Named Custom connections",
-  "takeaway": "A Custom security connection now asks for a connection name (for example \"Semgrep\"), which is the name it is shown under.",
-  "editor": "rules"
+  "headline": "Custom security connections can now be given custom names",
+  "takeaway": "You can label custom security connections (e.g., \"Semgrep\") so they appear under recognizable names in your dashboard.",
+  "editor": "ai"
  },
  {
   "id": "6072b2e7631a",
@@ -3100,9 +3100,9 @@
   "section": "Security",
   "first_seen": "2026-11-24",
   "category": "feature",
-  "headline": "Delete a finding tag org-wide",
-  "takeaway": "Hover a tag in the Findings filter and click the X to delete it from every finding at once.",
-  "editor": "rules"
+  "headline": "Delete a security finding tag across the whole org at once",
+  "takeaway": "Hovering a tag in the Findings filter and clicking X now removes it from every finding simultaneously, speeding up cleanup.",
+  "editor": "ai"
  },
  {
   "id": "170a9f3103fb",
@@ -3116,9 +3116,9 @@
   "section": "Security",
   "first_seen": "2026-11-24",
   "category": "feature",
-  "headline": "Each finding has its own chat",
-  "takeaway": "The chat button on a finding opens that finding's own chat; the Findings page launcher keeps its general chat.",
-  "editor": "rules"
+  "headline": "Each security finding now has its own dedicated chat",
+  "takeaway": "Clicking chat on a finding opens a thread scoped to that issue, while the main Findings page keeps its general chat.",
+  "editor": "ai"
  },
  {
   "id": "8136a091435f",
@@ -3132,9 +3132,9 @@
   "section": "Security",
   "first_seen": "2026-11-24",
   "category": "feature",
-  "headline": "Finding status changes can be undone",
-  "takeaway": "Dismissing a finding or marking it reviewed shows exactly what changed, with an Undo button (or Cmd/Ctrl+Z).",
-  "editor": "rules"
+  "headline": "Undo button and Cmd/Ctrl+Z for finding status changes",
+  "takeaway": "You can now revert accidental finding dismissals or review markings immediately with an Undo button or keyboard shortcut.",
+  "editor": "ai"
  },
  {
   "id": "05ff5129f16d",
@@ -3148,9 +3148,9 @@
   "section": "Security",
   "first_seen": "2026-11-24",
   "category": "feature",
-  "headline": "Veracode and Black Duck findings sources (closed beta)",
-  "takeaway": "Security connections can import findings from Veracode (Static, Dynamic, Manual and SCA findings) and Black Duck (vulnerable components of a project version). Dismissing or reopening a finding…",
-  "editor": "rules"
+  "headline": "Veracode and Black Duck security findings integration (closed beta)",
+  "takeaway": "Devin can import findings from Veracode and Black Duck and sync dismissals or reopenings back to those platforms.",
+  "editor": "ai"
  },
  {
   "id": "185f3fdfe164",
@@ -3164,9 +3164,9 @@
   "section": "Enterprise & Settings",
   "first_seen": "2026-11-24",
   "category": "feature",
-  "headline": "Seven more optional GitHub permissions",
-  "takeaway": "Enterprise admins can stop Devin from using the GitHub code quality, deployments, pages, discussions, repository projects, repository hooks and packages permissions under Optional GitHub permissions.",
-  "editor": "rules"
+  "headline": "Seven more GitHub permissions can be disabled by enterprise admins",
+  "takeaway": "Admins can restrict Devin from accessing GitHub code quality, deployments, pages, discussions, projects, hooks, and packages.",
+  "editor": "ai"
  },
  {
   "id": "ce085234c784",
@@ -3180,9 +3180,9 @@
   "section": "Enterprise & Settings",
   "first_seen": "2026-11-24",
   "category": "feature",
-  "headline": "Approve personal secrets shared with service users",
-  "takeaway": "Anyone who can write to a session can approve a request to use a personal secret they shared with a service user.",
-  "editor": "rules"
+  "headline": "Session writers can approve shared personal secrets for service users",
+  "takeaway": "Anyone with write access to a session can approve requests to use personal secrets they shared with a service user.",
+  "editor": "ai"
  },
  {
   "id": "41b868fc4849",
@@ -3196,9 +3196,9 @@
   "section": "Enterprise & Settings",
   "first_seen": "2026-11-24",
   "category": "feature",
-  "headline": "Enterprise-disabled agent modes are shown",
-  "takeaway": "Organization settings show agent modes disabled by your enterprise and explain who can enable them.",
-  "editor": "rules"
+  "headline": "Organization settings display enterprise-disabled agent modes",
+  "takeaway": "You can now see which agent modes are disabled by your enterprise and who has permission to enable them.",
+  "editor": "ai"
  },
  {
   "id": "0328899a1556",
@@ -3212,9 +3212,9 @@
   "section": "Enterprise & Settings",
   "first_seen": "2026-11-24",
   "category": "feature",
-  "headline": "Login page explains IP allowlist denials",
-  "takeaway": "Users signing in from outside their organization's IP allowlist see why on the login page, including their current IP, instead of a blank login page.",
-  "editor": "rules"
+  "headline": "Login page now explains IP allowlist denials",
+  "takeaway": "Users blocked by an organization's IP allowlist see their current IP and the reason for denial instead of a blank page.",
+  "editor": "ai"
  },
  {
   "id": "38aad18cfe17",
@@ -3228,9 +3228,9 @@
   "section": "Enterprise & Settings",
   "first_seen": "2026-11-24",
   "category": "feature",
-  "headline": "Multiple installations per MCP in Customize",
-  "takeaway": "MCPs signed in with several accounts list each installation separately with its own settings; add another installation from the marketplace card; every installation offers Disconnect and Uninstall…",
-  "editor": "rules"
+  "headline": "Multiple MCP installations and per-account settings in Customize",
+  "takeaway": "Manage multiple signed-in accounts per MCP separately, and toggle Supabase between read-only and full access in its settings.",
+  "editor": "ai"
  },
  {
   "id": "a33cce89b767",
@@ -3244,9 +3244,9 @@
   "section": "Enterprise & Settings",
   "first_seen": "2026-11-24",
   "category": "feature",
-  "headline": "Pylon EU region",
-  "takeaway": "Admins can connect a Pylon workspace hosted in Pylon's EU region, and Pylon issue links open the EU app for those workspaces.",
-  "editor": "rules"
+  "headline": "Support for Pylon EU region workspaces",
+  "takeaway": "Admins can connect EU-hosted Pylon workspaces, and issue links will automatically open in the Pylon EU app.",
+  "editor": "ai"
  },
  {
   "id": "5a23294e9d30",
@@ -3259,10 +3259,10 @@
   "source": "https://docs.devin.ai/release-notes/overview.md",
   "section": "Enterprise & Settings",
   "first_seen": "2026-11-24",
-  "category": "feature",
-  "headline": "Bitbucket Data Center clone fixes",
-  "takeaway": "Clones through Devin's git proxy work with Bitbucket Data Center /scm/ clone URLs and on instances with Basic authentication disabled (the default in version 10).",
-  "editor": "rules"
+  "category": "fix",
+  "headline": "Bitbucket Data Center /scm/ clones work without Basic auth",
+  "takeaway": "Devin's git proxy now supports Bitbucket Data Center /scm/ URLs and instances with Basic authentication disabled (default in v10).",
+  "editor": "ai"
  },
  {
   "id": "e5d070788446",
@@ -3276,9 +3276,9 @@
   "section": "Enterprise & Settings",
   "first_seen": "2026-11-24",
   "category": "feature",
-  "headline": "MCP tool permissions",
-  "takeaway": "Set each MCP tool to Allow, Needs approval or Block from Customize. Enterprise admins can also limit individual tools to specific organizations.",
-  "editor": "rules"
+  "headline": "Set per-tool MCP permissions and org limits",
+  "takeaway": "Control each MCP tool with Allow, Needs approval, or Block in Customize, and enterprise admins can restrict tools to specific orgs.",
+  "editor": "ai"
  },
  {
   "id": "d8ae5e0d8b39",
@@ -3292,9 +3292,9 @@
   "section": "Integrations",
   "first_seen": "2026-11-24",
   "category": "feature",
-  "headline": "Mention-only Slack thread mode",
-  "takeaway": "New Slack thread mode \"Reply in the same thread, only when mentioned\": Devin stays in the thread but only responds to messages that tag it. Available as the org default and as a personal override.",
-  "editor": "rules"
+  "headline": "New mention-only Slack thread mode for Devin",
+  "takeaway": "Devin can stay in a Slack thread and only reply when tagged, configurable as an org default or personal override.",
+  "editor": "ai"
  },
  {
   "id": "022484bf8d67",
@@ -3308,9 +3308,9 @@
   "section": "Integrations",
   "first_seen": "2026-11-24",
   "category": "feature",
-  "headline": "Archiving a session archives its Slack code channel",
-  "takeaway": "Archiving a Devin session also archives its dedicated Slack code channel.",
-  "editor": "rules"
+  "headline": "Archiving a Devin session archives its Slack code channel",
+  "takeaway": "Cleaning up a Devin session automatically archives its dedicated Slack code channel too.",
+  "editor": "ai"
  },
  {
   "id": "1015d2c2080f",
@@ -3324,9 +3324,9 @@
   "section": "Integrations",
   "first_seen": "2026-11-24",
   "category": "feature",
-  "headline": "Teams: Devin edits messages in place",
-  "takeaway": "In Microsoft Teams, when Devin edits a message it is updated in place, and a replaced message collapses behind \"Show earlier\".",
-  "editor": "rules"
+  "headline": "Devin edits Microsoft Teams messages in place",
+  "takeaway": "In Microsoft Teams, Devin updates edited messages in place and collapses replaced messages behind \"Show earlier\".",
+  "editor": "ai"
  },
  {
   "id": "b5886eca1195",
@@ -3340,9 +3340,9 @@
   "section": "Integrations",
   "first_seen": "2026-11-24",
   "category": "feature",
-  "headline": "Slack working status for @mentions",
-  "takeaway": "In Slack threads with several people, Devin shows its working status right away when you @mention it, and after it starts acting on an untagged reply.",
-  "editor": "rules"
+  "headline": "Instant Slack working status when you @mention Devin",
+  "takeaway": "In multi-person Slack threads, Devin shows its working status right away on @mentions and after acting on untagged replies.",
+  "editor": "ai"
  },
  {
   "id": "ea8144b8b163",
@@ -3356,9 +3356,9 @@
   "section": "Automations & Oncall",
   "first_seen": "2026-11-24",
   "category": "feature",
-  "headline": "Readable schedules on automation cards",
-  "takeaway": "Automation cards show a readable schedule (\"Weekly on Thursday at 6:00 PM...\") for schedules that previously showed raw RRULE text.",
-  "editor": "rules"
+  "headline": "Automation cards show readable schedules instead of RRULE",
+  "takeaway": "Automation cards now display human-friendly schedules like \"Weekly on Thursday at 6:00 PM...\" instead of raw RRULE text.",
+  "editor": "ai"
  },
  {
   "id": "04b6c84b14c0",
@@ -3372,9 +3372,9 @@
   "section": "Automations & Oncall",
   "first_seen": "2026-11-24",
   "category": "feature",
-  "headline": "Oncall report notifications and PR panel",
-  "takeaway": "Oncall report notifications in Slack open with the report period and list action items as bullets; the report's pull requests panel shows each PR's state, repository and date (GitLab orgs see \"Merge…",
-  "editor": "rules"
+  "headline": "Clearer Slack oncall reports and PR panel details",
+  "takeaway": "Slack oncall notifications now lead with the report period and bulleted action items, while the PR panel shows state, repo, and date.",
+  "editor": "ai"
  },
  {
   "id": "b46bb1206cf0",

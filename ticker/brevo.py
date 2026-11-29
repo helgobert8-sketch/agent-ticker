@@ -222,6 +222,14 @@ def compact_report(report):
     }
 
 
+def remember_deduped_report(campaigns, day, prior, report):
+    compact = compact_report(report)
+    if any(compact.get(key) != prior.get(key) for key in compact):
+        campaigns[day] = {**prior, **compact, "checked": now_iso()}
+        return True
+    return False
+
+
 def operation_report(kind, report):
     compact = compact_report(report)
     campaign_status = compact.pop("status", None)
@@ -250,8 +258,8 @@ def send_daily_brief(data_dir="data", day=None, site_url="https://helgobert8-ske
     try:
         if prior.get("id") and prior.get("status") not in (None, "draft", "error"):
             report = report_campaign(key, prior["id"])
-            campaigns[day] = {**prior, **compact_report(report), "checked": now_iso(), "deduped": True}
-            save_state(data_dir, state)
+            if remember_deduped_report(campaigns, day, prior, report):
+                save_state(data_dir, state)
             return {"reason": "campaign already exists", **operation_report("skipped", report), "date": day}
 
         existing = find_campaign(key, day)
@@ -259,8 +267,8 @@ def send_daily_brief(data_dir="data", day=None, site_url="https://helgobert8-ske
         existing_status = (existing or {}).get("status") or prior.get("status")
         if cid and existing_status not in (None, "draft", "error"):
             report = report_campaign(key, cid)
-            campaigns[day] = {**prior, **compact_report(report), "checked": now_iso(), "deduped": True}
-            save_state(data_dir, state)
+            if remember_deduped_report(campaigns, day, prior, report):
+                save_state(data_dir, state)
             return {"reason": "campaign already exists", **operation_report("skipped", report), "date": day}
 
         if not cid:
