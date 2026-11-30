@@ -204,24 +204,7 @@ AD_SLOT = """<aside class="wrap ad-slot" aria-label="Advertising space"><div cla
 """
 
 
-def sponsor_html(newsletter, runs):
-    campaigns = (newsletter or {}).get("campaigns") or {}
-    sent = [c for c in campaigns.values() if c.get("status") == "sent"]
-    latest = max(sent, key=lambda c: c.get("sentDate") or c.get("checked") or "", default=None)
-    recipients = (latest or {}).get("recipients")
-    if recipients is None:
-        reach = "No verified newsletter recipient count is available yet."
-    else:
-        reach = f"Brevo reports {recipients} recipient{'s' if recipients != 1 else ''} for the most recent sent daily campaign; delivery and open rates are not tracked."
-    by_date = {}
-    for r in runs:
-        by_date.setdefault(r.get("date"), []).append(r)
-    unattended = sum(
-        1 for day_runs in by_date.values()
-        if any(r.get("trigger") == "schedule" for r in day_runs)
-        and all(r.get("trigger") == "schedule" for r in day_runs)
-    )
-    run_claim = f"The run log currently records {unattended} UTC day{'s' if unattended != 1 else ''} whose only recorded runs were scheduled; other logged days include manual starts or push-triggered collections."
+def sponsor_html():
     price = os.environ.get("SPONSOR_PRICE_LABEL", "").strip()
     payment = os.environ.get("SPONSOR_PAYMENT_URL", "").strip()
     if SPONSOR_SLOT_ENABLED and price and payment.startswith(("https://", "http://")):
@@ -235,9 +218,8 @@ def sponsor_html(newsletter, runs):
 <h2>Where sponsors appear</h2>
 <div class="table-scroll"><table><tr><th>Spot</th><th>Price</th><th>What you get</th></tr>{plans}</table></div>
 <p class="muted">No sponsor has booked yet, so every spot is open. Prices are planned and may change before the first booking.</p>
-<h2>Reach, as measured today</h2>
-<ul><li>{E_(reach)}</li>
-<li>{E_(run_claim)}</li></ul>
+<h2>Reach</h2>
+<p>Agent-Ticker is new and its reach is not measured yet. Reader and newsletter numbers will be published here once there are steady readers.</p>
 <h2>Rules</h2>
 <ul><li>Sponsors have no influence on the subscription map, the order of items, or the stack check.</li>
 <li>One sponsor per spot at a time, and every sponsor block is marked as sponsored.</li></ul>
@@ -351,7 +333,7 @@ def build(data_dir="data", out_dir="public"):
     write(out_dir, "stack-check.html", page("Agent-Ticker · Stack check", subscription_page.render(baseline, monitor, stack_check=True), "stack",
                                            "Find missing capabilities, specific alternatives and useful entitlements without sending or saving your selections.", legal=legal_enabled))
     write(out_dir, "autonomy.html", page("Agent-Ticker · How it runs itself", autonomy_html(runs, entries, newsletter_state), "autonomy", legal=legal_enabled))
-    write(out_dir, "sponsor.html", page("Agent-Ticker · Sponsor", sponsor_html(newsletter_state, runs), "sponsor", "Sponsor Agent-Ticker: an open ad slot on every page and a daily brief sponsor line, with planned prices.", legal=legal_enabled))
+    write(out_dir, "sponsor.html", page("Agent-Ticker · Sponsor", sponsor_html(), "sponsor", "Sponsor Agent-Ticker: an open ad slot on every page and a daily brief sponsor line, with planned prices.", legal=legal_enabled))
     legal_out = os.path.join(out_dir, "legal.html")
     if legal_enabled:
         with open(legal_path, encoding="utf-8") as f:
