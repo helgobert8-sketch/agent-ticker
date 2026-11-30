@@ -63,7 +63,8 @@
 }
 :root[data-theme]:not([data-theme="navy"]) ::selection { background:var(--accent); color:var(--on-accent); }
 :root[data-theme]:not([data-theme="navy"]) header { background:var(--deep); border-color:var(--line); }
-:root[data-theme]:not([data-theme="navy"]) :is(.card,.signal-console,.telemetry,.follow,.stack-check,.plan-group) {
+:root[data-theme]:not([data-theme="navy"]) :is(.card,.signal-console,.telemetry,.follow,
+  .stack-check:not(:has(.stack-console)),.stack-console,.plan-group) {
   background:var(--metal); border-color:var(--edge); box-shadow:0 3px 12px #0002;
 }
 :root[data-theme]:not([data-theme="navy"]) :is(.brief,.item,.pricebox,.map-guide,.map-cell,.map-category,
@@ -79,7 +80,8 @@
   background:var(--surface); border-color:var(--edge);
 }
 :root[data-theme]:not([data-theme="navy"]) :is(.hero-vendors,.brief ul,.item p,.follow p,.map-cell>p,
-  .stack-check>p,.stack-stage-intro,.stack-other-vendor>summary,.stack-other-plan>summary>strong,
+  .stack-check>p,.stack-console>p,.stack-stage-intro,.stack-need h5,.stack-need-details>summary,
+  .stack-other-vendor>summary,.stack-other-plan>summary>strong,
   .stack-row>summary,.stack-row[open]>summary,.stack-plan-label,.map-guide summary,
   .panel-top b,.panel-value,.panel-bars b,.panel-prices b,.panel-sponsors b,.panel-sponsors span,
   .telemetry dd,.tape b,.dial-core b,.sponsor-line li a,#stack-summary) { color:var(--text); }
@@ -100,7 +102,7 @@
 :root[data-theme]:not([data-theme="navy"]) :is(.btn,button.btn,.chip.on) {
   background:var(--accent); color:var(--on-accent); border:1px solid var(--accent); box-shadow:none;
 }
-:root[data-theme]:not([data-theme="navy"]) :is(.btn.ghost,.btn.btn-quiet,.btn.btn-faint) {
+:root[data-theme]:not([data-theme="navy"]) :is(.btn.ghost,.btn.btn-quiet,.btn.btn-faint,.btn.btn-muted) {
   background:var(--surface); color:var(--text); border-color:var(--edge);
 }
 :root[data-theme]:not([data-theme="navy"]) :is(.btn:hover,.chip.on:hover) { filter:brightness(1.08); }
@@ -131,4 +133,4 @@
 :root[data-theme]:not([data-theme="navy"]) :is(.skip-link,.skip-link:hover) { background:var(--accent); color:var(--on-accent); }
 :root[data-theme]:not([data-theme="navy"]) :is(a:hover,.sponsor-line a:hover,.sponsor-line a:focus-visible) { color:var(--accent); }
 :root[data-theme]:not([data-theme="navy"]) :is(.btn:hover,.chip.on:hover) { color:var(--on-accent); }
-:root[data-theme]:not([data-theme="navy"]) :is(.btn.ghost:hover,.btn.btn-quiet:hover,.btn.btn-faint:hover) { color:var(--text); }
+:root[data-theme]:not([data-theme="navy"]) :is(.btn.ghost:hover,.btn.btn-quiet:hover,.btn.btn-faint:hover,.btn.btn-muted:hover) { color:var(--text); }
