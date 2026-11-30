@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const CAPABILITY_ROWS = new Set(["coding_agent", "always_on_agent", "cloud_coding_agent", "event_triggered_agent", "persistent_agent"]);
+  const CAPABILITY_ROWS = new Set(["coding_agent", "always_on_agent", "cloud_coding_agent", "event_triggered_agent", "persistent_agent", "bot_teams"]);
   const TERM_ROWS = new Set(["price_plans", "billing_model", "usage_limits", "top_model_access"]);
 
   function rowKind(row) {
@@ -74,6 +74,7 @@
     const alternatives = others.map(plan => ({
       plan: plan.name,
       vendor: plan.vendor,
+      legacy: !!plan.legacy,
       vendorLabel: vendorLabel(plan, rows[0] || { cells: {} }),
       terms: terms.map(result => ({ rowId: result.row.id, term: result.row.label, ...exportEntry(plan, result.row) })),
       checks: capabilities.map(result => {
@@ -149,6 +150,10 @@
   }
 
   function nextStep(comparison, marked) {
+    const needs = missingFirst(comparison, marked);
+    const markedTerm = comparison.terms.some(result => marked.has(result.row.id) && result.evidence.some(plan => planStatus(plan, result.row) !== "verified"));
+    const first = needs.find(need => need.missing) || (!markedTerm && needs[0]);
+    if (first?.options.length) return `${first.capability}: ${first.missing ? "excluded from every selected plan" : "not established for your selected plans; not a proven exclusion"}. Compare ${first.options.map(option => option.plan).join(" or ")} for documented coverage. The facts and conditions are above; this is not a recommendation to buy without a need.`;
     const ordered = [...comparison.owned].sort((a, b) => Number(marked.has(b.row.id)) - Number(marked.has(a.row.id)));
     const unresolved = ordered.find(result => (marked.has(result.row.id) || rowKind(result.row) === "capability") &&
       (rowKind(result.row) === "terms"
@@ -161,12 +166,37 @@
     return `Check ${unresolved.row.label.toLowerCase()} in your account and the official plan details below before paying for another tool. Access may depend on tier, region or rollout.`;
   }
 
+  function missingFirst(comparison, marked) {
+    return comparison.capabilities.filter(result => result.evidence.length && !result.verified.length)
+      .sort((a,b) => {
+        const rank = result => capabilityState(result) === "Not included" ? 0 : result.conditional.length ? 2 : 1;
+        return Number(capabilityState(b) === "Not included") - Number(capabilityState(a) === "Not included") || Number(marked.has(b.row.id)) - Number(marked.has(a.row.id)) || rank(a) - rank(b);
+      }).map(result => {
+        const vendors = new Set();
+        const options = comparison.alternatives.filter(plan => {
+          if (plan.legacy || vendors.has(plan.vendor)) return false;
+          if (!plan.checks.some(check => check.rowId === result.row.id && check.status === "verified")) return false;
+          vendors.add(plan.vendor);
+          return true;
+        }).slice(0,3).map(plan => ({
+          plan: plan.plan,
+          vendor: plan.vendor,
+          detail: plan.checks.find(check => check.rowId === result.row.id).value,
+          price: plan.terms.find(term => term.rowId === "price_plans" && term.status === "verified")?.value || "",
+          sources: result.row.cells[plan.vendor]?.sources || [],
+        }));
+        return {rowId: result.row.id, capability: result.row.label, missing: capabilityState(result) === "Not included",
+          mustHave: marked.has(result.row.id), selected: result.evidence.map(plan => exportEntry(plan,result.row)), options};
+      });
+  }
+
   function alternativeVerdict(alternative) {
     const labels = relationship => alternative.checks.filter(check => check.relationship === relationship).map(check => check.capability);
     const adds = labels("adds");
     const options = labels("confirmed alternative");
     const overlap = labels("overlap");
     const parts = [];
+    if (alternative.legacy) parts.push("Legacy plan: an existing eligible account is required; not a new-signup recommendation.");
     if (adds.length) parts.push(`Adds an explicitly missing capability: ${adds.join(", ")}.`);
     if (options.length) parts.push(`Documented option where your coverage is unconfirmed: ${options.join(", ")}; this is not proof your plans lack it.`);
     if (overlap.length) parts.push(`${overlap.length} compared ${overlap.length === 1 ? "capability is" : "capabilities are"} already covered in your stack.`);
@@ -342,7 +372,8 @@
   function exportPrompt() {
     return [
       "Help me get more value from my AI subscriptions. Write for me as a customer in plain English, at most 250 words, using only the dated comparison below. Do not browse or ask me to research the providers.",
-      "Use four short sections: Bottom line (one sentence); Use what you own (up to two specific, easily overlooked things my selected plans already enable, naming the product and any documented setup such as account linking); What another plan changes (one concrete comparison with an unselected plan); Next move (one practical action using the supplied facts, not a generic request to check every account). Do not merely repeat my subscription list.",
+      "Use four short sections: Missing first (lead with the ordered missing/unconfirmed capabilities and state which is a proven exclusion versus not established); Which plan changes that (name a specific documented current tier and what it adds); Use what you own (up to two overlooked included benefits, with any account-linking setup); Next move (one practical action from the facts, not a request to check every account). If every category is already confirmed, say so and focus on existing value. Do not merely repeat my subscriptions.",
+      "Use the ordered Missing first results before falling back to generic cloud-coding advice. Reusable Bot teams means separately configured role Bots with their own memory/context that can coordinate. Claude Projects, Codex workers and Antigravity subagents/workflows are related delegation features, not proof of an identical role-bot product and not evidence those vendors cannot do teamwork. Name that distinction when relevant. Not established does not mean absent. Legacy tiers are not new-signup recommendations.",
       "For the alternative, prefer a vendor I do not already pay for. Say whether it adds a proven missing capability, gives firmer evidence where my coverage is uncertain, or just offers a different model, allowance or bundle in a category already covered. Include its documented price or quota difference only when useful; if it adds no confirmed capability, say so without claiming the products are identical. Prioritize my marked must-haves.",
       "Only verified, unflagged, selected-tier evidence confirms access. Conditional, review needed and not checked are not exclusions. A capability is missing only when every selected plan explicitly excludes it. Model brands and speed modes are buying terms, not interchangeable capabilities. Never transfer current X bundle rights to a legacy X or Cursor plan.",
       "Preserve account-linking, region and rollout conditions where they affect the action. If official documentation conflicts with reported EU Dots access, acknowledge the conflict rather than declaring a general EU rollout or denying the reported access. Mention other uncertainty only where it changes the recommendation.",
@@ -354,7 +385,7 @@
     const comparison = compare(rows, plans, marked);
     const selected = plans.filter(plan => plan.selected);
     const exportedAt = context.exportedAt || new Date().toISOString().slice(0, 10);
-    const pageUrl = context.pageUrl || globalThis.location?.href?.split("#")[0] || "https://helgobert8-sketch.github.io/agent-ticker/subscriptions.html";
+    const pageUrl = context.pageUrl || globalThis.location?.href?.split("#")[0] || "https://helgobert8-sketch.github.io/agent-ticker/stack-check.html";
     const baselineChecked = context.baselineChecked || "not dated";
     const checkedDates = [...new Set(rows.flatMap(row => selected.map(plan => row.cells[plan.vendor]?.checked || "")).filter(Boolean))].sort();
     const cellsChecked = checkedDates.length ? (checkedDates[0] === checkedDates.at(-1) ? checkedDates[0] : `${checkedDates[0]} to ${checkedDates.at(-1)}`) : baselineChecked;
@@ -364,7 +395,7 @@
     const gaps = comparison.gaps.map(result => exportGap(result, selected, marked));
     const data = {
       exportedAt,
-      source: { page: pageUrl, baselineChecked, cellsChecked },
+      source: { page: pageUrl, evidence: new URL("subscriptions.html",pageUrl).href, baselineChecked, cellsChecked },
       pickedPlans: selected.map(plan => plan.name),
       mustHaves: rows.filter(row => marked.has(row.id)).map(row => row.label),
       rows: rowData,
@@ -374,6 +405,7 @@
       unselectedEvidence: otherPlanRows,
       comparisonSummary: alternativesSummary(comparison),
       nextStep: nextStep(comparison, marked),
+      opportunities: missingFirst(comparison, marked),
       prompt: exportPrompt(),
     };
     if (format === "json") return JSON.stringify(data, null, 2);
@@ -389,12 +421,20 @@
       "# Agent-Ticker stack check",
       "",
       `Export date: ${exportedAt}`,
-      `Source: [Agent-Ticker subscription map](<${pageUrl}>) · cells checked ${cellsChecked}`,
+      `Source: [Agent-Ticker stack check](<${pageUrl}>) · [Subscription map](<${data.source.evidence}>) · cells checked ${cellsChecked}`,
       `**Picked plans:** ${data.pickedPlans.join(", ")}`,
       `**Must-haves:** ${data.mustHaves.join(", ") || "None marked"}`,
       "",
-      "## My stack at a glance",
       data.prompt,
+      "",
+      "## Missing first: documented options",
+      ...(data.opportunities.length ? data.opportunities.flatMap(need => [
+        `### ${need.capability}${need.mustHave ? " (must-have)" : ""}: ${need.missing ? "excluded from every selected plan" : "not established, not a proven exclusion"}`,
+        ...need.options.map(option => `- ${option.plan}${option.price ? " — " + option.price : ""}: ${option.detail} Sources: ${option.sources.map(url=>`[official](<${url}>)`).join(", ")}`),
+        ...(!need.options.length ? ["- No verified current-plan alternative is established in this snapshot."] : []),
+      ]) : ["All compared capability categories have confirmed coverage in at least one selected plan. Do not invent a missing category."]),
+      "",
+      "## My stack at a glance",
       "",
       ...data.snapshot.flatMap(item => [
         `- ${item.capability}${item.mustHave ? " (must-have)" : ""}: ${item.state}. Confirmed in: ${item.confirmedIn.join(", ") || "none"}. Check access for: ${item.checkAccessFor.join(", ") || "none"}. Not included in: ${item.notIncludedIn.join(", ") || "none"}.`,
@@ -433,6 +473,7 @@
     module.exports.summaryText = summaryText;
     module.exports.gapGroups = gapGroups;
     module.exports.customerSnapshot = customerSnapshot;
+    module.exports.missingFirst = missingFirst;
     module.exports.nextStep = nextStep;
     module.exports.alternativeVerdict = alternativeVerdict;
     module.exports.alternativesSummary = alternativesSummary;
@@ -440,6 +481,7 @@
   }
 
   const controls = document.querySelector("#stack-controls");
+  const evidenceUrl = document.querySelector("#stack-check").dataset.evidenceUrl || "";
   const plans = [...controls.querySelectorAll("[data-plan]")];
   const priorities = [...controls.querySelectorAll("[data-priority]")];
   const results = document.querySelector("#stack-results");
@@ -449,7 +491,8 @@
   const copyStatus = document.querySelector("#stack-copy-status");
   const output = document.querySelector("#stack-copy-output");
   const preview = document.querySelector("#stack-copy-preview");
-  const rows = [...document.querySelectorAll(".map-row")].map(el => ({
+  const evidenceRoot = document.querySelector("#stack-evidence")?.content || document;
+  const rows = [...evidenceRoot.querySelectorAll(".map-row")].map(el => ({
     id: el.id,
     label: el.dataset.label,
     kind: el.dataset.kind,
@@ -539,7 +582,7 @@
   function inputs() {
     const marked = new Set(priorities.filter(box => box.checked).map(box => box.dataset.priority));
     const picked = plans.map(box => ({
-      name: box.value, vendor: box.dataset.vendor, selected: box.checked,
+      name: box.value, vendor: box.dataset.vendor, legacy: box.dataset.legacy === "true", selected: box.checked,
     }));
     return { marked, picked };
   }
@@ -582,6 +625,34 @@
     const comparison = compare(rows, picked, marked);
     summary.textContent = summaryText(count, comparison);
     document.querySelector("#stack-picked").textContent = picked.filter(plan => plan.selected).map(plan => plan.name).join(" · ");
+    const needs = missingFirst(comparison, marked);
+    document.querySelector("#stack-needs").replaceChildren(...(needs.length ? needs.map(need => {
+      const card = node("article", null, "stack-need");
+      card.append(node("h4", need.capability + (need.mustHave ? " · Your priority" : "")));
+      card.append(node("p", need.missing ? "Explicitly excluded from every selected plan." : "Not established for your selected plans. This is not proof of absence; documented related features and access conditions remain below."));
+      if (need.options.length) {
+        card.append(node("p", `Documented current-plan options: ${need.options.map(option => option.plan).join(" · ")}.`));
+        const facts = node("details");
+        facts.append(node("summary", "What these plans change · official sources"));
+        for (const option of need.options) {
+          facts.append(node("h5",option.plan),node("p",option.detail));
+          if (option.price) facts.append(node("p",option.price,"muted"));
+          const citations = node("p",null,"muted");
+          for (const [index,url] of option.sources.entries()) {
+            if (index) citations.append(" · ");
+            const source = node("a",`Official source ${index+1}`);
+            source.href=url;source.target="_blank";source.rel="noopener noreferrer";
+            citations.append(source);
+          }
+          facts.append(citations);
+        }
+        card.append(facts);
+      } else card.append(node("p","No verified current-plan alternative is established in this snapshot."));
+      const evidence = node("a","See official evidence ↗");
+      evidence.href=`${evidenceUrl}#${need.rowId}`;
+      card.append(evidence);
+      return card;
+    }) : [node("p","All compared capability categories have confirmed coverage in at least one selected plan. No new subscription is needed to fill a documented category gap; products can still differ in limits, workflow and conditions.")]));
     document.querySelector("#stack-snapshot").replaceChildren(...customerSnapshot(comparison, marked).map(item => {
       const card = node("article", null, "stack-capability");
       card.append(node("h4", item.capability + (item.mustHave ? " · Your priority" : "")), node("p", item.state === "Confirmed" ? "Confirmed in this stack" : item.state, "stack-state"));
@@ -610,7 +681,7 @@
       if (!item.confirmedIn.length && item.checkAccessFor.length) card.append(node("p", "The sources do not confirm this category for your selected plans. This is not an exclusion; the detail below explains the limitation."));
       if (item.notIncludedIn.length) card.append(node("p", `Not included in: ${item.notIncludedIn.join(", ")}.`));
       const link = node("a", "See official evidence ↓");
-      link.href = `#${item.rowId}`;
+      link.href = `${evidenceUrl}#${item.rowId}`;
       card.append(link);
       return card;
     }));
@@ -636,7 +707,7 @@
         for (const check of [...candidate.checks, ...candidate.terms.filter(term => !["price_plans", "top_model_access"].includes(term.rowId))]) {
           const li = node("li", `${check.capability || check.term}: ${check.status}. ${(check.scope || check.valueScope) === "vendor" ? "Vendor-wide context: " : ""}${check.value} `);
           const link = node("a", "Official evidence");
-          link.href = `#${check.rowId}`;
+          link.href = `${evidenceUrl}#${check.rowId}`;
           li.append(link);
           facts.append(li);
         }

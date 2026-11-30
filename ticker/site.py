@@ -32,10 +32,10 @@ def nice_date(d, precision="day"):
 def page(title, body, active, description="What changed today at Devin, Claude Code, Codex, Cursor, Gemini and Grok.", legal=False):
     nav = "".join(
         f'<a href="{href}"{" class=on aria-current=page" if key == active else ""}>{label}</a>'
-        for key, href, label in [("home", "index.html", "Today"), ("subscriptions", "subscriptions.html", "Subscription map"), ("archive", "archive.html", "Archive"), ("pricing", "pricing.html", "Price watch"), ("autonomy", "autonomy.html", "How it runs")]
+        for key, href, label in [("home", "index.html", "Today"), ("stack", "stack-check.html", "Stack check"), ("subscriptions", "subscriptions.html", "Subscription map"), ("pricing", "pricing.html", "Price watch"), ("archive", "archive.html", "Archive"), ("autonomy", "autonomy.html", "How it runs")]
     )
     footer_intro = ("Subscription facts use a checked baseline and are not rewritten by daily scans."
-                    if active == "subscriptions" else
+                    if active in ("subscriptions", "stack") else
                     "Agent-Ticker is collected and published every day without a human in the loop; items are written by an AI editor or its rule-based fallback.")
     legal_link = ' · <a href="legal.html">Legal &amp; privacy</a>' if legal else ""
     return f"""<!doctype html>
@@ -274,7 +274,7 @@ def build(data_dir="data", out_dir="public"):
     hero = f"""<section class="hero home-hero"><div class="hero-copy"><div class="kicker">Your AI stack. In focus.</div>
 <h1>What your AI subscriptions include, and what changed today.</h1>
 <p>Compare what <b>Claude</b>, <b>ChatGPT</b>, <b>Grok</b>, <b>Devin</b> and <b>Gemini</b> plans include, check your own stack in your browser, and get one daily brief of official changes.</p>
-<p class="cta"><a class="btn" href="subscriptions.html#stack-check">Check my stack <span aria-hidden="true">↗</span></a><a class="btn btn-quiet" href="#daily-brief">Read the daily brief <span aria-hidden="true">↓</span></a><a class="btn btn-faint" href="#follow">Follow <span aria-hidden="true">↓</span></a></p>
+<p class="cta"><a class="btn" href="stack-check.html">Check my stack <span aria-hidden="true">↗</span></a><a class="btn btn-quiet" href="#daily-brief">Read the daily brief <span aria-hidden="true">↓</span></a><a class="btn btn-faint" href="#follow">Follow <span aria-hidden="true">↓</span></a></p>
 <div class="hero-note">Official sources. Local stack check. No account.</div></div>
 <a class="signal-console" href="autonomy.html" aria-label="See how Agent-Ticker collects, checks and publishes official changes">
 <div class="console-top"><span>AT / SIGNAL ARRAY</span><span>01—06</span></div>
@@ -331,7 +331,9 @@ def build(data_dir="data", out_dir="public"):
 
     baseline, monitor = subscriptions.load(data_dir)
     write(out_dir, "subscriptions.html", page("Agent-Ticker · Subscription map", subscription_page.render(baseline, monitor), "subscriptions",
-                                            "Compare paid AI subscriptions from five vendors and check your stack privately.", legal=legal_enabled))
+                                            "Compare six AI products with dated official sources and tier-level evidence.", legal=legal_enabled))
+    write(out_dir, "stack-check.html", page("Agent-Ticker · Stack check", subscription_page.render(baseline, monitor, stack_check=True), "stack",
+                                           "Find missing capabilities, specific alternatives and useful entitlements without sending or saving your selections.", legal=legal_enabled))
     write(out_dir, "autonomy.html", page("Agent-Ticker · How it runs itself", autonomy_html(runs, entries, newsletter_state), "autonomy", legal=legal_enabled))
     write(out_dir, "sponsor.html", page("Agent-Ticker · Sponsor a day", sponsor_html(newsletter_state, runs), "", "Sponsor Agent-Ticker for one publication day.", legal=legal_enabled))
     legal_out = os.path.join(out_dir, "legal.html")
