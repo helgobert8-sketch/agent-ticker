@@ -18,7 +18,8 @@ from .util import load_json
 
 FILTER_WINDOW_DAYS = 30
 
-SITE_URL = os.environ.get("SITE_URL", "https://helgobert8-sketch.github.io/agent-ticker").rstrip("/")
+SITE_URL = os.environ.get("SITE_URL", "https://agent-ticker.one").rstrip("/")
+MAIN_PAGES = ["index.html", "stack-check.html", "subscriptions.html", "pricing.html", "archive.html", "autonomy.html", "sponsor.html"]
 REPO_URL = "https://github.com/helgobert8-sketch/agent-ticker"
 CAT_LABEL = {"feature": "Feature", "model": "Model", "pricing": "Pricing", "deprecation": "Removed", "fix": "Fix"}
 ADMIN_LABEL = "Enterprise admin"
@@ -31,7 +32,11 @@ def nice_date(d, precision="day"):
     return dt.strftime("%B %Y") if precision == "month" else dt.strftime("%a, %b %-d, %Y")
 
 
-def page(title, body, active, description="What changed today at Devin, Claude Code, Codex, Cursor, Gemini and Grok.", legal=False):
+def page_url(path):
+    return f"{SITE_URL}/" if path == "index.html" else f"{SITE_URL}/{path}"
+
+
+def page(title, body, active, description="What changed today at Devin, Claude Code, Codex, Cursor, Gemini and Grok.", legal=False, path="index.html"):
     tabs = [("home", "index.html", "Today"), ("stack", "stack-check.html", "Stack check"), ("subscriptions", "subscriptions.html", "Subscription map"), ("pricing", "pricing.html", "Price watch"), ("archive", "archive.html", "Archive"), ("autonomy", "autonomy.html", "How it runs"), ("sponsor", "sponsor.html", "Sponsor")]
     nav = "".join(
         f'<a href="{href}"{" class=on aria-current=page" if key == active else ""}>{label}</a>'
@@ -46,7 +51,7 @@ def page(title, body, active, description="What changed today at Devin, Claude C
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E_(title)}</title><meta name="description" content="{E_(description)}">
 <meta property="og:title" content="{E_(title)}"><meta property="og:description" content="{E_(description)}">
-<meta property="og:type" content="website"><meta property="og:url" content="{SITE_URL}/"><meta property="og:image" content="{SITE_URL}/og.png">
+<meta property="og:type" content="website"><meta property="og:url" content="{page_url(path)}"><link rel="canonical" href="{page_url(path)}"><meta property="og:image" content="{SITE_URL}/og.png">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE_URL}/og.png">
 <link rel="alternate" type="application/rss+xml" title="Agent-Ticker" href="feed.xml">
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48 64x64">
@@ -317,7 +322,7 @@ def build(data_dir="data", out_dir="public"):
     body += (f'<div class="section-heading"><span class="eyebrow">02 / Agent activity</span><a href="archive.html">Full archive ↗</a></div><section class="cards" aria-label="Filter by agent">{cards}</section>{filters()}<p id="stale-note" class="stale"></p><p id="filter-empty" class="stale" hidden>No changes match these filters.</p><div id="timeline">{"".join(timeline)}</div>'
              '<p class="muted archive-link"><a href="archive.html">See the full archive</a></p>')
     body += follow_html(signup_url)
-    write(out_dir, "index.html", page("Agent-Ticker · what your AI subscriptions include, and what changed", body, "home", "Compare AI subscription plans, check your stack privately, and follow one daily brief of official changes.", legal=legal_enabled))
+    write(out_dir, "index.html", page("Agent-Ticker · what your AI subscriptions include, and what changed", body, "home", "Compare AI subscription plans, check your stack privately, and follow one daily brief of official changes.", legal=legal_enabled, path="index.html"))
 
     archive_items = []
     archive_dates = []
@@ -341,14 +346,14 @@ def build(data_dir="data", out_dir="public"):
                     day_body += f"<h2>Other changes published on {nice_date(d)}</h2>"
             day_body += "".join(entry_html(e) for e in published)
             label = b["headline"] if b else f"{n} change{'s' if n != 1 else ''} published"
-            write(out_dir, f"day-{d}.html", page(f"Agent-Ticker · {nice_date(d)}", day_body, "archive", label, legal=legal_enabled))
+            write(out_dir, f"day-{d}.html", page(f"Agent-Ticker · {nice_date(d)}", day_body, "archive", label, legal=legal_enabled, path=f"day-{d}.html"))
             archive_items.append(f'<li><a href="day-{d}.html"><time>{d}</time> {E_(label)}</a></li>')
             archive_dates.append(d)
     archive_hero = page_hero("archive", kicker="Official changes / day by day", title="Archive.", accent="Changes over time.",
                              description="Every day with an official change. Days without a release are skipped;",
                              continuation="history starts with the 30 days loaded at launch.",
                              panel=panels.archive(archive_dates[:400]))
-    write(out_dir, "archive.html", page("Agent-Ticker · Archive", archive_hero + f'<ul class="archive">{"".join(archive_items[:400])}</ul>', "archive", legal=legal_enabled))
+    write(out_dir, "archive.html", page("Agent-Ticker · Archive", archive_hero + f'<ul class="archive">{"".join(archive_items[:400])}</ul>', "archive", legal=legal_enabled, path="archive.html"))
 
     rows = []
     for k, v in AGENTS.items():
@@ -366,21 +371,27 @@ def build(data_dir="data", out_dir="public"):
                              description="Every day the ticker re-reads each official pricing page,",
                              continuation="compares it with yesterday and flags any price or plan line that changed.",
                              panel=panels.pricing(plans, {k: AGENTS.get(k, {}).get('name', k) for k in plans}))
-    write(out_dir, "pricing.html", page("Agent-Ticker · Price watch", pricing_hero + "".join(rows), "pricing", legal=legal_enabled))
+    write(out_dir, "pricing.html", page("Agent-Ticker · Price watch", pricing_hero + "".join(rows), "pricing", legal=legal_enabled, path="pricing.html"))
 
     baseline, monitor = subscriptions.load(data_dir)
     write(out_dir, "subscriptions.html", page("Agent-Ticker · Subscription map", subscription_page.render(baseline, monitor), "subscriptions",
-                                            "Compare six AI products with dated official sources and tier-level evidence.", legal=legal_enabled))
+                                            "Compare six AI products with dated official sources and tier-level evidence.", legal=legal_enabled, path="subscriptions.html"))
     write(out_dir, "stack-check.html", page("Agent-Ticker · Stack check", subscription_page.render(baseline, monitor, stack_check=True), "stack",
-                                           "Find missing capabilities, specific alternatives and useful entitlements without sending or saving your selections.", legal=legal_enabled))
-    write(out_dir, "autonomy.html", page("Agent-Ticker · How it runs itself", autonomy_html(runs, entries, newsletter_state), "autonomy", legal=legal_enabled))
-    write(out_dir, "sponsor.html", page("Agent-Ticker · Sponsor", sponsor_html(), "sponsor", "Sponsor Agent-Ticker: an open ad slot on every page and a daily brief sponsor line, with planned prices.", legal=legal_enabled))
+                                           "Find missing capabilities, specific alternatives and useful entitlements without sending or saving your selections.", legal=legal_enabled, path="stack-check.html"))
+    write(out_dir, "autonomy.html", page("Agent-Ticker · How it runs itself", autonomy_html(runs, entries, newsletter_state), "autonomy", legal=legal_enabled, path="autonomy.html"))
+    write(out_dir, "sponsor.html", page("Agent-Ticker · Sponsor", sponsor_html(), "sponsor", "Sponsor Agent-Ticker: an open ad slot on every page and a daily brief sponsor line, with planned prices.", legal=legal_enabled, path="sponsor.html"))
     legal_out = os.path.join(out_dir, "legal.html")
     if legal_enabled:
         with open(legal_path, encoding="utf-8") as f:
-            write(out_dir, "legal.html", page("Agent-Ticker · Legal & privacy", legal_html(f.read()), "", "Legal and privacy information for Agent-Ticker.", legal=True))
+            write(out_dir, "legal.html", page("Agent-Ticker · Legal & privacy", legal_html(f.read()), "", "Legal and privacy information for Agent-Ticker.", legal=True, path="legal.html"))
     elif os.path.exists(legal_out):
         os.remove(legal_out)
+    today = datetime.now(timezone.utc).date().isoformat()
+    sitemap_pages = [(p, today) for p in MAIN_PAGES] + [(f"day-{d}.html", d) for d in archive_dates]
+    if legal_enabled:
+        sitemap_pages.append(("legal.html", today))
+    write(out_dir, "sitemap.xml", sitemap(sitemap_pages))
+    write(out_dir, "robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n")
     write(out_dir, "feed.xml", rss(entries, briefs))
     write(out_dir, "data.json", json.dumps({"generated": datetime.now(timezone.utc).isoformat(), "entries": entries[:300], "briefs": briefs, "plans": plans}, ensure_ascii=False))
     write(out_dir, ".nojekyll", "")
@@ -488,6 +499,11 @@ def rss(entries, briefs):
 <description>Daily changes at Devin, Claude Code, Codex, Cursor, Gemini and Grok, from official sources.</description><language>en</language>
 {''.join(items)}</channel></rss>
 """
+
+
+def sitemap(pages):
+    urls = "".join(f"<url><loc>{E_(page_url(p))}</loc><lastmod>{d}</lastmod></url>\n" for p, d in pages)
+    return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n'
 
 
 def write(out_dir, name, content):

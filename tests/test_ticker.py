@@ -2,6 +2,7 @@ import io
 import json
 import os
 import tempfile
+import re
 import unittest
 from unittest import mock
 
@@ -522,6 +523,27 @@ class LegalSponsorTests(unittest.TestCase):
             self.assertIn("<h2>Imprint</h2>", legal)
             self.assertIn("No cookies.", legal)
             self.assertIn('href="legal.html">Legal &amp; privacy</a>', index)
+
+    def test_every_page_has_its_own_url_and_sitemap_lists_all_pages(self):
+        with tempfile.TemporaryDirectory() as d:
+            data, out = os.path.join(d, "data"), os.path.join(d, "public")
+            self.write_data(data)
+            entries = [{"id": "e1", "agent": "devin", "title": "Change", "url": "https://example.com", "published": "2026-11-29", "category": "feature"}]
+            with open(os.path.join(data, "entries.json"), "w") as f:
+                json.dump(entries, f)
+            site.build(data, out)
+            pages = sorted(n for n in os.listdir(out) if n.endswith(".html"))
+            self.assertIn("day-2026-11-29.html", pages)
+            for name in pages:
+                url = site.SITE_URL + "/" + ("" if name == "index.html" else name)
+                html = open(os.path.join(out, name)).read()
+                self.assertIn(f'<meta property="og:url" content="{url}">', html, name)
+                self.assertIn(f'<link rel="canonical" href="{url}">', html, name)
+            sitemap = open(os.path.join(out, "sitemap.xml")).read()
+            locs = re.findall(r"<loc>(.*?)</loc>", sitemap)
+            self.assertEqual(sorted(locs), sorted(site.page_url(n) for n in pages))
+            self.assertIn("<lastmod>2026-11-29</lastmod>", sitemap)
+            self.assertIn(f"Sitemap: {site.SITE_URL}/sitemap.xml", open(os.path.join(out, "robots.txt")).read())
 
     def test_sponsor_page_is_honest_and_payment_is_conditional(self):
         with mock.patch.dict(os.environ, {"SPONSOR_PRICE_LABEL": "", "SPONSOR_PAYMENT_URL": ""}):
