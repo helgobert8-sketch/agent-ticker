@@ -55,3 +55,13 @@ def autonomy(runs, steps, scheduled):
     return _frame('system', 'How it runs', runs, 'recorded collection runs',
                   f'{len(steps)} pipeline steps · {scheduled} scheduled runs. Stored history, not a live activity indicator.',
                   f'<ol class="panel-pipeline" aria-label="Pipeline steps">{nodes}</ol>')
+
+
+def sponsor(plans):
+    formats = ''.join(
+        f'<li style="--order:{i}"><i aria-hidden="true"></i><b>{escape(name)}</b>'
+        f'<span>{escape(price)}</span><small>PLANNED</small></li>'
+        for i, (name, price, _) in enumerate(plans))
+    return _frame('sponsor', 'Sponsor', len(plans), 'planned sponsor formats',
+                  'Planned prices only. No bookings, revenue or audience reach are implied.',
+                  f'<ul class="panel-sponsors" aria-label="Planned sponsor formats and prices">{formats}</ul>')

@@ -215,8 +215,11 @@ def sponsor_html():
         cta = (f'<p class="cta"><a class="btn" href="{REPO_URL}/issues/new?title=Sponsor%20Agent-Ticker" rel="noopener">Ask about sponsoring</a></p>'
                '<p class="muted">Checkout is not open yet; booking starts once the site has steady readers.</p>')
     plans = "".join(f"<tr><td><b>{E_(name)}</b></td><td>{E_(cost)} <span class=\"muted\">(planned)</span></td><td>{E_(what)}</td></tr>" for name, cost, what in SPONSOR_PLANS)
-    return f"""<section class="hero sponsor-hero"><div class="kicker">How Agent-Ticker earns</div><h1>Sponsor<br><span>Agent-Ticker.</span></h1>
-<p>The ticker stays free to read. It is meant to pay for itself through clearly labeled sponsor spots, nothing else.</p></section>
+    hero = page_hero('sponsor', kicker='How Agent-Ticker earns', title='Sponsor', accent='Agent-Ticker.',
+                     description='The ticker stays free to read. It is meant to pay for',
+                     continuation='itself through clearly labeled sponsor spots, nothing else.',
+                     panel=panels.sponsor(SPONSOR_PLANS))
+    return f"""{hero}
 <h2>Where sponsors appear</h2>
 <div class="table-scroll"><table><tr><th>Spot</th><th>Price</th><th>What you get</th></tr>{plans}</table></div>
 <p class="muted">No sponsor has booked yet, so every spot is open. Prices are planned and may change before the first booking.</p>
@@ -272,7 +275,7 @@ def build(data_dir="data", out_dir="public"):
             precision = items[0].get("date_precision", "day")
             timeline.append(f'<section class="day hidden" data-older><h4>{nice_date(d, precision)}</h4>{day_items_html(items)}</section>')
     hero = f"""<section class="hero home-hero"><div class="hero-copy"><div class="kicker">Your AI stack. In focus.</div>
-<h1>What your AI subscriptions include, and what changed today.</h1>
+<h1>What your AI subscriptions include, and what changed <span>today.</span></h1>
 <p>Compare what <b>Claude</b>, <b>ChatGPT</b>, <b>Grok</b>, <b>Devin</b> and <b>Gemini</b> plans include, check your own stack in your browser, and get one daily brief of official changes.</p>
 <p class="cta"><a class="btn" href="stack-check.html">Check my stack <span aria-hidden="true">↗</span></a><a class="btn btn-quiet" href="#daily-brief">Read the daily brief <span aria-hidden="true">↓</span></a><a class="btn btn-faint" href="#follow">Follow <span aria-hidden="true">↓</span></a></p>
 <div class="hero-note">Official sources. Local stack check. No account.</div></div>
