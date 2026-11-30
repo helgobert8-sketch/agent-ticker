@@ -219,7 +219,7 @@ def sponsor_html():
 <div class="table-scroll"><table><tr><th>Spot</th><th>Price</th><th>What you get</th></tr>{plans}</table></div>
 <p class="muted">No sponsor has booked yet, so every spot is open. Prices are planned and may change before the first booking.</p>
 <h2>Reach</h2>
-<p>Agent-Ticker is new and its reach is not measured yet. Reader and newsletter numbers will be published here once there are steady readers.</p>
+<p>Agent-Ticker is new and has no meaningful reach to report yet. Reader and newsletter numbers will be published here once there are steady readers.</p>
 <h2>Rules</h2>
 <ul><li>Sponsors have no influence on the subscription map, the order of items, or the stack check.</li>
 <li>One sponsor per spot at a time, and every sponsor block is marked as sponsored.</li></ul>

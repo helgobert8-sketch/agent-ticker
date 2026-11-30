@@ -490,7 +490,7 @@ class LegalSponsorTests(unittest.TestCase):
     def test_sponsor_page_is_honest_and_payment_is_conditional(self):
         with mock.patch.dict(os.environ, {"SPONSOR_PRICE_LABEL": "", "SPONSOR_PAYMENT_URL": ""}):
             html = site.sponsor_html()
-        self.assertIn("reach is not measured yet", html)
+        self.assertIn("no meaningful reach to report yet", html)
         self.assertNotIn("recipient", html)
         self.assertIn("Ask about sponsoring", html)
         self.assertIn("no influence on the subscription map", html)
