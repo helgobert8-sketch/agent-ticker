@@ -486,6 +486,7 @@
   const priorities = [...controls.querySelectorAll("[data-priority]")];
   const results = document.querySelector("#stack-results");
   const summary = document.querySelector("#stack-summary");
+  const announcement = document.querySelector("#stack-announcement");
   const copy = document.querySelector("#stack-copy");
   const format = document.querySelector("#stack-format");
   const copyStatus = document.querySelector("#stack-copy-status");
@@ -615,15 +616,18 @@
     document.querySelector("#priority-count").textContent = `${marked.size} of 3`;
     const count = picked.filter(plan => plan.selected).length;
     results.hidden = !count;
+    document.querySelectorAll("[data-stack-result-link]").forEach(link => { link.hidden = !count; });
     copy.disabled = !count;
     copy.textContent = format.value === "json" ? "Copy evidence data" : "Copy explanation prompt";
     resetExport();
     if (!count) {
       summary.textContent = "Pick at least one plan to see your stack.";
+      announcement.textContent = summary.textContent;
       return;
     }
     const comparison = compare(rows, picked, marked);
     summary.textContent = summaryText(count, comparison);
+    announcement.textContent = summary.textContent;
     document.querySelector("#stack-picked").textContent = picked.filter(plan => plan.selected).map(plan => plan.name).join(" · ");
     const needs = missingFirst(comparison, marked);
     document.querySelector("#stack-needs").replaceChildren(...(needs.length ? needs.map(need => {
@@ -696,8 +700,10 @@
       const group = node("details", null, "stack-other-vendor");
       group.append(node("summary", `${candidates[0].vendorLabel} · ${candidates.length} unselected plans`));
       for (const candidate of candidates) {
-        const entry = node("section", null, "stack-other-plan");
-        entry.append(node("h5", candidate.plan), node("p", alternativeVerdict(candidate)));
+        const entry = node("details", null, "stack-other-plan");
+        const title = node("summary");
+        title.append(node("strong", candidate.plan), node("span", alternativeVerdict(candidate)));
+        entry.append(title);
         for (const term of candidate.terms.filter(term => ["price_plans", "top_model_access"].includes(term.rowId))) {
           entry.append(node("p", `${term.term} · ${term.status}: ${term.value}`));
         }

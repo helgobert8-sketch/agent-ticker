@@ -10,6 +10,7 @@ from email.utils import format_datetime
 from urllib.parse import quote
 
 from . import subscription_page, subscriptions
+from .hero import render as page_hero
 from .pricing import PRICING_PAGES
 from .sources import AGENTS
 from .util import load_json
@@ -311,7 +312,10 @@ def build(data_dir="data", out_dir="public"):
             label = b["headline"] if b else f"{n} change{'s' if n != 1 else ''} published"
             write(out_dir, f"day-{d}.html", page(f"Agent-Ticker · {nice_date(d)}", day_body, "archive", label, legal=legal_enabled))
             archive_items.append(f'<li><a href="day-{d}.html"><time>{d}</time> {E_(label)}</a></li>')
-    write(out_dir, "archive.html", page("Agent-Ticker · Archive", f'<h1>Archive</h1><p class="muted">Every day with an official change. Days without a release are skipped; history starts with the 30 days loaded at launch.</p><ul class="archive">{"".join(archive_items[:400])}</ul>', "archive", legal=legal_enabled))
+    archive_hero = page_hero("archive", kicker="Official changes / day by day", title="Archive.", accent="Changes over time.",
+                             description="Every day with an official change. Days without a release are skipped;",
+                             continuation="history starts with the 30 days loaded at launch.")
+    write(out_dir, "archive.html", page("Agent-Ticker · Archive", archive_hero + f'<ul class="archive">{"".join(archive_items[:400])}</ul>', "archive", legal=legal_enabled))
 
     rows = []
     for k, v in AGENTS.items():
@@ -325,7 +329,10 @@ def build(data_dir="data", out_dir="public"):
 {'<p class="muted">The pricing page changed; this summary is being refreshed.</p>' if (p or {}).get('stale') else ''}
 {f'<table>{plan_rows}</table>' if plan_rows else '<p class="muted">The plan table is filled in by the AI editor; until then, open the official pricing page.</p>'}</div></details>"""
         )
-    write(out_dir, "pricing.html", page("Agent-Ticker · Price watch", "<h1>Price watch</h1><p>Every day the ticker re-reads each official pricing page, compares it with yesterday and flags any price or plan line that changed.</p>" + "".join(rows), "pricing", legal=legal_enabled))
+    pricing_hero = page_hero("pricing", kicker="Official pricing / daily comparison", title="Price watch.", accent="Spot the changes.",
+                             description="Every day the ticker re-reads each official pricing page,",
+                             continuation="compares it with yesterday and flags any price or plan line that changed.")
+    write(out_dir, "pricing.html", page("Agent-Ticker · Price watch", pricing_hero + "".join(rows), "pricing", legal=legal_enabled))
 
     baseline, monitor = subscriptions.load(data_dir)
     write(out_dir, "subscriptions.html", page("Agent-Ticker · Subscription map", subscription_page.render(baseline, monitor), "subscriptions",
@@ -401,7 +408,9 @@ def autonomy_html(runs, entries, newsletter=None):
         ("Report", "Every collection run is logged below with what started it, source failures, and a warning when a source suddenly returns far fewer items."),
     ]
     step_html = "".join(f"<li><b>{E_(a)}</b><p>{E_(b)}</p></li>" for a, b in steps)
-    return f"""<section class="hero autonomy-hero"><div class="kicker">Behind the signal</div><h1>How Agent-Ticker<br><span>runs itself.</span></h1><p>From official source to daily brief. A visible trail, not a black box.</p></section>
+    hero = page_hero("autonomy", kicker="Behind the signal", title="How Agent-Ticker", accent="runs itself.",
+                     description="From official source to daily brief.", continuation="A visible trail, not a black box.")
+    return f"""{hero}
 {telemetry_html(runs)}
 <div class="stats"><div><b>{total_runs}</b><span>runs, {scheduled} scheduled</span></div><div><b>{len(entries)}</b><span>changes tracked</span></div>
 <div><b>{ai_items}</b><span>items written by AI</span></div><div><b>{run_time(last) if last else "–"}</b><span>last run{(" (" + TRIGGERS.get(last.get("trigger"), "") + ")") if last and last.get("trigger") in TRIGGERS else ""}</span></div></div>
