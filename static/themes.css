@@ -85,7 +85,7 @@ html { scroll-padding-top:140px; }
   background:var(--panel); border-color:var(--line); box-shadow:none;
 }
 :root[data-theme]:not([data-theme="navy"]) :is(th,.map-category[open]>summary,.plan-group label,
-  .map-priorities label,.chip) { background:var(--surface); color:var(--text); border-color:var(--edge); }
+  .map-priorities label,.chip:not(.on)) { background:var(--surface); color:var(--text); border-color:var(--edge); }
 :root[data-theme]:not([data-theme="navy"]) :is(.table-scroll,.copy input,.stack-export-actions select,
   .stack-export textarea,.stack-check fieldset,.sponsor-line) { background:var(--deep); color:var(--text); border-color:var(--line); }
 :root[data-theme]:not([data-theme="navy"]) :is(.sponsor-card,.panel-sponsors li) {
