@@ -32,7 +32,7 @@ def nice_date(d, precision="day"):
 def page(title, body, active, description="What changed today at Devin, Claude Code, Codex, Cursor, Gemini and Grok.", legal=False):
     nav = "".join(
         f'<a href="{href}"{" class=on aria-current=page" if key == active else ""}>{label}</a>'
-        for key, href, label in [("home", "index.html", "Today"), ("stack", "stack-check.html", "Stack check"), ("subscriptions", "subscriptions.html", "Subscription map"), ("pricing", "pricing.html", "Price watch"), ("archive", "archive.html", "Archive"), ("autonomy", "autonomy.html", "How it runs")]
+        for key, href, label in [("home", "index.html", "Today"), ("stack", "stack-check.html", "Stack check"), ("subscriptions", "subscriptions.html", "Subscription map"), ("pricing", "pricing.html", "Price watch"), ("archive", "archive.html", "Archive"), ("autonomy", "autonomy.html", "How it runs"), ("sponsor", "sponsor.html", "Sponsor")]
     )
     footer_intro = ("Subscription facts use a checked baseline and are not rewritten by daily scans."
                     if active in ("subscriptions", "stack") else
@@ -50,7 +50,7 @@ def page(title, body, active, description="What changed today at Devin, Claude C
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="control-room.css"></head>
 <body class="page-{E_(active)}"><a class="skip-link" href="#main">Skip to content</a><header><div class="wrap bar"><a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i></span>Agent<span class="logo-dash">—</span>Ticker</a><nav aria-label="Main navigation">{nav}</nav></div></header>
 <main class="wrap" id="main">{body}</main>
-<footer class="wrap"><p>{footer_intro}
+{"" if active == "sponsor" else AD_SLOT}<footer class="wrap"><p>{footer_intro}
 Not affiliated with any vendor. <a href="feed.xml">RSS</a> · <a href="data.json">JSON</a> · <a href="{REPO_URL}">Source</a> ·
 <a href="sponsor.html">Sponsor</a>{legal_link}</p></footer>
 <script src="app.js"></script></body></html>"""
@@ -193,39 +193,37 @@ def markdown_html(text):
 
 
 SPONSOR_SLOT_ENABLED = False  # turn on only when the sponsor block is built and tested
+SPONSOR_PLANS = [
+    ("Site ad slot", "$49 per week", "The box at the bottom of every page: your name, a one-line pitch and a link, for seven days."),
+    ("Daily brief sponsor", "$29 per day", "One line marked as sponsored under the daily brief on the site and in that day's newsletter."),
+]
+AD_SLOT = """<aside class="wrap ad-slot" aria-label="Advertising space"><div class="ad-box">
+<span class="ad-label">Ad space · open</span><b>Your ad here</b>
+<p>One sponsor at a time, shown to people who follow AI coding agent changes every day. Always marked as an ad.</p>
+<a class="btn ghost" href="sponsor.html">See planned prices</a></div></aside>
+"""
 
 
-def sponsor_html(newsletter, runs):
-    campaigns = (newsletter or {}).get("campaigns") or {}
-    sent = [c for c in campaigns.values() if c.get("status") == "sent"]
-    latest = max(sent, key=lambda c: c.get("sentDate") or c.get("checked") or "", default=None)
-    recipients = (latest or {}).get("recipients")
-    if recipients is None:
-        reach = "No verified newsletter recipient count is available yet."
-    else:
-        reach = f"Brevo reports {recipients} recipient{'s' if recipients != 1 else ''} for the most recent sent daily campaign; delivery and open rates are not tracked."
-    by_date = {}
-    for r in runs:
-        by_date.setdefault(r.get("date"), []).append(r)
-    unattended = sum(
-        1 for day_runs in by_date.values()
-        if any(r.get("trigger") == "schedule" for r in day_runs)
-        and all(r.get("trigger") == "schedule" for r in day_runs)
-    )
-    run_claim = f"The run log currently records {unattended} UTC day{'s' if unattended != 1 else ''} whose only recorded runs were scheduled; other logged days include manual starts or push-triggered collections."
+def sponsor_html():
     price = os.environ.get("SPONSOR_PRICE_LABEL", "").strip()
     payment = os.environ.get("SPONSOR_PAYMENT_URL", "").strip()
     if SPONSOR_SLOT_ENABLED and price and payment.startswith(("https://", "http://")):
         cta = f'<p class="cta"><a class="btn" href="{E_(payment)}" rel="noopener">Sponsor a day · {E_(price)}</a></p>'
     else:
         cta = (f'<p class="cta"><a class="btn" href="{REPO_URL}/issues/new?title=Sponsor%20Agent-Ticker" rel="noopener">Ask about sponsoring</a></p>'
-               '<p class="muted">Price and checkout are being set up.</p>')
-    return f"""<h1>Sponsor a day</h1>
-<p>One clearly labeled sponsor slot in the daily brief on the site and in that day's newsletter, for one publication day.</p>
+               '<p class="muted">Checkout is not open yet; booking starts once the site has steady readers.</p>')
+    plans = "".join(f"<tr><td><b>{E_(name)}</b></td><td>{E_(cost)} <span class=\"muted\">(planned)</span></td><td>{E_(what)}</td></tr>" for name, cost, what in SPONSOR_PLANS)
+    return f"""<section class="hero sponsor-hero"><div class="kicker">How Agent-Ticker earns</div><h1>Sponsor<br><span>Agent-Ticker.</span></h1>
+<p>The ticker stays free to read. It is meant to pay for itself through clearly labeled sponsor spots, nothing else.</p></section>
+<h2>Where sponsors appear</h2>
+<div class="table-scroll"><table><tr><th>Spot</th><th>Price</th><th>What you get</th></tr>{plans}</table></div>
+<p class="muted">No sponsor has booked yet, so every spot is open. Prices are planned and may change before the first booking.</p>
+<h2>Reach</h2>
+<p>Agent-Ticker is new and has no meaningful reach to report yet. Reader and newsletter numbers will be published here once there are steady readers.</p>
+<h2>Rules</h2>
 <ul><li>Sponsors have no influence on the subscription map, the order of items, or the stack check.</li>
-<li>{E_(reach)}</li>
-<li>{E_(run_claim)}</li></ul>
-{cta}<p class="muted">Every sponsor block is marked as sponsored. Editorial collection and comparison remain source-based.</p>"""
+<li>One sponsor per spot at a time, and every sponsor block is marked as sponsored.</li></ul>
+{cta}<p class="muted">Editorial collection and comparison remain source-based.</p>"""
 
 
 def legal_html(markdown):
@@ -335,7 +333,7 @@ def build(data_dir="data", out_dir="public"):
     write(out_dir, "stack-check.html", page("Agent-Ticker · Stack check", subscription_page.render(baseline, monitor, stack_check=True), "stack",
                                            "Find missing capabilities, specific alternatives and useful entitlements without sending or saving your selections.", legal=legal_enabled))
     write(out_dir, "autonomy.html", page("Agent-Ticker · How it runs itself", autonomy_html(runs, entries, newsletter_state), "autonomy", legal=legal_enabled))
-    write(out_dir, "sponsor.html", page("Agent-Ticker · Sponsor a day", sponsor_html(newsletter_state, runs), "", "Sponsor Agent-Ticker for one publication day.", legal=legal_enabled))
+    write(out_dir, "sponsor.html", page("Agent-Ticker · Sponsor", sponsor_html(), "sponsor", "Sponsor Agent-Ticker: an open ad slot on every page and a daily brief sponsor line, with planned prices.", legal=legal_enabled))
     legal_out = os.path.join(out_dir, "legal.html")
     if legal_enabled:
         with open(legal_path, encoding="utf-8") as f:

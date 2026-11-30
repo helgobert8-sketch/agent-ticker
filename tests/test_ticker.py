@@ -466,7 +466,13 @@ class LegalSponsorTests(unittest.TestCase):
             self.assertFalse(os.path.exists(os.path.join(out, "legal.html")))
             index = open(os.path.join(out, "index.html")).read()
             self.assertIn('href="sponsor.html">Sponsor</a>', index)
-            self.assertNotIn('href="legal.html"', index)
+            self.assertIn('class="wrap ad-slot"', index)
+            self.assertIn("Your ad here", index)
+            sponsor = open(os.path.join(out, "sponsor.html")).read()
+            self.assertNotIn('class="wrap ad-slot"', sponsor)
+            self.assertIn('href="sponsor.html" class=on aria-current=page', sponsor)
+            self.assertIn("(planned)", sponsor)
+            self.assertIn("No sponsor has booked yet", sponsor)
             with open(os.path.join(data, "legal.draft.md"), "w", encoding="utf-8") as f:
                 f.write("## Privacy\n\nUnpublished draft.")
             site.build(data, out)
@@ -482,31 +488,21 @@ class LegalSponsorTests(unittest.TestCase):
             self.assertIn('href="legal.html">Legal &amp; privacy</a>', index)
 
     def test_sponsor_page_is_honest_and_payment_is_conditional(self):
-        newsletter = {"campaigns": {"2026-11-24": {"status": "sent", "recipients": 1, "sentDate": "2026-11-24"}}}
-        runs = [
-            {"trigger": "schedule", "date": "2026-11-24"},
-            {"trigger": "push", "date": "2026-11-24"},
-            {"trigger": "schedule", "date": "2026-11-25"},
-        ]
         with mock.patch.dict(os.environ, {"SPONSOR_PRICE_LABEL": "", "SPONSOR_PAYMENT_URL": ""}):
-            html = site.sponsor_html(newsletter, runs)
-        self.assertIn("Brevo reports 1 recipient for the most recent sent daily campaign", html)
-        self.assertIn("delivery and open rates are not tracked", html)
-        self.assertIn("records 1 UTC day whose only recorded runs were scheduled", html)
-        self.assertIn("other logged days include manual starts or push-triggered collections", html)
+            html = site.sponsor_html()
+        self.assertIn("no meaningful reach to report yet", html)
+        self.assertNotIn("recipient", html)
         self.assertIn("Ask about sponsoring", html)
         self.assertIn("no influence on the subscription map", html)
         with mock.patch.dict(os.environ, {"SPONSOR_PRICE_LABEL": "€25", "SPONSOR_PAYMENT_URL": "https://pay.example.com/x"}):
-            html = site.sponsor_html(newsletter, runs)
+            html = site.sponsor_html()
         self.assertIn("Ask about sponsoring", html)
         self.assertNotIn('href="https://pay.example.com/x"', html)
         with mock.patch.object(site, "SPONSOR_SLOT_ENABLED", True), mock.patch.dict(os.environ, {"SPONSOR_PRICE_LABEL": "€25", "SPONSOR_PAYMENT_URL": "https://pay.example.com/x"}):
-            html = site.sponsor_html(newsletter, runs)
+            html = site.sponsor_html()
         self.assertIn("Sponsor a day · €25", html)
         self.assertIn('href="https://pay.example.com/x"', html)
 
-
-class HomepageTests(unittest.TestCase):
     def entry(self, section=None, agent="devin", category="feature"):
         return {
             "id": "x" + str(len(section or "") + len(agent)), "agent": agent, "title": "A change",

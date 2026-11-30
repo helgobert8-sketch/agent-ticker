@@ -131,3 +131,7 @@ button.btn{cursor:pointer;font-family:inherit;font-size:inherit;border:0}.brief 
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+.ad-slot{margin-top:48px}.ad-box{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 24px;padding:18px 22px;border:1px dashed #5b7a8c;border-radius:8px;background:#101b23}
+.ad-label{grid-column:1/-1;color:var(--accent);font:10px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;text-transform:uppercase;letter-spacing:1.4px}
+.ad-box b{font-size:20px}.ad-box p{margin:0;color:var(--muted);font-size:13px}.ad-box .btn{white-space:nowrap}
+@media(max-width:760px){.ad-box{grid-template-columns:1fr}.ad-box .btn{justify-self:start}}

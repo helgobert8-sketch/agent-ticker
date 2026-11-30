@@ -374,7 +374,7 @@ for(const rowId of ['always_on_agent','event_triggered_agent']) {
         self.assertLess(stack.index('id="stack-export"'), stack.index('id="stack-verdict-title"'))
         for body in (home, stack, evidence):
             nav = body.split('<nav aria-label="Main navigation">')[1].split('</nav>')[0]
-            self.assertEqual(re.findall(r'>([^<>]+)</a>',nav), ['Today','Stack check','Subscription map','Price watch','Archive','How it runs'])
+            self.assertEqual(re.findall(r'>([^<>]+)</a>',nav), ['Today','Stack check','Subscription map','Price watch','Archive','How it runs','Sponsor'])
         self.assertIn('href="stack-check.html" class=on aria-current=page', stack)
         self.assertIn('href="subscriptions.html" class=on aria-current=page', evidence)
 
