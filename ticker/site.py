@@ -442,6 +442,13 @@ def autonomy_html(runs, entries, newsletter=None):
         ("Report", "Every collection run is logged below with what started it, source failures, and a warning when a source suddenly returns far fewer items."),
     ]
     step_html = "".join(f"<li><b>{E_(a)}</b><p>{E_(b)}</p></li>" for a, b in steps)
+    loop = [
+        ("Suggest", "Every morning a Chief of Staff Bot (a Devin agent working for the owner) sends the owner three concrete ideas to improve the site, drawn from the latest runs and the pages as they stand."),
+        ("Pick", "The owner picks one of the three."),
+        ("Build", "The Bot has the chosen idea implemented as a pull request; the tests and an automated code review run before it is merged."),
+        ("Ship", "The merge rebuilds and deploys the site through the same pipeline as the daily collection."),
+    ]
+    loop_html = "".join(f"<li><b>{E_(a)}</b><p>{E_(b)}</p></li>" for a, b in loop)
     hero = page_hero("autonomy", kicker="Behind the signal", title="How Agent-Ticker", accent="runs itself.",
                      description="From official source to daily brief.", continuation="A visible trail, not a black box.",
                      panel=panels.autonomy(total_runs, [title for title, _ in steps], scheduled))
@@ -450,7 +457,9 @@ def autonomy_html(runs, entries, newsletter=None):
 <div class="stats"><div><b>{total_runs}</b><span>runs, {scheduled} scheduled</span></div><div><b>{len(entries)}</b><span>changes tracked</span></div>
 <div><b>{ai_items}</b><span>items written by AI</span></div><div><b>{run_time(last) if last else "–"}</b><span>last run{(" (" + TRIGGERS.get(last.get("trigger"), "") + ")") if last and last.get("trigger") in TRIGGERS else ""}</span></div></div>
 <div class="section-heading"><span class="eyebrow">The daily pipeline</span><span>Automated, with a rule-based fallback</span></div>
-<ol class="steps">{step_html}</ol><p class="system-note">Only official, publicly offered sources are read. Before every page fetch the ticker checks the site's robots.txt and skips anything it disallows; GitHub releases come from GitHub's REST API. The human only steers: which agents to track, what the site looks like, and which corrections to flagged map cells are approved.</p>
+<ol class="steps">{step_html}</ol><p class="system-note">Only official, publicly offered sources are read. Before every page fetch the ticker checks the site's robots.txt and skips anything it disallows; GitHub releases come from GitHub's REST API. The human only steers: which agents to track, what the site looks like, which corrections to flagged map cells are approved, and which daily improvement suggestion gets built.</p>
+<div class="section-heading" id="improvement-loop"><span class="eyebrow">The daily improvement loop</span><span>Set up · first suggestions on 1 December 2026</span></div>
+<ol class="steps">{loop_html}</ol><p class="system-note">The site does not measure visitors: no analytics, no tracking, no traffic or search figures. The suggestions therefore rest only on the run log above and the published pages themselves. The loop is new, so no improvements from it are listed yet.</p>
 <div class="section-heading" id="run-log"><h2>Run log</h2><span>Recorded history · scroll for all columns →</span></div><div class="table-scroll" tabindex="0" role="region" aria-label="Run log, scroll horizontally for all columns"><table class="log"><tr><th>Started</th><th>Trigger</th><th>Sources OK</th><th>New items</th><th>Price changes</th><th>AI calls/attempts</th><th>AI errors</th><th>Map sources failed</th><th>Newsletter for this UTC day</th><th>Runtime</th></tr>{''.join(rows)}</table></div>"""
 
 
