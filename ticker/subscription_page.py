@@ -175,9 +175,10 @@ No EU note is not a guarantee of availability.</p><ul>{definitions}</ul>
 <fieldset><legend><span class="step-number">01</span> Your paid plans</legend><p class="muted">Open a vendor. Switch on the plans you have.</p><div class="plan-groups">{plan_groups(meta)}</div></fieldset>
 <fieldset><legend><span class="step-number">02</span> Matters to me <small id="priority-count" aria-live="polite">0 of 3</small></legend>
 <p class="muted">Optional: mark up to three things to put them first in your result.</p><div class="map-priorities">{"".join(priorities)}</div></fieldset>
+<p id="stack-announcement" role="status" aria-atomic="true"></p>
 <div id="stack-results" hidden>
 <div class="stack-result-head" id="stack-result-head"><div class="kicker">Your selected plans / dated official evidence</div><h3>Your result</h3><p class="muted">Your choices are set above. Here is what they establish, what remains open, and which plans would change it.</p>
-<p id="stack-summary" role="status"></p>
+<p id="stack-summary"></p>
 <details class="overlap-method"><summary>How overlap is counted</summary><p class="muted">The overlap count includes only capability rows and only verified, unflagged coverage. A capability counts once when two or more picked plans meet that bar; it doesn’t mean they offer the same product. Local coding, cloud coding, schedules, event triggers and ongoing personal agents are distinct. Price, billing, usage and named-model allowances appear as plan terms, not interchangeable capabilities. Conditional coverage may depend on tier, region or rollout.</p></details>
 <div class="stack-result-nav cta" role="navigation" aria-label="Your result sections"><a class="btn" href="#stack-needs-title">03 Missing first ↓</a><a class="btn btn-quiet" href="#stack-export">04 Prompt &amp; export ↓</a><a class="btn btn-faint" href="#stack-verdict-title">05 Your coverage ↓</a><a class="btn btn-faint" href="#stack-other-title">06 Other plans ↓</a></div></div>
 <section class="stack-needs stack-stage" aria-labelledby="stack-needs-title"><h3 id="stack-needs-title"><span class="step-number">03</span> Missing first</h3><p class="stack-stage-intro">Your first evaluation: missing or unconfirmed capabilities, and the documented plans that would change them.</p><p class="muted">An exclusion is a proven gap. Unconfirmed access is not an exclusion, but a documented alternative can still add a useful option. Reusable role Bots are not the same as a project's coding workers.</p><div id="stack-needs"></div><a class="btn btn-quiet" href="#stack-export">Continue to your explanation prompt ↓</a></section>
@@ -194,7 +195,7 @@ No EU note is not a guarantee of availability.</p><ul>{definitions}</ul>
 <details class="stack-detail-section"><summary>What your plans cover</summary><div id="stack-owned"></div></details>
 <section><h3>Unconfirmed or missing capabilities</h3><p class="muted">Other plans are shown for comparison, not as purchase recommendations.</p><div id="stack-gaps"></div></section>
 </details>
-</div><p class="stack-empty-hint" role="status">Pick at least one paid plan in 01 to reveal your result, explanation prompt and plan comparison.</p></div><noscript>Enable JavaScript to compare your plans locally.</noscript></section>"""
+</div><p class="stack-empty-hint">Pick at least one paid plan in 01 to reveal your result, explanation prompt and plan comparison.</p></div><noscript>Enable JavaScript to compare your plans locally.</noscript></section>"""
     if stack_check:
         hero = page_hero("stack", kicker="Your subscriptions / browser only", title="Your stack.", accent="The full picture.",
                          description="Find what is missing, which plan changes that,",

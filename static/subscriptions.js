@@ -486,6 +486,7 @@
   const priorities = [...controls.querySelectorAll("[data-priority]")];
   const results = document.querySelector("#stack-results");
   const summary = document.querySelector("#stack-summary");
+  const announcement = document.querySelector("#stack-announcement");
   const copy = document.querySelector("#stack-copy");
   const format = document.querySelector("#stack-format");
   const copyStatus = document.querySelector("#stack-copy-status");
@@ -621,10 +622,12 @@
     resetExport();
     if (!count) {
       summary.textContent = "Pick at least one plan to see your stack.";
+      announcement.textContent = summary.textContent;
       return;
     }
     const comparison = compare(rows, picked, marked);
     summary.textContent = summaryText(count, comparison);
+    announcement.textContent = summary.textContent;
     document.querySelector("#stack-picked").textContent = picked.filter(plan => plan.selected).map(plan => plan.name).join(" · ");
     const needs = missingFirst(comparison, marked);
     document.querySelector("#stack-needs").replaceChildren(...(needs.length ? needs.map(need => {
