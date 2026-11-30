@@ -144,11 +144,16 @@ def render(baseline, state, *, stack_check=False):
                         for vendor in meta["vendors"])
         definition = meta.get("feature_definitions", {}).get(row, "")
         explanation = f'<p class="muted">{esc(definition)}</p>' if definition else ""
-        rows.append(f'<section class="map-row" id="{row}" data-label="{label}" data-kind="{ROW_KINDS[row]}"><h2>{label}</h2>{explanation}<div class="map-grid">{cards}</div></section>')
+        attributes = f'id="{row}" data-label="{label}" data-kind="{ROW_KINDS[row]}"'
+        content = f'{explanation}<div class="map-grid">{cards}</div>'
+        if stack_check:
+            rows.append(f'<section class="map-row" {attributes}><h2>{label}</h2>{content}</section>')
+        else:
+            rows.append(f'<details class="map-row map-category" {attributes}><summary><h2>{label}</h2></summary><div class="map-category-body">{content}</div></details>')
     definitions = "".join(f'<li><b>{esc(status.capitalize())}:</b> {esc(text)}</li>' for status, text in meta["status_definitions"].items())
     intro = f"""<section class="hero map-hero"><div class="kicker">{len(meta['vendors'])} products / {len(baseline['rows'])} comparison rows / official sources</div>
 <h1>Subscription map.<br><span>The evidence.</span></h1><p>Compare what individual paid AI subscriptions include, from price and limits to coding, ongoing agents and reusable Bot teams.</p>
-<p class="cta"><a class="btn" href="stack-check.html">Check my stack <span aria-hidden="true">↗</span></a><a class="text-link" href="#price_plans">Explore the evidence ↓</a></p></section>
+<p class="cta"><a class="btn" href="stack-check.html">Check my stack <span aria-hidden="true">↗</span></a><a class="btn btn-quiet" href="#price_plans">Explore the evidence <span aria-hidden="true">↓</span></a></p></section>
 <div class="evidence-legend" aria-label="Evidence status key"><span><i class="status-light verified"></i>Verified</span><span><i class="status-light conditional"></i>Conditional</span><span><i class="status-light off"></i>Not included / not checked</span><a href="#map-method">What these mean ↗</a></div>
 <section class="map-guide"><p>{esc(meta['scope'])}</p>
 <details id="map-method"><summary>What is checked and what is automated?</summary>
@@ -157,7 +162,8 @@ No EU note is not a guarantee of availability.</p><ul>{definitions}</ul>
 <p>Daily runs look for related new ticker items using keywords where the ticker covers the vendor. They also compare readable text from each cell’s primary source against the last successful scan, without AI. A first scan only sets a comparison point; an unavailable scan is reported separately.</p>
 <p>Flags are review prompts: the page or topic may have changed without any plan entitlement changing. Automation never updates a cell’s claim, evidence status or editorial check date.</p></details></section>"""
     comparison = f'''<div class="section-heading"><span class="eyebrow">The evidence / All {len(meta['vendors'])} products</span><a href="stack-check.html">Check your stack ↗</a></div>
-<div class="map-jumps" aria-label="Jump to comparison row">{"".join(row_links)}</div>{''.join(rows)}'''
+<div class="map-jumps" aria-label="Jump to comparison row">{"".join(row_links)}</div>
+<div class="map-category-controls cta" hidden><button type="button" class="btn btn-quiet" data-map-open="true">Expand all categories</button><button type="button" class="btn btn-faint" data-map-open="false">Collapse all categories</button></div>{''.join(rows)}'''
     stack = f"""<section class="stack-check" id="stack-check" data-evidence-url="subscriptions.html" data-baseline-checked="{esc(meta['checked'])}"><div class="kicker">Personal console / browser only</div><h2>Stack check</h2>
 <p>Pick the subscriptions you pay for. No account: your choices stay on this page and are not sent or saved.</p>
 <p>Start with what your stack does not cover or establish, and the documented plans that would change it. Then see what you already own. No AI or export needed.</p>
@@ -185,8 +191,8 @@ No EU note is not a guarantee of availability.</p><ul>{definitions}</ul>
 </details>
 </div></div><noscript>Enable JavaScript to compare your plans locally.</noscript></section>"""
     if stack_check:
-        hero = '<section class="hero map-hero"><div class="kicker">Your subscriptions / browser only</div><h1>Your stack.<br><span>The full picture.</span></h1><p>Find what is missing, which plan changes that, and what you can already put to work.</p><a class="text-link" href="subscriptions.html">Explore the complete Subscription map ↗</a></section>'
+        hero = '<section class="hero map-hero"><div class="kicker">Your subscriptions / browser only</div><h1>Your stack.<br><span>The full picture.</span></h1><p>Find what is missing, which plan changes that, and what you can already put to work.</p><p class="cta"><a class="btn" href="subscriptions.html">Explore the complete Subscription map <span aria-hidden="true">↗</span></a></p></section>'
         # Inert, source-backed card templates also power the selected-plan detail cards.
         return hero + stack + '<template id="stack-evidence">' + ''.join(rows) + '</template><script src="subscriptions.js" defer></script>'
     legacy = '''<script>(()=>{const redirect=()=>{if(location.hash.startsWith("#stack-"))location.replace("stack-check.html"+location.hash)};redirect();addEventListener("hashchange",redirect)})();</script><noscript><a href="stack-check.html">The Stack check has moved to its own page.</a></noscript>'''
-    return intro + comparison + legacy
+    return intro + comparison + legacy + '<script src="subscription-map.js" defer></script>'

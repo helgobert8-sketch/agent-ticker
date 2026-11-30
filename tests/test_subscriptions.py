@@ -397,6 +397,31 @@ for(const hash of ['#stack-check','#stack-copy-output','#bot_teams','#price_plan
 """
         subprocess.run(['node','-e',harness],input=json.dumps(script),text=True,cwd=ROOT,check=True)
 
+    def test_map_categories_start_collapsed_without_changing_stack_evidence(self):
+        from html.parser import HTMLParser
+        class Categories(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.categories = []
+            def handle_starttag(self, tag, attrs):
+                attrs = dict(attrs)
+                if tag == 'details' and 'map-category' in attrs.get('class', '').split():
+                    self.categories.append(attrs)
+        baseline,_ = subscriptions.load(self.data)
+        evidence = subscription_page.render(baseline,{})
+        parsed = Categories()
+        parsed.feed(evidence)
+        self.assertEqual([row['id'] for row in parsed.categories],baseline['meta']['rows'])
+        self.assertTrue(all('open' not in row for row in parsed.categories))
+        self.assertIn('src="subscription-map.js"',evidence)
+        stack = subscription_page.render(baseline,{},stack_check=True)
+        self.assertNotIn('src="subscription-map.js"',stack)
+        self.assertNotIn('class="map-row map-category"',stack)
+
+    @unittest.skipUnless(shutil.which('node'), 'Node checks comparison-category navigation')
+    def test_map_category_interactions(self):
+        subprocess.run(['node','--test','tests/subscription-map.test.cjs'],cwd=ROOT,check=True)
+
     @unittest.skipUnless(shutil.which("node"), "Node is needed to exercise the browser comparison rules")
     def test_stack_comparison(self):
         subprocess.run(["node", "--test", "tests/subscriptions.test.cjs"], cwd=ROOT, check=True, capture_output=False)
