@@ -11,6 +11,7 @@ from urllib.parse import quote
 
 from . import subscription_page, subscriptions
 from .hero import render as page_hero
+from . import panels
 from .pricing import PRICING_PAGES
 from .sources import AGENTS
 from .util import load_json
@@ -290,6 +291,7 @@ def build(data_dir="data", out_dir="public"):
     write(out_dir, "index.html", page("Agent-Ticker · what your AI subscriptions include, and what changed", body, "home", "Compare AI subscription plans, check your stack privately, and follow one daily brief of official changes.", legal=legal_enabled))
 
     archive_items = []
+    archive_dates = []
     for d in days:
         b = briefs.get(d)
         n = len([e for e in by_day.get(d, [])])
@@ -312,9 +314,11 @@ def build(data_dir="data", out_dir="public"):
             label = b["headline"] if b else f"{n} change{'s' if n != 1 else ''} published"
             write(out_dir, f"day-{d}.html", page(f"Agent-Ticker · {nice_date(d)}", day_body, "archive", label, legal=legal_enabled))
             archive_items.append(f'<li><a href="day-{d}.html"><time>{d}</time> {E_(label)}</a></li>')
+            archive_dates.append(d)
     archive_hero = page_hero("archive", kicker="Official changes / day by day", title="Archive.", accent="Changes over time.",
                              description="Every day with an official change. Days without a release are skipped;",
-                             continuation="history starts with the 30 days loaded at launch.")
+                             continuation="history starts with the 30 days loaded at launch.",
+                             panel=panels.archive(archive_dates[:400]))
     write(out_dir, "archive.html", page("Agent-Ticker · Archive", archive_hero + f'<ul class="archive">{"".join(archive_items[:400])}</ul>', "archive", legal=legal_enabled))
 
     rows = []
@@ -331,7 +335,8 @@ def build(data_dir="data", out_dir="public"):
         )
     pricing_hero = page_hero("pricing", kicker="Official pricing / daily comparison", title="Price watch.", accent="Spot the changes.",
                              description="Every day the ticker re-reads each official pricing page,",
-                             continuation="compares it with yesterday and flags any price or plan line that changed.")
+                             continuation="compares it with yesterday and flags any price or plan line that changed.",
+                             panel=panels.pricing(plans, {k: AGENTS.get(k, {}).get('name', k) for k in plans}))
     write(out_dir, "pricing.html", page("Agent-Ticker · Price watch", pricing_hero + "".join(rows), "pricing", legal=legal_enabled))
 
     baseline, monitor = subscriptions.load(data_dir)
@@ -409,7 +414,8 @@ def autonomy_html(runs, entries, newsletter=None):
     ]
     step_html = "".join(f"<li><b>{E_(a)}</b><p>{E_(b)}</p></li>" for a, b in steps)
     hero = page_hero("autonomy", kicker="Behind the signal", title="How Agent-Ticker", accent="runs itself.",
-                     description="From official source to daily brief.", continuation="A visible trail, not a black box.")
+                     description="From official source to daily brief.", continuation="A visible trail, not a black box.",
+                     panel=panels.autonomy(total_runs, [title for title, _ in steps], scheduled))
     return f"""{hero}
 {telemetry_html(runs)}
 <div class="stats"><div><b>{total_runs}</b><span>runs, {scheduled} scheduled</span></div><div><b>{len(entries)}</b><span>changes tracked</span></div>

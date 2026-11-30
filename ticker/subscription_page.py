@@ -3,6 +3,7 @@ import json
 from html import escape as esc
 
 from .hero import render as page_hero
+from . import panels
 from .subscriptions import display_line
 
 VENDORS = {
@@ -156,7 +157,9 @@ def render(baseline, state, *, stack_check=False):
                       title="Subscription map.", accent="The evidence.",
                       description="Compare what individual paid AI subscriptions include, from price",
                       continuation="and limits to coding, ongoing agents and reusable Bot teams.",
-                      actions='<p class="cta"><a class="btn" href="stack-check.html">Check my stack <span aria-hidden="true">↗</span></a><a class="btn btn-quiet" href="#price_plans">Explore the evidence <span aria-hidden="true">↓</span></a></p>')
+                      actions='<p class="cta"><a class="btn" href="stack-check.html">Check my stack <span aria-hidden="true">↗</span></a><a class="btn btn-quiet" href="#price_plans">Explore the evidence <span aria-hidden="true">↓</span></a></p>',
+                      panel=panels.map_panel(len(baseline['rows']), len(meta['vendors']),
+                                             sum(len(cells) for cells in baseline['rows'].values())))
     intro += f"""
 <div class="evidence-legend" aria-label="Evidence status key"><span><i class="status-light verified"></i>Verified</span><span><i class="status-light conditional"></i>Conditional</span><span><i class="status-light off"></i>Not included / not checked</span><a href="#map-method">What these mean ↗</a></div>
 <section class="map-guide"><p>{esc(meta['scope'])}</p>
@@ -200,7 +203,9 @@ No EU note is not a guarantee of availability.</p><ul>{definitions}</ul>
         hero = page_hero("stack", kicker="Your subscriptions / browser only", title="Your stack.", accent="The full picture.",
                          description="Find what is missing, which plan changes that,",
                          continuation="and what you can already put to work.",
-                         actions='<p class="cta"><a class="btn" href="subscriptions.html">Explore the complete Subscription map <span aria-hidden="true">↗</span></a><a class="btn btn-quiet" href="#stack-needs-title" data-stack-result-link hidden>Missing first ↓</a><a class="btn btn-faint" href="#stack-export" data-stack-result-link hidden>Prompt &amp; export ↓</a></p>')
+                         actions='<p class="cta"><a class="btn" href="subscriptions.html">Explore the complete Subscription map <span aria-hidden="true">↗</span></a><a class="btn btn-quiet" href="#stack-needs-title" data-stack-result-link hidden>Missing first ↓</a><a class="btn btn-faint" href="#stack-export" data-stack-result-link hidden>Prompt &amp; export ↓</a></p>',
+                         panel=panels.stack([(VENDORS[v][0], len(tier_names(meta['tiers'][v])))
+                                             for v in meta['vendors']], len(baseline['rows'])))
         # Inert, source-backed card templates also power the selected-plan detail cards.
         return hero + stack + '<template id="stack-evidence">' + ''.join(rows) + '</template><script src="subscriptions.js" defer></script>'
     legacy = '''<script>(()=>{const redirect=()=>{if(location.hash.startsWith("#stack-"))location.replace("stack-check.html"+location.hash)};redirect();addEventListener("hashchange",redirect)})();</script><noscript><a href="stack-check.html">The Stack check has moved to its own page.</a></noscript>'''
