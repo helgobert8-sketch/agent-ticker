@@ -41,12 +41,13 @@ test("customer snapshot separates confirmed, conditional, flagged, unknown and e
   const marked = new Set(["always_on_agent"]);
   const comparison = compare(sample, picked, marked);
   const snapshot = compare.customerSnapshot(comparison, marked);
-  assert.deepEqual(snapshot.map(item => item.state), ["Not included", "Confirmed", "Open"]);
+  assert.deepEqual(snapshot.map(item => item.state), ["Not included", "Confirmed", "Recheck pending"]);
   assert.equal(snapshot[0].mustHave, true);
   assert.deepEqual(snapshot[1].confirmedIn, ["A Pro"]);
   assert.deepEqual(snapshot[1].includedWithConditionsIn, ["B Pro"]);
   assert.deepEqual(snapshot[1].checkAccessFor, []);
-  assert.deepEqual(snapshot[2].checkAccessFor, ["A Pro"]);
+  assert.deepEqual(snapshot[2].checkAccessFor, []);
+  assert.deepEqual(snapshot[2].recheckPendingIn, ["A Pro"]);
   assert.match(compare.nextStep(comparison, marked), /always_on_agent is not included in any picked plan/);
   assert.equal(comparison.overlap, 0);
 });
@@ -98,7 +99,7 @@ test("Pro 100-style coverage keeps three conditional benefits out of Missing fir
   assert.ok(markdown.includes(conditions));
 });
 
-test("a review flag leaves conditional selected and alternative entitlements open", () => {
+test("a review flag preserves conditional selected and alternative entitlements as recheck pending", () => {
   const plan = { name: "A Pro", vendor: "a", selected: true };
   const row = { id: "cloud_coding_agent", label: "Cloud", cells: {
     a: { ...tierCell(["A Pro"], "conditional", true), reviewDate: "2026-11-30" },
@@ -107,10 +108,96 @@ test("a review flag leaves conditional selected and alternative entitlements ope
   const comparison = compare([row], [plan, { name: "B Pro", vendor: "b", selected: false }], new Set());
   const snapshot = compare.customerSnapshot(comparison, new Set())[0];
   assert.equal(compare.planStatus(plan, row), "review needed");
-  assert.equal(snapshot.state, "Open");
+  assert.equal(snapshot.state, "Recheck pending");
   assert.deepEqual(snapshot.includedWithConditionsIn, []);
-  assert.equal(snapshot.unconfirmedFacts[0].status, "review needed");
-  assert.deepEqual(compare.missingFirst(comparison, new Set())[0].options, []);
+  assert.deepEqual(snapshot.unconfirmedFacts, []);
+  assert.equal(snapshot.recheckFacts[0].status, "review needed");
+  assert.equal(snapshot.recheckFacts[0].documentedStatus, "conditional");
+  assert.deepEqual(compare.missingFirst(comparison, new Set()), []);
+  assert.match(compare.alternativeVerdict(comparison.alternatives[0]), /source recheck pending/);
+  assert.doesNotMatch(compare.alternativeVerdict(comparison.alternatives[0]), /Coverage remains open/);
+});
+
+test("documented Claude and Devin source flags are dated rechecks, never open gaps or buying advice", () => {
+  for (const [vendor, name, status] of [["claude", "Claude Pro", "verified"], ["devin", "Devin Max", "conditional"]]) {
+    const picked = { name, vendor, selected: true };
+    const other = { name: "ChatGPT Pro 100", vendor: "chatgpt", selected: false };
+    const row = { id: "always_on_agent", label: "Scheduled cloud work", cells: {
+      [vendor]: { ...tierCell([name], status), status, checked: "2026-11-29", reviewDate: "2026-11-30",
+        details: { [name]: "Documented schedules, within the plan quota." }, note: "Account linking still applies.",
+        euNote: "Regional eligibility still applies.", sources: ["https://example.test/official-schedules"] },
+      chatgpt: tierCell([other.name], "verified", true),
+    } };
+    const comparison = compare([row], [picked, other], new Set());
+    const snapshot = compare.customerSnapshot(comparison, new Set())[0];
+    assert.equal(snapshot.state, "Recheck pending");
+    assert.deepEqual(snapshot.confirmedIn, []);
+    assert.deepEqual(snapshot.includedWithConditionsIn, []);
+    assert.deepEqual(snapshot.checkAccessFor, []);
+    assert.deepEqual(snapshot.recheckPendingIn, [name]);
+    assert.deepEqual(comparison.gaps, []);
+    assert.deepEqual(compare.missingFirst(comparison, new Set()), []);
+    assert.match(compare.summaryText(1, comparison), /0 confirmed · 0 with conditions · 0 open · 0 not included · 1 recheck pending$/);
+    const fact = snapshot.recheckFacts[0];
+    assert.equal(fact.documentedStatus, status);
+    assert.equal(fact.checked, "2026-11-29");
+    assert.equal(fact.reviewSince, "2026-11-30");
+    assert.match(fact.coverageNote, /on 2026-11-29 · source flagged 2026-11-30, recheck pending/);
+    assert.equal(fact.note, row.cells[vendor].note);
+    assert.equal(fact.euNote, row.cells[vendor].euNote);
+    assert.deepEqual(fact.sources, row.cells[vendor].sources);
+    assert.match(compare.nextStep(comparison, new Set()), /^Recheck pending/);
+    assert.doesNotMatch(compare.nextStep(comparison, new Set()), /in your account|Compare /);
+    assert.equal(comparison.alternatives[0].checks[0].relationship, "confirms recheck");
+    assert.doesNotMatch(compare.alternativeVerdict(comparison.alternatives[0]), /unconfirmed|Adds an explicitly missing/);
+    const json = JSON.parse(compare.agentExport([row], [picked, other], new Set(), "json"));
+    assert.deepEqual(json.gaps, []);
+    assert.deepEqual(json.opportunities, []);
+    assert.equal(json.snapshot[0].recheckFacts[0].coverageNote, fact.coverageNote);
+    assert.doesNotMatch(json.prompt, /Open means not checked or review needed/);
+    const markdown = compare.agentExport([row], [picked, other], new Set(), "markdown");
+    assert.ok(markdown.includes(fact.coverageNote));
+    assert.doesNotMatch(markdown.split("## Missing first: documented options")[1].split("## My stack at a glance")[0], /### Scheduled cloud work/);
+    assert.doesNotMatch(markdown.split("## Gaps\n")[1].split("## Compared but not selected")[0], /- Scheduled cloud work/);
+    row.cells.chatgpt.tiers[other.name] = "not checked";
+    const mixed = compare([row], [picked, { ...other, selected: true }], new Set());
+    const mixedSnapshot = compare.customerSnapshot(mixed, new Set())[0];
+    assert.equal(mixedSnapshot.state, "Recheck pending");
+    assert.deepEqual(mixedSnapshot.checkAccessFor, [other.name]);
+    assert.deepEqual(mixed.gaps, []);
+  }
+});
+
+test("flagged documented plans do not count as overlap and fresh evidence keeps precedence", () => {
+  const plans = [
+    { name: "Claude Pro", vendor: "claude", selected: true },
+    { name: "Devin Max", vendor: "devin", selected: true },
+    { name: "ChatGPT Pro 100", vendor: "chatgpt", selected: false },
+  ];
+  const row = { id: "always_on_agent", label: "Scheduled cloud work", cells: Object.fromEntries(plans.map(plan => [plan.vendor, {
+    ...tierCell([plan.name], "verified", !plan.selected), status: "verified", checked: "2026-11-29",
+    reviewDate: plan.selected ? "2026-11-30" : "",
+  }])) };
+  const pending = compare([row], plans, new Set());
+  assert.equal(pending.overlap, 0);
+  assert.equal(compare.customerSnapshot(pending, new Set())[0].state, "Recheck pending");
+  plans[2].selected = true;
+  for (const [status, state] of [["verified", "Confirmed"], ["conditional", "Included with conditions"]]) {
+    row.cells.chatgpt.tiers[plans[2].name] = status;
+    const result = compare([row], plans, new Set());
+    const snapshot = compare.customerSnapshot(result, new Set())[0];
+    assert.equal(snapshot.state, state);
+    assert.equal(snapshot.recheckFacts.length, 2);
+    assert.deepEqual(snapshot.checkAccessFor, []);
+    assert.equal(result.overlap, 0);
+    assert.doesNotMatch(compare.summaryText(3, result), /recheck pending/);
+  }
+  row.cells.chatgpt.tiers[plans[2].name] = "verified";
+  row.cells.claude.reviewDate = "";
+  row.cells.claude.verified = true;
+  const refreshed = compare([row], plans, new Set());
+  assert.equal(refreshed.overlap, 1);
+  assert.equal(compare.customerSnapshot(refreshed, new Set())[0].state, "Confirmed");
 });
 
 test("Missing first retains every documented current option without a vendor or three-plan cap", () => {
@@ -320,7 +407,8 @@ test("three picked plans count a verified overlap once per row", () => {
 });
 
 test("gaps are prioritized and only unpicked plans appear as alternatives", () => {
-  const { gaps } = compare(rows, plans, new Set(["coding"]));
+  const unknownRows = rows.map(row => row.id === "coding" ? { ...row, cells: { ...row.cells, a: unchecked } } : row);
+  const { gaps } = compare(unknownRows, plans, new Set(["coding"]));
   assert.deepEqual(gaps.map(result => result.row.id), ["coding", "model"]);
   assert.deepEqual(gaps[0].verified, []);
   assert.deepEqual(gaps[0].conditional.map(plan => plan.name), ["D Legacy"]);
@@ -478,13 +566,13 @@ test("agent exports every picked plan in every row with values and review flags"
   const review = alwaysOn.plans.find(group => group.plans.includes("SuperGrok Lite"));
   assert.equal(review.status, "review needed");
   assert.equal(review.reviewSince, "2026-11-27");
-  assert.deepEqual(data.gaps.map(gap => [gap.row, gap.mustHave, gap.bucket]), [["Always-on agent", true, "notChecked"]]);
+  assert.deepEqual(data.gaps, []);
   assert.match(data.prompt,/at most 250 words/);
   assert.match(data.prompt,/Use what you own/);
   assert.match(data.prompt,/briefly name ALL of them/);
   assert.match(data.prompt,/Do not merely repeat my subscriptions/);
   assert.equal(data.snapshot[0].capability, "Always-on agent");
-  assert.equal(data.snapshot[0].state, "Open");
+  assert.equal(data.snapshot[0].state, "Recheck pending");
 
   const markdown = compare.agentExport(exportRows, picked, marked, "markdown", context);
   assert.ok(markdown.includes(`Export date: 2026-11-28\nSource: [Agent-Ticker stack check](<${context.pageUrl}>) · [Subscription map](<${context.pageUrl}>) · cells checked 2026-11-25`));
