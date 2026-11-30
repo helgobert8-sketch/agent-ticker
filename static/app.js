@@ -71,4 +71,17 @@
       document.querySelector(".filters").scrollIntoView({ behavior: "smooth" });
     });
   });
+  var line = document.querySelector(".sponsor-line");
+  var entries = line ? line.querySelectorAll("li") : [];
+  if (entries.length > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var at = 0;
+    line.classList.add("rotating");
+    entries[0].classList.add("on");
+    setInterval(function () {
+      if (document.hidden || line.matches(":hover") || line.contains(document.activeElement)) return;
+      entries[at].classList.remove("on");
+      at = (at + 1) % entries.length;
+      entries[at].classList.add("on");
+    }, 5000);
+  }
 })();

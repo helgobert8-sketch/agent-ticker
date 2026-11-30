@@ -50,9 +50,9 @@ def page(title, body, active, description="What changed today at Devin, Claude C
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48 64x64">
 <link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="control-room.css"></head>
-<body class="page-{E_(active)}"><a class="skip-link" href="#main">Skip to content</a><header><div class="wrap bar"><a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i></span>Agent<span class="logo-dash">—</span>Ticker</a><nav aria-label="Main navigation">{nav}</nav></div></header>
+<body class="page-{E_(active)}"><a class="skip-link" href="#main">Skip to content</a><header><div class="wrap bar"><a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i></span>Agent<span class="logo-dash">—</span>Ticker</a><nav aria-label="Main navigation">{nav}</nav></div>{SPONSOR_LINE}</header>
 <main class="wrap" id="main">{body}</main>
-{"" if active == "sponsor" else AD_SLOT}<footer class="wrap"><p>{footer_intro}
+<footer class="wrap"><p>{footer_intro}
 Not affiliated with any vendor. <a href="feed.xml">RSS</a> · <a href="data.json">JSON</a> · <a href="{REPO_URL}">Source</a> ·
 <a href="sponsor.html">Sponsor</a>{legal_link}</p></footer>
 <script src="app.js"></script></body></html>"""
@@ -196,14 +196,21 @@ def markdown_html(text):
 
 SPONSOR_SLOT_ENABLED = False  # turn on only when the sponsor block is built and tested
 SPONSOR_PLANS = [
-    ("Site ad slot", "$49 per week", "The box at the bottom of every page: your name, a one-line pitch and a link, for seven days."),
-    ("Daily brief sponsor", "$29 per day", "One line marked as sponsored under the daily brief on the site and in that day's newsletter."),
+    ("Sponsor line", "$49 per week", "One entry marked Sponsor in the line under the navigation, on every page, between the day's headlines, for seven days."),
+    ("Today card", "$29 per day", "One card marked Sponsored between the entries on Today: your name, a one-line pitch and a link, for one publication day."),
 ]
-AD_SLOT = """<aside class="wrap ad-slot" aria-label="Advertising space"><div class="ad-box">
-<span class="ad-label">Ad space · open</span><b>Your ad here</b>
-<p>One sponsor at a time, shown to people who follow AI coding agent changes every day. Always marked as an ad.</p>
-<a class="btn ghost" href="sponsor.html">See planned prices</a></div></aside>
-"""
+SPONSOR_LINE = ""
+SPONSOR_CARD = """<aside class="sponsor-card" aria-label="Sponsored"><span class="cat">Sponsored</span>
+<h3><a href="sponsor.html">Your ad here</a></h3><p>One card between the entries on Today, marked as sponsored, for one publication day.</p></aside>"""
+
+
+def sponsor_line_html(items):
+    """Sticky line under the navigation: a fixed sponsor entry beside the day's headlines, which app.js rotates."""
+    news = "".join(
+        f'<li><a href="index.html#item-{E_(e["id"])}"><b class="a-{e["agent"]}">{E_(AGENTS[e["agent"]]["name"])}</b>{E_(e.get("headline") or e["title"])}</a></li>'
+        for e in items[:5]
+    )
+    return f'<div class="sponsor-line" aria-label="Latest changes and sponsor"><div class="wrap"><a class="sl-ad" href="sponsor.html"><b>Sponsor</b>Your ad here</a><span class="sl-tag">Live</span><ul>{news}</ul></div></div>'
 
 
 def sponsor_html():
@@ -257,10 +264,13 @@ def build(data_dir="data", out_dir="public"):
         agent_card(k, v, last.get(k), bool(last.get(k) and last[k]["published"] in timeline_dates))
         for k, v in AGENTS.items()
     )
+    global SPONSOR_LINE
+    SPONSOR_LINE = sponsor_line_html([e for _, items in timeline_days for e in items])
     timeline = []
-    for d, items in timeline_days:
+    for i, (d, items) in enumerate(timeline_days):
         precision = items[0].get("date_precision", "day")
-        timeline.append(f'<section class="day"><h4>{nice_date(d, precision)}</h4>{day_items_html(items)}</section>')
+        day_body = day_items_html(items) if i else day_items_html(items[:2]) + SPONSOR_CARD + day_items_html(items[2:])
+        timeline.append(f'<section class="day"><h4>{nice_date(d, precision)}</h4>{day_body}</section>')
     if timeline_days:  # rarer categories reach back further; those days stay hidden until such a filter is on
         cutoff = (date.fromisoformat(timeline_days[0][0][:10]) - timedelta(days=FILTER_WINDOW_DAYS)).isoformat()
         for d, items in sorted(by_day.items(), reverse=True)[len(timeline_days):]:
