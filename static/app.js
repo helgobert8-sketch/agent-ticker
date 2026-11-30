@@ -84,7 +84,7 @@
   if (groups.length && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     var at = 0;
     line.classList.add("rotating");
-    groups.forEach(function (g) { g.children[0].classList.add("on"); });
+    line.querySelectorAll(".sl-rot > :first-child").forEach(function (e) { e.classList.add("on"); });
     setInterval(function () {
       if (document.hidden || line.matches(":hover") || line.contains(document.activeElement)) return;
       at++;
