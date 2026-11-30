@@ -43,6 +43,9 @@
   .bar .theme-picker { grid-column:2; grid-row:1; }
   .bar .logo { grid-column:1; grid-row:1; }
 }
+/* The original sponsor split aligns to the first tab. Tabs occupy a separate
+   row here, so keep useful space for both the headlines and sponsor slots. */
+@media(min-width:761px) and (max-width:1100px) { .sponsor-line .sl-live { flex:0 0 55%; } }
 @media(max-width:760px) {
   .bar nav { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:0; overflow:visible; }
   .bar nav a { grid-column:span 4; min-width:0; min-height:44px; padding:5px 2px;
@@ -84,7 +87,7 @@
   .stack-other-vendor>summary,.stack-other-plan>summary>strong,
   .stack-row>summary,.stack-row[open]>summary,.stack-plan-label,.map-guide summary,
   .panel-top b,.panel-value,.panel-bars b,.panel-prices b,.panel-sponsors b,.panel-sponsors span,
-  .telemetry dd,.tape b,.dial-core b,.sponsor-line li a,#stack-summary) { color:var(--text); }
+  .telemetry dd,.tape b,.dial-core b,.sponsor-line li a,.stack-empty-hint,#stack-summary) { color:var(--text); }
 :root[data-theme]:not([data-theme="navy"]) :is(.hero-note,.logo-dash,.preview-note,.console-top,
   .console-bottom,.console-bottom i,.dial-core span,.telemetry-label a,.telemetry dt,.telemetry dd span,
   .tape span,.section-heading>span:not(.eyebrow),.section-heading>a,.card small,.card .last,
@@ -92,7 +95,7 @@
   .map-cell details,.map-status,.stack-check legend small,.stack-export-actions label,
   .stack-other-plan>summary>span,.stack-tier-details,.evidence-legend,.evidence-legend>a,
   .page-console.signal-console,.panel-top,.panel-bottom,.panel-count,.panel-timeline li,
-  .panel-sponsors small,footer.wrap) { color:var(--muted); }
+  .panel-sponsors small,.stack-result-head .overlap-method>summary,footer.wrap) { color:var(--muted); }
 :root[data-theme]:not([data-theme="navy"]) :is(.page-console .panel-note,.panel-count) { color:var(--muted)!important; }
 :root[data-theme]:not([data-theme="navy"]) :is(.a-gemini,.c-feature,.c-pricing,.c-model,.c-deprecation,
   .c-fix,.map-cell[data-status="verified"] .map-status,
@@ -123,6 +126,7 @@
   background:var(--accent); border-color:var(--accent); box-shadow:none;
 }
 :root[data-theme]:not([data-theme="navy"]) .steps li::before { color:var(--accent); }
+:root[data-theme]:not([data-theme="navy"]) .brief li::marker { color:var(--accent); }
 :root[data-theme]:not([data-theme="navy"]) .panel-prices li::before,
 :root[data-theme]:not([data-theme="navy"]) .panel-timeline li::before {
   background:var(--accent); box-shadow:none;
