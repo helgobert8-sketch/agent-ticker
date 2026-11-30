@@ -156,7 +156,8 @@
       for (const row of rows) {
         const from = exportEntry(current, row), to = exportEntry(next, row);
         const terms = rowKind(row) === "terms";
-        if (!terms && from.status === to.status) continue;
+        // A row-wide flag can mask a real tier difference behind two equal statuses.
+        if (!terms && from.status === to.status && from.status !== "review needed") continue;
         if (from.valueScope !== "tier" || to.valueScope !== "tier" || !from.value || !to.value ||
             !documented.has(from.status) || !documented.has(to.status)) {
           unresolved.push({ rowId: row.id, label: row.label, currentStatus: from.status, nextStatus: to.status });

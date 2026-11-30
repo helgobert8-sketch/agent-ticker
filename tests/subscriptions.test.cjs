@@ -2,17 +2,18 @@ const assert = require("node:assert/strict");
 const test = require("node:test");
 const compare = require("../static/subscriptions.js");
 
-function claudeCatalogue() {
+function providerCatalogue(vendor = "claude") {
   const baseline = require("../data/subscription_map_baseline_2026-11-25.json");
-  const names = baseline.meta.tiers.claude;
+  const names = baseline.meta.tiers[vendor];
+  const label = vendor[0].toUpperCase() + vendor.slice(1);
   return {
-    plans: names.map((name, index) => ({ name: "Claude " + name, vendor: "claude", selected: index === 0 })),
+    plans: names.map((name, index) => ({ name: label + " " + name, vendor, selected: index === 0 })),
     rows: baseline.meta.rows.map(id => {
-      const raw = baseline.rows[id].claude;
-      return { id, label: id, cells: { claude: {
-        status: raw.status, verified: raw.status === "verified", vendorLabel: "Claude", checked: raw.checked,
-        tiers: Object.fromEntries(names.map(name => ["Claude " + name, raw.tier_status[name]])),
-        details: Object.fromEntries(names.map(name => ["Claude " + name, raw.tier_values[name]])),
+      const raw = baseline.rows[id][vendor];
+      return { id, label: id, cells: { [vendor]: {
+        status: raw.status, verified: raw.status === "verified", vendorLabel: label, checked: raw.checked,
+        tiers: Object.fromEntries(names.map(name => [label + " " + name, raw.tier_status[name]])),
+        details: Object.fromEntries(names.map(name => [label + " " + name, raw.tier_values[name]])),
         value: raw.value, note: raw.note || "", euNote: raw.eu_note || "",
         sources: [raw.source_url, ...(raw.source_urls || [])],
       } } };
@@ -21,7 +22,7 @@ function claudeCatalogue() {
 }
 
 test("Claude Pro's next tier exposes real price, allowance, model and separate API-credit differences", () => {
-  const { rows, plans } = claudeCatalogue();
+  const { rows, plans } = providerCatalogue();
   const [tier] = compare.nextTierComparisons(rows, plans);
   assert.equal(tier.currentPlan, "Claude Pro");
   assert.equal(tier.nextPlan, "Claude Max (formerly Max 5×)");
@@ -44,7 +45,7 @@ test("Claude Pro's next tier exposes real price, allowance, model and separate A
 });
 
 test("next tier is above the highest selected current tier; top and legacy plans are not upsold", () => {
-  const { rows, plans } = claudeCatalogue();
+  const { rows, plans } = providerCatalogue();
   plans[1].selected = true;
   assert.equal(compare.nextTierComparisons(rows, plans)[0].currentPlan, plans[1].name);
   assert.equal(compare.nextTierComparisons(rows, plans)[0].nextPlan, plans[2].name);
@@ -57,7 +58,7 @@ test("next tier is above the highest selected current tier; top and legacy plans
 });
 
 test("flagged, unknown or vendor-only terms never become proven next-tier benefits", () => {
-  const { rows, plans } = claudeCatalogue();
+  const { rows, plans } = providerCatalogue();
   rows.find(row => row.id === "usage_limits").cells.claude.reviewDate = "2026-12-01";
   const models = rows.find(row => row.id === "top_model_access").cells.claude;
   models.tiers[plans[0].name] = "not checked";
@@ -67,6 +68,23 @@ test("flagged, unknown or vendor-only terms never become proven next-tier benefi
   assert.equal(tier.unresolved.length, 3);
   assert.match(tier.message, /No tier-specific benefit difference/);
   assert.ok(tier.unresolved.some(item => item.currentStatus === "review needed"));
+});
+
+test("a source flag cannot silently erase Devin Pro to Max's documented Bot-team difference", () => {
+  const { rows, plans } = providerCatalogue("devin");
+  const bot = rows.find(row => row.id === "bot_teams");
+  assert.equal(bot.cells.devin.tiers["Devin Pro"], "not included");
+  assert.equal(bot.cells.devin.tiers["Devin Max"], "verified");
+  assert.ok(compare.nextTierComparisons(rows, plans)[0].differences.some(item => item.rowId === "bot_teams"));
+  // Only source-review metadata changes; underlying tier facts stay real.
+  bot.cells.devin.reviewDate = "2026-12-01";
+  const [tier] = compare.nextTierComparisons(rows, plans);
+  assert.ok(!tier.differences.some(item => item.rowId === "bot_teams"));
+  assert.ok(tier.unresolved.some(item => item.rowId === "bot_teams" &&
+    item.currentStatus === "review needed" && item.nextStatus === "review needed"));
+  const json = JSON.parse(compare.agentExport(rows, plans, new Set(), "json"));
+  assert.ok(json.nextTierComparisons[0].unresolved.some(item => item.rowId === "bot_teams"));
+  assert.match(compare.agentExport(rows, plans, new Set(), "markdown"), /No proven change established for:.*bot_teams \(review needed → review needed\)/);
 });
 
 const tierCell = (names, status, verified = false) => ({
