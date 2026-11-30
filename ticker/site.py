@@ -326,6 +326,7 @@ def build(data_dir="data", out_dir="public"):
 
     archive_items = []
     archive_dates = []
+    day_lastmod = {}
     for d in days:
         b = briefs.get(d)
         n = len([e for e in by_day.get(d, [])])
@@ -349,6 +350,7 @@ def build(data_dir="data", out_dir="public"):
             write(out_dir, f"day-{d}.html", page(f"Agent-Ticker · {nice_date(d)}", day_body, "archive", label, legal=legal_enabled, path=f"day-{d}.html"))
             archive_items.append(f'<li><a href="day-{d}.html"><time>{d}</time> {E_(label)}</a></li>')
             archive_dates.append(d)
+            day_lastmod[d] = max([d] + [e["first_seen"] for e in by_day.get(d, []) if e.get("first_seen")])
     archive_hero = page_hero("archive", kicker="Official changes / day by day", title="Archive.", accent="Changes over time.",
                              description="Every day with an official change. Days without a release are skipped;",
                              continuation="history starts with the 30 days loaded at launch.",
@@ -387,7 +389,7 @@ def build(data_dir="data", out_dir="public"):
     elif os.path.exists(legal_out):
         os.remove(legal_out)
     today = datetime.now(timezone.utc).date().isoformat()
-    sitemap_pages = [(p, today) for p in MAIN_PAGES] + [(f"day-{d}.html", d) for d in archive_dates]
+    sitemap_pages = [(p, today) for p in MAIN_PAGES] + [(f"day-{d}.html", day_lastmod[d]) for d in archive_dates]
     if legal_enabled:
         sitemap_pages.append(("legal.html", today))
     write(out_dir, "sitemap.xml", sitemap(sitemap_pages))

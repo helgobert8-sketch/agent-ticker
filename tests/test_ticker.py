@@ -528,7 +528,8 @@ class LegalSponsorTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             data, out = os.path.join(d, "data"), os.path.join(d, "public")
             self.write_data(data)
-            entries = [{"id": "e1", "agent": "devin", "title": "Change", "url": "https://example.com", "published": "2026-11-29", "category": "feature"}]
+            entries = [{"id": "e1", "agent": "devin", "title": "Change", "url": "https://example.com", "published": "2026-11-29", "category": "feature"},
+                       {"id": "e2", "agent": "devin", "title": "Late", "url": "https://example.com/late", "published": "2026-11-28", "first_seen": "2026-11-30", "category": "feature"}]
             with open(os.path.join(data, "entries.json"), "w") as f:
                 json.dump(entries, f)
             site.build(data, out)
@@ -542,7 +543,8 @@ class LegalSponsorTests(unittest.TestCase):
             sitemap = open(os.path.join(out, "sitemap.xml")).read()
             locs = re.findall(r"<loc>(.*?)</loc>", sitemap)
             self.assertEqual(sorted(locs), sorted(site.page_url(n) for n in pages))
-            self.assertIn("<lastmod>2026-11-29</lastmod>", sitemap)
+            self.assertIn(f"<loc>{site.SITE_URL}/day-2026-11-29.html</loc><lastmod>2026-11-29</lastmod>", sitemap)
+            self.assertIn(f"<loc>{site.SITE_URL}/day-2026-11-28.html</loc><lastmod>2026-11-30</lastmod>", sitemap)
             self.assertIn(f"Sitemap: {site.SITE_URL}/sitemap.xml", open(os.path.join(out, "robots.txt")).read())
 
     def test_sponsor_page_is_honest_and_payment_is_conditional(self):
