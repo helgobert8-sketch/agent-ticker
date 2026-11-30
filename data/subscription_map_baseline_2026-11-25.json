@@ -849,7 +849,7 @@
       "claude": {
         "value": "Cloud scheduled tasks run unattended on Pro, Max and Ultra, without an open session or awake laptop.",
         "source_url": "https://code.claude.com/docs/en/routines",
-        "checked": "2026-11-29",
+        "checked": "2026-11-30",
         "status": "verified",
         "eu_note": null,
         "tier_status": {
@@ -862,7 +862,7 @@
           "Max (formerly Max 5×)": "Cloud scheduled tasks run unattended on Pro, Max and Ultra, without an open session or awake laptop.",
           "Ultra (formerly Max 20×)": "Cloud scheduled tasks run unattended on Pro, Max and Ultra, without an open session or awake laptop."
         },
-        "reviewed_source_hash": "3ff7c1ebc7ac406e5ebed05eb4be58b9851c739d7b15e2841e9241d88989919d"
+        "reviewed_source_hash": "cc492a1fa426ece907f0dd0d49e0f41c6e308be851c689bdc0826d58799c00aa"
       },
       "chatgpt": {
         "value": "Scheduled supports one-time and recurring cloud tasks on Go, Plus and Pro. Active-task limits are 3 on Go, 5 on Plus and 15 on Pro.",
@@ -926,7 +926,7 @@
       "devin": {
         "value": "Pro and Max self-serve plans support Automations that start cloud sessions on a schedule without an open local session.",
         "source_url": "https://docs.devin.ai/product-guides/automations",
-        "checked": "2026-11-29",
+        "checked": "2026-11-30",
         "status": "verified",
         "eu_note": null,
         "tier_status": {
@@ -941,7 +941,7 @@
         "source_urls": [
           "https://docs.devin.ai/admin/billing/self-serve"
         ],
-        "reviewed_source_hash": "e426a642735a0c7620c7ad878515f78720fdae6234b13c87cd06fc9bba2b4ebc"
+        "reviewed_source_hash": "53514313d6a7c12619d125d380c8161e141c7c99ecd44c41628b02081dbed1c6"
       },
       "gemini": {
         "value": "In-chat schedules prepare recurring work in the background and are rolling out to all personal accounts. Gemini Tasks schedules are a separate product with regional/plan limits.",
@@ -1142,7 +1142,7 @@
       "claude": {
         "value": "Cloud scheduled tasks can also start from GitHub events or API calls on Pro, Max and Ultra.",
         "source_url": "https://code.claude.com/docs/en/routines",
-        "checked": "2026-11-29",
+        "checked": "2026-11-30",
         "status": "verified",
         "eu_note": null,
         "tier_status": {
@@ -1156,7 +1156,7 @@
           "Ultra (formerly Max 20×)": "Cloud scheduled tasks can also start from GitHub events or API calls on Pro, Max and Ultra."
         },
         "note": "Connect the repository and configure a trigger; local scheduled tasks and local cron are a different execution mode.",
-        "reviewed_source_hash": "3ff7c1ebc7ac406e5ebed05eb4be58b9851c739d7b15e2841e9241d88989919d"
+        "reviewed_source_hash": "cc492a1fa426ece907f0dd0d49e0f41c6e308be851c689bdc0826d58799c00aa"
       },
       "chatgpt": {
         "value": "Eligible Plus/Pro accounts with Work can run Gmail, Slack or GitHub event-triggered tasks. Go cannot create them.",
@@ -1242,7 +1242,7 @@
       "devin": {
         "value": "Automations start cloud sessions from Slack, Teams, GitHub, Linear or custom webhook events on self-serve plans.",
         "source_url": "https://docs.devin.ai/product-guides/automations",
-        "checked": "2026-11-29",
+        "checked": "2026-11-30",
         "status": "verified",
         "eu_note": null,
         "tier_status": {
@@ -1257,7 +1257,7 @@
         "source_urls": [
           "https://docs.devin.ai/admin/billing/self-serve"
         ],
-        "reviewed_source_hash": "e426a642735a0c7620c7ad878515f78720fdae6234b13c87cd06fc9bba2b4ebc"
+        "reviewed_source_hash": "53514313d6a7c12619d125d380c8161e141c7c99ecd44c41628b02081dbed1c6"
       },
       "gemini": {
         "value": "Gemini Tasks Pro/Ultra supports Gmail and topic monitors in eligible regions. AI Plus has daily time windows, not those paid event monitors.",

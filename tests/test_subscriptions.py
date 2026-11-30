@@ -12,7 +12,7 @@ from unittest.mock import patch
 from ticker import ai, pricing, run, site, sources, subscription_page, subscriptions, util
 
 ROOT = Path(__file__).resolve().parents[1]
-DAY = "2026-11-29"
+DAY = "2026-11-30"
 
 
 class SubscriptionTests(unittest.TestCase):
@@ -128,7 +128,7 @@ class SubscriptionTests(unittest.TestCase):
         baseline, _ = subscriptions.load(self.data)
         url = baseline["rows"]["always_on_agent"]["devin"]["source_url"]
         monitor = {"sources": {url: {
-            "hash": "h", "checked": "2026-11-29", "changed": "2026-11-29",
+            "hash": "h", "checked": "2026-11-30", "changed": "2026-11-30",
             "changed_lines": ["-", "- A new trigger", "x" * 155 + " cut here"],
         }}}
         (self.data / subscriptions.MONITOR).write_text(json.dumps(monitor))
@@ -266,7 +266,8 @@ class SubscriptionTests(unittest.TestCase):
                 names = set(subscription_page.tier_names(baseline["meta"]["tiers"][vendor]))
                 self.assertEqual(set(cell["tier_status"]),names,(row,vendor))
                 self.assertEqual(set(cell["tier_values"]),names,(row,vendor))
-                self.assertEqual(cell["checked"],"2026-11-30" if row == "bot_teams" else "2026-11-29")
+                released = row == "bot_teams" or (row in ("always_on_agent", "event_triggered_agent") and vendor in ("claude", "devin"))
+                self.assertEqual(cell["checked"],"2026-11-30" if released else "2026-11-29")
                 self.assertTrue(cell["source_url"].startswith("https://"))
                 self.assertTrue(all(cell["tier_values"].values()))
         self.assertEqual(set(baseline["meta"]["tiers"]["cursor"]),{"legacy"})
