@@ -117,8 +117,9 @@
 :root[data-theme]:not([data-theme="navy"]) .signal-dial { background:repeating-conic-gradient(from -1deg,var(--muted) 0deg 1deg,transparent 1deg 6deg); }
 :root[data-theme]:not([data-theme="navy"]) .signal-dial::before { background:conic-gradient(from 215deg,var(--accent) 0deg 220deg,var(--line) 220deg 360deg); }
 :root[data-theme]:not([data-theme="navy"]) .signal-dial::after { background:var(--deep); border-color:var(--surface); }
-:root[data-theme]:not([data-theme="navy"]) :is(.dial-node,.panel-bar-track i,.panel-pipeline i,.panel-sponsors i,
-  .panel-pipeline i,.panel-sponsors i) { background:var(--accent); border-color:var(--accent); box-shadow:none; }
+:root[data-theme]:not([data-theme="navy"]) :is(.dial-node,.panel-bar-track i,.panel-pipeline i,.panel-sponsors i) {
+  background:var(--accent); border-color:var(--accent); box-shadow:none;
+}
 :root[data-theme]:not([data-theme="navy"]) .steps li::before { color:var(--accent); }
 :root[data-theme]:not([data-theme="navy"]) .panel-prices li::before,
 :root[data-theme]:not([data-theme="navy"]) .panel-timeline li::before {
