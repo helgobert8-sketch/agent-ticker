@@ -218,7 +218,7 @@ class SubscriptionTests(unittest.TestCase):
             self.assertEqual(evidence["The X Subscription Premium"], "verified")
         status = baseline["rows"]["always_on_agent"]["grok"]["status"]
         evidence = subscription_page.tier_evidence("always_on_agent", "grok", status, tiers, baseline["rows"]["always_on_agent"]["grok"])
-        self.assertEqual(evidence["SuperGrok Lite"], "conditional")
+        self.assertEqual(evidence["SuperGrok Lite"], "not checked")
         self.assertEqual(evidence["SuperGrok Heavy"], "verified")
         self.assertEqual(evidence["X Premium+"], "verified")
         self.assertIn("account link", baseline["rows"]["persistent_agent"]["grok"]["tier_values"]["X Premium+"])
@@ -273,7 +273,7 @@ class SubscriptionTests(unittest.TestCase):
         self.assertIn("select it once",baseline["meta"]["scope"])
         self.assertEqual(baseline["meta"]["status_counts"],Counter(cell["status"] for cells in baseline["rows"].values() for cell in cells.values()))
         start=baseline["rows"]["always_on_agent"]["cursor"]
-        self.assertEqual(start["tier_status"]["Start (India only)"],"conditional")
+        self.assertEqual(start["tier_status"]["Start (India only)"],"not checked")
         self.assertIn("Projects",start["tier_values"]["Start (India only)"])
 
     @unittest.skipUnless(shutil.which("node"), "Node exercises the rendered comparison data")
@@ -362,6 +362,9 @@ assert.deepEqual(proJSON.opportunities.map(r=>r.rowId),['bot_teams']);
 assert.deepEqual(proJSON.opportunities[0].options.map(p=>p.plan),['The X Subscription Premium','The X Subscription Super','The X Subscription Ultra','Devin Max']);
 const sparse=plans.map(p=>({...p,selected:p.name==='ChatGPT Go'}));
 const go=compare(input.rows,sparse,new Set());
+const eventOptions=compare.missingFirst(go,new Set()).find(r=>r.rowId==='event_triggered_agent').options;
+assert.ok(!eventOptions.some(p=>['The X Subscription Plus','SuperGrok Lite','Cursor Start (India only)'].includes(p.plan)));
+assert.ok(eventOptions.some(p=>p.plan==='ChatGPT Pro 100'&&p.status==='conditional'));
 assert.deepEqual(go.notIncludedGaps.map(g=>g.row.id).sort(),['cloud_coding_agent','event_triggered_agent','persistent_agent']);
 assert.ok(go.alternatives.find(p=>p.plan==='Devin Max').checks.some(c=>c.rowId==='persistent_agent'&&c.relationship==='adds'));
 assert.equal(go.alternatives.find(p=>p.plan==='ChatGPT Pro 100').checks.find(c=>c.rowId==='cloud_coding_agent').relationship,'conditional');
@@ -369,8 +372,22 @@ const xPlus=plans.map(p=>({...p,selected:p.name==='The X Subscription Plus'}));
 const plusSnapshot=compare.customerSnapshot(compare(input.rows,xPlus,new Set()),new Set());
 for(const rowId of ['always_on_agent','event_triggered_agent']) {
   const item=plusSnapshot.find(r=>r.rowId===rowId);
+  assert.equal(item.state,'Open');
+  assert.deepEqual(item.includedWithConditionsIn,[]);
   const fact=[...item.conditionalFacts,...item.unconfirmedFacts][0];
+  assert.equal(fact.status,'not checked');
   assert.ok(fact.sources.includes('https://x.ai/news/grok-automations'));
+}
+for(const plan of ['The X Subscription Plus','SuperGrok Lite','Cursor Start (India only)']) {
+  const picked=plans.map(p=>({...p,selected:p.name===plan}));
+  const compared=compare(input.rows,picked,new Set());
+  const needs=compare.missingFirst(compared,new Set());
+  for(const rowId of ['always_on_agent','event_triggered_agent']) {
+    assert.ok(needs.some(r=>r.rowId===rowId&&!r.missing));
+  }
+  if(plan.startsWith('Cursor')) {
+    for(const rowId of ['persistent_agent','bot_teams']) assert.ok(needs.some(r=>r.rowId===rowId&&!r.missing));
+  }
 }
 """
         subprocess.run(["node","-e",script],cwd=ROOT,input=json.dumps({'rows':parsed.rows,'plans':parsed.plans}),text=True,check=True)

@@ -126,11 +126,12 @@
   function customerSnapshot(comparison, marked) {
     return [...comparison.capabilities, ...comparison.terms.filter(result => marked.has(result.row.id))]
       .sort((a, b) => Number(marked.has(b.row.id)) - Number(marked.has(a.row.id))).map(result => {
-      const unconfirmed = result.evidence.filter(plan => !["verified", "conditional", "not included"].includes(planStatus(plan, result.row)));
-      const excluded = result.evidence.filter(plan => planStatus(plan, result.row) === "not included");
       const kind = rowKind(result.row);
+      const included = kind === "capability" ? result.conditional : [];
+      const unconfirmed = result.evidence.filter(plan => !["verified", "not included"].includes(planStatus(plan, result.row)) && !included.includes(plan));
+      const excluded = result.evidence.filter(plan => planStatus(plan, result.row) === "not included");
       const state = kind === "terms"
-        ? (unconfirmed.length ? "Terms need checking" : result.conditional.length ? "Terms with conditions" : "Terms documented")
+        ? (unconfirmed.length ? "Terms need checking" : "Terms documented")
         : capabilityState(result);
       const factsFor = plans => plans.map(plan => ({
         plan: plan.name,
@@ -147,8 +148,8 @@
         state,
         confirmedIn: result.verified.map(plan => plan.name),
         confirmedFacts: result.verified.map(plan => ({ plan: plan.name, detail: detailFor(plan, result.row) })),
-        includedWithConditionsIn: result.conditional.map(plan => plan.name),
-        conditionalFacts: factsFor(result.conditional),
+        includedWithConditionsIn: included.map(plan => plan.name),
+        conditionalFacts: factsFor(included),
         checkAccessFor: unconfirmed.map(plan => plan.name),
         unconfirmedFacts: factsFor(unconfirmed),
         notIncludedIn: excluded.map(plan => plan.name),
@@ -685,11 +686,11 @@
       card.append(node("h4", item.capability + (item.mustHave ? " · Your priority" : "")), node("p", item.state === "Confirmed" ? "Confirmed in this stack" : item.state, "stack-state"));
       if (item.confirmedIn.length) card.append(node("p", `${item.kind === "terms" ? "Documented for" : "You have this in"}: ${item.confirmedIn.join(", ")}.`));
       if (item.includedWithConditionsIn.length) card.append(node("p", `Included with conditions in: ${item.includedWithConditionsIn.join(", ")}.`));
-      for (const [label, facts] of [["Conditions for included benefits", item.conditionalFacts], ["Open selected-plan questions", item.unconfirmedFacts]]) {
+      for (const [label, facts] of [["Conditions for included benefits", item.conditionalFacts], [item.kind === "terms" ? "Selected-plan terms to check" : "Open selected-plan questions", item.unconfirmedFacts]]) {
         if (!facts.length) continue;
         card.append(node("h5", label));
         for (const fact of facts) {
-          const state = fact.status === "conditional" ? "Included with conditions" : fact.status === "review needed" ? "Review needed" : "Open";
+          const state = fact.status === "conditional" ? (item.kind === "terms" ? "Conditional terms" : "Included with conditions") : fact.status === "review needed" ? "Review needed" : "Open";
           const warning = node("p", `${fact.plan} · ${state}: ${fact.detail}${fact.euNote ? " " + fact.euNote : ""} `);
           for (const [index,url] of fact.sources.entries()) {
             warning.append(index ? " · " : "Official sources: ");
@@ -708,7 +709,7 @@
         facts.append(...item.confirmedFacts.filter(fact => fact.detail).map(fact => node("p", `${fact.plan}: ${fact.detail}`)));
         card.append(facts);
       }
-      if (!item.confirmedIn.length && !item.includedWithConditionsIn.length && item.checkAccessFor.length) card.append(node("p", "The sources leave this category open for your selected plans. This is not a documented exclusion."));
+      if (item.kind === "capability" && !item.confirmedIn.length && !item.includedWithConditionsIn.length && item.checkAccessFor.length) card.append(node("p", "The sources leave this category open for your selected plans. This is not a documented exclusion."));
       if (item.notIncludedIn.length) card.append(node("p", `Not included in: ${item.notIncludedIn.join(", ")}.`));
       const link = node("a", "See official evidence ↓");
       link.href = `${evidenceUrl}#${item.rowId}`;

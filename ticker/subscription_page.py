@@ -47,7 +47,7 @@ GROK_TIER_EVIDENCE = {
     "top_model_access": dict.fromkeys(GROK_CURRENT[1:], "conditional"),
     "coding_agent": dict.fromkeys(GROK_CURRENT, "conditional"),
     "always_on_agent": {**dict.fromkeys(GROK_ROUTINES, "conditional"),
-                        GROK_CURRENT[0]: "not included", "SuperGrok Lite": "not included"},
+                        GROK_CURRENT[0]: "not checked", "SuperGrok Lite": "not checked"},
 }
 
 

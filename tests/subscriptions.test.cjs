@@ -238,7 +238,11 @@ test("marked model allowance is visible first without becoming a capability or g
   assert.match(compare.summaryText(1,result),/1 confirmed/);
   rows[2].cells.a.tiers["A Pro"]="conditional";
   const uncertain = compare(rows,plans,marked);
-  assert.equal(compare.customerSnapshot(uncertain,marked)[0].state,"Terms with conditions");
+  const term = compare.customerSnapshot(uncertain,marked)[0];
+  assert.equal(term.state,"Terms need checking");
+  assert.deepEqual(term.includedWithConditionsIn,[]);
+  assert.deepEqual(term.conditionalFacts,[]);
+  assert.deepEqual(term.checkAccessFor,["A Pro"]);
   assert.equal(uncertain.gaps.length,0);
 });
 
