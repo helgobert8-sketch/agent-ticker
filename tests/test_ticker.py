@@ -612,6 +612,7 @@ class PipelineTests(unittest.TestCase):
             self.assertIn('id="follow"', html)
             self.assertIn("What your AI subscriptions include, and what changed <span>today.</span>", html)
             self.assertIn("plans include, check your own stack in your browser, and get one daily brief of official changes.", html)
+            self.assertIn("<b>Claude</b>, <b>ChatGPT</b>, <b>Gemini</b>, <b>Grok</b>, <b>Cursor</b> and <b>Devin</b> plans include", html)
             self.assertIn('href="stack-check.html">Check my stack', html)
             self.assertIn('href="#daily-brief">Read the daily brief', html)
             self.assertIn('href="#follow">Follow', html)
