@@ -11,6 +11,7 @@ class PanelCounts(unittest.TestCase):
         self.assertEqual(panels.map_panel(7, 2, 14).count('<i style='), 14)
         prices = panels.pricing({'a': {'plans': [1, 2]}, 'b': {'plans': [3]}}, {'a': 'A'})
         self.assertIn('>02</strong>', prices)
+        self.assertIn('product price summaries', prices)
         self.assertIn('3 named plan rows', prices)
         dates = ['2026-11-30', '2026-11-29']
         self.assertIn('>02</strong>', panels.archive(dates))

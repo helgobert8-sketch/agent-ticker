@@ -36,7 +36,7 @@ def pricing(plans, labels):
                     f'<b>{len(info.get("plans", []))} plans</b></li>'
                     for i, (key, info) in enumerate(plans.items()))
     named = sum(len(info.get('plans', [])) for info in plans.values())
-    return _frame('prices', 'Price watch', len(plans), 'tracked pricing pages',
+    return _frame('prices', 'Price watch', len(plans), 'product price summaries',
                   f'{named} named plan rows in the pricing tables. Compared with the previous snapshot.',
                   f'<ul class="panel-prices" aria-label="Plan rows by pricing page">{lines}</ul>')
 
