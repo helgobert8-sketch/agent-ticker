@@ -51,6 +51,9 @@ jobs:
           SPONSOR_PAYMENT_URL: ${{ vars.SPONSOR_PAYMENT_URL }}
         run: |
           args="--skip-if-ran-today"
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            args=""  # an explicit full manual run may force a fresh collection
+          fi
           if [ "$GITHUB_EVENT_NAME" != "workflow_dispatch" ] && [ "$(date -u +%-H)" -lt 8 ]; then
             args="--build-only"  # delayed automatic runs must not spend the previous Gemini quota day
           fi
