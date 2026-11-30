@@ -802,4 +802,5 @@
   });
   controls.hidden = false;
   render();
+  document.querySelectorAll("[data-stack-plan-link]").forEach(link => { link.hidden = false; });
 })();
