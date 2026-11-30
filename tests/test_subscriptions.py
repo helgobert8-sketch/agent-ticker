@@ -292,7 +292,7 @@ class SubscriptionTests(unittest.TestCase):
                         'tiers':json.loads(a['data-tier-evidence']),'details':json.loads(a['data-tier-values']),
                         'status':a['data-status'],'verified':a['data-verified']=='true',
                         'reviewDate':a['data-review-date'],'value':a['data-value'],
-                        'euNote':a['data-eu-note'],'sources':[],
+                        'euNote':a['data-eu-note'],'note':a.get('data-note',''),'sources':[],
                     }
                 if tag=='a' and 'data-map-source' in a:
                     self.cell['sources'].append(a['href'])
@@ -370,6 +370,21 @@ assert.ok(go.alternatives.find(p=>p.plan==='Devin Max').checks.some(c=>c.rowId==
 assert.equal(go.alternatives.find(p=>p.plan==='ChatGPT Pro 100').checks.find(c=>c.rowId==='cloud_coding_agent').relationship,'conditional');
 const xPlus=plans.map(p=>({...p,selected:p.name==='The X Subscription Plus'}));
 const plusSnapshot=compare.customerSnapshot(compare(input.rows,xPlus,new Set()),new Set());
+for(const plan of ['Cursor Pro','Cursor Pro+','Cursor Ultra','Cursor Start (India only)']) {
+  const picked=plans.map(p=>({...p,selected:p.name===plan}));
+  const compared=compare(input.rows,picked,new Set());
+  const context=compare.customerSnapshot(compared,new Set()).find(r=>r.rowId==='persistent_agent');
+  assert.equal(context.state,'Included with conditions',plan);
+  assert.match(context.conditionalFacts[0].note,/Privacy Mode \(Legacy\)/);
+  for(const alternative of compared.alternatives.filter(p=>p.vendor==='cursor')) {
+    const check=alternative.checks.find(c=>c.rowId==='persistent_agent');
+    assert.equal(check.status,'conditional');
+    assert.notEqual(check.relationship,'confirms conditional');
+  }
+  const exported=JSON.parse(compare.agentExport(input.rows,picked,new Set(),'json'));
+  assert.match(exported.snapshot.find(r=>r.rowId==='persistent_agent').conditionalFacts[0].note,/Privacy Mode \(Legacy\)/);
+  assert.match(compare.agentExport(input.rows,picked,new Set(),'markdown'),/Privacy Mode \(Legacy\)/);
+}
 for(const rowId of ['always_on_agent','event_triggered_agent']) {
   const item=plusSnapshot.find(r=>r.rowId===rowId);
   assert.equal(item.state,'Open');

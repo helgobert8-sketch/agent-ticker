@@ -1365,9 +1365,9 @@
         "checked": "2026-11-29",
         "status": "conditional",
         "tier_status": {
-          "Pro": "verified",
-          "Pro+": "verified",
-          "Ultra": "verified",
+          "Pro": "conditional",
+          "Pro+": "conditional",
+          "Ultra": "conditional",
           "Start (India only)": "conditional"
         },
         "tier_values": {

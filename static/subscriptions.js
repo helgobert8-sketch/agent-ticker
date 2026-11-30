@@ -137,6 +137,7 @@
         plan: plan.name,
         status: planStatus(plan, result.row),
         detail: detailFor(plan, result.row),
+        note: result.row.cells[plan.vendor]?.note || "",
         euNote: result.row.cells[plan.vendor]?.euNote || "",
         sources: result.row.cells[plan.vendor]?.sources || [],
       }));
@@ -452,8 +453,8 @@
       "",
       ...data.snapshot.flatMap(item => [
         `- ${item.capability}${item.mustHave ? " (must-have)" : ""}: ${item.state}. Confirmed in: ${item.confirmedIn.join(", ") || "none"}. Included with conditions in: ${item.includedWithConditionsIn.join(", ") || "none"}. Open for: ${item.checkAccessFor.join(", ") || "none"}. Not included in: ${item.notIncludedIn.join(", ") || "none"}.`,
-        ...item.conditionalFacts.map(fact => `  - ${fact.plan} (included with conditions): ${fact.detail}${fact.euNote ? " " + fact.euNote : ""}`),
-        ...item.unconfirmedFacts.map(fact => `  - ${fact.plan} (${fact.status}): ${fact.detail}${fact.euNote ? " " + fact.euNote : ""}`),
+        ...item.conditionalFacts.map(fact => `  - ${fact.plan} (included with conditions): ${fact.detail}${fact.note ? " " + fact.note : ""}${fact.euNote ? " " + fact.euNote : ""}`),
+        ...item.unconfirmedFacts.map(fact => `  - ${fact.plan} (${fact.status}): ${fact.detail}${fact.note ? " " + fact.note : ""}${fact.euNote ? " " + fact.euNote : ""}`),
       ]),
       `Next step: ${data.nextStep}`,
       `Verified overlap: ${comparison.overlapRows.join(", ") || "none"}. This does not mean the tools are interchangeable.`,
@@ -691,7 +692,7 @@
         card.append(node("h5", label));
         for (const fact of facts) {
           const state = fact.status === "conditional" ? (item.kind === "terms" ? "Conditional terms" : "Included with conditions") : fact.status === "review needed" ? "Review needed" : "Open";
-          const warning = node("p", `${fact.plan} · ${state}: ${fact.detail}${fact.euNote ? " " + fact.euNote : ""} `);
+          const warning = node("p", `${fact.plan} · ${state}: ${fact.detail}${fact.note ? " " + fact.note : ""}${fact.euNote ? " " + fact.euNote : ""} `);
           for (const [index,url] of fact.sources.entries()) {
             warning.append(index ? " · " : "Official sources: ");
             const source = node("a", `Source ${index + 1}`);
