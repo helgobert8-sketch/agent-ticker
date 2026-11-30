@@ -117,6 +117,7 @@ class _TextExtractor(HTMLParser):
         self.main_depth = 0
         self.prefer_article = prefer_article
         self.skip = 0
+        self.footnote_links = 0
 
     def append(self, text):
         self.parts.append(text)
@@ -125,7 +126,19 @@ class _TextExtractor(HTMLParser):
         if self.main_depth:
             self.main_parts.append(text)
 
+    @staticmethod
+    def footnote_link(tag, attrs):
+        if tag != "a":
+            return False
+        attrs = dict(attrs)
+        label = (attrs.get("aria-label") or "").lower()
+        classes = attrs.get("class") or ""
+        return attrs.get("href", "").startswith("#footnote") or "footnote" in classes or label.startswith("show footnote")
+
     def handle_starttag(self, tag, attrs):
+        if self.footnote_link(tag, attrs):
+            self.footnote_links += 1
+            self.skip += 1
         if self.prefer_article and tag == "article" and not self.skip:
             self.article_depth += 1
         if self.prefer_article and tag == "main" and not self.skip:
@@ -138,7 +151,10 @@ class _TextExtractor(HTMLParser):
             self.append("- ")
 
     def handle_endtag(self, tag):
-        if (tag in self.SKIP or (self.prefer_article and tag == "nav")) and self.skip:
+        if tag == "a" and self.footnote_links:
+            self.footnote_links -= 1
+            self.skip -= 1
+        elif (tag in self.SKIP or (self.prefer_article and tag == "nav")) and self.skip:
             self.skip -= 1
         elif tag in self.BLOCK:
             self.append("\n")

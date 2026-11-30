@@ -1,29 +1,5 @@
 [
  {
-  "id": "51f409a2003a",
-  "agent": "gemini",
-  "title": "Gemini pricing page text changed",
-  "headline": "Gemini pricing page text changed",
-  "takeaway": "This is a page-text diff, not a confirmed price or plan change. Lines added: YouTube Premium Lite individual plan9. Lines removed: YouTube Premium Lite individual plan8.",
-  "body": "Lines added since the previous scan: YouTube Premium Lite individual plan9\nLines removed since the previous scan: YouTube Premium Lite individual plan8",
-  "url": "https://gemini.google/subscriptions/",
-  "published": "2026-11-30",
-  "first_seen": "2026-11-30",
-  "date_precision": "day",
-  "category": "pricing",
-  "source": "https://gemini.google/subscriptions/",
-  "editor": "pricing-watch",
-  "pricing": {
-   "agent": "gemini",
-   "added": [
-    "YouTube Premium Lite individual plan9"
-   ],
-   "removed": [
-    "YouTube Premium Lite individual plan8"
-   ]
-  }
- },
- {
   "id": "c7418cece00f",
   "agent": "gemini",
   "title": "Antigravity CLI 1.5.20",

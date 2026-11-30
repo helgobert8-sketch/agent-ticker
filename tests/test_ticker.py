@@ -188,6 +188,21 @@ class PricingTests(unittest.TestCase):
             self.assertIn("$25 per month", moved["added"])
             self.assertIn("$20 per month", moved["removed"])
 
+
+    def test_renumbered_footnote_link_is_not_a_pricing_alert_but_price_is(self):
+        page = lambda n, price: f"""<html><div>YouTube Premium Lite individual plan<a class="footnoteButton"
+          aria-label="Show footnote {n}" href="#footnote:ytp_lite"><sup>{n}</sup></a></div>
+        <div>Google AI Pro ${price} per month</div></html>"""
+        with tempfile.TemporaryDirectory() as d:
+            pricing.check("gemini", d, raw=page(8, 20))
+            renumbered = pricing.check("gemini", d, raw=page(9, 20))
+            self.assertFalse(renumbered["changed"])
+            self.assertEqual((renumbered["added"], renumbered["removed"]), ([], []))
+            price_changed = pricing.check("gemini", d, raw=page(9, 25))
+            self.assertTrue(price_changed["changed"])
+            self.assertTrue(any("$25 per month" in line for line in price_changed["added"]))
+            self.assertTrue(any("$20 per month" in line for line in price_changed["removed"]))
+
     def test_cleanup_change_rebases_without_alert(self):
         with tempfile.TemporaryDirectory() as d:
             pricing.check("devin", d, raw="Pro\n$20 per month")
