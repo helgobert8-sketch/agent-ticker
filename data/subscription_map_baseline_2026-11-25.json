@@ -1496,10 +1496,10 @@
           "The X Subscription Super": "The X Subscription Super: Eligible Grok Bot accounts can use several Bots in parallel. Bots coordinate, keep separate conversations and learned roles, and each has a screen on a shared cloud computer.",
           "The X Subscription Ultra": "The X Subscription Ultra: Eligible Grok Bot accounts can use several Bots in parallel. Bots coordinate, keep separate conversations and learned roles, and each has a screen on a shared cloud computer.",
           "SuperGrok Lite": "SuperGrok Lite: this tier explicitly does not include Grok Bot; no included reusable Bot team is established.",
-          "SuperGrok": "SuperGrok: Eligible Grok Bot accounts can use several Bots in parallel. Bots coordinate, keep separate conversations and learned roles, and each has a screen on a shared cloud computer.",
-          "SuperGrok Plus": "SuperGrok Plus: Eligible Grok Bot accounts can use several Bots in parallel. Bots coordinate, keep separate conversations and learned roles, and each has a screen on a shared cloud computer.",
-          "SuperGrok Heavy": "SuperGrok Heavy: Eligible Grok Bot accounts can use several Bots in parallel. Bots coordinate, keep separate conversations and learned roles, and each has a screen on a shared cloud computer.",
-          "X Premium+": "X Premium+: Eligible Grok Bot accounts can use several Bots in parallel. Bots coordinate, keep separate conversations and learned roles, and each has a screen on a shared cloud computer."
+          "SuperGrok": "SuperGrok: Eligible Grok Bot accounts can use several Bots in parallel. Bots coordinate, keep separate conversations and learned roles, and each has a screen on a shared cloud computer. Link this eligible legacy subscription to the documented Cursor/Grok Bot account first. Linked usage grants do not add together.",
+          "SuperGrok Plus": "SuperGrok Plus: Eligible Grok Bot accounts can use several Bots in parallel. Bots coordinate, keep separate conversations and learned roles, and each has a screen on a shared cloud computer. Link this eligible legacy subscription to the documented Cursor/Grok Bot account first. Linked usage grants do not add together.",
+          "SuperGrok Heavy": "SuperGrok Heavy: Eligible Grok Bot accounts can use several Bots in parallel. Bots coordinate, keep separate conversations and learned roles, and each has a screen on a shared cloud computer. Link this eligible legacy subscription to the documented Cursor/Grok Bot account first. Linked usage grants do not add together.",
+          "X Premium+": "X Premium+: Eligible Grok Bot accounts can use several Bots in parallel. Bots coordinate, keep separate conversations and learned roles, and each has a screen on a shared cloud computer. Link this eligible legacy subscription to the documented Cursor/Grok Bot account first. Linked usage grants do not add together."
         },
         "note": "Multiple separately configured, reusable role Bots with their own context or memory that can coordinate work. Project coordinators and task-scoped coding subagents are related delegation tools, not automatically an equivalent role-Bot team. Not checked means an equivalent plan entitlement is not established, not that the vendor cannot do teamwork. Legacy X Premium+ and eligible SuperGrok access require the documented account link. Usage grants do not add together.",
         "source_urls": [
@@ -1533,7 +1533,7 @@
         "note": "Multiple separately configured, reusable role Bots with their own context or memory that can coordinate work. Project coordinators and task-scoped coding subagents are related delegation tools, not automatically an equivalent role-Bot team. Not checked means an equivalent plan entitlement is not established, not that the vendor cannot do teamwork."
       },
       "devin": {
-        "value": "Max includes multiple configured Devin Bots, each with its own outcome, memory and connections. Each Bot starts and follows as many child sessions as its work needs. Pro does not include Bots.",
+        "value": "Max includes multiple configured Devin Bots, each with its own outcome, memory and connections. Each Bot starts and follows child sessions as its work needs. All Bot and child-session work consumes the Max quota and any enabled on-demand credits; this is not unlimited compute. Pro does not include Bots.",
         "source_url": "https://docs.devin.ai/work-with-devin/bots",
         "checked": "2026-11-30",
         "status": "conditional",
@@ -1543,14 +1543,14 @@
         },
         "tier_values": {
           "Pro": "Pro: this tier explicitly does not include Devin Bots; no included reusable Bot team is established.",
-          "Max": "Max: Max includes multiple configured Devin Bots, each with its own outcome, memory and connections. Each Bot starts and follows as many child sessions as its work needs. Pro does not include Bots."
+          "Max": "Max: Max includes multiple configured Devin Bots, each with its own outcome, memory and connections. Each Bot starts and follows child sessions as its work needs. All Bot and child-session work consumes the Max quota and any enabled on-demand credits; this is not unlimited compute. Pro does not include Bots."
         },
         "source_urls": [
           "https://docs.devin.ai/work-with-devin/bots",
           "https://docs.devin.ai/work-with-devin/bots/usage-limits",
           "https://devin.ai/pricing"
         ],
-        "note": "Multiple separately configured, reusable role Bots with their own context or memory that can coordinate work. Project coordinators and task-scoped coding subagents are related delegation tools, not automatically an equivalent role-Bot team. Not checked means an equivalent plan entitlement is not established, not that the vendor cannot do teamwork. All Bot and child-session work draws on the Max quota and any enabled on-demand credits; this is not unlimited compute."
+        "note": "Multiple separately configured, reusable role Bots with their own context or memory that can coordinate work. Project coordinators and task-scoped coding subagents are related delegation tools, not automatically an equivalent role-Bot team. Not checked means an equivalent plan entitlement is not established, not that the vendor cannot do teamwork."
       },
       "gemini": {
         "value": "Antigravity documents parallel subagents with their own conversations and scripted Dynamic Workflows. That is real delegation, but these sources do not establish a team of separately reusable role Bots with their own durable memory.",
