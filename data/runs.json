@@ -1325,5 +1325,81 @@
   ],
   "ai_model": "gemini-4-hydrogen",
   "seconds": 366.0
+ },
+ {
+  "date": "2026-11-30",
+  "started": "2026-11-30T10:01:52+00:00",
+  "trigger": "push",
+  "sources": {
+   "claude-code": {
+    "ok": true,
+    "items": 30
+   },
+   "codex": {
+    "ok": true,
+    "items": 211
+   },
+   "gemini": {
+    "ok": true,
+    "items": 301
+   },
+   "grok": {
+    "ok": true,
+    "items": 327
+   },
+   "cursor": {
+    "ok": true,
+    "items": 150
+   },
+   "devin": {
+    "ok": true,
+    "items": 1227
+   }
+  },
+  "pricing": {
+   "claude-code": {
+    "ok": true,
+    "changed": false
+   },
+   "codex": {
+    "ok": true,
+    "changed": false
+   },
+   "gemini": {
+    "ok": true,
+    "changed": true
+   },
+   "grok": {
+    "ok": true,
+    "changed": false
+   },
+   "cursor": {
+    "ok": true,
+    "changed": false
+   },
+   "devin": {
+    "ok": true,
+    "changed": false
+   }
+  },
+  "new": 0,
+  "subscription_map": {
+   "source_pages": 40,
+   "failed": 0,
+   "ticker_matches": 1
+  },
+  "ai_backlog": 16,
+  "pricing_changes": 1,
+  "ai_calls": 8,
+  "ai_attempts": 18,
+  "ai_error_count": 4,
+  "ai_errors": [
+   "HTTP 503: UNAVAILABLE: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+   "HTTP 503: UNAVAILABLE: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+   "HTTP 503: UNAVAILABLE: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+   "HTTP 503: UNAVAILABLE: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+  ],
+  "ai_model": "gemini-4-hydrogen",
+  "seconds": 260.5
  }
 ]

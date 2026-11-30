@@ -88,7 +88,7 @@ Gemini Notebook
 Research and writing assistant with more Audio Overviews, notebooks, and more
 Gemini in Gmail, Vids, and more
 Access Gemini directly in Google apps
-Gemini in Chrome9
+Gemini in Chrome8
 Access Chrome auto browse to help complete tasks for you
 Storage
 400 GB of cloud storage across Gmail, Drive, and Photos
@@ -119,9 +119,9 @@ Gemini in Gmail, Docs, Vids, and more
 Access Gemini directly in Google apps
 Google Home Premium (Standard plan)5
 30 days of event history and Gemini features
-Gemini in Chrome9
+Gemini in Chrome8
 Expanded access to Chrome auto browse to help complete tasks for you
-YouTube Premium Lite individual plan8
+YouTube Premium Lite individual plan9
 Most videos ad-free, offline, and in the background
 Storage
 5 TB of cloud storage across Gmail, Drive, and Photos
@@ -157,7 +157,7 @@ Gemini in Gmail, Docs, Vids, and more
 Highest limits to Gemini directly in Google apps
 Google Home Premium (Advanced plan)5
 24/7 video history, event descriptions, and more
-Gemini in Chrome9
+Gemini in Chrome8
 Highest access to Chrome auto browse to help complete tasks for you
 Project Genie6
 Create and explore interactive worlds in realtime with our breakthrough Genie 3 world model
@@ -407,11 +407,11 @@ Project Genie is available in more than 140 countries — see full list of count
 YouTube Premium Family plan is included in Google AI Ultra in over 100 countries — see full list of countries. Google AI Ultra must be purchased by a family manager to enable YouTube Premium Family sharing, which can only be shared with family members in the same household.
 -
 8.
-YouTube Premium Lite individual plan is available for Google AI Pro subscribers in select countries – see full list of countries. Age restrictions, language availability, system requirements and other restrictions may apply.
-The YouTube Premium Lite individual plan included in this bundle won’t activate if you already have an equivalent or YouTube Premium subscription. Learn more. Already have a YouTube membership? Learn more about managing memberships.
+Chrome auto browse is available in the US and India. Learn more.
 -
 9.
-Chrome auto browse is available in the US and India. Learn more.
+YouTube Premium Lite individual plan is available for Google AI Pro subscribers in select countries – see full list of countries. Age restrictions, language availability, system requirements and other restrictions may apply.
+The YouTube Premium Lite individual plan included in this bundle won’t activate if you already have an equivalent or YouTube Premium subscription. Learn more. Already have a YouTube membership? Learn more about managing memberships.
 What Gemini Can Do
 -
 Gemini Live
