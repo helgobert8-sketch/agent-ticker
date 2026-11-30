@@ -764,7 +764,7 @@
         facts.append(...item.confirmedFacts.filter(fact => fact.detail).map(fact => node("p", `${fact.plan}: ${fact.detail}`)));
         card.append(facts);
       }
-      if (item.kind === "capability" && !item.confirmedIn.length && !item.includedWithConditionsIn.length && item.checkAccessFor.length) card.append(node("p", "The sources leave this category open for your selected plans. This is not a documented exclusion."));
+      if (item.kind === "capability" && item.state === "Open" && item.checkAccessFor.length) card.append(node("p", "The sources leave this category open for your selected plans. This is not a documented exclusion."));
       if (item.notIncludedIn.length) card.append(node("p", `Not included in: ${item.notIncludedIn.join(", ")}.`));
       const link = node("a", "See official evidence ↓");
       link.href = `${evidenceUrl}#${item.rowId}`;

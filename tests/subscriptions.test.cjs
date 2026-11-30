@@ -159,6 +159,12 @@ test("documented Claude and Devin source flags are dated rechecks, never open ga
     assert.ok(markdown.includes(fact.coverageNote));
     assert.doesNotMatch(markdown.split("## Missing first: documented options")[1].split("## My stack at a glance")[0], /### Scheduled cloud work/);
     assert.doesNotMatch(markdown.split("## Gaps\n")[1].split("## Compared but not selected")[0], /- Scheduled cloud work/);
+    row.cells.chatgpt.tiers[other.name] = "not checked";
+    const mixed = compare([row], [picked, { ...other, selected: true }], new Set());
+    const mixedSnapshot = compare.customerSnapshot(mixed, new Set())[0];
+    assert.equal(mixedSnapshot.state, "Recheck pending");
+    assert.deepEqual(mixedSnapshot.checkAccessFor, [other.name]);
+    assert.deepEqual(mixed.gaps, []);
   }
 });
 
