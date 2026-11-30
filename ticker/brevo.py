@@ -240,7 +240,7 @@ def save_state(data_dir, state):
     save_json(os.path.join(data_dir, STATE_FILE), state)
 
 
-def send_daily_brief(data_dir="data", day=None, site_url="https://helgobert8-sketch.github.io/agent-ticker", key=None):
+def send_daily_brief(data_dir="data", day=None, site_url="https://agent-ticker.one", key=None):
     """Send today's brief once. Returns a JSON-safe result and never raises for Brevo/API failures."""
     day = day or now_iso()[:10]
     key = key if key is not None else os.environ.get("BREVO_API_KEY", "")

@@ -2,7 +2,7 @@
 
 What changed today at **Devin, Claude Code, Codex, Cursor, Gemini and Grok**: features, models and pricing, in one daily briefing for vibe coders.
 
-Live: https://helgobert8-sketch.github.io/agent-ticker/
+Live: https://agent-ticker.one/
 
 ## How it runs itself
 
