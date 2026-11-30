@@ -69,7 +69,7 @@
 :root[data-theme]:not([data-theme="navy"]) ::selection { background:var(--accent); color:var(--on-accent); }
 :root[data-theme]:not([data-theme="navy"]) header { background:var(--deep); border-color:var(--line); }
 :root[data-theme]:not([data-theme="navy"]) :is(.card,.signal-console,.telemetry,.follow,
-  .stack-check:not(:has(.stack-console)),.stack-console,.plan-group) {
+  .stack-console,.plan-group) {
   background:var(--metal); border-color:var(--edge); box-shadow:0 3px 12px #0002;
 }
 :root[data-theme]:not([data-theme="navy"]) :is(.brief,.item,.pricebox,.map-guide,.map-cell,.map-category,
