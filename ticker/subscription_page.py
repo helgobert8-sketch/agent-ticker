@@ -2,6 +2,7 @@
 import json
 from html import escape as esc
 
+from .hero import render as page_hero
 from .subscriptions import display_line
 
 VENDORS = {
@@ -151,9 +152,12 @@ def render(baseline, state, *, stack_check=False):
         else:
             rows.append(f'<details class="map-row map-category" {attributes}><summary><h2>{label}</h2></summary><div class="map-category-body">{content}</div></details>')
     definitions = "".join(f'<li><b>{esc(status.capitalize())}:</b> {esc(text)}</li>' for status, text in meta["status_definitions"].items())
-    intro = f"""<section class="hero map-hero"><div class="kicker">{len(meta['vendors'])} products / {len(baseline['rows'])} comparison rows / official sources</div>
-<h1>Subscription map.<br><span>The evidence.</span></h1><p>Compare what individual paid AI subscriptions include, from price and limits to coding, ongoing agents and reusable Bot teams.</p>
-<p class="cta"><a class="btn" href="stack-check.html">Check my stack <span aria-hidden="true">↗</span></a><a class="btn btn-quiet" href="#price_plans">Explore the evidence <span aria-hidden="true">↓</span></a></p></section>
+    intro = page_hero("map", kicker=f"{len(meta['vendors'])} products / {len(baseline['rows'])} comparison rows / official sources",
+                      title="Subscription map.", accent="The evidence.",
+                      description="Compare what individual paid AI subscriptions include, from price",
+                      continuation="and limits to coding, ongoing agents and reusable Bot teams.",
+                      actions='<p class="cta"><a class="btn" href="stack-check.html">Check my stack <span aria-hidden="true">↗</span></a><a class="btn btn-quiet" href="#price_plans">Explore the evidence <span aria-hidden="true">↓</span></a></p>')
+    intro += f"""
 <div class="evidence-legend" aria-label="Evidence status key"><span><i class="status-light verified"></i>Verified</span><span><i class="status-light conditional"></i>Conditional</span><span><i class="status-light off"></i>Not included / not checked</span><a href="#map-method">What these mean ↗</a></div>
 <section class="map-guide"><p>{esc(meta['scope'])}</p>
 <details id="map-method"><summary>What is checked and what is automated?</summary>
@@ -191,7 +195,10 @@ No EU note is not a guarantee of availability.</p><ul>{definitions}</ul>
 </details>
 </div></div><noscript>Enable JavaScript to compare your plans locally.</noscript></section>"""
     if stack_check:
-        hero = '<section class="hero map-hero"><div class="kicker">Your subscriptions / browser only</div><h1>Your stack.<br><span>The full picture.</span></h1><p>Find what is missing, which plan changes that, and what you can already put to work.</p><p class="cta"><a class="btn" href="subscriptions.html">Explore the complete Subscription map <span aria-hidden="true">↗</span></a></p></section>'
+        hero = page_hero("stack", kicker="Your subscriptions / browser only", title="Your stack.", accent="The full picture.",
+                         description="Find what is missing, which plan changes that,",
+                         continuation="and what you can already put to work.",
+                         actions='<p class="cta"><a class="btn" href="subscriptions.html">Explore the complete Subscription map <span aria-hidden="true">↗</span></a></p>')
         # Inert, source-backed card templates also power the selected-plan detail cards.
         return hero + stack + '<template id="stack-evidence">' + ''.join(rows) + '</template><script src="subscriptions.js" defer></script>'
     legacy = '''<script>(()=>{const redirect=()=>{if(location.hash.startsWith("#stack-"))location.replace("stack-check.html"+location.hash)};redirect();addEventListener("hashchange",redirect)})();</script><noscript><a href="stack-check.html">The Stack check has moved to its own page.</a></noscript>'''
