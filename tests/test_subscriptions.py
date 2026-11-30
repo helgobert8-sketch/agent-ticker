@@ -386,7 +386,13 @@ for(const plan of ['The X Subscription Plus','SuperGrok Lite','Cursor Start (Ind
     assert.ok(needs.some(r=>r.rowId===rowId&&!r.missing));
   }
   if(plan.startsWith('Cursor')) {
-    for(const rowId of ['persistent_agent','bot_teams']) assert.ok(needs.some(r=>r.rowId===rowId&&!r.missing));
+    assert.ok(needs.some(r=>r.rowId==='bot_teams'&&!r.missing));
+    assert.ok(!needs.some(r=>r.rowId==='persistent_agent'));
+    const ongoing=compare.customerSnapshot(compared,new Set()).find(r=>r.rowId==='persistent_agent');
+    assert.equal(ongoing.state,'Confirmed');
+    assert.deepEqual(ongoing.confirmedIn,['Cursor Start (India only)']);
+    assert.match(ongoing.confirmedFacts[0].detail,/Projects.*context over months/);
+    assert.match(ongoing.confirmedFacts[0].detail,/Privacy Mode/);
   }
 }
 """
