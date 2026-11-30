@@ -124,6 +124,9 @@ test("marked uncertain plan terms inform the next action ahead of unmarked capab
   const picked = [{ name: "A Pro", vendor: "a", selected: true }];
   const marked = new Set(["usage_limits"]);
   assert.match(compare.nextStep(compare(rows, picked, marked), marked), /^Check usage limits/);
+  for (const format of ["json","markdown"]) {
+    assert.doesNotThrow(()=>compare.agentExport(rows,picked,marked,format));
+  }
 });
 
 test("marked model allowance is visible first without becoming a capability or gap", () => {

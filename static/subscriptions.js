@@ -152,7 +152,7 @@
   function nextStep(comparison, marked) {
     const needs = missingFirst(comparison, marked);
     const markedTerm = comparison.terms.some(result => marked.has(result.row.id) && result.evidence.some(plan => planStatus(plan, result.row) !== "verified"));
-    const first = needs.find(need => need.missing) || (!markedTerm && needs[0]);
+    const first = needs.find(need => need.missing) || (markedTerm ? null : needs[0]);
     if (first?.options.length) return `${first.capability}: ${first.missing ? "excluded from every selected plan" : "not established for your selected plans; not a proven exclusion"}. Compare ${first.options.map(option => option.plan).join(" or ")} for documented coverage. The facts and conditions are above; this is not a recommendation to buy without a need.`;
     const ordered = [...comparison.owned].sort((a, b) => Number(marked.has(b.row.id)) - Number(marked.has(a.row.id)));
     const unresolved = ordered.find(result => (marked.has(result.row.id) || rowKind(result.row) === "capability") &&
