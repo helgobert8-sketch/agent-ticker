@@ -203,7 +203,7 @@ No EU note is not a guarantee of availability.</p><ul>{definitions}</ul>
         hero = page_hero("stack", kicker="Your subscriptions / browser only", title="Your stack.", accent="The full picture.",
                          description="Find what is missing, which plan changes that,",
                          continuation="and what you can already put to work.",
-                         actions='<p class="cta"><a class="btn" href="#stack-plans">Pick your plans <span aria-hidden="true">↓</span></a><a class="btn btn-quiet" href="#stack-needs-title" data-stack-result-link hidden>Missing first ↓</a><a class="btn btn-faint" href="#stack-export" data-stack-result-link hidden>Prompt &amp; export ↓</a></p>',
+                         actions='<p class="cta"><a class="btn" href="#stack-plans" data-stack-plan-link hidden>Pick your plans <span aria-hidden="true">↓</span></a><a class="btn btn-quiet" href="#stack-needs-title" data-stack-result-link hidden>Missing first ↓</a><a class="btn btn-faint" href="#stack-export" data-stack-result-link hidden>Prompt &amp; export ↓</a></p>',
                          panel=panels.stack([(VENDORS[v][0], len(tier_names(meta['tiers'][v])))
                                              for v in meta['vendors']], len(baseline['rows'])))
         # Inert, source-backed card templates also power the selected-plan detail cards.
