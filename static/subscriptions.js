@@ -35,19 +35,31 @@
     return plan.name.startsWith(label + " ") ? plan.name.slice(label.length + 1) : plan.name;
   }
 
-  function alternativeSummary(row, evidence) {
+  function alternativeSummary(row, evidence, { compact = false, maxVendors = Infinity } = {}) {
     const grouped = new Map();
     for (const plan of evidence) {
       if (!grouped.has(plan.vendor)) grouped.set(plan.vendor, []);
       grouped.get(plan.vendor).push(plan);
     }
-    return Array.from(grouped, ([vendor, plans]) => {
+    const vendors = Array.from(grouped);
+    const summary = vendors.slice(0, maxVendors).map(([vendor, plans]) => {
       const cell = row.cells[vendor] || {};
       const total = Object.keys(cell.tiers || {}).length;
+      if (compact) {
+        if (plans.length === 1) return plans[0].name;
+        const fullNames = plans.map(plan => plan.name);
+        const prefix = fullNames[0].split(" ").slice(0, -1);
+        while (prefix.length && !fullNames.every(name => name.startsWith(prefix.join(" ") + " "))) prefix.pop();
+        const label = prefix.join(" ") || vendorLabel(plans[0], row);
+        const names = fullNames.map(name => name.startsWith(label + " ") ? name.slice(label.length + 1) : name);
+        const scope = total > 2 && plans.length === total ? `all ${total} plans` : names.join(", ");
+        return `${label} (${scope})`;
+      }
       const names = plans.map(plan => shortPlanName(plan, row));
       const scope = total > 2 && plans.length === total ? `all ${total} plans` : names.join(", ");
       return `${vendorLabel(plans[0], row)}: ${scope}`;
-    }).join(" · ");
+    }).join(compact ? " or " : " · ");
+    return summary + (vendors.length > maxVendors ? ", and more below" : "");
   }
 
   function compare(rows, plans, priorities) {
@@ -162,7 +174,12 @@
     const needs = missingFirst(comparison, marked);
     const markedTerm = comparison.terms.some(result => marked.has(result.row.id) && result.evidence.some(plan => planStatus(plan, result.row) !== "verified"));
     const first = needs.find(need => need.missing) || (markedTerm ? null : needs[0]);
-    if (first?.options.length) return `${first.capability}: ${first.missing ? "excluded from every selected plan" : "not established for your selected plans; not a proven exclusion"}. Compare ${first.options.map(option => option.plan).join(" or ")} for documented coverage. The facts and conditions are above; this is not a recommendation to buy without a need.`;
+    if (first?.options.length) {
+      const row = comparison.capabilities.find(result => result.row.id === first.rowId).row;
+      const options = first.options.map(option => ({ name: option.plan, vendor: option.vendor }));
+      const summary = alternativeSummary(row, options, { compact: true, maxVendors: 3 });
+      return `${first.capability}: ${first.missing ? "excluded from every selected plan" : "not established for your plans; not a proven exclusion"}. Compare ${summary} for documented coverage.`;
+    }
     const ordered = [...comparison.owned].sort((a, b) => Number(marked.has(b.row.id)) - Number(marked.has(a.row.id)));
     const unresolved = ordered.find(result => (marked.has(result.row.id) || rowKind(result.row) === "capability") &&
       (rowKind(result.row) === "terms"

@@ -350,6 +350,7 @@ assert.ok(smallMD.includes('https://docs.devin.ai/work-with-devin/bots'));
 const proOnly=plans.map(p=>({...p,selected:p.name==='ChatGPT Pro 100'}));
 const proResult=compare(input.rows,proOnly,new Set());
 const proSnapshot=compare.customerSnapshot(proResult,new Set());
+assert.match(compare.nextStep(proResult,new Set()),/Compare The X Subscription \(Premium, Super, Ultra\) or Devin Max for documented coverage\./);
 assert.match(compare.summaryText(1,proResult),/2 confirmed · 3 with conditions · 1 open · 0 not included/);
 assert.deepEqual(compare.missingFirst(proResult,new Set()).map(r=>r.rowId),['bot_teams']);
 for(const rowId of ['cloud_coding_agent','event_triggered_agent','persistent_agent']) {
