@@ -5,7 +5,7 @@ import re
 
 from .util import fetch, html_to_text, load_json, md_to_text, save_json
 
-NORMALIZE_VERSION = 2  # bump when normalize() changes: snapshots are then re-based without a pricing alert
+NORMALIZE_VERSION = 3  # bump when normalize() changes: snapshots are then re-based without a pricing alert
 
 PRICING_PAGES = {
     "devin": "https://devin.ai/pricing",
