@@ -389,10 +389,12 @@ for(const plan of ['The X Subscription Plus','SuperGrok Lite','Cursor Start (Ind
     assert.ok(needs.some(r=>r.rowId==='bot_teams'&&!r.missing));
     assert.ok(!needs.some(r=>r.rowId==='persistent_agent'));
     const ongoing=compare.customerSnapshot(compared,new Set()).find(r=>r.rowId==='persistent_agent');
-    assert.equal(ongoing.state,'Confirmed');
-    assert.deepEqual(ongoing.confirmedIn,['Cursor Start (India only)']);
-    assert.match(ongoing.confirmedFacts[0].detail,/Projects.*context over months/);
-    assert.match(ongoing.confirmedFacts[0].detail,/Privacy Mode/);
+    assert.equal(ongoing.state,'Included with conditions');
+    assert.deepEqual(ongoing.confirmedIn,[]);
+    assert.deepEqual(ongoing.includedWithConditionsIn,['Cursor Start (India only)']);
+    assert.deepEqual(ongoing.unconfirmedFacts,[]);
+    assert.match(ongoing.conditionalFacts[0].detail,/Projects.*context over months/);
+    assert.match(ongoing.conditionalFacts[0].detail,/provided Privacy Mode \(Legacy\) is not enabled/);
   }
 }
 """

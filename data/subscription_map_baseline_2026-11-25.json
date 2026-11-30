@@ -1368,13 +1368,13 @@
           "Pro": "verified",
           "Pro+": "verified",
           "Ultra": "verified",
-          "Start (India only)": "verified"
+          "Start (India only)": "conditional"
         },
         "tier_values": {
           "Pro": "Cursor Projects maintain context over months, coordinate worker agents and can subscribe to schedules or app events. Available on plans with Cloud Agents, including legacy paid plans.",
           "Pro+": "Cursor Projects maintain context over months, coordinate worker agents and can subscribe to schedules or app events. Available on plans with Cloud Agents, including legacy paid plans.",
           "Ultra": "Cursor Projects maintain context over months, coordinate worker agents and can subscribe to schedules or app events. Available on plans with Cloud Agents, including legacy paid plans.",
-          "Start (India only)": "Start includes Cloud Agents and therefore individual Cursor Projects, which maintain context over months and coordinate workers. Privacy Mode (Legacy) is not supported. The standalone Automations exclusion does not exclude this ongoing-context capability; schedule/event rights remain a separate question."
+          "Start (India only)": "Start includes Cloud Agents and therefore individual Cursor Projects, which maintain context over months and coordinate workers, provided Privacy Mode (Legacy) is not enabled. This documented access condition is not an open tier-entitlement question. The standalone Automations exclusion does not exclude this ongoing-context capability; schedule/event rights remain separate."
         },
         "eu_note": null,
         "note": "Projects run in the cloud; they are not available with Privacy Mode (Legacy). Shared multiplayer Projects require a team account; individual Projects do not."
