@@ -132,6 +132,9 @@ test("Missing first retains every documented current option without a vendor or 
   const options = compare.missingFirst(comparison, new Set())[0].options;
   assert.deepEqual(options.map(option => option.plan), ["B Pro", "B Max", "C Pro", "D Pro", "E Conditional"]);
   assert.equal(options.at(-1).status, "conditional");
+  const next = compare.nextStep(comparison, new Set());
+  assert.match(next, /Compare B \(Pro, Max\) or C Pro or D Pro, and more below for documented coverage\./);
+  assert.ok(!next.includes("E Conditional"));
   const markdown = compare.agentExport([row], plans, new Set(), "markdown");
   for (const option of options) assert.ok(markdown.includes("- " + option.plan + " ("));
   assert.match(markdown, /E Conditional \(included with conditions\)/);
