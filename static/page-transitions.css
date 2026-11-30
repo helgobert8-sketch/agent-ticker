@@ -2,18 +2,20 @@
 @view-transition{navigation:auto}
 :root{view-transition-name:none}
 @media(prefers-reduced-motion:no-preference){
-  html[data-page-direction] #main{view-transition-name:page-content}
+  /* Separate groups retain each page's own geometry and scroll offset. */
+  html[data-page-phase="outgoing"] #main{view-transition-name:page-outgoing}
+  html[data-page-phase="incoming"] #main{view-transition-name:page-incoming}
   html[data-page-direction] header{view-transition-name:page-header}
   html[data-page-direction="right"]{--page-enter:100vw;--page-exit:-100vw}
   html[data-page-direction="left"]{--page-enter:-100vw;--page-exit:100vw}
   ::view-transition{overflow:clip}
-  ::view-transition-group(page-content){animation:none;z-index:0}
-  ::view-transition-old(page-content),::view-transition-new(page-content){
+  ::view-transition-group(page-outgoing),::view-transition-group(page-incoming){animation:none;z-index:0}
+  ::view-transition-old(page-outgoing),::view-transition-new(page-incoming){
     height:auto;mix-blend-mode:normal;animation-duration:250ms;
     animation-timing-function:cubic-bezier(.2,.7,.2,1);animation-fill-mode:both;
   }
-  ::view-transition-old(page-content){animation-name:page-slide-out}
-  ::view-transition-new(page-content){animation-name:page-slide-in}
+  ::view-transition-old(page-outgoing){animation-name:page-slide-out}
+  ::view-transition-new(page-incoming){animation-name:page-slide-in}
   /* Keep the sticky navigation and sponsor line above the moving snapshots. */
   ::view-transition-group(page-header){animation:none;z-index:1}
   ::view-transition-old(page-header){display:none}

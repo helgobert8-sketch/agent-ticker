@@ -43,6 +43,7 @@ test("incoming content follows tab order, including jumps, queries and directory
   ]) {
     assert.equal(b.reveal(from, to).transition.skipped, false);
     assert.equal(b.root.dataset.pageDirection, expected);
+    assert.equal(b.root.dataset.pagePhase, "incoming");
   }
 });
 
@@ -50,11 +51,14 @@ test("outgoing snapshots and back/forward reveals use actual navigation entries"
   const b = browser();
   const outgoing = b.send("pageswap", { from: { url: base + "index.html" }, entry: { url: base + "stack-check.html" } });
   assert.equal(b.root.dataset.pageDirection, "right");
+  assert.equal(b.root.dataset.pagePhase, "outgoing");
   outgoing.finish();
   await Promise.resolve();
   assert.equal(b.root.dataset.pageDirection, undefined);
+  assert.equal(b.root.dataset.pagePhase, undefined);
   b.reveal("stack-check.html", "index.html");
   assert.equal(b.root.dataset.pageDirection, "left");
+  assert.equal(b.root.dataset.pagePhase, "incoming");
   b.reveal("index.html", "stack-check.html");
   assert.equal(b.root.dataset.pageDirection, "right");
   b.listeners.pagereveal({ viewTransition: null });

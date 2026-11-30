@@ -13,8 +13,13 @@
     return tabs.indexOf(url.pathname.replace(/\/$/, "/index.html"));
   }
 
-  function prepare(transition, activation) {
+  function clear() {
     delete root.dataset.pageDirection;
+    delete root.dataset.pagePhase;
+  }
+
+  function prepare(transition, activation, phase) {
+    clear();
     if (!transition) return;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches || !activation || !activation.from || !activation.entry) {
       transition.skipTransition();
@@ -28,15 +33,15 @@
       return;
     }
     root.dataset.pageDirection = to > from ? "right" : "left";
-    function clear() { delete root.dataset.pageDirection; }
+    root.dataset.pagePhase = phase;
     // Do not leave direction state behind in the back/forward cache.
     transition.finished.then(clear, clear);
   }
 
   addEventListener("pageswap", function (event) {
-    prepare(event.viewTransition, event.activation);
+    prepare(event.viewTransition, event.activation, "outgoing");
   });
   addEventListener("pagereveal", function (event) {
-    prepare(event.viewTransition, window.navigation.activation);
+    prepare(event.viewTransition, window.navigation.activation, "incoming");
   });
 })();
