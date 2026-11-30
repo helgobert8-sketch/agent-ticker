@@ -468,8 +468,10 @@ class LegalSponsorTests(unittest.TestCase):
             site.build(data, out)
             index = open(os.path.join(out, "index.html")).read()
             line = index[index.index('<div class="sponsor-line"'):index.index("</header>")]
-            self.assertIn('<a class="sl-ad" href="sponsor.html"><b>Sponsor</b>Your ad here</a>', line)
-            self.assertNotIn("<li", line[:line.index('class="sl-ad"')])
+            ad = line[line.index('<a class="sl-ad" href="sponsor.html"><b>Sponsor</b>'):]
+            self.assertLess(line.index('class="sl-live"'), line.index('class="sl-ad"'))
+            self.assertEqual([f"<span>Slot #{n}<i>: Your individual advertisement here</i></span>" in ad for n in (1, 2, 3)], [True] * 3)
+            self.assertNotIn("<li", ad)
             self.assertIn('href="index.html#item-e0"', line)
             timeline = index[index.index('<div id="timeline">'):]
             self.assertEqual(timeline.count('class="sponsor-card"'), 1)
@@ -485,7 +487,7 @@ class LegalSponsorTests(unittest.TestCase):
             index = open(os.path.join(out, "index.html")).read()
             self.assertIn('href="sponsor.html">Sponsor</a>', index)
             self.assertIn('<div class="sponsor-line"', index)
-            self.assertIn("<b>Sponsor</b>Your ad here", index)
+            self.assertIn('<b>Sponsor</b><span class="sl-rot"><span>Slot #1', index)
             sponsor = open(os.path.join(out, "sponsor.html")).read()
             self.assertIn('<div class="sponsor-line"', sponsor)
             self.assertNotIn('class="sponsor-card"', sponsor)
