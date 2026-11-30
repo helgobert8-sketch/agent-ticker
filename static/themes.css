@@ -91,7 +91,9 @@ html { scroll-padding-top:140px; }
 :root[data-theme]:not([data-theme="navy"]) :is(.sponsor-card,.panel-sponsors li) {
   background:var(--surface); border-color:var(--edge);
 }
-:root[data-theme]:not([data-theme="navy"]) :is(.a-gemini,.hero-vendors,.brief ul,.item p,.follow p,.map-cell>p,
+/* Keep this below active-filter specificity rather than borrowing the text group's. */
+:root[data-theme]:not([data-theme="navy"]) .a-gemini { color:var(--text); }
+:root[data-theme]:not([data-theme="navy"]) :is(.hero-vendors,.brief ul,.item p,.follow p,.map-cell>p,
   .stack-check>p,.stack-console>p,.stack-stage-intro,.stack-need h5,.stack-need-details>summary,
   .stack-other-vendor>summary,.stack-other-plan>summary>strong,
   .stack-row>summary,.stack-row[open]>summary,.stack-plan-label,.map-guide summary,
