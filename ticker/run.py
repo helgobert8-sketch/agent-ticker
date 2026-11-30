@@ -194,10 +194,10 @@ def pricing_entry(res, day, editor):
     }
 
 
-def ran_on_schedule(data_dir, day):
+def ran_after_reset(data_dir, day):
     runs = load_json(os.path.join(data_dir, "runs.json"), [])
-    after_reset = f"{day}T08:00"  # a backup slot GitHub starts after midnight must not use up the next day's run
-    return any(r.get("date") == day and r.get("trigger") == "schedule" and r.get("started", "") >= after_reset for r in runs)
+    after_reset = f"{day}T08:00"  # a run before the Gemini reset must not count as that day's collection
+    return any(r.get("date") == day and r.get("started", "") >= after_reset for r in runs)
 
 
 def main():
@@ -206,10 +206,10 @@ def main():
     ap.add_argument("--out-dir", default="public")
     ap.add_argument("--build-only", action="store_true")
     ap.add_argument("--backfill-days", type=int, default=30)
-    ap.add_argument("--skip-if-ran-today", action="store_true", help="for the backup schedule slot")
+    ap.add_argument("--skip-if-ran-today", action="store_true", help="rebuild when an automatic trigger already collected today")
     args = ap.parse_args()
-    if args.skip_if_ran_today and ran_on_schedule(args.data_dir, today()):
-        print("a scheduled run already finished today; rebuilding only")
+    if args.skip_if_ran_today and ran_after_reset(args.data_dir, today()):
+        print("a run already collected today; rebuilding only")
         args.build_only = True
     if args.build_only:
         site.build(args.data_dir, args.out_dir)

@@ -4,22 +4,17 @@ from ticker.site import telemetry_html
 
 
 class TelemetryTests(unittest.TestCase):
-    def test_code_rebuild_does_not_claim_it_collected_sources(self):
+    def test_code_push_collection_is_reported_as_a_collection(self):
         collected = {"date": "2026-11-27", "started": "2026-11-27T08:35:00Z",
                      "trigger": "schedule", "sources": {"a": {"ok": True}, "b": {"ok": False}}, "new": 7}
-        rebuild = {"date": "2026-11-28", "trigger": "push", "sources": {"a": {"ok": True}}, "new": 99}
-        result = telemetry_html([collected, rebuild])
-        self.assertIn("2026-11-27 08:35", result)
-        self.assertIn("1<span> / 2", result)
-        self.assertIn("07<span> changes", result)
-        self.assertIn("scheduled", result)
-        self.assertIn("check run log", result)
-        self.assertNotIn("2026-11-28", result)
-        self.assertNotIn("99", result)
+        push_collection = {"date": "2026-11-28", "trigger": "push", "sources": {"a": {"ok": True}}, "new": 99}
+        result = telemetry_html([collected, push_collection])
+        self.assertIn("2026-11-28", result)
+        self.assertIn("99<span> changes", result)
+        self.assertIn("code push", result)
 
-    def test_empty_and_rebuild_only_logs_do_not_imply_success(self):
-        for runs in ([], [{"date": "2026-11-28", "trigger": "push", "sources": {"a": {"ok": True}}}]):
-            self.assertIn("No collection run recorded", telemetry_html(runs))
+    def test_empty_log_does_not_imply_success(self):
+        self.assertIn("No collection run recorded", telemetry_html([]))
 
     def test_successful_read_with_warning_still_points_to_log(self):
         result = telemetry_html([{"date": "2026-11-28", "trigger": "workflow_dispatch", "new": 0,

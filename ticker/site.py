@@ -144,7 +144,7 @@ def last_change_by_agent(entries):
 
 def telemetry_html(runs):
     """Show the last collection, never confuse a code rebuild with a source scan."""
-    last = next((r for r in reversed(runs) if r.get("trigger") != "push" and r.get("sources")), None)
+    last = next((r for r in reversed(runs) if r.get("sources")), None)
     if not last:
         return '<section class="telemetry" aria-label="Collection status"><p>No collection run recorded yet. <a href="autonomy.html">How it runs</a></p></section>'
     sources = last["sources"]
@@ -212,7 +212,7 @@ def sponsor_html(newsletter, runs):
         if any(r.get("trigger") == "schedule" for r in day_runs)
         and all(r.get("trigger") == "schedule" for r in day_runs)
     )
-    run_claim = f"The run log currently records {unattended} UTC day{'s' if unattended != 1 else ''} whose only recorded runs were scheduled; other logged days include manual starts or code-update rebuilds."
+    run_claim = f"The run log currently records {unattended} UTC day{'s' if unattended != 1 else ''} whose only recorded runs were scheduled; other logged days include manual starts or push-triggered collections."
     price = os.environ.get("SPONSOR_PRICE_LABEL", "").strip()
     payment = os.environ.get("SPONSOR_PAYMENT_URL", "").strip()
     if SPONSOR_SLOT_ENABLED and price and payment.startswith(("https://", "http://")):
@@ -348,7 +348,7 @@ def build(data_dir="data", out_dir="public"):
     return out_dir
 
 
-TRIGGERS = {"schedule": "scheduled", "workflow_dispatch": "manual start", "push": "code update"}
+TRIGGERS = {"schedule": "scheduled", "workflow_dispatch": "manual start", "push": "code push"}
 
 
 def run_time(r):
@@ -376,8 +376,7 @@ def autonomy_html(runs, entries, newsletter=None):
     rows = []
     latest_newsletter_row = {}
     for i, r in enumerate(runs):
-        if r.get("trigger") != "push":
-            latest_newsletter_row[r.get("date")] = i
+        latest_newsletter_row[r.get("date")] = i
     display_runs = list(enumerate(runs))[-60:]
     for i, r in reversed(display_runs):
         ok = sum(1 for s in r["sources"].values() if s.get("ok"))
@@ -394,7 +393,7 @@ def autonomy_html(runs, entries, newsletter=None):
             f"<td>{E_(newsletter_status)}</td><td>{r.get('seconds', '')}s</td></tr>"
         )
     steps = [
-        ("Every day", "A fence of off-peak GitHub Actions schedule slots starts the job from 08:17 UTC. GitHub can delay or drop one slot, so the first available slot collects and the others rebuild without collecting. No server, no human."),
+        ("Every day", "A fence of off-peak GitHub Actions schedule slots starts the job from 08:17 UTC. GitHub can delay or drop one slot, so after the daily quota reset the first code push can also start a missing collection. Later pushes or slots rebuild without collecting. No server, no human."),
         ("Collect", "It reads the official changelogs: Devin release notes, Claude Code and Codex GitHub releases, the ChatGPT/Codex changelog, Cursor's changelog and product release feeds, Google Antigravity releases, and xAI's API, Grok Build and Grok Bot notes."),
         ("Watch prices", "It re-reads each official pricing page and diffs the price and plan lines against yesterday's snapshot."),
         ("Watch the map", "Each run re-reads the map's sources and flags cells whose source changed. Related ticker items can also mark a cell as worth checking. It never rewrites a cell; a flagged cell waits for a check."),
