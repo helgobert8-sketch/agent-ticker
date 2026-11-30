@@ -6,13 +6,15 @@
   html[data-page-phase="outgoing"] #main{view-transition-name:page-outgoing}
   html[data-page-phase="incoming"] #main{view-transition-name:page-incoming}
   html[data-page-direction] header{view-transition-name:page-header}
-  html[data-page-direction="right"]{--page-enter:100vw;--page-exit:-100vw}
-  html[data-page-direction="left"]{--page-enter:-100vw;--page-exit:100vw}
+  /* Set distance to 0px for a plain crossfade without changing navigation. */
+  html[data-page-direction]{--page-distance:40px}
+  html[data-page-direction="right"]{--page-enter:var(--page-distance);--page-exit:calc(0px - var(--page-distance))}
+  html[data-page-direction="left"]{--page-enter:calc(0px - var(--page-distance));--page-exit:var(--page-distance)}
   ::view-transition{overflow:clip}
   ::view-transition-group(page-outgoing),::view-transition-group(page-incoming){animation:none;z-index:0}
   ::view-transition-old(page-outgoing),::view-transition-new(page-incoming){
-    height:auto;mix-blend-mode:normal;animation-duration:250ms;
-    animation-timing-function:cubic-bezier(.2,.7,.2,1);animation-fill-mode:both;
+    height:auto;mix-blend-mode:normal;animation-duration:180ms;
+    animation-timing-function:ease-out;animation-fill-mode:both;
   }
   ::view-transition-old(page-outgoing){animation-name:page-slide-out}
   ::view-transition-new(page-incoming){animation-name:page-slide-in}
@@ -21,8 +23,8 @@
   ::view-transition-old(page-header){display:none}
   ::view-transition-new(page-header){animation:none}
 }
-@keyframes page-slide-out{to{transform:translateX(var(--page-exit))}}
-@keyframes page-slide-in{from{transform:translateX(var(--page-enter))}}
+@keyframes page-slide-out{to{opacity:0;transform:translateX(var(--page-exit))}}
+@keyframes page-slide-in{from{opacity:0;transform:translateX(var(--page-enter))}}
 @media(prefers-reduced-motion:reduce){
   @view-transition{navigation:none}
 }
