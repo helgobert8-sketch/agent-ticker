@@ -429,6 +429,13 @@ for(const plan of ['The X Subscription Plus','SuperGrok Lite','Cursor Start (Ind
         self.assertIn('data-evidence-url="subscriptions.html"', stack)
         self.assertIn('id="bot_teams"', evidence)
         self.assertIn('Reusable Bot teams', stack)
+        hero = stack.split('id="stack-check"')[0]
+        self.assertIn('href="#stack-plans">Pick your plans', hero)
+        self.assertNotIn('Explore the complete Subscription map', hero)
+        self.assertEqual(stack.count('id="stack-plans"'), 1)
+        self.assertRegex(stack, r'<fieldset id="stack-plans" tabindex="-1"><legend><span class="step-number">01</span> Your paid plans')
+        for target in ('stack-needs-title', 'stack-export'):
+            self.assertIn(f'href="#{target}" data-stack-result-link hidden', hero)
         self.assertLess(stack.index('id="stack-export"'), stack.index('id="stack-verdict-title"'))
         for body in (home, stack, evidence):
             nav = body.split('<nav aria-label="Main navigation">')[1].split('</nav>')[0]

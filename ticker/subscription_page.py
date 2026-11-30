@@ -175,7 +175,7 @@ No EU note is not a guarantee of availability.</p><ul>{definitions}</ul>
 <div id="stack-controls" hidden><section class="stack-console stack-inputs" aria-labelledby="stack-input-title"><div class="kicker">Personal console / browser only</div><h2 id="stack-input-title">Stack check</h2>
 <p>Pick the subscriptions you pay for. No account: your choices stay on this page and are not sent or saved.</p>
 <p>Start with what your stack does not cover or establish, and the documented plans that would change it. Then see what you already own. No AI or export needed.</p>
-<fieldset><legend><span class="step-number">01</span> Your paid plans</legend><p class="muted">Open a vendor. Switch on the plans you have.</p><div class="plan-groups">{plan_groups(meta)}</div></fieldset>
+<fieldset id="stack-plans" tabindex="-1"><legend><span class="step-number">01</span> Your paid plans</legend><p class="muted">Open a vendor. Switch on the plans you have.</p><div class="plan-groups">{plan_groups(meta)}</div></fieldset>
 <fieldset><legend><span class="step-number">02</span> Matters to me <small id="priority-count" aria-live="polite">0 of 3</small></legend>
 <p class="muted">Optional: mark up to three things to put them first in your result.</p><div class="map-priorities">{"".join(priorities)}</div></fieldset>
 </section><p id="stack-announcement" role="status" aria-atomic="true"></p>
@@ -203,7 +203,7 @@ No EU note is not a guarantee of availability.</p><ul>{definitions}</ul>
         hero = page_hero("stack", kicker="Your subscriptions / browser only", title="Your stack.", accent="The full picture.",
                          description="Find what is missing, which plan changes that,",
                          continuation="and what you can already put to work.",
-                         actions='<p class="cta"><a class="btn" href="subscriptions.html">Explore the complete Subscription map <span aria-hidden="true">↗</span></a><a class="btn btn-quiet" href="#stack-needs-title" data-stack-result-link hidden>Missing first ↓</a><a class="btn btn-faint" href="#stack-export" data-stack-result-link hidden>Prompt &amp; export ↓</a></p>',
+                         actions='<p class="cta"><a class="btn" href="#stack-plans">Pick your plans <span aria-hidden="true">↓</span></a><a class="btn btn-quiet" href="#stack-needs-title" data-stack-result-link hidden>Missing first ↓</a><a class="btn btn-faint" href="#stack-export" data-stack-result-link hidden>Prompt &amp; export ↓</a></p>',
                          panel=panels.stack([(VENDORS[v][0], len(tier_names(meta['tiers'][v])))
                                              for v in meta['vendors']], len(baseline['rows'])))
         # Inert, source-backed card templates also power the selected-plan detail cards.
