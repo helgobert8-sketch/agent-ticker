@@ -32,7 +32,7 @@
     ],
     "status_definitions": {
       "verified": "Official sources state this benefit or buying term.",
-      "conditional": "Availability, allowance, rollout or legacy plan varies, or the cell combines verified statements with explicitly named unknowns.",
+      "conditional": "Availability, allowance or rollout varies; an aggregate vendor cell may combine known facts with named unknowns. For an individual capability tier, entitlement is documented with access conditions; unestablished tier entitlement is not checked.",
       "not included": "Official source explicitly excludes the feature for the whole cell.",
       "not checked": "The defined entitlement is not established by the dated official sources. Related features may be documented; uncertainty is not an exclusion."
     },
@@ -894,11 +894,11 @@
         "status": "conditional",
         "eu_note": null,
         "tier_status": {
-          "The X Subscription Plus": "conditional",
+          "The X Subscription Plus": "not checked",
           "The X Subscription Premium": "verified",
           "The X Subscription Super": "verified",
           "The X Subscription Ultra": "verified",
-          "SuperGrok Lite": "conditional",
+          "SuperGrok Lite": "not checked",
           "SuperGrok": "verified",
           "SuperGrok Plus": "verified",
           "SuperGrok Heavy": "verified",
@@ -981,7 +981,7 @@
           "Pro": "verified",
           "Pro+": "verified",
           "Ultra": "verified",
-          "Start (India only)": "conditional"
+          "Start (India only)": "not checked"
         },
         "tier_values": {
           "Pro": "Cursor Automations run cloud agents in the background on schedules; cloud-agent usage is billed against plan usage.",
@@ -1187,11 +1187,11 @@
         "status": "conditional",
         "eu_note": null,
         "tier_status": {
-          "The X Subscription Plus": "conditional",
+          "The X Subscription Plus": "not checked",
           "The X Subscription Premium": "verified",
           "The X Subscription Super": "verified",
           "The X Subscription Ultra": "verified",
-          "SuperGrok Lite": "conditional",
+          "SuperGrok Lite": "not checked",
           "SuperGrok": "verified",
           "SuperGrok Plus": "verified",
           "SuperGrok Heavy": "verified",
@@ -1228,7 +1228,7 @@
           "Pro": "verified",
           "Pro+": "verified",
           "Ultra": "verified",
-          "Start (India only)": "conditional"
+          "Start (India only)": "not checked"
         },
         "tier_values": {
           "Pro": "Automations react to source-control, Slack, webhook and Linear events. Each starts a cloud-agent run and consumes plan usage.",
@@ -1365,16 +1365,16 @@
         "checked": "2026-11-29",
         "status": "conditional",
         "tier_status": {
-          "Pro": "verified",
-          "Pro+": "verified",
-          "Ultra": "verified",
+          "Pro": "conditional",
+          "Pro+": "conditional",
+          "Ultra": "conditional",
           "Start (India only)": "conditional"
         },
         "tier_values": {
           "Pro": "Cursor Projects maintain context over months, coordinate worker agents and can subscribe to schedules or app events. Available on plans with Cloud Agents, including legacy paid plans.",
           "Pro+": "Cursor Projects maintain context over months, coordinate worker agents and can subscribe to schedules or app events. Available on plans with Cloud Agents, including legacy paid plans.",
           "Ultra": "Cursor Projects maintain context over months, coordinate worker agents and can subscribe to schedules or app events. Available on plans with Cloud Agents, including legacy paid plans.",
-          "Start (India only)": "The general Projects guide includes legacy paid Cloud Agents plans, but Start excludes standalone Automations; recurring/event entitlement for this low-cost plan needs clarification."
+          "Start (India only)": "Start includes Cloud Agents and therefore individual Cursor Projects, which maintain context over months and coordinate workers, provided Privacy Mode (Legacy) is not enabled. This documented access condition is not an open tier-entitlement question. The standalone Automations exclusion does not exclude this ongoing-context capability; schedule/event rights remain separate."
         },
         "eu_note": null,
         "note": "Projects run in the cloud; they are not available with Privacy Mode (Legacy). Shared multiplayer Projects require a team account; individual Projects do not."
@@ -1522,7 +1522,7 @@
           "Pro": "verified",
           "Pro+": "verified",
           "Ultra": "verified",
-          "Start (India only)": "conditional"
+          "Start (India only)": "not checked"
         },
         "tier_values": {
           "Pro": "Pro: Eligible legacy Cursor accounts include Grok Bot: several cooperating role Bots with separate conversations on a shared cloud computer. Cursor Projects separately offers a coordinator and many workers. This does not create a second new X subscription.",
