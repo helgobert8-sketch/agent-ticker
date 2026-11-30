@@ -68,7 +68,8 @@
       state = { agents: [a.dataset.jump], cats: [] };
       apply();
       history.replaceState(null, "", "?agent=" + a.dataset.jump + "#timeline");
-      document.querySelector(".filters").scrollIntoView({ behavior: "smooth" });
+      var top = document.querySelector(".filters").getBoundingClientRect().top + scrollY - document.querySelector("header").offsetHeight - 12;
+      scrollTo({ top: top, behavior: "smooth" });
     });
   });
   var line = document.querySelector(".sponsor-line");
