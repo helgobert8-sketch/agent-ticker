@@ -6,6 +6,7 @@
   --line:#9aafaf; --edge:#6a8588; --text:#182b31; --muted:#435e68;
   --accent:#006579; --on-accent:#ffffff; --glow:#d7e9e9; --warn:#79500c;
   --metal:linear-gradient(145deg,#ffffff,#e1e9e8);
+  --brief-button:linear-gradient(170deg,#b3cdd0,#91b0b6 50%,#7b9da5);
 }
 :root[data-theme="amber"] {
   color-scheme: dark;
@@ -13,6 +14,7 @@
   --line:#70513d; --edge:#a47a58; --text:#fff1e2; --muted:#d4b9a2;
   --accent:#ffb16d; --on-accent:#2b1505; --glow:#4d2b17; --warn:#ffd17d;
   --metal:linear-gradient(145deg,#513b2e,#302117 70%,#443025);
+  --brief-button:linear-gradient(170deg,#90613f,#784c32 50%,#63402c);
 }
 :root[data-theme="forest"] {
   color-scheme: dark;
@@ -20,6 +22,7 @@
   --line:#426653; --edge:#6f947d; --text:#eaf7e9; --muted:#adcbb7;
   --accent:#a4edb1; --on-accent:#102d18; --glow:#204d32; --warn:#e6d28b;
   --metal:linear-gradient(145deg,#345542,#173123 70%,#294735);
+  --brief-button:linear-gradient(170deg,#4c7353,#3e6249 50%,#30523d);
 }
 
 /* Small visible swatches, full-height pointer targets, and a non-colour check. */
@@ -82,12 +85,14 @@ html { scroll-padding-top:140px; }
   background:var(--panel); border-color:var(--line); box-shadow:none;
 }
 :root[data-theme]:not([data-theme="navy"]) :is(th,.map-category[open]>summary,.plan-group label,
-  .map-priorities label,.chip) { background:var(--surface); color:var(--text); border-color:var(--edge); }
+  .map-priorities label,.chip:not(.on)) { background:var(--surface); color:var(--text); border-color:var(--edge); }
 :root[data-theme]:not([data-theme="navy"]) :is(.table-scroll,.copy input,.stack-export-actions select,
   .stack-export textarea,.stack-check fieldset,.sponsor-line) { background:var(--deep); color:var(--text); border-color:var(--line); }
 :root[data-theme]:not([data-theme="navy"]) :is(.sponsor-card,.panel-sponsors li) {
   background:var(--surface); border-color:var(--edge);
 }
+/* Keep this below active-filter specificity rather than borrowing the text group's. */
+:root[data-theme]:not([data-theme="navy"]) .a-gemini { color:var(--text); }
 :root[data-theme]:not([data-theme="navy"]) :is(.hero-vendors,.brief ul,.item p,.follow p,.map-cell>p,
   .stack-check>p,.stack-console>p,.stack-stage-intro,.stack-need h5,.stack-need-details>summary,
   .stack-other-vendor>summary,.stack-other-plan>summary>strong,
@@ -103,7 +108,7 @@ html { scroll-padding-top:140px; }
   .page-console.signal-console,.panel-top,.panel-bottom,.panel-count,.panel-timeline li,
   .panel-sponsors small,.stack-result-head .overlap-method>summary,footer.wrap) { color:var(--muted); }
 :root[data-theme]:not([data-theme="navy"]) :is(.page-console .panel-note,.panel-count) { color:var(--muted)!important; }
-:root[data-theme]:not([data-theme="navy"]) :is(.a-gemini,.c-feature,.c-pricing,.c-model,.c-deprecation,
+:root[data-theme]:not([data-theme="navy"]) :is(.c-feature,.c-pricing,.c-model,.c-deprecation,
   .c-fix,.map-cell[data-status="verified"] .map-status,
   .stack-needs .stack-need h4,.stack-snapshot .stack-capability h4,.sl-tag) { color:var(--accent); border-color:var(--edge); }
 :root[data-theme]:not([data-theme="navy"]) :is(.warn,.map-flag,.map-flag-source ul,
@@ -113,6 +118,10 @@ html { scroll-padding-top:140px; }
 }
 :root[data-theme]:not([data-theme="navy"]) :is(.btn.ghost,.btn.btn-quiet,.btn.btn-faint,.btn.btn-muted) {
   background:var(--surface); color:var(--text); border-color:var(--edge);
+}
+/* Restore the Today hero's primary / middle / faint action hierarchy. */
+:root[data-theme]:not([data-theme="navy"]) .home-hero .btn.btn-quiet {
+  background:var(--brief-button);
 }
 :root[data-theme]:not([data-theme="navy"]) :is(.btn:hover,.chip.on:hover) { filter:brightness(1.08); }
 :root[data-theme]:not([data-theme="navy"]) .stack-export button:disabled {
