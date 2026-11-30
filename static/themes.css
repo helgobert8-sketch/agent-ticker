@@ -37,8 +37,9 @@ html { scroll-padding-top:140px; }
   font:700 13px/1 sans-serif; color:var(--swatch-ink,#fff); }
 [data-theme-choice="navy"] { --swatch:#122b3b; }
 [data-theme-choice="light"] { --swatch:#edf3ef; --swatch-ink:#193139; }
-[data-theme-choice="amber"] { --swatch:#9a4d21; }
-[data-theme-choice="forest"] { --swatch:#1b5236; }
+/* Match the warm/cool metal surfaces, with each palette's neon accent as a glint. */
+[data-theme-choice="amber"] { --swatch:linear-gradient(145deg,#ffb16d,#513b2e 35%,#302117 70%,#443025); }
+[data-theme-choice="forest"] { --swatch:linear-gradient(145deg,#a4edb1,#345542 35%,#173123 70%,#294735); }
 @media(min-width:1101px) { .bar { gap:20px; } nav { gap:16px; } }
 @media(max-width:1100px) {
   html { scroll-padding-top:150px; }
