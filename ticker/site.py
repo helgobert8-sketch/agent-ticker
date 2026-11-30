@@ -196,7 +196,7 @@ def markdown_html(text):
 
 SPONSOR_SLOT_ENABLED = False  # turn on only when the sponsor block is built and tested
 SPONSOR_PLANS = [
-    ("Sponsor line", "$49 per week", "One entry marked Sponsor in the line under the navigation, on every page, between the day's headlines, for seven days."),
+    ("Sponsor line", "$49 per week per slot", "Up to three sponsors share the line under the navigation on every page; the slots take turns every few seconds, beside the day's headlines, for seven days."),
     ("Today card", "$29 per day", "One card marked Sponsored between the entries on Today: your name, a one-line pitch and a link, for one publication day."),
 ]
 SPONSOR_LINE = ""
@@ -204,13 +204,19 @@ SPONSOR_CARD = """<aside class="sponsor-card" aria-label="Sponsored"><span class
 <h3><a href="sponsor.html">Your ad here</a></h3><p>One card between the entries on Today, marked as sponsored, for one publication day.</p></aside>"""
 
 
-def sponsor_line_html(items):
-    """Sticky line under the navigation: a fixed sponsor entry beside the day's headlines, which app.js rotates."""
+def sponsor_line_html(items, slots=3):
+    """Sticky line under the navigation: the latest headlines, then the sponsor slots; app.js rotates both."""
     news = "".join(
         f'<li><a href="index.html#item-{E_(e["id"])}"><b class="a-{e["agent"]}">{E_(AGENTS[e["agent"]]["name"])}</b>{E_(e.get("headline") or e["title"])}</a></li>'
         for e in items[:5]
     )
-    return f'<div class="sponsor-line" aria-label="Latest changes and sponsor"><div class="wrap"><a class="sl-ad" href="sponsor.html"><b>Sponsor</b>Your ad here</a><span class="sl-tag">Live</span><ul>{news}</ul></div></div>'
+    ads = "".join(
+        f'<span>Slot #{n}<i>: Your individual advertisement here</i></span>'
+        for n in range(1, slots + 1)
+    )
+    return (f'<div class="sponsor-line" aria-label="Latest changes and sponsor slots"><div class="wrap">'
+            f'<div class="sl-live"><span class="sl-tag">Live</span><ul class="sl-rot">{news}</ul></div>'
+            f'<a class="sl-ad" href="sponsor.html"><b>Sponsor</b><span class="sl-rot">{ads}</span></a></div></div>')
 
 
 def sponsor_html():
@@ -234,7 +240,7 @@ def sponsor_html():
 <p>Agent-Ticker is new and has no meaningful reach to report yet. Reader and newsletter numbers will be published here once there are steady readers.</p>
 <h2>Rules</h2>
 <ul><li>Sponsors have no influence on the subscription map, the order of items, or the stack check.</li>
-<li>One sponsor per spot at a time, and every sponsor block is marked as sponsored.</li></ul>
+<li>One sponsor per slot at a time, and every sponsor block is marked as sponsored.</li></ul>
 {cta}<p class="muted">Editorial collection and comparison remain source-based.</p>"""
 
 
