@@ -458,6 +458,24 @@ class LegalSponsorTests(unittest.TestCase):
             with open(os.path.join(data, name), "w") as f:
                 json.dump(value, f)
 
+    def test_sponsor_line_and_today_card_sit_between_entries(self):
+        with tempfile.TemporaryDirectory() as d:
+            data, out = os.path.join(d, "data"), os.path.join(d, "public")
+            self.write_data(data)
+            entries = [{"id": f"e{i}", "agent": "devin", "title": f"Change {i}", "url": "https://example.com", "published": "2026-11-29", "category": "feature"} for i in range(3)]
+            with open(os.path.join(data, "entries.json"), "w") as f:
+                json.dump(entries, f)
+            site.build(data, out)
+            index = open(os.path.join(out, "index.html")).read()
+            line = index[index.index('<div class="sponsor-line"'):index.index("</header>")]
+            self.assertIn('<a class="sl-ad" href="sponsor.html"><b>Sponsor</b>Your ad here</a>', line)
+            self.assertNotIn("<li", line[:line.index('class="sl-ad"')])
+            self.assertIn('href="index.html#item-e0"', line)
+            timeline = index[index.index('<div id="timeline">'):]
+            self.assertEqual(timeline.count('class="sponsor-card"'), 1)
+            self.assertLess(timeline.index('id="item-e1"'), timeline.index('class="sponsor-card"'))
+            self.assertLess(timeline.index('class="sponsor-card"'), timeline.index('id="item-e2"'))
+
     def test_legal_page_and_footer_link_are_conditional(self):
         with tempfile.TemporaryDirectory() as d:
             data, out = os.path.join(d, "data"), os.path.join(d, "public")
@@ -466,10 +484,11 @@ class LegalSponsorTests(unittest.TestCase):
             self.assertFalse(os.path.exists(os.path.join(out, "legal.html")))
             index = open(os.path.join(out, "index.html")).read()
             self.assertIn('href="sponsor.html">Sponsor</a>', index)
-            self.assertIn('class="wrap ad-slot"', index)
-            self.assertIn("Your ad here", index)
+            self.assertIn('<div class="sponsor-line"', index)
+            self.assertIn("<b>Sponsor</b>Your ad here", index)
             sponsor = open(os.path.join(out, "sponsor.html")).read()
-            self.assertNotIn('class="wrap ad-slot"', sponsor)
+            self.assertIn('<div class="sponsor-line"', sponsor)
+            self.assertNotIn('class="sponsor-card"', sponsor)
             self.assertIn('href="sponsor.html" class=on aria-current=page', sponsor)
             self.assertIn("(planned)", sponsor)
             self.assertIn("No sponsor has booked yet", sponsor)
