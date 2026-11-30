@@ -50,13 +50,19 @@ jobs:
           SPONSOR_PRICE_LABEL: ${{ vars.SPONSOR_PRICE_LABEL }}
           SPONSOR_PAYMENT_URL: ${{ vars.SPONSOR_PAYMENT_URL }}
         run: |
-          args="${{ github.event_name == 'schedule' && '--skip-if-ran-today' || '' }}"
-          if [ "$GITHUB_EVENT_NAME" = "push" ] || [ "$BREVO_ACTION" != "full" ]; then
-            args="--build-only"  # push and newsletter-only runs never spend Gemini quota
+          args="--skip-if-ran-today"
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            args=""  # an explicit full manual run may force a fresh collection
+          fi
+          if [ "$GITHUB_EVENT_NAME" != "workflow_dispatch" ] && [ "$(date -u +%-H)" -lt 8 ]; then
+            args="--build-only"  # delayed automatic runs must not spend the previous Gemini quota day
+          fi
+          if [ "$BREVO_ACTION" != "full" ]; then
+            args="--build-only"
           fi
           python -m ticker.run --data-dir data --out-dir public $args
       - name: Send daily Brevo newsletter
-        if: ${{ github.event_name != 'push' && inputs.brevo_action != 'verify-only' && inputs.brevo_action != 'list-status' }}
+        if: ${{ inputs.brevo_action != 'verify-only' && inputs.brevo_action != 'list-status' }}
         env:
           BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
           BREVO_LIST_ID: ${{ vars.BREVO_LIST_ID }}

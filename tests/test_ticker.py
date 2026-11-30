@@ -443,7 +443,7 @@ class TruthCorrectionTests(unittest.TestCase):
         html = site.autonomy_html(runs, [], {"campaigns": {"2026-11-24": {"status": "sent", "recipients": 1}}})
         self.assertIn("Newsletter for this UTC day", html)
         self.assertEqual(html.count("sent · 1 recipient"), 1)
-        self.assertIn("2026-11-24 09:00 UTC</td><td>code update</td>", html)
+        self.assertIn("2026-11-24 09:00 UTC</td><td>code push</td>", html)
 
 
 class LegalSponsorTests(unittest.TestCase):
@@ -493,7 +493,7 @@ class LegalSponsorTests(unittest.TestCase):
         self.assertIn("Brevo reports 1 recipient for the most recent sent daily campaign", html)
         self.assertIn("delivery and open rates are not tracked", html)
         self.assertIn("records 1 UTC day whose only recorded runs were scheduled", html)
-        self.assertIn("other logged days include manual starts or code-update rebuilds", html)
+        self.assertIn("other logged days include manual starts or push-triggered collections", html)
         self.assertIn("Ask about sponsoring", html)
         self.assertIn("no influence on the subscription map", html)
         with mock.patch.dict(os.environ, {"SPONSOR_PRICE_LABEL": "€25", "SPONSOR_PAYMENT_URL": "https://pay.example.com/x"}):
@@ -627,12 +627,15 @@ class PipelineTests(unittest.TestCase):
             for r in runs:
                 r["started"] = "2026-11-24T00:40:00+00:00"
             json.dump(runs, open(os.path.join(data, "runs.json"), "w"))
-            self.assertFalse(run.ran_on_schedule(data, "2026-11-24"))  # late backup slot after midnight
+            self.assertFalse(run.ran_after_reset(data, "2026-11-24"))  # late backup slot after midnight
             for r in runs:
                 r["started"] = "2026-11-24T08:41:00+00:00"
             json.dump(runs, open(os.path.join(data, "runs.json"), "w"))
-            self.assertTrue(run.ran_on_schedule(data, "2026-11-24"))
-            self.assertFalse(run.ran_on_schedule(data, "2026-11-25"))
+            self.assertTrue(run.ran_after_reset(data, "2026-11-24"))
+            runs[-1]["trigger"] = "push"  # a post-reset code push counts as today's collection too
+            json.dump(runs, open(os.path.join(data, "runs.json"), "w"))
+            self.assertTrue(run.ran_after_reset(data, "2026-11-24"))
+            self.assertFalse(run.ran_after_reset(data, "2026-11-25"))
             page = open(os.path.join(out, "autonomy.html")).read()
             self.assertNotIn("human edits", page.lower())
             self.assertIn("2 scheduled", page)
