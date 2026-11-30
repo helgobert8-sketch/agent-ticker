@@ -13,11 +13,12 @@
   ::view-transition{overflow:clip}
   ::view-transition-group(page-outgoing),::view-transition-group(page-incoming){animation:none;z-index:0}
   ::view-transition-old(page-outgoing),::view-transition-new(page-incoming){
-    height:auto;mix-blend-mode:normal;animation-duration:180ms;
+    height:auto;mix-blend-mode:normal;
     animation-timing-function:ease-out;animation-fill-mode:both;
   }
-  ::view-transition-old(page-outgoing){animation-name:page-slide-out}
-  ::view-transition-new(page-incoming){animation-name:page-slide-in}
+  /* Fade through rather than stacking two readable headings over each other. */
+  ::view-transition-old(page-outgoing){animation-name:page-slide-out;animation-duration:70ms}
+  ::view-transition-new(page-incoming){animation-name:page-slide-in;animation-duration:110ms;animation-delay:70ms}
   /* Keep the sticky navigation and sponsor line above the moving snapshots. */
   ::view-transition-group(page-header){animation:none;z-index:1}
   ::view-transition-old(page-header){display:none}
