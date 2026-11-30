@@ -1,4 +1,5 @@
 import json
+import re
 import shutil
 import subprocess
 import tempfile
@@ -43,14 +44,14 @@ class SubscriptionTests(unittest.TestCase):
         baseline_path = self.data / subscriptions.BASELINE
         baseline_bytes = baseline_path.read_bytes()
         baseline, _ = subscriptions.load(self.data)
-        self.assertEqual(len(baseline["rows"]), 9)
+        self.assertEqual(len(baseline["rows"]), 10)
         self.assertTrue(all(len(row) == 6 for row in baseline["rows"].values()))
         url = baseline["rows"]["price_plans"]["claude"]["source_url"]
         self.assertEqual(url, baseline["rows"]["coding_agent"]["claude"]["source_url"])
 
         with patch.object(subscriptions, "fetch", return_value="<p>Official plan</p>") as fetch:
             initial = subscriptions.refresh(self.data, [], DAY)
-        self.assertLess(initial["source_pages"], 54)
+        self.assertLess(initial["source_pages"], 60)
         self.assertEqual(fetch.call_count, initial["source_pages"])
         self.assertEqual([call.args[0] for call in fetch.call_args_list].count(url), 1)
         _, first = subscriptions.load(self.data)
@@ -194,14 +195,14 @@ class SubscriptionTests(unittest.TestCase):
 
         page = (self.out / "subscriptions.html").read_text()
         ticker_day = (self.out / f"day-{DAY}.html").read_text()
-        self.assertEqual(page.count('class="map-cell"'), 54)
+        self.assertEqual(page.count('class="map-cell"'), 60)
         self.assertEqual(page.count("New update, check"), 2)
         self.assertIn(f'href="day-{DAY}.html#item-{linked["id"]}"', page)
         self.assertIn(f'id="item-{linked["id"]}"', ticker_day)
         self.assertIn('href="subscriptions.html"', ticker_day)
         self.assertIn('data-vendor="claude" data-status="verified" data-verified="false"', page)
         self.assertIn(f'data-review-date="{DAY}"', page)
-        self.assertIn('data-baseline-checked="2026-11-29"', page)
+        self.assertIn('data-baseline-checked="2026-11-30"', (self.out / "stack-check.html").read_text())
         self.assertIn('Cloud scheduled tasks run unattended', page)
         for url in ("https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
                     "https://openai.com/index/introducing-chatgpt-go/"):
@@ -265,7 +266,7 @@ class SubscriptionTests(unittest.TestCase):
                 names = set(subscription_page.tier_names(baseline["meta"]["tiers"][vendor]))
                 self.assertEqual(set(cell["tier_status"]),names,(row,vendor))
                 self.assertEqual(set(cell["tier_values"]),names,(row,vendor))
-                self.assertEqual(cell["checked"],"2026-11-29")
+                self.assertEqual(cell["checked"],"2026-11-30" if row == "bot_teams" else "2026-11-29")
                 self.assertTrue(cell["source_url"].startswith("https://"))
                 self.assertTrue(all(cell["tier_values"].values()))
         self.assertEqual(set(baseline["meta"]["tiers"]["cursor"]),{"legacy"})
@@ -283,7 +284,7 @@ class SubscriptionTests(unittest.TestCase):
             def handle_starttag(self,tag,attributes):
                 a=dict(attributes)
                 if 'data-plan' in a:
-                    self.plans.append({'name':a['value'],'vendor':a['data-vendor']})
+                    self.plans.append({'name':a['value'],'vendor':a['data-vendor'],'legacy':a.get('data-legacy')=='true'})
                 if tag=='section' and a.get('class')=='map-row':
                     self.rows.append({'id':a['id'],'label':a['data-label'],'kind':a['data-kind'],'cells':{}})
                 if tag=='article' and a.get('class')=='map-cell':
@@ -297,7 +298,7 @@ class SubscriptionTests(unittest.TestCase):
                     self.cell['sources'].append(a['href'])
         baseline,_=subscriptions.load(self.data)
         monitor=json.loads((ROOT/'data'/subscriptions.MONITOR).read_text())
-        parsed=Data(); parsed.feed(subscription_page.render(baseline,monitor))
+        parsed=Data(); parsed.feed(subscription_page.render(baseline,monitor,stack_check=True))
         script="""
 const assert=require('node:assert/strict');
 const compare=require('./static/subscriptions.js');
@@ -306,7 +307,7 @@ const selected=new Set(['Claude Max (formerly Max 5×)','ChatGPT Pro 100','X Pre
 const plans=input.plans.map(p=>({...p,selected:selected.has(p.name)}));
 assert.equal(plans.filter(p=>p.selected).length,4);
 const result=compare(input.rows,plans,new Set());
-assert.equal(result.capabilityCount,5);
+assert.equal(result.capabilityCount,6);
 assert.ok(compare.customerSnapshot(result,new Set()).every(r=>r.state==='Confirmed'));
 const resident=compare.customerSnapshot(result,new Set()).find(r=>r.rowId==='persistent_agent');
 assert.deepEqual(resident.confirmedIn.slice().sort(),['Devin Max','X Premium+']);
@@ -316,14 +317,34 @@ assert.ok(resident.unconfirmedFacts.find(f=>f.plan==='ChatGPT Pro 100').sources.
 assert.equal(result.alternatives.length,plans.length-4);
 const google=result.alternatives.filter(p=>p.vendor==='gemini');
 assert.equal(google.length,4);
-assert.ok(google.every(p=>p.checks.length===5&&p.terms.length===4));
+assert.ok(google.every(p=>p.checks.length===6&&p.terms.length===4));
 assert.ok(google.every(p=>p.checks.every(c=>c.relationship!=='adds')));
 assert.ok(google.find(p=>p.plan==='Google AI Pro').terms.some(t=>t.value.includes('Carbon')));
 const data=JSON.parse(compare.agentExport(input.rows,plans,new Set(),'json'));
 assert.equal(data.unselectedPlans.length,plans.length-4);
-assert.equal(data.unselectedEvidence.length,9);
-assert.match(data.prompt,/What another plan changes/);
+assert.equal(data.unselectedEvidence.length,10);
+assert.match(data.prompt,/Which plan changes that/);
+assert.deepEqual(data.opportunities,[]);
 assert.match(data.prompt,/Never transfer current X bundle rights/);
+const small=plans.map(p=>({...p,selected:['ChatGPT Plus','Google AI Ultra 20×'].includes(p.name)}));
+const smallResult=compare(input.rows,small,new Set());
+const needs=compare.missingFirst(smallResult,new Set());
+assert.equal(needs[0].rowId,'bot_teams');
+assert.equal(needs[0].missing,false);
+assert.ok(needs[0].selected.every(p=>p.status==='not checked'));
+assert.deepEqual(needs[0].options.map(p=>p.plan),['The X Subscription Premium','Devin Max']);
+assert.ok(needs[0].options.every(p=>p.detail&&p.sources.length>=2));
+assert.match(needs[0].options.find(p=>p.plan==='Devin Max').detail,/quota.*on-demand/);
+assert.match(smallResult.alternatives.find(p=>p.plan==='Devin Max').checks.find(c=>c.rowId==='bot_teams').value,/quota.*on-demand/);
+assert.match(compare.customerSnapshot(result,new Set()).find(r=>r.rowId==='bot_teams').confirmedFacts.find(f=>f.plan==='X Premium+').detail,/Link.*legacy subscription/);
+assert.equal(smallResult.alternatives.find(p=>p.plan==='Devin Max').checks.find(c=>c.rowId==='bot_teams').relationship,'confirmed alternative');
+const smallJSON=JSON.parse(compare.agentExport(input.rows,small,new Set(),'json'));
+assert.equal(smallJSON.opportunities[0].rowId,'bot_teams');
+const smallMD=compare.agentExport(input.rows,small,new Set(),'markdown');
+assert.ok(smallMD.indexOf('### Reusable Bot teams: not established')<smallMD.indexOf('## My stack at a glance'));
+assert.match(smallMD.slice(smallMD.indexOf('## Missing first:'),smallMD.indexOf('## My stack at a glance')),/quota.*on-demand/);
+assert.ok(smallMD.includes('https://docs.x.ai/grok-bot/faq'));
+assert.ok(smallMD.includes('https://docs.devin.ai/work-with-devin/bots'));
 const sparse=plans.map(p=>({...p,selected:p.name==='ChatGPT Go'}));
 const go=compare(input.rows,sparse,new Set());
 assert.deepEqual(go.notIncludedGaps.map(g=>g.row.id).sort(),['cloud_coding_agent','event_triggered_agent','persistent_agent']);
@@ -337,6 +358,44 @@ for(const rowId of ['always_on_agent','event_triggered_agent']) {
 }
 """
         subprocess.run(["node","-e",script],cwd=ROOT,input=json.dumps({'rows':parsed.rows,'plans':parsed.plans}),text=True,check=True)
+
+    def test_stack_and_map_are_separate_destinations_with_shared_dated_evidence(self):
+        site.build(self.data, self.out)
+        stack = (self.out / 'stack-check.html').read_text()
+        evidence = (self.out / 'subscriptions.html').read_text()
+        home = (self.out / 'index.html').read_text()
+        self.assertIn('href="stack-check.html">Check my stack', home)
+        self.assertNotIn('data-plan', evidence)
+        self.assertNotIn('src="subscriptions.js"', evidence)
+        self.assertIn('<template id="stack-evidence">', stack)
+        self.assertIn('data-evidence-url="subscriptions.html"', stack)
+        self.assertIn('id="bot_teams"', evidence)
+        self.assertIn('Reusable Bot teams', stack)
+        self.assertLess(stack.index('id="stack-export"'), stack.index('id="stack-verdict-title"'))
+        for body in (home, stack, evidence):
+            nav = body.split('<nav aria-label="Main navigation">')[1].split('</nav>')[0]
+            self.assertEqual(re.findall(r'>([^<>]+)</a>',nav), ['Today','Stack check','Subscription map','Price watch','Archive','How it runs'])
+        self.assertIn('href="stack-check.html" class=on aria-current=page', stack)
+        self.assertIn('href="subscriptions.html" class=on aria-current=page', evidence)
+
+    @unittest.skipUnless(shutil.which('node'), 'Node checks the legacy fragment redirect')
+    def test_legacy_stack_fragments_redirect_without_stealing_evidence_anchors(self):
+        baseline,_ = subscriptions.load(self.data)
+        page = subscription_page.render(baseline,{})
+        script = re.search(r'<script>(.*?)</script>',page,re.S).group(1)
+        harness = """
+const vm=require('node:vm'),assert=require('node:assert/strict');
+const script=JSON.parse(require('node:fs').readFileSync(0,'utf8'));
+for(const hash of ['#stack-check','#stack-copy-output','#bot_teams','#price_plans','']) {
+  const redirects=[]; let changed;
+  const location={hash,replace:url=>redirects.push(url)};
+  vm.runInNewContext(script,{location,addEventListener:(_,fn)=>{changed=fn;}});
+  assert.deepEqual(redirects,hash.startsWith('#stack-')?['stack-check.html'+hash]:[]);
+  location.hash='#stack-export'; changed();
+  assert.equal(redirects.at(-1),'stack-check.html#stack-export');
+}
+"""
+        subprocess.run(['node','-e',harness],input=json.dumps(script),text=True,cwd=ROOT,check=True)
 
     @unittest.skipUnless(shutil.which("node"), "Node is needed to exercise the browser comparison rules")
     def test_stack_comparison(self):

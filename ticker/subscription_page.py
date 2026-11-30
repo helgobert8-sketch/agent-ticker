@@ -22,6 +22,7 @@ LABELS = {
     "cloud_coding_agent": "Cloud coding agent",
     "event_triggered_agent": "Event-triggered automation",
     "persistent_agent": "Ongoing personal agent",
+    "bot_teams": "Reusable Bot teams",
 }
 ROW_KINDS = {
     "price_plans": "terms",
@@ -33,6 +34,7 @@ ROW_KINDS = {
     "cloud_coding_agent": "capability",
     "event_triggered_agent": "capability",
     "persistent_agent": "capability",
+    "bot_teams": "capability",
 }
 GROK_CURRENT = ("The X Subscription Plus", "The X Subscription Premium", "The X Subscription Super", "The X Subscription Ultra")
 GROK_ROUTINES = (*GROK_CURRENT[1:], "SuperGrok", "SuperGrok Plus", "SuperGrok Heavy", "X Premium+")
@@ -118,12 +120,12 @@ def plan_groups(meta):
             for name in names:
                 plan = plan_label(vendor, name)
                 tag = " <small>(legacy)</small>" if group == "legacy" else ""
-                groups.append(f'<label><input type="checkbox" data-plan data-vendor="{vendor}" value="{esc(plan)}" autocomplete="off"><span>{esc(name)}{tag}</span></label>')
+                groups.append(f'<label><input type="checkbox" data-plan data-vendor="{vendor}" data-legacy="{str(group == "legacy").lower()}" value="{esc(plan)}" autocomplete="off"><span>{esc(name)}{tag}</span></label>')
         groups.append("</details>")
     return "".join(groups)
 
 
-def render(baseline, state):
+def render(baseline, state, *, stack_check=False):
     if not baseline:
         return "<h1>Subscription map</h1><p>The baseline is not available in this build.</p>"
     meta = baseline["meta"]
@@ -145,20 +147,20 @@ def render(baseline, state):
         rows.append(f'<section class="map-row" id="{row}" data-label="{label}" data-kind="{ROW_KINDS[row]}"><h2>{label}</h2>{explanation}<div class="map-grid">{cards}</div></section>')
     definitions = "".join(f'<li><b>{esc(status.capitalize())}:</b> {esc(text)}</li>' for status, text in meta["status_definitions"].items())
     intro = f"""<section class="hero map-hero"><div class="kicker">{len(meta['vendors'])} products / {len(baseline['rows'])} comparison rows / official sources</div>
-<h1>Your stack.<br><span>The full picture.</span></h1><p>Compare what individual paid AI subscriptions include, from price and limits to coding and scheduled agents.</p>
-<p class="cta"><a class="btn" href="#stack-check">Check my stack <span aria-hidden="true">↗</span></a><a class="text-link" href="#price_plans">Explore the evidence ↓</a></p></section>
+<h1>Subscription map.<br><span>The evidence.</span></h1><p>Compare what individual paid AI subscriptions include, from price and limits to coding, ongoing agents and reusable Bot teams.</p>
+<p class="cta"><a class="btn" href="stack-check.html">Check my stack <span aria-hidden="true">↗</span></a><a class="text-link" href="#price_plans">Explore the evidence ↓</a></p></section>
 <div class="evidence-legend" aria-label="Evidence status key"><span><i class="status-light verified"></i>Verified</span><span><i class="status-light conditional"></i>Conditional</span><span><i class="status-light off"></i>Not included / not checked</span><a href="#map-method">What these mean ↗</a></div>
 <section class="map-guide"><p>{esc(meta['scope'])}</p>
 <details id="map-method"><summary>What is checked and what is automated?</summary>
-<p>The baseline was checked on <time>{esc(meta['checked'])}</time>. Scheduled cloud work can start without an open user session. Event-triggered work and an ongoing personal agent are checked separately; a one-off remote coding run does not establish either.
+<p>Baseline edition <time>{esc(meta['checked'])}</time>; every cell carries its own check date. Scheduled cloud work can start without an open user session. Event-triggered work, an ongoing personal agent and reusable Bot teams are checked separately; a one-off remote coding run does not establish them.
 No EU note is not a guarantee of availability.</p><ul>{definitions}</ul>
 <p>Daily runs look for related new ticker items using keywords where the ticker covers the vendor. They also compare readable text from each cell’s primary source against the last successful scan, without AI. A first scan only sets a comparison point; an unavailable scan is reported separately.</p>
 <p>Flags are review prompts: the page or topic may have changed without any plan entitlement changing. Automation never updates a cell’s claim, evidence status or editorial check date.</p></details></section>"""
-    comparison = f'''<div class="section-heading"><span class="eyebrow">The evidence / All {len(meta['vendors'])} products</span><a href="#stack-check">Back to your stack ↑</a></div>
+    comparison = f'''<div class="section-heading"><span class="eyebrow">The evidence / All {len(meta['vendors'])} products</span><a href="stack-check.html">Check your stack ↗</a></div>
 <div class="map-jumps" aria-label="Jump to comparison row">{"".join(row_links)}</div>{''.join(rows)}'''
-    stack = f"""<section class="stack-check" id="stack-check" data-baseline-checked="{esc(meta['checked'])}"><div class="kicker">Personal console / browser only</div><h2>Stack check</h2>
+    stack = f"""<section class="stack-check" id="stack-check" data-evidence-url="subscriptions.html" data-baseline-checked="{esc(meta['checked'])}"><div class="kicker">Personal console / browser only</div><h2>Stack check</h2>
 <p>Pick the subscriptions you pay for. No account: your choices stay on this page and are not sent or saved.</p>
-<p>Get a quick picture of what your stack covers, where plans overlap, and what still needs checking. No AI or export needed.</p>
+<p>Start with what your stack does not cover or establish, and the documented plans that would change it. Then see what you already own. No AI or export needed.</p>
 <div id="stack-controls" hidden>
 <fieldset><legend><span class="step-number">01</span> Your paid plans</legend><p class="muted">Open a vendor. Switch on the plans you have.</p><div class="plan-groups">{plan_groups(meta)}</div></fieldset>
 <fieldset><legend><span class="step-number">02</span> Matters to me <small id="priority-count" aria-live="polite">0 of 3</small></legend>
@@ -166,6 +168,14 @@ No EU note is not a guarantee of availability.</p><ul>{definitions}</ul>
 <details class="overlap-method"><summary>How overlap is counted</summary><p class="muted">The overlap count includes only capability rows and only verified, unflagged coverage. A capability counts once when two or more picked plans meet that bar; it doesn’t mean they offer the same product. Local coding, cloud coding, schedules, event triggers and ongoing personal agents are distinct. Price, billing, usage and named-model allowances appear as plan terms, not interchangeable capabilities. Conditional coverage may depend on tier, region or rollout.</p></details>
 <p id="stack-summary" role="status"></p>
 <div id="stack-results" hidden>
+<p class="map-jumps"><a href="#stack-needs-title">Missing first</a><a href="#stack-export">Prompt &amp; export</a><a href="#stack-verdict-title">Your coverage</a></p>
+<section class="stack-needs" aria-labelledby="stack-needs-title"><h3 id="stack-needs-title">Missing first: what would change your stack?</h3><p class="muted">An exclusion is a proven gap. Unconfirmed access is not an exclusion, but a documented alternative can still add a useful option. Reusable role Bots are not the same as a project's coding workers.</p><div id="stack-needs"></div><a href="#stack-export">Jump to your explanation prompt ↓</a></section>
+<section id="stack-export" class="stack-export" aria-label="Export stack check">
+<h3>Put your stack to use</h3><p class="muted">Optional: copy this comparison into your preferred AI for missing or unconfirmed capabilities first, the specific plan that changes them, and useful things you already own. The supplied facts should not send you away to research providers. The prompt requests at most 250 words; responses can vary by model.</p>
+<p class="muted">Copying only uses your clipboard. Nothing is sent automatically. If you paste it into an AI service, you share your selected plans with that service.</p>
+<div class="stack-export-actions"><label>Format <select id="stack-format"><option value="markdown">AI explanation prompt (Markdown)</option><option value="json">Full evidence data (JSON)</option></select></label>
+<button type="button" class="btn" id="stack-copy" disabled>Copy explanation prompt</button><span id="stack-copy-status" role="status"></span></div>
+<div id="stack-copy-preview" hidden><label for="stack-copy-output">Export text</label><textarea id="stack-copy-output" rows="12" readonly spellcheck="false"></textarea></div></section>
 <section class="stack-verdict" aria-labelledby="stack-verdict-title"><h3 id="stack-verdict-title">Your stack at a glance</h3><p id="stack-picked"></p><div id="stack-snapshot" class="stack-snapshot"></div><p id="stack-overlap"></p><p id="stack-next-step"></p><p class="muted">This is a dated source snapshot, not an account check. A confirmed category needs one qualifying plan, not every selected plan. Unconfirmed does not mean missing. Matching capabilities do not mean identical tools or wasted subscriptions.</p></section>
 <section class="stack-other-plans" aria-labelledby="stack-other-title"><h3 id="stack-other-title">What unselected plans would change</h3><p id="stack-alternatives-summary"></p><p class="muted">Every unselected plan is compared, even when your plans already cover a category. Only an explicit exclusion counts as a missing capability; an alternative can also offer firmer evidence or a different product in a category you already cover.</p><div id="stack-alternatives"></div></section>
 <details><summary>Plan details &amp; official sources</summary>
@@ -173,11 +183,10 @@ No EU note is not a guarantee of availability.</p><ul>{definitions}</ul>
 <details class="stack-detail-section"><summary>What your plans cover</summary><div id="stack-owned"></div></details>
 <section><h3>Unconfirmed or missing capabilities</h3><p class="muted">Other plans are shown for comparison, not as purchase recommendations.</p><div id="stack-gaps"></div></section>
 </details>
-<section class="stack-export" aria-label="Export stack check">
-<h3>Put your stack to use</h3><p class="muted">Optional: copy this comparison into your preferred AI for useful things your plans already enable, one concrete alternative, and a practical next move. The facts are supplied; it should not send you away to research them. The prompt requests at most 250 words; responses can vary by model.</p>
-<p class="muted">Copying only uses your clipboard. Nothing is sent automatically. If you paste it into an AI service, you share your selected plans with that service.</p>
-<div class="stack-export-actions"><label>Format <select id="stack-format"><option value="markdown">AI explanation prompt (Markdown)</option><option value="json">Full evidence data (JSON)</option></select></label>
-<button type="button" class="btn" id="stack-copy" disabled>Copy explanation prompt</button><span id="stack-copy-status" role="status"></span></div>
-<div id="stack-copy-preview" hidden><label for="stack-copy-output">Export text</label><textarea id="stack-copy-output" rows="12" readonly spellcheck="false"></textarea></div></section>
 </div></div><noscript>Enable JavaScript to compare your plans locally.</noscript></section>"""
-    return intro + stack + comparison + '<script src="subscriptions.js" defer></script>'
+    if stack_check:
+        hero = '<section class="hero map-hero"><div class="kicker">Your subscriptions / browser only</div><h1>Your stack.<br><span>The full picture.</span></h1><p>Find what is missing, which plan changes that, and what you can already put to work.</p><a class="text-link" href="subscriptions.html">Explore the complete Subscription map ↗</a></section>'
+        # Inert, source-backed card templates also power the selected-plan detail cards.
+        return hero + stack + '<template id="stack-evidence">' + ''.join(rows) + '</template><script src="subscriptions.js" defer></script>'
+    legacy = '''<script>(()=>{const redirect=()=>{if(location.hash.startsWith("#stack-"))location.replace("stack-check.html"+location.hash)};redirect();addEventListener("hashchange",redirect)})();</script><noscript><a href="stack-check.html">The Stack check has moved to its own page.</a></noscript>'''
+    return intro + comparison + legacy

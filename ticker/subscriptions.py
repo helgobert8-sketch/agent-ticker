@@ -21,6 +21,7 @@ ROW_TERMS = {
     "cloud_coding_agent": r"\b(?:cloud (?:agents?|sessions?|coding)|remote agents?|background (?:agents?|coding))\b",
     "event_triggered_agent": r"\b(?:event.triggered|webhooks?|GitHub triggers?|Slack triggers?|triggered automations?)\b",
     "persistent_agent": r"\b(?:always.on|persistent agents?|personal agents?|coordinator agents?|ongoing (?:work|projects?)|Devin Bots?|Grok Bot|dots)\b",
+    "bot_teams": r"\b(?:bot teams?|role.bots?|specialist bots?|multi.agent|agent teams?|agent orchestration|coordinat(?:e|ion)|delegat(?:e|ion)|Devin Bots?|Grok Bots?)\b",
 }
 ROW_PATTERNS = {row: re.compile(pattern, re.I) for row, pattern in ROW_TERMS.items()}
 RELATIVE_UPDATE_LINE = re.compile(

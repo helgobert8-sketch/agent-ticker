@@ -595,7 +595,7 @@ class PipelineTests(unittest.TestCase):
             self.assertIn('id="follow"', html)
             self.assertIn("What your AI subscriptions include, and what changed today.", html)
             self.assertIn("plans include, check your own stack in your browser, and get one daily brief of official changes.", html)
-            self.assertIn('href="subscriptions.html#stack-check">Check my stack', html)
+            self.assertIn('href="stack-check.html">Check my stack', html)
             self.assertIn('href="#daily-brief">Read the daily brief', html)
             self.assertIn('href="#follow">Follow', html)
             self.assertLess(html.index('id="timeline"'), html.index('id="follow"'))

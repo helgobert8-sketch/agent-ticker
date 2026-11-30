@@ -1,3 +1,4 @@
+.stack-needs .stack-need{border-top:1px solid var(--line);padding:14px 0;min-width:0}.stack-need h4{margin:0 0 8px;font-size:17px}.stack-need p{margin:8px 0}
 /* Polished hardware at the edges. Matte, quiet surfaces behind the facts. */
 :root {
   color-scheme: dark;

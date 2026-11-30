@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Agent-Ticker subscription map baseline",
-    "checked": "2026-11-29",
+    "checked": "2026-11-30",
     "scope": "Individual paid subscriptions, including existing standalone Cursor plans. The new X Subscription includes Grok and Cursor: select it once under Grok / X, not twice. Free, team, enterprise and API-only plans are outside this comparison. Prices are standard public web rates, not promotional or app-store quotes; EU examples are country-specific.",
     "audience": "Vibe coders first; business decision-makers second.",
     "vendors": [
@@ -17,6 +17,7 @@
       "billing_model",
       "usage_limits",
       "top_model_access",
+      "bot_teams",
       "coding_agent",
       "cloud_coding_agent",
       "always_on_agent",
@@ -33,12 +34,12 @@
       "verified": "Official sources state this benefit or buying term.",
       "conditional": "Availability, allowance, rollout or legacy plan varies, or the cell combines verified statements with explicitly named unknowns.",
       "not included": "Official source explicitly excludes the feature for the whole cell.",
-      "not checked": "No cell-level claim was verified; the URL is the official starting point."
+      "not checked": "The defined entitlement is not established by the dated official sources. Related features may be documented; uncertainty is not an exclusion."
     },
     "status_counts": {
       "verified": 28,
-      "conditional": 25,
-      "not checked": 1
+      "conditional": 28,
+      "not checked": 4
     },
     "tiers": {
       "claude": [
@@ -94,7 +95,8 @@
       "always_on_agent": "Scheduled work runs in the provider cloud without an open local session. This does not prove an ongoing personal agent.",
       "event_triggered_agent": "An external event, not just a timer or manual message, can start agent work. Connections and trigger setup are required.",
       "persistent_agent": "An ongoing agent or coordinator retains context across tasks and can keep responsibility between conversations; one-off cloud sessions alone do not qualify.",
-      "top_model_access": "Named models included in this plan versus paid-extra models, by surface. Model brands and speed modes are not interchangeable boolean capabilities, so this row is a buying term, not a capability gap."
+      "top_model_access": "Named models included in this plan versus paid-extra models, by surface. Model brands and speed modes are not interchangeable boolean capabilities, so this row is a buying term, not a capability gap.",
+      "bot_teams": "Multiple separately configured, reusable role Bots with their own context or memory that can coordinate work. Project coordinators and task-scoped coding subagents are related delegation tools, not automatically an equivalent role-Bot team. Not checked means an equivalent plan entitlement is not established, not that the vendor cannot do teamwork."
     },
     "plan_notes": {
       "grok": "Current X Subscription plans already include Cursor. Legacy X Premium+ / SuperGrok are different plans, not the new bundle.",
@@ -1421,6 +1423,158 @@
           "https://antigravity.google/docs/commands/automation/"
         ],
         "reviewed_source_hash": "bfe633a708e4ecaa0dd72010b3c76e802b4618fea4647eaee39a20e49181cd04"
+      }
+    },
+    "bot_teams": {
+      "claude": {
+        "value": "Claude Projects has a staged public beta with a coordinator, shared memory and parallel worker threads; experimental Claude Code agent teams also coordinate sessions. These sources do not establish separately reusable role Bots with individual memory coordinating as a team.",
+        "source_url": "https://code.claude.com/docs/en/claude-projects",
+        "checked": "2026-11-30",
+        "status": "not checked",
+        "tier_status": {
+          "Pro": "not checked",
+          "Max (formerly Max 5×)": "not checked",
+          "Ultra (formerly Max 20×)": "not checked"
+        },
+        "tier_values": {
+          "Pro": "Pro: Claude Projects has a staged public beta with a coordinator, shared memory and parallel worker threads; experimental Claude Code agent teams also coordinate sessions. These sources do not establish separately reusable role Bots with individual memory coordinating as a team.",
+          "Max (formerly Max 5×)": "Max (formerly Max 5×): Claude Projects has a staged public beta with a coordinator, shared memory and parallel worker threads; experimental Claude Code agent teams also coordinate sessions. These sources do not establish separately reusable role Bots with individual memory coordinating as a team.",
+          "Ultra (formerly Max 20×)": "Ultra (formerly Max 20×): Claude Projects has a staged public beta with a coordinator, shared memory and parallel worker threads; experimental Claude Code agent teams also coordinate sessions. These sources do not establish separately reusable role Bots with individual memory coordinating as a team."
+        },
+        "note": "Multiple separately configured, reusable role Bots with their own context or memory that can coordinate work. Project coordinators and task-scoped coding subagents are related delegation tools, not automatically an equivalent role-Bot team. Not checked means an equivalent plan entitlement is not established, not that the vendor cannot do teamwork.",
+        "source_urls": [
+          "https://code.claude.com/docs/en/claude-projects",
+          "https://code.claude.com/docs/en/agent-teams",
+          "https://claude.com/pricing"
+        ]
+      },
+      "chatgpt": {
+        "value": "Current Codex clients support specialized parallel subagents and custom worker instructions; eligible ChatGPT Work accounts can delegate too. Dots is an ongoing assistant with separate rollout/region conditions. These sources do not establish a team of separately reusable role Bots on this personal tier.",
+        "source_url": "https://developers.openai.com/codex/multi-agent/",
+        "checked": "2026-11-30",
+        "status": "not checked",
+        "tier_status": {
+          "Go": "not checked",
+          "Plus": "not checked",
+          "Pro 100": "not checked",
+          "Pro 200": "not checked",
+          "Pro 500": "not checked"
+        },
+        "tier_values": {
+          "Go": "Go: Current Codex clients support specialized parallel subagents and custom worker instructions; eligible ChatGPT Work accounts can delegate too. Dots is an ongoing assistant with separate rollout/region conditions. These sources do not establish a team of separately reusable role Bots on this personal tier.",
+          "Plus": "Plus: Current Codex clients support specialized parallel subagents and custom worker instructions; eligible ChatGPT Work accounts can delegate too. Dots is an ongoing assistant with separate rollout/region conditions. These sources do not establish a team of separately reusable role Bots on this personal tier.",
+          "Pro 100": "Pro 100: Current Codex clients support specialized parallel subagents and custom worker instructions; eligible ChatGPT Work accounts can delegate too. Dots is an ongoing assistant with separate rollout/region conditions. These sources do not establish a team of separately reusable role Bots on this personal tier.",
+          "Pro 200": "Pro 200: Current Codex clients support specialized parallel subagents and custom worker instructions; eligible ChatGPT Work accounts can delegate too. Dots is an ongoing assistant with separate rollout/region conditions. These sources do not establish a team of separately reusable role Bots on this personal tier.",
+          "Pro 500": "Pro 500: Current Codex clients support specialized parallel subagents and custom worker instructions; eligible ChatGPT Work accounts can delegate too. Dots is an ongoing assistant with separate rollout/region conditions. These sources do not establish a team of separately reusable role Bots on this personal tier."
+        },
+        "note": "Multiple separately configured, reusable role Bots with their own context or memory that can coordinate work. Project coordinators and task-scoped coding subagents are related delegation tools, not automatically an equivalent role-Bot team. Not checked means an equivalent plan entitlement is not established, not that the vendor cannot do teamwork.",
+        "source_urls": [
+          "https://developers.openai.com/codex/multi-agent/",
+          "https://help.openai.com/en/articles/20001530-getting-started-with-your-dot",
+          "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers"
+        ]
+      },
+      "grok": {
+        "value": "Eligible Grok Bot accounts can use several Bots in parallel. Bots coordinate, keep separate conversations and learned roles, and each has a screen on a shared cloud computer.",
+        "source_url": "https://docs.x.ai/grok-bot/faq",
+        "checked": "2026-11-30",
+        "status": "conditional",
+        "tier_status": {
+          "The X Subscription Plus": "not included",
+          "The X Subscription Premium": "verified",
+          "The X Subscription Super": "verified",
+          "The X Subscription Ultra": "verified",
+          "SuperGrok Lite": "not included",
+          "SuperGrok": "verified",
+          "SuperGrok Plus": "verified",
+          "SuperGrok Heavy": "verified",
+          "X Premium+": "verified"
+        },
+        "tier_values": {
+          "The X Subscription Plus": "The X Subscription Plus: this tier explicitly does not include Grok Bot; no included reusable Bot team is established.",
+          "The X Subscription Premium": "The X Subscription Premium: Eligible Grok Bot accounts can use several Bots in parallel. Bots coordinate, keep separate conversations and learned roles, and each has a screen on a shared cloud computer.",
+          "The X Subscription Super": "The X Subscription Super: Eligible Grok Bot accounts can use several Bots in parallel. Bots coordinate, keep separate conversations and learned roles, and each has a screen on a shared cloud computer.",
+          "The X Subscription Ultra": "The X Subscription Ultra: Eligible Grok Bot accounts can use several Bots in parallel. Bots coordinate, keep separate conversations and learned roles, and each has a screen on a shared cloud computer.",
+          "SuperGrok Lite": "SuperGrok Lite: this tier explicitly does not include Grok Bot; no included reusable Bot team is established.",
+          "SuperGrok": "SuperGrok: Eligible Grok Bot accounts can use several Bots in parallel. Bots coordinate, keep separate conversations and learned roles, and each has a screen on a shared cloud computer. Link this eligible legacy subscription to the documented Cursor/Grok Bot account first. Linked usage grants do not add together.",
+          "SuperGrok Plus": "SuperGrok Plus: Eligible Grok Bot accounts can use several Bots in parallel. Bots coordinate, keep separate conversations and learned roles, and each has a screen on a shared cloud computer. Link this eligible legacy subscription to the documented Cursor/Grok Bot account first. Linked usage grants do not add together.",
+          "SuperGrok Heavy": "SuperGrok Heavy: Eligible Grok Bot accounts can use several Bots in parallel. Bots coordinate, keep separate conversations and learned roles, and each has a screen on a shared cloud computer. Link this eligible legacy subscription to the documented Cursor/Grok Bot account first. Linked usage grants do not add together.",
+          "X Premium+": "X Premium+: Eligible Grok Bot accounts can use several Bots in parallel. Bots coordinate, keep separate conversations and learned roles, and each has a screen on a shared cloud computer. Link this eligible legacy subscription to the documented Cursor/Grok Bot account first. Linked usage grants do not add together."
+        },
+        "note": "Multiple separately configured, reusable role Bots with their own context or memory that can coordinate work. Project coordinators and task-scoped coding subagents are related delegation tools, not automatically an equivalent role-Bot team. Not checked means an equivalent plan entitlement is not established, not that the vendor cannot do teamwork. Legacy X Premium+ and eligible SuperGrok access require the documented account link. Usage grants do not add together.",
+        "source_urls": [
+          "https://docs.x.ai/grok-bot/faq",
+          "https://docs.x.ai/grok-bot/get-started",
+          "https://docs.x.ai/x-subscription/pricing"
+        ]
+      },
+      "cursor": {
+        "value": "Eligible legacy Cursor accounts include Grok Bot: several cooperating role Bots with separate conversations on a shared cloud computer. Cursor Projects separately offers a coordinator and many workers. This does not create a second new X subscription.",
+        "source_url": "https://docs.x.ai/grok-bot/faq",
+        "source_urls": [
+          "https://docs.x.ai/grok-bot/faq",
+          "https://cursor.com/docs/account/pricing/legacy-cursor-plans",
+          "https://cursor.com/docs/agent/projects"
+        ],
+        "checked": "2026-11-30",
+        "status": "conditional",
+        "tier_status": {
+          "Pro": "verified",
+          "Pro+": "verified",
+          "Ultra": "verified",
+          "Start (India only)": "conditional"
+        },
+        "tier_values": {
+          "Pro": "Pro: Eligible legacy Cursor accounts include Grok Bot: several cooperating role Bots with separate conversations on a shared cloud computer. Cursor Projects separately offers a coordinator and many workers. This does not create a second new X subscription.",
+          "Pro+": "Pro+: Eligible legacy Cursor accounts include Grok Bot: several cooperating role Bots with separate conversations on a shared cloud computer. Cursor Projects separately offers a coordinator and many workers. This does not create a second new X subscription.",
+          "Ultra": "Ultra: Eligible legacy Cursor accounts include Grok Bot: several cooperating role Bots with separate conversations on a shared cloud computer. Cursor Projects separately offers a coordinator and many workers. This does not create a second new X subscription.",
+          "Start (India only)": "Start (India only): generic legacy-plan Bot language and Project documentation do not resolve this India-only tier separately; do not assume an unconditional role-Bot entitlement."
+        },
+        "note": "Multiple separately configured, reusable role Bots with their own context or memory that can coordinate work. Project coordinators and task-scoped coding subagents are related delegation tools, not automatically an equivalent role-Bot team. Not checked means an equivalent plan entitlement is not established, not that the vendor cannot do teamwork."
+      },
+      "devin": {
+        "value": "Max includes multiple configured Devin Bots, each with its own outcome, memory and connections. Each Bot starts and follows child sessions as its work needs. All Bot and child-session work consumes the Max quota and any enabled on-demand credits; this is not unlimited compute. Pro does not include Bots.",
+        "source_url": "https://docs.devin.ai/work-with-devin/bots",
+        "checked": "2026-11-30",
+        "status": "conditional",
+        "tier_status": {
+          "Pro": "not included",
+          "Max": "verified"
+        },
+        "tier_values": {
+          "Pro": "Pro: this tier explicitly does not include Devin Bots; no included reusable Bot team is established.",
+          "Max": "Max: Max includes multiple configured Devin Bots, each with its own outcome, memory and connections. Each Bot starts and follows child sessions as its work needs. All Bot and child-session work consumes the Max quota and any enabled on-demand credits; this is not unlimited compute. Pro does not include Bots."
+        },
+        "source_urls": [
+          "https://docs.devin.ai/work-with-devin/bots",
+          "https://docs.devin.ai/work-with-devin/bots/usage-limits",
+          "https://devin.ai/pricing"
+        ],
+        "note": "Multiple separately configured, reusable role Bots with their own context or memory that can coordinate work. Project coordinators and task-scoped coding subagents are related delegation tools, not automatically an equivalent role-Bot team. Not checked means an equivalent plan entitlement is not established, not that the vendor cannot do teamwork."
+      },
+      "gemini": {
+        "value": "Antigravity documents parallel subagents with their own conversations and scripted Dynamic Workflows. That is real delegation, but these sources do not establish a team of separately reusable role Bots with their own durable memory.",
+        "source_url": "https://antigravity.google/docs/features/",
+        "checked": "2026-11-30",
+        "status": "not checked",
+        "tier_status": {
+          "Google AI Plus": "not checked",
+          "Google AI Pro": "not checked",
+          "Google AI Ultra 5×": "not checked",
+          "Google AI Ultra 20×": "not checked"
+        },
+        "tier_values": {
+          "Google AI Plus": "Google AI Plus: Antigravity documents parallel subagents with their own conversations and scripted Dynamic Workflows. That is real delegation, but these sources do not establish a team of separately reusable role Bots with their own durable memory.",
+          "Google AI Pro": "Google AI Pro: Antigravity documents parallel subagents with their own conversations and scripted Dynamic Workflows. That is real delegation, but these sources do not establish a team of separately reusable role Bots with their own durable memory.",
+          "Google AI Ultra 5×": "Google AI Ultra 5×: Antigravity documents parallel subagents with their own conversations and scripted Dynamic Workflows. That is real delegation, but these sources do not establish a team of separately reusable role Bots with their own durable memory.",
+          "Google AI Ultra 20×": "Google AI Ultra 20×: Antigravity documents parallel subagents with their own conversations and scripted Dynamic Workflows. That is real delegation, but these sources do not establish a team of separately reusable role Bots with their own durable memory."
+        },
+        "note": "Multiple separately configured, reusable role Bots with their own context or memory that can coordinate work. Project coordinators and task-scoped coding subagents are related delegation tools, not automatically an equivalent role-Bot team. Not checked means an equivalent plan entitlement is not established, not that the vendor cannot do teamwork.",
+        "source_urls": [
+          "https://antigravity.google/docs/features/",
+          "https://antigravity.google/docs/plans/",
+          "https://one.google.com/intl/de_de/about/google-ai-plans/"
+        ]
       }
     }
   }

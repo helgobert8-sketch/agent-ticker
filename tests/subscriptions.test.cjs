@@ -124,6 +124,9 @@ test("marked uncertain plan terms inform the next action ahead of unmarked capab
   const picked = [{ name: "A Pro", vendor: "a", selected: true }];
   const marked = new Set(["usage_limits"]);
   assert.match(compare.nextStep(compare(rows, picked, marked), marked), /^Check usage limits/);
+  for (const format of ["json","markdown"]) {
+    assert.doesNotThrow(()=>compare.agentExport(rows,picked,marked,format));
+  }
 });
 
 test("marked model allowance is visible first without becoming a capability or gap", () => {
@@ -282,6 +285,41 @@ test("unchecked and excluded plans retain the full vendor source card and flags"
   }
 });
 
+test("missing-first recommendations distinguish unknowns, exclusions and eligible current offers", () => {
+  const plans = [
+    {name:"Existing A",vendor:"a",selected:true},
+    {name:"Existing B",vendor:"b",selected:true},
+    {name:"Current C",vendor:"c",selected:false},
+    {name:"Current D",vendor:"d",selected:false},
+    {name:"Legacy E",vendor:"e",selected:false,legacy:true},
+  ];
+  const row = (id,selectedStatus) => ({id,label:id,kind:"capability",cells:Object.fromEntries(plans.map(plan=>[plan.vendor,{
+    tiers:{[plan.name]:plan.selected?selectedStatus:"verified"},
+    status:"verified",verified:true,value:`Documented ${id} for ${plan.name}`,
+    sources:["https://example.test/feature","https://example.test/eligibility"],
+  }]))});
+  const cloud=row("cloud_coding_agent","conditional"), bots=row("bot_teams","not checked");
+  const result=compare([cloud,bots],plans,new Set());
+  const needs=compare.missingFirst(result,new Set());
+  assert.equal(needs[0].rowId,"bot_teams");
+  assert.equal(needs[0].missing,false);
+  assert.deepEqual(needs[0].options.map(option=>option.plan),["Current C","Current D"]);
+  assert.ok(needs[0].options.every(option=>option.detail.startsWith("Documented bot_teams")&&option.sources.length===2));
+  assert.equal(result.alternatives.find(plan=>plan.plan==="Current C").checks.find(check=>check.rowId==="bot_teams").relationship,"confirmed alternative");
+  const excluded=row("event_triggered_agent","not included");
+  const prioritized=compare.missingFirst(compare([cloud,bots,excluded],plans,new Set(["cloud_coding_agent"])),new Set(["cloud_coding_agent"]));
+  assert.equal(prioritized[0].rowId,"event_triggered_agent");
+  assert.equal(prioritized[0].missing,true);
+  assert.equal(prioritized[1].rowId,"cloud_coding_agent");
+  bots.cells.c.reviewDate="2026-11-30";
+  const flagged=compare.missingFirst(compare([bots],plans,new Set()),new Set());
+  assert.deepEqual(flagged[0].options.map(option=>option.plan),["Current D"]);
+  const data=JSON.parse(compare.agentExport([cloud,bots],plans,new Set(),"json"));
+  assert.equal(data.opportunities[0].rowId,"bot_teams");
+  assert.equal(data.opportunities[0].missing,false);
+  assert.match(data.prompt,/not evidence those vendors cannot do teamwork/);
+});
+
 test("agent exports every picked plan in every row with values and review flags", () => {
   const sources = ["https://docs.x.ai/grok", "https://docs.x.ai/grok/faq"];
   const checked = "2026-11-25";
@@ -327,7 +365,7 @@ test("agent exports every picked plan in every row with values and review flags"
   const marked = new Set(["always_on_agent"]);
   const data = JSON.parse(compare.agentExport(exportRows, picked, marked, "json", context));
   assert.equal(data.exportedAt, "2026-11-28");
-  assert.deepEqual(data.source, { page: context.pageUrl, baselineChecked: "2026-11-25", cellsChecked: "2026-11-25" });
+  assert.deepEqual(data.source, { page: context.pageUrl, evidence: context.pageUrl, baselineChecked: "2026-11-25", cellsChecked: "2026-11-25" });
   assert.equal(data.rows.length, 6);
   for (const row of data.rows) {
     assert.deepEqual(row.plans.flatMap(group => group.plans), ["SuperGrok Lite", "Claude Pro"]);
@@ -346,12 +384,12 @@ test("agent exports every picked plan in every row with values and review flags"
   assert.match(data.prompt,/at most 250 words/);
   assert.match(data.prompt,/Use what you own/);
   assert.match(data.prompt,/vendor I do not already pay for/);
-  assert.match(data.prompt,/Do not merely repeat my subscription list/);
+  assert.match(data.prompt,/Do not merely repeat my subscriptions/);
   assert.equal(data.snapshot[0].capability, "Always-on agent");
   assert.equal(data.snapshot[0].state, "Needs checking");
 
   const markdown = compare.agentExport(exportRows, picked, marked, "markdown", context);
-  assert.ok(markdown.includes(`Export date: 2026-11-28\nSource: [Agent-Ticker subscription map](<${context.pageUrl}>) · cells checked 2026-11-25`));
+  assert.ok(markdown.includes(`Export date: 2026-11-28\nSource: [Agent-Ticker stack check](<${context.pageUrl}>) · [Subscription map](<${context.pageUrl}>) · cells checked 2026-11-25`));
   assert.ok(markdown.includes("## Terms of your plans\n### Price & plans"));
   for (const [, label] of rowSpecs) assert.ok(markdown.includes(`### ${label}`));
   assert.ok(markdown.includes("- SuperGrok Lite: review needed (checked 2026-11-25; review flagged since 2026-11-27)"));
