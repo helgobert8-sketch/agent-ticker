@@ -633,14 +633,20 @@
     document.querySelector("#stack-needs").replaceChildren(...(needs.length ? needs.map(need => {
       const card = node("article", null, "stack-need");
       card.append(node("h4", need.capability + (need.mustHave ? " · Your priority" : "")));
+      card.append(node("p", need.missing ? "Not included in this stack" : "Unconfirmed in this stack", "stack-state"));
       card.append(node("p", need.missing ? "Explicitly excluded from every selected plan." : "Not established for your selected plans. This is not proof of absence; documented related features and access conditions remain below."));
       if (need.options.length) {
-        card.append(node("p", `Documented current-plan options: ${need.options.map(option => option.plan).join(" · ")}.`));
-        const facts = node("details");
+        card.append(node("h5", "Documented current-plan options"));
+        const names = node("ul", null, "stack-need-options");
+        names.append(...need.options.map(option => node("li", option.plan)));
+        card.append(names);
+        const facts = node("details", null, "stack-need-details");
         facts.append(node("summary", "What these plans change · official sources"));
+        const body = node("div", null, "stack-need-detail-body");
         for (const option of need.options) {
-          facts.append(node("h5",option.plan),node("p",option.detail));
-          if (option.price) facts.append(node("p",option.price,"muted"));
+          const optionCard = node("section", null, "stack-need-option");
+          optionCard.append(node("h5",option.plan),node("p",option.detail));
+          if (option.price) optionCard.append(node("p",option.price,"muted"));
           const citations = node("p",null,"muted");
           for (const [index,url] of option.sources.entries()) {
             if (index) citations.append(" · ");
@@ -648,8 +654,10 @@
             source.href=url;source.target="_blank";source.rel="noopener noreferrer";
             citations.append(source);
           }
-          facts.append(citations);
+          optionCard.append(citations);
+          body.append(optionCard);
         }
+        facts.append(body);
         card.append(facts);
       } else card.append(node("p","No verified current-plan alternative is established in this snapshot."));
       const evidence = node("a","See official evidence ↗");
