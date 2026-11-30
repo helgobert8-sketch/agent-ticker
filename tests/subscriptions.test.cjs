@@ -2,6 +2,73 @@ const assert = require("node:assert/strict");
 const test = require("node:test");
 const compare = require("../static/subscriptions.js");
 
+function claudeCatalogue() {
+  const baseline = require("../data/subscription_map_baseline_2026-11-25.json");
+  const names = baseline.meta.tiers.claude;
+  return {
+    plans: names.map((name, index) => ({ name: "Claude " + name, vendor: "claude", selected: index === 0 })),
+    rows: baseline.meta.rows.map(id => {
+      const raw = baseline.rows[id].claude;
+      return { id, label: id, cells: { claude: {
+        status: raw.status, verified: raw.status === "verified", vendorLabel: "Claude", checked: raw.checked,
+        tiers: Object.fromEntries(names.map(name => ["Claude " + name, raw.tier_status[name]])),
+        details: Object.fromEntries(names.map(name => ["Claude " + name, raw.tier_values[name]])),
+        value: raw.value, note: raw.note || "", euNote: raw.eu_note || "",
+        sources: [raw.source_url, ...(raw.source_urls || [])],
+      } } };
+    }),
+  };
+}
+
+test("Claude Pro's next tier exposes real price, allowance, model and separate API-credit differences", () => {
+  const { rows, plans } = claudeCatalogue();
+  const [tier] = compare.nextTierComparisons(rows, plans);
+  assert.equal(tier.currentPlan, "Claude Pro");
+  assert.equal(tier.nextPlan, "Claude Max (formerly Max 5×)");
+  assert.deepEqual(tier.differences.map(item => item.rowId), ["price_plans", "usage_limits", "top_model_access", "billing_model"]);
+  const byId = Object.fromEntries(tier.differences.map(item => [item.rowId, item]));
+  assert.match(byId.price_plans.current.value, /\$20\/month/);
+  assert.match(byId.price_plans.next.value, /\$100\/month/);
+  assert.match(byId.usage_limits.next.value, /5× Pro/);
+  assert.match(byId.top_model_access.current.value, /require usage credits/);
+  assert.match(byId.top_model_access.next.value, /50% of the weekly allowance/);
+  assert.match(byId.billing_model.next.value, /not extra Claude app or Claude Code allowance/);
+  assert.ok(byId.usage_limits.next.checked);
+  assert.ok(byId.top_model_access.next.sources.length);
+  const json = JSON.parse(compare.agentExport(rows, plans, new Set(), "json"));
+  assert.deepEqual(json.nextTierComparisons[0], tier);
+  const markdown = compare.agentExport(rows, plans, new Set(), "markdown");
+  assert.match(markdown, /## Next tier, same provider/);
+  assert.ok(markdown.includes(byId.top_model_access.next.value));
+  assert.ok(markdown.includes(byId.top_model_access.next.sources[0]));
+});
+
+test("next tier is above the highest selected current tier; top and legacy plans are not upsold", () => {
+  const { rows, plans } = claudeCatalogue();
+  plans[1].selected = true;
+  assert.equal(compare.nextTierComparisons(rows, plans)[0].currentPlan, plans[1].name);
+  assert.equal(compare.nextTierComparisons(rows, plans)[0].nextPlan, plans[2].name);
+  plans[2].selected = true;
+  assert.equal(compare.nextTierComparisons(rows, plans)[0].state, "no higher tier");
+  const legacy = plans.map(plan => ({ ...plan, legacy: true }));
+  assert.equal(compare.nextTierComparisons(rows, legacy)[0].state, "legacy");
+  assert.deepEqual(compare.nextTierComparisons(rows, legacy)[0].differences, []);
+  assert.deepEqual(compare.nextTierComparisons(rows, plans.map(plan => ({ ...plan, selected: false }))), []);
+});
+
+test("flagged, unknown or vendor-only terms never become proven next-tier benefits", () => {
+  const { rows, plans } = claudeCatalogue();
+  rows.find(row => row.id === "usage_limits").cells.claude.reviewDate = "2026-12-01";
+  const models = rows.find(row => row.id === "top_model_access").cells.claude;
+  models.tiers[plans[0].name] = "not checked";
+  rows.find(row => row.id === "billing_model").cells.claude.details = {};
+  const [tier] = compare.nextTierComparisons(rows, plans);
+  assert.deepEqual(tier.differences.map(item => item.rowId), ["price_plans"]);
+  assert.equal(tier.unresolved.length, 3);
+  assert.match(tier.message, /No tier-specific benefit difference/);
+  assert.ok(tier.unresolved.some(item => item.currentStatus === "review needed"));
+});
+
 const tierCell = (names, status, verified = false) => ({
   tiers: Object.fromEntries(names.map(name => [name, status])), verified,
 });
