@@ -32,10 +32,12 @@ def nice_date(d, precision="day"):
 
 
 def page(title, body, active, description="What changed today at Devin, Claude Code, Codex, Cursor, Gemini and Grok.", legal=False):
+    tabs = [("home", "index.html", "Today"), ("stack", "stack-check.html", "Stack check"), ("subscriptions", "subscriptions.html", "Subscription map"), ("pricing", "pricing.html", "Price watch"), ("archive", "archive.html", "Archive"), ("autonomy", "autonomy.html", "How it runs"), ("sponsor", "sponsor.html", "Sponsor")]
     nav = "".join(
         f'<a href="{href}"{" class=on aria-current=page" if key == active else ""}>{label}</a>'
-        for key, href, label in [("home", "index.html", "Today"), ("stack", "stack-check.html", "Stack check"), ("subscriptions", "subscriptions.html", "Subscription map"), ("pricing", "pricing.html", "Price watch"), ("archive", "archive.html", "Archive"), ("autonomy", "autonomy.html", "How it runs"), ("sponsor", "sponsor.html", "Sponsor")]
+        for key, href, label in tabs
     )
+    tab_paths = ",".join(href for _, href, _ in tabs)
     footer_intro = ("Subscription facts use a checked baseline and are not rewritten by daily scans."
                     if active in ("subscriptions", "stack") else
                     "Agent-Ticker is collected and published every day without a human in the loop; items are written by an AI editor or its rule-based fallback.")
@@ -49,7 +51,9 @@ def page(title, body, active, description="What changed today at Devin, Claude C
 <link rel="alternate" type="application/rss+xml" title="Agent-Ticker" href="feed.xml">
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48 64x64">
 <link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
-<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="control-room.css"></head>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="control-room.css">
+<link rel="stylesheet" href="page-transitions.css">
+<script src="page-transitions.js" data-tabs="{E_(tab_paths)}" blocking="render"></script></head>
 <body class="page-{E_(active)}"><a class="skip-link" href="#main">Skip to content</a><header><div class="wrap bar"><a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i></span>Agent<span class="logo-dash">—</span>Ticker</a><nav aria-label="Main navigation">{nav}</nav></div>{SPONSOR_LINE}</header>
 <main class="wrap" id="main">{body}</main>
 <footer class="wrap"><p>{footer_intro}
