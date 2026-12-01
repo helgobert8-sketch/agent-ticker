@@ -935,3 +935,11 @@ test("coverage labels explain open and recheck pending states in plain words", (
   assert.equal(compare.coverageMeaning({ ...base, state: "Confirmed", confirmedIn: ["Claude Pro"] }).label, "Confirmed in this stack");
   assert.equal(compare.coverageMeaning({ ...base, kind: "terms", state: "Terms documented" }).explanation, "");
 });
+
+test("coverage rows summarize which selected plans each status applies to", () => {
+  const item = { kind: "capability", confirmedIn: ["Devin Max", "X Premium+"], includedWithConditionsIn: [], recheckPendingIn: ["SuperGrok"],
+    checkAccessFor: ["Claude Max"], notIncludedIn: ["ChatGPT Pro 100"] };
+  assert.equal(compare.coveragePlans(item),
+    "You have this in: Devin Max, X Premium+ · Recheck pending in: SuperGrok · Open for: Claude Max · Not included in: ChatGPT Pro 100");
+  assert.equal(compare.coveragePlans({ ...item, kind: "terms", recheckPendingIn: [], checkAccessFor: [], notIncludedIn: [] }), "Documented for: Devin Max, X Premium+");
+});
