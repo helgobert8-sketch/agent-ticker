@@ -924,8 +924,8 @@ test("coverage labels explain open and recheck pending states in plain words", (
   assert.match(open.explanation, /do not say your plan includes this\. That is not proof it is missing\./);
   const recheck = compare.coverageMeaning({ ...base, state: "Recheck pending", recheckPendingIn: ["Claude Pro", "Devin Max"],
     recheckFacts: [{ documentedStatus: "verified" }, { documentedStatus: "verified" }] });
-  assert.equal(recheck.label, "Recheck pending · confirmed before, source changed");
-  assert.match(recheck.explanation, /^Confirmed at the last review; the official source has changed since/);
+  assert.equal(recheck.label, "Recheck pending · confirmed before, check again");
+  assert.match(recheck.explanation, /^Confirmed at the last review; since then the official source changed or the vendor posted an update/);
   const conditional = compare.coverageMeaning({ ...base, state: "Recheck pending", recheckPendingIn: ["Claude Pro"],
     recheckFacts: [{ documentedStatus: "conditional" }] });
   assert.match(conditional.label, /included with conditions before/);

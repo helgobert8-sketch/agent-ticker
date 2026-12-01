@@ -266,8 +266,8 @@
       explanation: "The official sources checked do not say " + yours + " include" + (yours === "your plan" ? "s" : "") + " this. That is not proof it is missing." };
     if (item.state === "Recheck pending") {
       const prior = (item.recheckFacts || []).some(fact => fact.documentedStatus === "verified") ? "confirmed" : "included with conditions";
-      return { label: "Recheck pending · " + prior + " before, source changed",
-        explanation: prior[0].toUpperCase() + prior.slice(1) + " at the last review; the official source has changed since and is being rechecked. This is not a sign that it is missing." };
+      return { label: "Recheck pending · " + prior + " before, check again",
+        explanation: prior[0].toUpperCase() + prior.slice(1) + " at the last review; since then the official source changed or the vendor posted an update, so it is being rechecked. This is not a sign that it is missing." };
     }
     if (item.state === "Not included") return { label: "Not included", explanation: "The official sources state that " + yours + " exclude" + (yours === "your plan" ? "s" : "") + " this." };
     return { label: item.state, explanation: "" };
@@ -977,7 +977,7 @@
         if (label) card.append(node("h5", label));
         for (const fact of facts) {
           const state = fact.documentedStatus ? (fact.documentedStatus === "conditional" ? "included with conditions" : "confirmed") +
-              (fact.checked ? " " + fact.checked : "") + (fact.reviewSince ? ", source changed " + fact.reviewSince : "") :
+              (fact.checked ? " " + fact.checked : "") + (fact.reviewSince ? ", flagged for recheck " + fact.reviewSince : "") :
             fact.status === "conditional" ? (item.kind === "terms" ? "Conditional terms" : "Included with conditions") :
             item.kind === "terms" ? (fact.status === "review needed" ? "Review needed" : "Open") : fact.status === "review needed" ? "source under review" : "";
           const warning = node("p", `${fact.plan}${state ? " · " + state : ""}: ${fact.detail}${fact.note ? " " + fact.note : ""}${fact.euNote ? " " + fact.euNote : ""} `);
