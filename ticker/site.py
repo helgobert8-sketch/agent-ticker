@@ -507,7 +507,8 @@ def rss(entries, briefs):
         if b.get("source_note"):
             desc += f"<p>{E_(b['source_note'])}</p>"
         items.append((d + "T06:30:00", f"Brief · {nice_date(d)}: {b['headline']}", f"{SITE_URL}/day-{d}.html", desc, f"brief-{d}"))
-    for e in entries[:50]:
+    recent = sorted(entries, key=lambda e: (e.get("first_seen") or e["published"], e["published"]), reverse=True)[:50]
+    for e in recent:
         title = f"{AGENTS[e['agent']]['name']}: {e.get('headline') or e['title']}"
         items.append((e["published"] + "T06:00:00", title, entry_link(e), e.get("takeaway") or "", e["id"]))
     out = []

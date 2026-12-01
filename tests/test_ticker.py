@@ -783,6 +783,17 @@ class PipelineTests(unittest.TestCase):
         ide_new = run.merge([], [ide_a, ide_b], "2026-12-01", 30, set())
         self.assertEqual([e["id"] for e in ide_new], [ide_a["id"], ide_b["id"]])
 
+    def test_rss_includes_newly_discovered_month_precision_entry_past_50_newer_items(self):
+        newer = []
+        for i in range(55):
+            e = sources.entry("devin", f"Devin update {i}", "Body.", "https://docs.devin.ai", "2026-12-10", sources.SOURCES["devin"])
+            e["first_seen"] = "2026-12-10"
+            newer.append(e)
+        grok = sources.entry("grok", "December Grok release", "Body.", "https://docs.x.ai", "2026-12-01", sources.SOURCES["grok"], precision="month")
+        grok["first_seen"] = "2026-12-15"
+        feed = site.rss(newer + [grok], {})
+        self.assertIn("December Grok release", feed)
+
 
 if __name__ == "__main__":
     unittest.main()
