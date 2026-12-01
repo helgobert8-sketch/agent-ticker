@@ -8,6 +8,7 @@ import os
 import time
 import traceback
 from datetime import date, timedelta
+from urllib.parse import urlparse
 
 from . import pricing, site, sources, subscriptions
 from .ai import Editor
@@ -33,13 +34,19 @@ def _content_key(entry):
     )
 
 
+def _host(entry):
+    return urlparse(entry.get("url") or "").netloc.lower()
+
+
 def merge(store, fresh, day, backfill_days, seen=None):
     """Add unseen entries; return the new ones. Old history is only taken on the first run.
 
     `seen` holds ids of items skipped as too old, so they never resurface as news later."""
     seen = set() if seen is None else seen
     known = {e["id"] for e in store} | seen
-    known_content = {_content_key(e) for e in store}
+    known_hosts = {}
+    for e in store:
+        known_hosts.setdefault(_content_key(e), set()).add(_host(e))
     first_run = not store and not seen
     cutoff = (date.fromisoformat(day) - timedelta(days=backfill_days)).isoformat()
     new = []
@@ -49,8 +56,10 @@ def merge(store, fresh, day, backfill_days, seen=None):
         if not e.get("published"):
             e["published"] = day
         content_key = _content_key(e)
-        if content_key in known_content:
-            seen.add(e["id"])  # same item under a renamed guid/link (e.g. domain migration)
+        host = _host(e)
+        existing_hosts = known_hosts.get(content_key)
+        if existing_hosts and host and any(h and h != host for h in existing_hosts):
+            seen.add(e["id"])  # same item under a renamed guid/link across a domain migration
             known.add(e["id"])
             continue
         too_old = e["published"][:7] < cutoff[:7] if e.get("date_precision") == "month" else e["published"] < cutoff
@@ -60,7 +69,7 @@ def merge(store, fresh, day, backfill_days, seen=None):
             continue
         e["first_seen"] = day
         known.add(e["id"])
-        known_content.add(content_key)
+        known_hosts.setdefault(content_key, set()).add(host)
         new.append(e)
     return new
 

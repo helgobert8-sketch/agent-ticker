@@ -769,6 +769,14 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual([e["id"] for e in new], [distinct_same_day["id"]])
         self.assertIn(renamed_dup["id"], seen)
 
+        # Distinct same-host IDE releases (e.g. JetBrains vs Zed) with identical text must both be kept
+        ide_a = sources.entry("gemini", "Antigravity IDE 2.1.0", "Same release text.", "https://antigravity.google/releases?tab=jetbrains", "2026-11-30", sources.SOURCES["gemini"])
+        ide_a["id"] = util.stable_id("gemini", ide_a["title"], ide_a["url"])
+        ide_b = sources.entry("gemini", "Antigravity IDE 2.1.0", "Same release text.", "https://antigravity.google/releases?tab=zed", "2026-11-30", sources.SOURCES["gemini"])
+        ide_b["id"] = util.stable_id("gemini", ide_b["title"], ide_b["url"])
+        ide_new = run.merge([], [ide_a, ide_b], "2026-12-01", 30, set())
+        self.assertEqual([e["id"] for e in ide_new], [ide_a["id"], ide_b["id"]])
+
 
 if __name__ == "__main__":
     unittest.main()
