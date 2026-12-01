@@ -734,6 +734,41 @@ class PipelineTests(unittest.TestCase):
             self.assertGreater(log["ai_backlog"], 10)
             self.assertTrue(all(e["headline"].startswith("AI ") for e in store if e.get("editor") == "ai"))
 
+    def test_merge_keeps_month_published_separate_from_first_seen_and_drops_old_reworded_items(self):
+        existing = [sources.entry("grok", "Already tracked", "Body", "https://docs.x.ai", "2026-11-01", sources.SOURCES["grok"], precision="month")]
+        existing[0]["first_seen"] = "2026-11-24"
+        old_reworded = sources.entry("grok", "Grok 4.20 and Grok 4.20 multi-agent are live", "Old March release.", "https://docs.x.ai", "2026-03-01", sources.SOURCES["grok"], precision="month")
+        old_reworded["id"] = util.stable_id("grok", old_reworded["title"])
+        current_month = sources.entry("grok", "December API update", "New December release.", "https://docs.x.ai", "2026-12-01", sources.SOURCES["grok"], precision="month")
+        current_month["id"] = util.stable_id("grok", current_month["title"])
+        seen = set()
+
+        new = run.merge(existing, [old_reworded, current_month], "2026-12-15", 30, seen)
+
+        self.assertEqual([e["title"] for e in new], ["December API update"])
+        self.assertEqual(new[0]["published"], "2026-12-01")
+        self.assertEqual(new[0]["date_precision"], "month")
+        self.assertEqual(new[0]["first_seen"], "2026-12-15")
+        self.assertIn(old_reworded["id"], seen)
+        self.assertTrue(run.in_brief_window(new[0], "2026-12-12"))
+        self.assertFalse(run.in_brief_window(old_reworded, "2026-12-12"))
+
+    def test_merge_dedupes_same_content_under_renamed_guid_but_keeps_distinct_same_day_items(self):
+        src = "https://x.ai/changelog/build/rss.xml"
+        existing = [sources.entry("grok", "Grok Build 1.0.92", "Fixes and improvements.", "https://x.ai/changelog/build#v1.0.92", "2026-11-19", src)]
+        existing[0]["id"] = util.stable_id("grok", "https://x.ai/changelog/build#v1.0.92")
+        existing[0]["first_seen"] = "2026-11-29"
+        renamed_dup = sources.entry("grok", "Grok Build 1.0.92", "Fixes and improvements.", "https://grok.com/product/build/changelog#v1.0.92", "2026-11-19", src)
+        renamed_dup["id"] = util.stable_id("grok", "https://grok.com/product/build/changelog#v1.0.92")
+        distinct_same_day = sources.entry("grok", "Grok Build 1.0.92", "Different update body.", "https://grok.com/product/build/changelog#v1.0.92-b", "2026-11-19", src)
+        distinct_same_day["id"] = util.stable_id("grok", "https://grok.com/product/build/changelog#v1.0.92-b")
+        seen = set()
+
+        new = run.merge(existing, [renamed_dup, distinct_same_day], "2026-12-01", 30, seen)
+
+        self.assertEqual([e["id"] for e in new], [distinct_same_day["id"]])
+        self.assertIn(renamed_dup["id"], seen)
+
 
 if __name__ == "__main__":
     unittest.main()

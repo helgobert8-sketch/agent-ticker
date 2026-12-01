@@ -7878,7 +7878,7 @@
     "title": "Antigravity IDE 2.6.0"
    },
    "grok": {
-    "date": "2026-12-01",
+    "date": "2026-11-29",
     "id": "74b5e42c0e84",
     "published": "2026-11-12",
     "title": "Grok Build 1.0.84"
@@ -7892,7 +7892,7 @@
     "title": "Antigravity App 2.37.0"
    },
    "grok": {
-    "date": "2026-12-01",
+    "date": "2026-11-29",
     "id": "de5e9e2818d6",
     "published": "2026-11-06",
     "title": "Shared page themes and call card fixes (0.79.3)"
@@ -7906,7 +7906,7 @@
     "title": "Antigravity App 2.29.0"
    },
    "grok": {
-    "date": "2026-12-01",
+    "date": "2026-11-29",
     "id": "37c3326b5dd2",
     "published": "2026-10-27",
     "title": "Shopping cards and subscription templates (0.78.1)"
@@ -7920,7 +7920,7 @@
     "title": "Antigravity App 2.31.0"
    },
    "grok": {
-    "date": "2026-12-01",
+    "date": "2026-11-29",
     "id": "2b8de9eed035",
     "published": "2026-11-03",
     "title": "Refund requests and smoother checkout (0.78.4)"
@@ -7928,34 +7928,10 @@
   },
   "always_on_agent": {
    "grok": {
-    "date": "2026-12-01",
+    "date": "2026-11-29",
     "id": "ab5c235f4bd8",
     "published": "2026-10-24",
     "title": "Auto-review rule cards and smarter connectors (0.75.8)"
-   }
-  },
-  "bot_teams": {
-   "grok": {
-    "date": "2026-12-01",
-    "id": "abe12555be51",
-    "published": "2026-10-23",
-    "title": "Vault, email forwarding, and fewer approval cards (0.75.5)"
-   }
-  },
-  "persistent_agent": {
-   "grok": {
-    "date": "2026-12-01",
-    "id": "abe12555be51",
-    "published": "2026-10-23",
-    "title": "Vault, email forwarding, and fewer approval cards (0.75.5)"
-   }
-  },
-  "cloud_coding_agent": {
-   "grok": {
-    "date": "2026-12-01",
-    "id": "37c3326b5dd2",
-    "published": "2026-10-27",
-    "title": "Shopping cards and subscription templates (0.78.1)"
    }
   }
  }

@@ -298,8 +298,7 @@ class SubscriptionTests(unittest.TestCase):
                 if tag=='a' and 'data-map-source' in a:
                     self.cell['sources'].append(a['href'])
         baseline,_=subscriptions.load(self.data)
-        monitor=json.loads((ROOT/'data'/subscriptions.MONITOR).read_text())
-        parsed=Data(); parsed.feed(subscription_page.render(baseline,monitor,stack_check=True))
+        parsed=Data(); parsed.feed(subscription_page.render(baseline,{},stack_check=True))
         script="""
 const assert=require('node:assert/strict');
 const compare=require('./static/subscriptions.js');

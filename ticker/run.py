@@ -16,12 +16,30 @@ from .util import days_between, load_json, now_iso, save_json, today
 AGENT_NAMES = {k: v["name"] for k, v in sources.AGENTS.items()}
 
 
+def in_brief_window(entry, cutoff):
+    """Whether an entry's publication date falls inside the brief's recency window."""
+    if entry.get("date_precision") == "month":
+        return entry["published"][:7] >= cutoff[:7]
+    return entry["published"] >= cutoff
+
+
+def _content_key(entry):
+    return (
+        entry.get("agent"),
+        entry.get("source"),
+        (entry.get("title") or "").strip(),
+        entry.get("published") or "",
+        (entry.get("body") or "").strip(),
+    )
+
+
 def merge(store, fresh, day, backfill_days, seen=None):
     """Add unseen entries; return the new ones. Old history is only taken on the first run.
 
     `seen` holds ids of items skipped as too old, so they never resurface as news later."""
     seen = set() if seen is None else seen
     known = {e["id"] for e in store} | seen
+    known_content = {_content_key(e) for e in store}
     first_run = not store and not seen
     cutoff = (date.fromisoformat(day) - timedelta(days=backfill_days)).isoformat()
     new = []
@@ -30,8 +48,11 @@ def merge(store, fresh, day, backfill_days, seen=None):
             continue
         if not e.get("published"):
             e["published"] = day
-        if e.get("date_precision") == "month" and not first_run:
-            e["published"], e["date_precision"] = day, "day"  # month-only sources: date by first sighting
+        content_key = _content_key(e)
+        if content_key in known_content:
+            seen.add(e["id"])  # same item under a renamed guid/link (e.g. domain migration)
+            known.add(e["id"])
+            continue
         too_old = e["published"][:7] < cutoff[:7] if e.get("date_precision") == "month" else e["published"] < cutoff
         if (first_run and too_old) or (not first_run and days_between(e["published"], day) > 45):
             seen.add(e["id"])  # history before launch, or old items surfacing late, are not news
@@ -39,6 +60,7 @@ def merge(store, fresh, day, backfill_days, seen=None):
             continue
         e["first_seen"] = day
         known.add(e["id"])
+        known_content.add(content_key)
         new.append(e)
     return new
 
@@ -124,7 +146,8 @@ def run(data_dir="data", out_dir="public", backfill_days=30, agents=None, editor
     store.extend(new)
     store.sort(key=lambda e: (e["published"], e.get("first_seen", "")), reverse=True)
 
-    todays = [e for e in store if e.get("first_seen") == day and not e.get("pricing") and (e["published"] >= (date.fromisoformat(day) - timedelta(days=3)).isoformat())]
+    brief_cutoff = (date.fromisoformat(day) - timedelta(days=3)).isoformat()
+    todays = [e for e in store if e.get("first_seen") == day and not e.get("pricing") and in_brief_window(e, brief_cutoff)]
     todays_pricing = [e["pricing"] for e in store if e.get("first_seen") == day and e.get("pricing")]
     if day in briefs and not new and not pricing_changes and not (briefs[day].get("editor") == "rules" and editor.enabled and (todays or todays_pricing)):
         pass  # a rerun on the same day with nothing new keeps the published brief, unless AI can now rewrite it

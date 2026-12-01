@@ -307,7 +307,7 @@ def build(data_dir="data", out_dir="public"):
     SPONSOR_LINE = sponsor_line_html([e for _, items in timeline_days for e in items])
     timeline = []
     for i, (d, items) in enumerate(timeline_days):
-        precision = items[0].get("date_precision", "day")
+        precision = "day" if any(e.get("date_precision", "day") == "day" for e in items) else "month"
         day_body = day_items_html(items) if i else day_items_html(items[:2]) + SPONSOR_CARD + day_items_html(items[2:])
         timeline.append(f'<section class="day"><h4>{nice_date(d, precision)}</h4>{day_body}</section>')
     if timeline_days:  # rarer categories reach back further; those days stay hidden until such a filter is on
@@ -318,7 +318,7 @@ def build(data_dir="data", out_dir="public"):
             items = [e for e in items if e.get("category", "feature") != "feature" or is_admin(e)]
             if not items:
                 continue
-            precision = items[0].get("date_precision", "day")
+            precision = "day" if any(e.get("date_precision", "day") == "day" for e in items) else "month"
             timeline.append(f'<section class="day hidden" data-older><h4>{nice_date(d, precision)}</h4>{day_items_html(items)}</section>')
     hero = f"""<section class="hero home-hero"><div class="hero-copy"><div class="kicker">Your AI stack. In focus.</div>
 <h1>What your AI subscriptions include, and what changed <span>today.</span></h1>
@@ -351,7 +351,13 @@ def build(data_dir="data", out_dir="public"):
             if b:
                 # Match the brief's input: first seen that day, excluding old backfill.
                 cutoff = (date.fromisoformat(d) - timedelta(days=3)).isoformat()
-                included = [e for e in entries if e.get("first_seen") == d and (e.get("pricing") or e["published"] >= cutoff)]
+                included = [
+                    e for e in entries
+                    if e.get("first_seen") == d and (
+                        e.get("pricing")
+                        or (e["published"][:7] >= cutoff[:7] if e.get("date_precision") == "month" else e["published"] >= cutoff)
+                    )
+                ]
                 heading = f"All {len(included)} changes in this brief" if included else "No new changes in this brief"
                 day_body += (f'<section id="brief-changes" aria-labelledby="brief-changes-title"><h2 id="brief-changes-title">{heading}</h2>'
                              f'<p class="muted">Found by Agent-Ticker on {nice_date(d)}. Each entry shows its source publication date, which may be earlier.</p>'
