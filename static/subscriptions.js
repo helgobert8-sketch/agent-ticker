@@ -257,6 +257,22 @@
       note: "Quoted monthly bases, not your actual bill. Annual prices are not converted. Country examples, tax and extra usage remain as stated in each quote. Different currencies are not converted or combined." };
   }
 
+  function coverageMeaning(item) {
+    if (item.kind === "terms") return { label: item.state, explanation: "" };
+    const planCount = new Set([...item.confirmedIn, ...item.includedWithConditionsIn, ...item.recheckPendingIn, ...item.checkAccessFor, ...item.notIncludedIn]).size;
+    const yours = planCount === 1 ? "your plan" : "your plans";
+    if (item.state === "Confirmed") return { label: "Confirmed in this stack", explanation: "" };
+    if (item.state === "Open") return { label: "Open · not established for " + yours,
+      explanation: "The official sources checked do not say " + yours + " include" + (yours === "your plan" ? "s" : "") + " this. That is not proof it is missing." };
+    if (item.state === "Recheck pending") {
+      const prior = (item.recheckFacts || []).every(fact => fact.documentedStatus === "verified") ? "confirmed" : "included with conditions";
+      return { label: "Recheck pending · " + prior + " before, source changed",
+        explanation: prior[0].toUpperCase() + prior.slice(1) + " at the last review; the official source has changed since and is being rechecked. This is not a sign that it is missing." };
+    }
+    if (item.state === "Not included") return { label: "Not included", explanation: "The official sources state that " + yours + " exclude" + (yours === "your plan" ? "s" : "") + " this." };
+    return { label: item.state, explanation: "" };
+  }
+
   function customerSnapshot(comparison, marked) {
     const usage = comparison.terms.find(result => result.row.id === "usage_limits")?.row;
     return [...comparison.capabilities, ...comparison.terms.filter(result => marked.has(result.row.id))]
@@ -691,6 +707,7 @@
     module.exports.summaryText = summaryText;
     module.exports.gapGroups = gapGroups;
     module.exports.customerSnapshot = customerSnapshot;
+    module.exports.coverageMeaning = coverageMeaning;
     module.exports.missingFirst = missingFirst;
     module.exports.nextStep = nextStep;
     module.exports.alternativeVerdict = alternativeVerdict;
@@ -872,10 +889,11 @@
     }
     priceFacts.append(priceList);
     announcement.textContent = summary.textContent + (marked.size ? " " + priorityAnswer(comparison, marked) : "") + " " + prices.text;
-    document.querySelector("#stack-picked").textContent = picked.filter(plan => plan.selected).map(plan => plan.name).join(" · ");
+    const pickedNames = picked.filter(plan => plan.selected).map(plan => plan.name);
+    document.querySelector("#stack-picked").textContent = (pickedNames.length === 1 ? "Your plan: " : "Your plans: ") + pickedNames.join(" · ");
     const tierRoot = document.querySelector("#stack-next-tiers");
     tierRoot.replaceChildren(node("h4", "Next tier, same provider"),
-      node("p", "What changes within the providers you already use — beyond the broad capability labels.", "muted"));
+      node("p", "What the next higher plan from the same provider changes for you, beyond the capability labels below.", "muted"));
     for (const tier of nextTierComparisons(rows, picked)) {
       const card = node("article", null, "stack-tier-card");
       card.append(node("h5", tier.currentPlan ? tier.currentPlan + (tier.nextPlan ? " → " + tier.nextPlan : "") : tier.vendorLabel),
@@ -949,15 +967,20 @@
     }) : [node("p","No compared capability is left open or explicitly excluded. See Your coverage for confirmed access, any conditions and any pending source rechecks before adding another subscription.")]));
     document.querySelector("#stack-snapshot").replaceChildren(...customerSnapshot(comparison, marked).map(item => {
       const card = node("article", null, "stack-capability");
-      card.append(node("h4", item.capability + (item.mustHave ? " · Your priority" : "")), node("p", item.state === "Confirmed" ? "Confirmed in this stack" : item.state, "stack-state"));
+      const meaning = coverageMeaning(item);
+      card.append(node("h4", item.capability + (item.mustHave ? " · Your priority" : "")), node("p", meaning.label, "stack-state"));
+      if (meaning.explanation) card.append(node("p", meaning.explanation, "stack-state-meaning"));
       if (item.confirmedIn.length) card.append(node("p", `${item.kind === "terms" ? "Documented for" : "You have this in"}: ${item.confirmedIn.join(", ")}.`));
       if (item.includedWithConditionsIn.length) card.append(node("p", `Included with conditions in: ${item.includedWithConditionsIn.join(", ")}.`));
-      for (const [label, facts] of [["Conditions for included benefits", item.conditionalFacts], ["Source recheck pending", item.recheckFacts], [item.kind === "terms" ? "Selected-plan terms to check" : "Open selected-plan questions", item.unconfirmedFacts]]) {
+      for (const [label, facts] of [["Conditions for included benefits", item.conditionalFacts], ["", item.recheckFacts], [item.kind === "terms" ? "Selected-plan terms to check" : "", item.unconfirmedFacts]]) {
         if (!facts.length) continue;
-        card.append(node("h5", label));
+        if (label) card.append(node("h5", label));
         for (const fact of facts) {
-          const state = fact.coverageNote || (fact.status === "conditional" ? (item.kind === "terms" ? "Conditional terms" : "Included with conditions") : fact.status === "review needed" ? "Review needed" : "Open");
-          const warning = node("p", `${fact.plan} · ${state}: ${fact.detail}${fact.note ? " " + fact.note : ""}${fact.euNote ? " " + fact.euNote : ""} `);
+          const state = fact.documentedStatus ? (fact.documentedStatus === "conditional" ? "included with conditions" : "confirmed") +
+              (fact.checked ? " " + fact.checked : "") + (fact.reviewSince ? ", source changed " + fact.reviewSince : "") :
+            fact.status === "conditional" ? (item.kind === "terms" ? "Conditional terms" : "Included with conditions") :
+            item.kind === "terms" ? (fact.status === "review needed" ? "Review needed" : "Open") : fact.status === "review needed" ? "source under review" : "";
+          const warning = node("p", `${fact.plan}${state ? " · " + state : ""}: ${fact.detail}${fact.note ? " " + fact.note : ""}${fact.euNote ? " " + fact.euNote : ""} `);
           for (const [index,url] of fact.sources.entries()) {
             warning.append(index ? " · " : "Official sources: ");
             const source = node("a", `Source ${index + 1}`);
@@ -995,7 +1018,6 @@
         }
         card.append(facts);
       }
-      if (item.kind === "capability" && item.state === "Open" && item.checkAccessFor.length) card.append(node("p", "The sources leave this category open for your selected plans. This is not a documented exclusion."));
       if (item.notIncludedIn.length) card.append(node("p", `Not included in: ${item.notIncludedIn.join(", ")}.`));
       const link = node("a", "See official evidence ↓");
       link.href = `${evidenceUrl}#${item.rowId}`;
