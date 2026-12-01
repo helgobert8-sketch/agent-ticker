@@ -38,6 +38,15 @@ def _host(entry):
     return urlparse(entry.get("url") or "").netloc.lower()
 
 
+def _staleness_anchor(entry):
+    """Latest calendar day a month-precision entry could have been published."""
+    if entry.get("date_precision") == "month":
+        published = date.fromisoformat(entry["published"])
+        next_month = date(published.year + (published.month == 12), (published.month % 12) + 1, 1)
+        return (next_month - timedelta(days=1)).isoformat()
+    return entry["published"]
+
+
 def merge(store, fresh, day, backfill_days, seen=None):
     """Add unseen entries; return the new ones. Old history is only taken on the first run.
 
@@ -63,7 +72,7 @@ def merge(store, fresh, day, backfill_days, seen=None):
             known.add(e["id"])
             continue
         too_old = e["published"][:7] < cutoff[:7] if e.get("date_precision") == "month" else e["published"] < cutoff
-        if (first_run and too_old) or (not first_run and days_between(e["published"], day) > 45):
+        if (first_run and too_old) or (not first_run and days_between(_staleness_anchor(e), day) > 45):
             seen.add(e["id"])  # history before launch, or old items surfacing late, are not news
             known.add(e["id"])
             continue

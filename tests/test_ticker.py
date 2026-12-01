@@ -753,6 +753,12 @@ class PipelineTests(unittest.TestCase):
         self.assertTrue(run.in_brief_window(new[0], "2026-12-12"))
         self.assertFalse(run.in_brief_window(old_reworded, "2026-12-12"))
 
+        # Month-precision item from late October seen on Nov 20 (20 days after Oct 31) stays inside the 45-day window
+        late_oct = sources.entry("grok", "Late October update", "Body.", "https://docs.x.ai", "2026-10-01", sources.SOURCES["grok"], precision="month")
+        late_oct["id"] = util.stable_id("grok", late_oct["title"])
+        kept_oct = run.merge(existing, [late_oct], "2026-11-20", 30, set())
+        self.assertEqual([e["id"] for e in kept_oct], [late_oct["id"]])
+
     def test_merge_dedupes_same_content_under_renamed_guid_but_keeps_distinct_same_day_items(self):
         src = "https://x.ai/changelog/build/rss.xml"
         existing = [sources.entry("grok", "Grok Build 1.0.92", "Fixes and improvements.", "https://x.ai/changelog/build#v1.0.92", "2026-11-19", src)]
