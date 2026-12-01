@@ -107,7 +107,7 @@ def filters():
     return f'<div class="filters"><button class="chip on" data-all>All</button>{sep}{agents}{sep}{cats}</div>'
 
 
-def brief_html(day, brief, link=False):
+def brief_html(day, brief, link=False, extra=""):
     bullets = "".join(f"<li>{E_(b)}</li>" for b in brief.get("bullets", []))
     shown, count = len(brief.get("bullets", [])), brief.get("count") or 0
     if count > shown and shown:
@@ -116,7 +116,22 @@ def brief_html(day, brief, link=False):
     by = "AI editor" if brief.get("editor") == "ai" else "rule-based editor"
     note = f'<p class="muted source-note">{E_(brief["source_note"])}</p>' if brief.get("source_note") else ""
     return f"""<section class="brief"><div class="kicker">Daily brief · {nice_date(day)} · by the {by}</div>
-<h2>{title}</h2>{f'<ul>{bullets}</ul>' if bullets else ''}{note}</section>"""
+<h2>{title}</h2>{f'<ul>{bullets}</ul>' if bullets else ''}{note}{extra}</section>"""
+
+
+def is_quiet_brief(brief):
+    return not brief.get("count") and not brief.get("bullets") and not brief.get("source_note")
+
+
+def latest_earlier_change_html(day, entries):
+    """On a quiet day, point to the most recent real change, dated, so Today is not empty."""
+    e = next((e for e in sorted(entries, key=lambda e: e["published"], reverse=True) if e["published"] < day), None)
+    if not e:
+        return ""
+    when = nice_date(e["published"], e.get("date_precision", "day"))
+    return (f'<div class="latest-earlier"><div class="kicker">Latest earlier change · {when} · not today\'s news</div>'
+            f'<p><span class="agent a-{e["agent"]}">{E_(AGENTS[e["agent"]]["name"])}</span> '
+            f'<a href="{E_(entry_link(e))}" rel="noopener">{E_(e.get("headline") or e["title"])}</a></p></div>')
 
 
 def newsletter_signup_html(signup_url=None):
@@ -318,7 +333,7 @@ def build(data_dir="data", out_dir="public"):
     signup_url = os.environ.get("BREVO_SIGNUP_URL") or newsletter_state.get("signup_url")
     body = hero + telemetry_html(runs) + (tape(entries) if entries else "")
     if latest_brief_day:
-        body += '<div class="section-heading" id="daily-brief"><span class="eyebrow">01 / Daily intelligence</span><span>One brief. Official changes.</span></div>' + brief_html(latest_brief_day, briefs[latest_brief_day])
+        body += '<div class="section-heading" id="daily-brief"><span class="eyebrow">01 / Daily intelligence</span><span>One brief. Official changes.</span></div>' + brief_html(latest_brief_day, briefs[latest_brief_day], extra=latest_earlier_change_html(latest_brief_day, entries) if is_quiet_brief(briefs[latest_brief_day]) else "")
     body += (f'<div class="section-heading"><span class="eyebrow">02 / Agent activity</span><a href="archive.html">Full archive ↗</a></div><section class="cards" aria-label="Filter by agent">{cards}</section>{filters()}<p id="stale-note" class="stale"></p><p id="filter-empty" class="stale" hidden>No changes match these filters.</p><div id="timeline">{"".join(timeline)}</div>'
              '<p class="muted archive-link"><a href="archive.html">See the full archive</a></p>')
     body += follow_html(signup_url)
@@ -471,8 +486,9 @@ def autonomy_html(runs, entries, newsletter=None):
 <div><b>{ai_items}</b><span>items written by AI</span></div><div><b>{run_time(last) if last else "–"}</b><span>last run{(" (" + TRIGGERS.get(last.get("trigger"), "") + ")") if last and last.get("trigger") in TRIGGERS else ""}</span></div></div>
 <div class="section-heading"><span class="eyebrow">The daily pipeline</span><span>Automated, with a rule-based fallback</span></div>
 <ol class="steps">{step_html}</ol><p class="system-note">Only official, publicly offered sources are read. Before every page fetch the ticker checks the site's robots.txt and skips anything it disallows; GitHub releases come from GitHub's REST API. The human only steers: which agents to track, what the site looks like, which corrections to flagged map cells are approved, and which daily improvement suggestion gets built.</p>
-<div class="section-heading" id="improvement-loop"><span class="eyebrow">The daily improvement loop</span><span>Set up · first suggestions on 1 December 2026</span></div>
-<ol class="steps">{loop_html}</ol><p class="system-note">The site does not measure visitors: no analytics, no tracking, no traffic or search figures. The suggestions therefore rest only on the run log above and the published pages themselves. The loop is new, so no improvements from it are listed yet.</p>
+<div class="section-heading" id="improvement-loop"><span class="eyebrow">The daily improvement loop</span><span>First improvement shipped on 1 December 2026</span></div>
+<ol class="steps">{loop_html}</ol><p class="system-note">The site does not measure visitors: no analytics, no tracking, no traffic or search figures. The suggestions therefore rest only on the run log above and the published pages themselves.</p>
+<p class="system-note"><b>First improvement shipped from the loop, on 1 December 2026:</b> on a quiet day, Today also shows the most recent earlier change with its date, labelled as an earlier change and not as today's news. The brief still says it was a quiet day.</p>
 <div class="section-heading" id="run-log"><h2>Run log</h2><span>Recorded history · scroll for all columns →</span></div><div class="table-scroll" tabindex="0" role="region" aria-label="Run log, scroll horizontally for all columns"><table class="log"><tr><th>Started</th><th>Trigger</th><th>Sources OK</th><th>New items</th><th>Price changes</th><th>AI calls/attempts</th><th>AI errors</th><th>Map sources failed</th><th>Newsletter for this UTC day</th><th>Runtime</th></tr>{''.join(rows)}</table></div>"""
 
 

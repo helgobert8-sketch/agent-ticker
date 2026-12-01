@@ -67,3 +67,21 @@ class BriefNavigationTests(unittest.TestCase):
         self.assertNotIn("see all", home)
         self.assertIn("No new changes in this brief", self.section(day))
         self.assertNotIn("item-backfill", self.section(day))
+
+    def brief(self, html):
+        return re.search(r'<section class="brief">.*?</section>', html, re.S).group()
+
+    def test_quiet_day_names_latest_earlier_change_and_stays_quiet(self):
+        entries = [self.entry(1, title="Older change", published="2026-11-20"),
+                   self.entry(2, title="Newest real change", published="2026-11-26")]
+        home, _ = self.build(entries, 0)
+        brief = self.brief(home)
+        self.assertIn("Daily summary", brief)
+        self.assertIn("Latest earlier change · Thu, Nov 26, 2026 · not today's news", brief)
+        self.assertIn("Newest real change", brief)
+        self.assertNotIn("Older change", brief)
+
+    def test_day_with_changes_has_no_earlier_change_note(self):
+        home, day = self.build([self.entry(i) for i in range(3)], 3)
+        self.assertNotIn("Latest earlier change", home)
+        self.assertNotIn("Latest earlier change", day)
