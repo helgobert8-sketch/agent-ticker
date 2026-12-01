@@ -4,7 +4,8 @@ const compare = require("../static/subscriptions.js");
 
 function providerCatalogue(vendor = "claude") {
   const baseline = require("../data/subscription_map_baseline_2026-11-25.json");
-  const names = baseline.meta.tiers[vendor];
+  const tiers = baseline.meta.tiers[vendor];
+  const names = Array.isArray(tiers) ? tiers : Object.keys(baseline.rows.price_plans[vendor].tier_status);
   const label = vendor[0].toUpperCase() + vendor.slice(1);
   const planName = name => ["gemini", "grok"].includes(vendor) ? name : label + " " + name;
   return {
