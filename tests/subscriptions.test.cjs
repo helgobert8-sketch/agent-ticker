@@ -87,6 +87,40 @@ test("a source flag cannot silently erase Devin Pro to Max's documented Bot-team
   assert.match(compare.agentExport(rows, plans, new Set(), "markdown"), /No proven change established for:.*bot_teams \(review needed → review needed\)/);
 });
 
+test("confirmed selected capabilities retain their own dated source and distinct plan-wide allowance", () => {
+  const { rows, plans } = providerCatalogue();
+  const snapshot = compare.customerSnapshot(compare(rows, plans, new Set()), new Set());
+  const cloud = snapshot.find(item => item.rowId === "cloud_coding_agent");
+  const [fact] = cloud.confirmedFacts;
+  assert.match(fact.detail, /share plan usage/);
+  assert.equal(fact.plan, "Claude Pro");
+  assert.equal(fact.planAllowance.plan, "Claude Pro");
+  assert.match(fact.planAllowance.value, /five-hour and weekly/);
+  assert.ok(fact.sources.length && fact.planAllowance.sources.length && fact.checked && fact.planAllowance.checked);
+  const json = JSON.parse(compare.agentExport(rows, plans, new Set(), "json"));
+  assert.deepEqual(json.snapshot.find(item => item.rowId === cloud.rowId).confirmedFacts, cloud.confirmedFacts);
+  const markdown = compare.agentExport(rows, plans, new Set(), "markdown");
+  assert.match(markdown, /Plan allowance \(not a separate quota for this feature\)/);
+  assert.ok(markdown.includes(fact.detail) && markdown.includes(fact.planAllowance.value));
+});
+
+test("missing, vendor-only and flagged allowances never become confirmed per-capability quotas", () => {
+  const { rows, plans } = providerCatalogue();
+  const usage = rows.find(row => row.id === "usage_limits");
+  const cloudFact = entries => compare.customerSnapshot(compare(entries, plans, new Set()), new Set())
+    .find(item => item.rowId === "cloud_coding_agent").confirmedFacts[0];
+  assert.equal(cloudFact(rows.filter(row => row !== usage)).planAllowance, null);
+  assert.match(compare.agentExport(rows.filter(row => row !== usage), plans, new Set(), "markdown"), /No plan-limit evidence is available/);
+  usage.cells.claude.reviewDate = "2026-12-01";
+  assert.equal(cloudFact(rows).planAllowance.status, "review needed");
+  assert.match(compare.agentExport(rows, plans, new Set(), "markdown"), /Unconfirmed plan allowance \(review needed\)/);
+  usage.cells.claude.details = {};
+  assert.equal(cloudFact(rows).planAllowance.valueScope, "vendor");
+  assert.match(compare.agentExport(rows, plans, new Set(), "markdown"), /No allowance for this selected tier is established/);
+  assert.equal(compare.customerSnapshot(compare(rows, plans, new Set()), new Set())
+    .find(item => item.rowId === "cloud_coding_agent").state, "Confirmed");
+});
+
 const tierCell = (names, status, verified = false) => ({
   tiers: Object.fromEntries(names.map(name => [name, status])), verified,
 });
