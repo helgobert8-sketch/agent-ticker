@@ -916,3 +916,22 @@ test("scan failures and cell check ranges are exported separately", () => {
   assert.ok(markdown.includes("- Google AI Pro: verified (checked 2026-11-28)"));
   assert.ok(markdown.includes("Source scan unavailable: TimeoutError: slow"));
 });
+
+test("coverage labels explain open and recheck pending states in plain words", () => {
+  const base = { kind: "capability", confirmedIn: [], includedWithConditionsIn: [], recheckPendingIn: [], checkAccessFor: [], notIncludedIn: [] };
+  const open = compare.coverageMeaning({ ...base, state: "Open", checkAccessFor: ["Claude Pro"] });
+  assert.equal(open.label, "Open · not established for your plan");
+  assert.match(open.explanation, /do not say your plan includes this\. That is not proof it is missing\./);
+  const recheck = compare.coverageMeaning({ ...base, state: "Recheck pending", recheckPendingIn: ["Claude Pro", "Devin Max"],
+    recheckFacts: [{ documentedStatus: "verified" }, { documentedStatus: "verified" }] });
+  assert.equal(recheck.label, "Recheck pending · confirmed before, check again");
+  assert.match(recheck.explanation, /^Confirmed at the last review; since then the official source changed or the vendor posted an update/);
+  const conditional = compare.coverageMeaning({ ...base, state: "Recheck pending", recheckPendingIn: ["Claude Pro"],
+    recheckFacts: [{ documentedStatus: "conditional" }] });
+  assert.match(conditional.label, /included with conditions before/);
+  const mixed = compare.coverageMeaning({ ...base, state: "Recheck pending", recheckPendingIn: ["Claude Pro", "Devin Max"],
+    recheckFacts: [{ documentedStatus: "conditional" }, { documentedStatus: "verified" }] });
+  assert.match(mixed.label, /confirmed before/);
+  assert.equal(compare.coverageMeaning({ ...base, state: "Confirmed", confirmedIn: ["Claude Pro"] }).label, "Confirmed in this stack");
+  assert.equal(compare.coverageMeaning({ ...base, kind: "terms", state: "Terms documented" }).explanation, "");
+});
