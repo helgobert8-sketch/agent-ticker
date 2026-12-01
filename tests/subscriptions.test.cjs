@@ -697,6 +697,10 @@ test("missing-first recommendations distinguish unknowns, exclusions and eligibl
   assert.deepEqual(flagged[0].options.map(option=>option.recheckPending),[true,false]);
   assert.match(flagged[0].options[0].coverageNote,/confirmed · source flagged 2026-11-30, recheck pending/);
   assert.match(compare.agentExport([bots],plans,new Set(),"markdown"),/- Current C \(Previously confirmed · source flagged 2026-11-30, recheck pending\)/);
+  assert.doesNotMatch(compare.nextStep(compare([bots],plans,new Set()),new Set()),/Current C|recheck is pending/);
+  bots.cells.d.reviewDate="2026-11-30";
+  assert.match(compare.nextStep(compare([bots],plans,new Set()),new Set()),/previously documented coverage; its source recheck is pending/);
+  delete bots.cells.d.reviewDate;
   const data=JSON.parse(compare.agentExport([cloud,bots],plans,new Set(),"json"));
   assert.equal(data.opportunities[0].rowId,"bot_teams");
   assert.equal(data.opportunities[0].missing,false);

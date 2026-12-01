@@ -313,9 +313,10 @@
     const first = needs.find(need => need.missing) || (markedTerm ? null : needs[0]);
     if (first?.options.length) {
       const row = comparison.capabilities.find(result => result.row.id === first.rowId).row;
-      const options = first.options.map(option => ({ name: option.plan, vendor: option.vendor }));
+      const firm = first.options.filter(option => !option.recheckPending);
+      const options = (firm.length ? firm : first.options).map(option => ({ name: option.plan, vendor: option.vendor }));
       const summary = alternativeSummary(row, options, { compact: true, maxVendors: 3 });
-      return `${first.capability}: ${first.missing ? "excluded from every selected plan" : "not established for your plans; not a proven exclusion"}. Compare ${summary} for documented coverage.`;
+      return `${first.capability}: ${first.missing ? "excluded from every selected plan" : "not established for your plans; not a proven exclusion"}. Compare ${summary} for ${firm.length ? "documented coverage" : "previously documented coverage; its source recheck is pending"}.`;
     }
     const ordered = [...comparison.owned].sort((a, b) => Number(marked.has(b.row.id)) - Number(marked.has(a.row.id)));
     const unresolved = ordered.find(result => (marked.has(result.row.id) || rowKind(result.row) === "capability") &&
