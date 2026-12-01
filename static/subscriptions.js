@@ -980,7 +980,9 @@
               (fact.checked ? " " + fact.checked : "") + (fact.reviewSince ? ", flagged for recheck " + fact.reviewSince : "") :
             fact.status === "conditional" ? (item.kind === "terms" ? "Conditional terms" : "Included with conditions") :
             item.kind === "terms" ? (fact.status === "review needed" ? "Review needed" : "Open") : fact.status === "review needed" ? "source under review" : "";
-          const warning = node("p", `${fact.plan}${state ? " · " + state : ""}: ${fact.detail}${fact.note ? " " + fact.note : ""}${fact.euNote ? " " + fact.euNote : ""} `);
+          const tierPrefix = fact.plan.split(" ").pop() + ":";
+          const detail = fact.detail.startsWith(tierPrefix) ? fact.detail.slice(tierPrefix.length).trim() : fact.detail;
+          const warning = node("p", `${fact.plan}${state ? " · " + state : ""}: ${detail}${fact.note ? " " + fact.note : ""}${fact.euNote ? " " + fact.euNote : ""} `);
           for (const [index,url] of fact.sources.entries()) {
             warning.append(index ? " · " : "Official sources: ");
             const source = node("a", `Source ${index + 1}`);
