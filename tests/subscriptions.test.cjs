@@ -6,14 +6,15 @@ function providerCatalogue(vendor = "claude") {
   const baseline = require("../data/subscription_map_baseline_2026-11-25.json");
   const names = baseline.meta.tiers[vendor];
   const label = vendor[0].toUpperCase() + vendor.slice(1);
+  const planName = name => ["gemini", "grok"].includes(vendor) ? name : label + " " + name;
   return {
-    plans: names.map((name, index) => ({ name: label + " " + name, vendor, selected: index === 0 })),
+    plans: names.map((name, index) => ({ name: planName(name), vendor, selected: index === 0 })),
     rows: baseline.meta.rows.map(id => {
       const raw = baseline.rows[id][vendor];
       return { id, label: id, cells: { [vendor]: {
         status: raw.status, verified: raw.status === "verified", vendorLabel: label, checked: raw.checked,
-        tiers: Object.fromEntries(names.map(name => [label + " " + name, raw.tier_status[name]])),
-        details: Object.fromEntries(names.map(name => [label + " " + name, raw.tier_values[name]])),
+        tiers: Object.fromEntries(names.map(name => [planName(name), raw.tier_status[name]])),
+        details: Object.fromEntries(names.map(name => [planName(name), raw.tier_values[name]])),
         value: raw.value, note: raw.note || "", euNote: raw.eu_note || "",
         sources: [raw.source_url, ...(raw.source_urls || [])],
       } } };
@@ -119,6 +120,79 @@ test("missing, vendor-only and flagged allowances never become confirmed per-cap
   assert.match(compare.agentExport(rows, plans, new Set(), "markdown"), /No allowance for this selected tier is established/);
   assert.equal(compare.customerSnapshot(compare(rows, plans, new Set()), new Set())
     .find(item => item.rowId === "cloud_coding_agent").state, "Confirmed");
+});
+
+test("the first answer follows marked priorities and preserves confirmed, conditional, open and pending meanings", () => {
+  const { rows, plans } = providerCatalogue();
+  const answer = ids => compare.priorityAnswer(compare(rows, plans, new Set(ids)), new Set(ids));
+  assert.match(answer(["cloud_coding_agent"]), /Your priority — cloud_coding_agent: confirmed in Claude Pro/);
+  assert.match(answer(["bot_teams"]), /access is not established/);
+  assert.match(answer(["top_model_access"]), /Opus is included; Fable.*require usage credits/);
+  assert.match(answer(["persistent_agent"]), /included with conditions/);
+  rows.find(row => row.id === "always_on_agent").cells.claude.reviewDate = "2026-12-01";
+  assert.match(answer(["always_on_agent"]), /previously documented.*source recheck pending/);
+  const multiple = answer(["cloud_coding_agent", "bot_teams"]);
+  assert.match(multiple, /Your priorities — /);
+  assert.ok(multiple.includes("cloud_coding_agent") && multiple.includes("bot_teams"));
+  const devin = providerCatalogue("devin");
+  assert.match(compare.priorityAnswer(compare(devin.rows, devin.plans, new Set(["bot_teams"])), new Set(["bot_teams"])), /not included/);
+});
+
+test("monthly totals use the actual monthly base, never the annual alternative or separate API credits", () => {
+  const { rows, plans } = providerCatalogue();
+  let price = compare.monthlyPrices(rows, plans);
+  assert.equal(price.groups[0].minorUnits, 2000);
+  assert.equal(price.complete, true);
+  assert.match(price.text, /USD \$20\.00/);
+  assert.ok(price.entries[0].value.includes("$200/year"));
+  plans[1].selected = true;
+  price = compare.monthlyPrices(rows, plans);
+  assert.equal(price.groups[0].minorUnits, 12000);
+  plans[0].selected = false;
+  assert.equal(compare.monthlyPrices(rows, plans).groups[0].minorUnits, 10000);
+  const data = JSON.parse(compare.agentExport(rows, plans, new Set(["top_model_access"]), "json"));
+  assert.equal(data.monthlyPrices.groups[0].minorUnits, 10000);
+  assert.match(data.priorityAnswer, /Fable/);
+  const md = compare.agentExport(rows, plans, new Set(["top_model_access"]), "markdown");
+  assert.ok(md.includes(data.monthlyPrices.text) && md.includes(data.priorityAnswer));
+});
+
+test("USD, German EUR examples and tax-inclusive Indian INR remain separate and dated", () => {
+  const catalogues = ["claude", "gemini", "cursor"].map(vendor => providerCatalogue(vendor));
+  for (const plan of catalogues[1].plans) plan.selected = plan.name === "Google AI Pro";
+  for (const plan of catalogues[2].plans) plan.selected = plan.name.includes("Start");
+  const rows = catalogues[0].rows.map(row => ({ ...row, cells: Object.assign({}, ...catalogues.map(catalogue => catalogue.rows.find(other => other.id === row.id).cells)) }));
+  const price = compare.monthlyPrices(rows, catalogues.flatMap(catalogue => catalogue.plans));
+  assert.equal(price.complete, true);
+  assert.deepEqual(Object.fromEntries(price.groups.map(group => [group.currency, group.minorUnits])), { USD: 2000, EUR: 2199, INR: 64900 });
+  assert.match(price.text, /totals by currency/);
+  assert.ok(price.entries.some(entry => entry.value.includes("including tax")));
+  assert.ok(price.entries.some(entry => entry.value.includes("Germany") && entry.euNote.includes("country examples")));
+  assert.ok(price.entries.every(entry => entry.checked && entry.sources.length));
+});
+
+test("ambiguous, conditional, flagged, annual-only and unknown-currency prices never produce a false full total", () => {
+  const { rows, plans } = providerCatalogue();
+  const cell = rows.find(row => row.id === "price_plans").cells.claude;
+  for (const value of ["USD $200/year", "€4.99 or €9.99/month", "$20/month", "USD $1/month first month then $20/month"]) {
+    cell.details["Claude Pro"] = value;
+    const price = compare.monthlyPrices(rows, plans);
+    assert.equal(price.pricedCount, 0, value);
+    assert.equal(price.complete, false);
+    assert.match(price.text, /not established/);
+  }
+  cell.details["Claude Pro"] = "USD $20/month";
+  cell.reviewDate = "2026-12-01";
+  assert.equal(compare.monthlyPrices(rows, plans).excluded[0].status, "review needed");
+  assert.equal(compare.monthlyPrices(rows, plans).excluded[0].reviewSince, "2026-12-01");
+  const google = providerCatalogue("gemini");
+  assert.equal(compare.monthlyPrices(google.rows, google.plans).excluded[0].status, "conditional");
+  const fresh = providerCatalogue();
+  const mixedRows = fresh.rows.map(row => ({ ...row, cells: { ...row.cells, ...google.rows.find(other => other.id === row.id).cells } }));
+  const subtotal = compare.monthlyPrices(mixedRows, [...fresh.plans, ...google.plans]);
+  assert.equal(subtotal.complete, false);
+  assert.match(subtotal.text, /subtotal \(1 of 2 plans\): USD \$20\.00/);
+  assert.equal(subtotal.excluded[0].plan, "Google AI Plus");
 });
 
 const tierCell = (names, status, verified = false) => ({
