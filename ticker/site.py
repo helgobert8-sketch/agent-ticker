@@ -25,6 +25,7 @@ CAT_LABEL = {"feature": "Feature", "model": "Model", "pricing": "Pricing", "depr
 ADMIN_LABEL = "Enterprise admin"
 ADMIN_SECTIONS = {"Enterprise & Settings", "Security", "Slack & Microsoft Teams"}
 E_ = html.escape
+SUBSCRIPTION_PRICES = ("grok",)  # Price watch source lists API prices only; subscription prices come from the Subscription map
 
 
 def nice_date(d, precision="day"):
@@ -34,6 +35,36 @@ def nice_date(d, precision="day"):
 
 def page_url(path):
     return f"{SITE_URL}/" if path == "index.html" else f"{SITE_URL}/{path}"
+
+
+def subscription_prices_html(agent, baseline, monitor):
+    baseline = baseline or {}
+    cell = baseline.get("rows", {}).get("price_plans", {}).get(subscriptions.TICKER_VENDOR.get(agent, agent))
+    tiers = baseline.get("meta", {}).get("tiers", {}).get(subscriptions.TICKER_VENDOR.get(agent, agent))
+    if agent not in SUBSCRIPTION_PRICES or not cell or not tiers:
+        return ""
+    groups = tiers if isinstance(tiers, dict) else {"current": tiers}
+    status, values = cell.get("tier_status", {}), cell.get("tier_values", {})
+    rows = []
+    for tier in groups.get("current", []):
+        if status.get(tier) == "verified" and tier in values:
+            name, _, price = values[tier].partition(": ")
+            rows.append(f"<tr><td>{E_(tier)}</td><td><b>{E_((price or name).rstrip('.'))}</b></td><td>Official US web list price, before tax</td></tr>")
+    legacy = [t for t in groups.get("legacy", []) if status.get(t) != "verified"]
+    notes = list(dict.fromkeys(values[t] for t in legacy if t in values))
+    if legacy:
+        rows.append(f"<tr><td>{E_(', '.join(legacy))} (existing plans)</td><td><b>No published price</b></td>"
+                    f"<td>{E_(' '.join(notes) or 'The official source states no current price for these plans.')}</td></tr>")
+    if not rows:
+        return ""
+    source = (monitor or {}).get("sources", {}).get(cell["source_url"], {})
+    reviewed = cell.get("reviewed_source_hash")
+    changed = source.get("changed", "") >= cell["checked"] and not (reviewed and source.get("hash") == reviewed)
+    flag = (f'<p class="muted">The official source changed on {E_(source["changed"])}; recheck these prices there.</p>' if changed else "")
+    eu = f" {E_(cell['eu_note'])}" if cell.get("eu_note") else ""
+    return (f'<h4>Subscriptions</h4><p class="muted">From the <a href="subscriptions.html">Subscription map</a>, checked {E_(cell["checked"])} · '
+            f'<a href="{E_(cell["source_url"])}">official subscription pricing</a>.{eu}</p>{flag}<table>{"".join(rows)}</table>'
+            f'<h4>Developer API</h4>')
 
 
 def page(title, body, active, description="What changed today at Devin, Claude Code, Codex, Cursor, Gemini and Grok.", legal=False, path="index.html"):
@@ -378,6 +409,7 @@ def build(data_dir="data", out_dir="public"):
                              panel=panels.archive(archive_dates[:400]))
     write(out_dir, "archive.html", page("Agent-Ticker · Archive", archive_hero + f'<ul class="archive">{"".join(archive_items[:400])}</ul>', "archive", legal=legal_enabled, path="archive.html"))
 
+    baseline, monitor = subscriptions.load(data_dir)
     rows = []
     for k, v in AGENTS.items():
         p = plans.get(k)
@@ -385,9 +417,9 @@ def build(data_dir="data", out_dir="public"):
         plan_rows = "".join(f"<tr><td>{E_(x['plan'])}</td><td><b>{E_(x['price'])}</b></td><td>{E_(x['note'])}</td></tr>" for x in (p or {}).get("plans", []))
         rows.append(
             f"""<details class="pricebox a-border-{k}" id="price-{k}"><summary><h3><span class="agent a-{k}">{E_(v['name'])}</span></h3></summary><div class="pricebox-body">
-<p class="muted">Checked {E_((p or {}).get('checked', 'daily'))} · <a href="{E_(PRICING_PAGES[k])}">official pricing page</a>
+<p class="muted">Checked {E_((p or {}).get('checked', 'daily'))} · <a href="{E_(PRICING_PAGES[k])}">official {'API ' if k in SUBSCRIPTION_PRICES else ''}pricing page</a>
 {(' · last change: ' + nice_date(last_price['published'])) if last_price else ''}</p>
-{'<p class="muted">The pricing page changed; this summary is being refreshed.</p>' if (p or {}).get('stale') else ''}
+{subscription_prices_html(k, baseline, monitor)}{'<p class="muted">The pricing page changed; this summary is being refreshed.</p>' if (p or {}).get('stale') else ''}
 {f'<table>{plan_rows}</table>' if plan_rows else '<p class="muted">The plan table is filled in by the AI editor; until then, open the official pricing page.</p>'}</div></details>"""
         )
     pricing_hero = page_hero("pricing", kicker="Official pricing / daily comparison", title="Price watch.", accent="Spot the changes.",
@@ -396,7 +428,6 @@ def build(data_dir="data", out_dir="public"):
                              panel=panels.pricing(plans, {k: AGENTS.get(k, {}).get('name', k) for k in plans}))
     write(out_dir, "pricing.html", page("Agent-Ticker · Price watch", pricing_hero + "".join(rows), "pricing", legal=legal_enabled, path="pricing.html"))
 
-    baseline, monitor = subscriptions.load(data_dir)
     write(out_dir, "subscriptions.html", page("Agent-Ticker · Subscription map", subscription_page.render(baseline, monitor), "subscriptions",
                                             "Compare six AI products with dated official sources and tier-level evidence.", legal=legal_enabled, path="subscriptions.html"))
     write(out_dir, "stack-check.html", page("Agent-Ticker · Stack check", subscription_page.render(baseline, monitor, stack_check=True), "stack",

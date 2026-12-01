@@ -50,6 +50,21 @@ class SubscriptionTests(unittest.TestCase):
         update["id"] = "new-update"
         self.assertIn("New update, check", render())
 
+    def test_price_watch_shows_only_sourced_grok_subscription_prices(self):
+        baseline, _ = subscriptions.load(self.data)
+        cell = baseline["rows"]["price_plans"]["grok"]
+        html = site.subscription_prices_html("grok", baseline, {})
+        for tier in baseline["meta"]["tiers"]["grok"]["current"]:
+            self.assertIn(tier, html)
+        self.assertIn("USD $8/month or $80/year", html)
+        self.assertIn("No published price", html)
+        self.assertIn("US web list price", html)
+        self.assertIn(cell["source_url"], html)
+        self.assertNotIn("recheck these prices", html)
+        self.assertEqual(site.subscription_prices_html("claude-code", baseline, {}), "")
+        changed = {"sources": {cell["source_url"]: {"changed": "2026-12-02", "hash": "new"}}}
+        self.assertIn("recheck these prices", site.subscription_prices_html("grok", baseline, changed))
+
     def test_watch_dedupes_primary_urls_and_preserves_the_baseline(self):
         baseline_path = self.data / subscriptions.BASELINE
         baseline_bytes = baseline_path.read_bytes()
