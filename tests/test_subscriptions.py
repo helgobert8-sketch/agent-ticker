@@ -431,6 +431,7 @@ for(const plan of ['The X Subscription Plus','SuperGrok Lite','Cursor Start (Ind
         self.assertIn('Reusable Bot teams', stack)
         hero = stack.split('id="stack-check"')[0]
         self.assertIn('href="#stack-plans" data-stack-plan-link hidden>Pick your plans', hero)
+        self.assertEqual(stack.count('id="stack-next-tiers"'), 1)
         self.assertNotIn('Explore the complete Subscription map', hero)
         self.assertEqual(stack.count('id="stack-plans"'), 1)
         self.assertRegex(stack, r'<fieldset id="stack-plans" tabindex="-1"><legend><span class="step-number">01</span> Your paid plans')
