@@ -265,7 +265,7 @@
     if (item.state === "Open") return { label: "Open · not established for " + yours,
       explanation: "The official sources checked do not say " + yours + " include" + (yours === "your plan" ? "s" : "") + " this. That is not proof it is missing." };
     if (item.state === "Recheck pending") {
-      const prior = (item.recheckFacts || []).every(fact => fact.documentedStatus === "verified") ? "confirmed" : "included with conditions";
+      const prior = (item.recheckFacts || []).some(fact => fact.documentedStatus === "verified") ? "confirmed" : "included with conditions";
       return { label: "Recheck pending · " + prior + " before, source changed",
         explanation: prior[0].toUpperCase() + prior.slice(1) + " at the last review; the official source has changed since and is being rechecked. This is not a sign that it is missing." };
     }

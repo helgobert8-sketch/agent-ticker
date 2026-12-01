@@ -929,6 +929,9 @@ test("coverage labels explain open and recheck pending states in plain words", (
   const conditional = compare.coverageMeaning({ ...base, state: "Recheck pending", recheckPendingIn: ["Claude Pro"],
     recheckFacts: [{ documentedStatus: "conditional" }] });
   assert.match(conditional.label, /included with conditions before/);
+  const mixed = compare.coverageMeaning({ ...base, state: "Recheck pending", recheckPendingIn: ["Claude Pro", "Devin Max"],
+    recheckFacts: [{ documentedStatus: "conditional" }, { documentedStatus: "verified" }] });
+  assert.match(mixed.label, /confirmed before/);
   assert.equal(compare.coverageMeaning({ ...base, state: "Confirmed", confirmedIn: ["Claude Pro"] }).label, "Confirmed in this stack");
   assert.equal(compare.coverageMeaning({ ...base, kind: "terms", state: "Terms documented" }).explanation, "");
 });
