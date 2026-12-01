@@ -11,6 +11,16 @@ from unittest.mock import patch
 
 from ticker import ai, pricing, run, site, sources, subscription_page, subscriptions, util
 
+UNCHANGED_SINCE_2026_11_29 = {
+    ("always_on_agent", "chatgpt"), ("always_on_agent", "cursor"), ("always_on_agent", "gemini"), ("billing_model", "chatgpt"),
+    ("billing_model", "devin"), ("billing_model", "gemini"), ("cloud_coding_agent", "devin"), ("cloud_coding_agent", "gemini"),
+    ("event_triggered_agent", "cursor"), ("event_triggered_agent", "gemini"), ("persistent_agent", "chatgpt"), ("persistent_agent", "gemini"),
+    ("price_plans", "chatgpt"), ("price_plans", "gemini"), ("price_plans", "grok"), ("top_model_access", "claude"),
+    ("top_model_access", "devin"), ("top_model_access", "gemini"), ("usage_limits", "claude"), ("usage_limits", "devin"),
+}
+
+RELEASED_2026_11_30 = {("always_on_agent", "claude"), ("always_on_agent", "devin"), ("bot_teams", "chatgpt"), ("bot_teams", "devin"), ("event_triggered_agent", "claude"), ("event_triggered_agent", "devin")}
+
 ROOT = Path(__file__).resolve().parents[1]
 DAY = "2026-11-30"
 
@@ -66,11 +76,11 @@ class SubscriptionTests(unittest.TestCase):
             return "<p>Official plan</p><script>Noise</script>"
 
         with patch.object(subscriptions, "fetch", side_effect=fetch_page):
-            for day in ("2026-11-30", "2026-12-01"):
+            for day in ("2026-12-01", "2026-12-02"):
                 self.assertEqual(subscriptions.refresh(self.data, [], day)["failed"], 1)
         _, later = subscriptions.load(self.data)
-        self.assertEqual(later["sources"][url]["changed"], "2026-11-30")
-        self.assertEqual(later["sources"][url]["checked"], "2026-12-01")
+        self.assertEqual(later["sources"][url]["changed"], "2026-12-01")
+        self.assertEqual(later["sources"][url]["checked"], "2026-12-02")
         unavailable = baseline["rows"]["always_on_agent"]["chatgpt"]["source_url"]
         self.assertIn("RobotsDisallowed", later["sources"][unavailable]["error"])
         self.assertEqual(first["sources"][unavailable]["hash"], later["sources"][unavailable]["hash"])
@@ -256,7 +266,7 @@ class SubscriptionTests(unittest.TestCase):
         for tier in ("Pro 100", "Pro 200", "Pro 500"):
             self.assertEqual(cloud["tier_status"][tier],"conditional")
             self.assertIn("rollout and workspace",cloud["tier_values"][tier])
-        self.assertEqual(cell["checked"], "2026-11-29")
+        self.assertEqual(cell["checked"], "2026-12-01")
 
     def test_every_cell_has_dated_tier_level_evidence_and_cursor_is_not_a_second_bundle(self):
         baseline,_ = subscriptions.load(self.data)
@@ -266,8 +276,8 @@ class SubscriptionTests(unittest.TestCase):
                 names = set(subscription_page.tier_names(baseline["meta"]["tiers"][vendor]))
                 self.assertEqual(set(cell["tier_status"]),names,(row,vendor))
                 self.assertEqual(set(cell["tier_values"]),names,(row,vendor))
-                released = row == "bot_teams" or (row in ("always_on_agent", "event_triggered_agent") and vendor in ("claude", "devin"))
-                self.assertEqual(cell["checked"],"2026-11-30" if released else "2026-11-29")
+                expected = "2026-11-29" if (row, vendor) in UNCHANGED_SINCE_2026_11_29 else "2026-11-30" if (row, vendor) in RELEASED_2026_11_30 else "2026-12-01"
+                self.assertEqual(cell["checked"],expected,(row,vendor))
                 self.assertTrue(cell["source_url"].startswith("https://"))
                 self.assertTrue(all(cell["tier_values"].values()))
         self.assertEqual(set(baseline["meta"]["tiers"]["cursor"]),{"legacy"})
