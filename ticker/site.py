@@ -49,7 +49,7 @@ def subscription_prices_html(agent, baseline, monitor):
     for tier in groups.get("current", []):
         if status.get(tier) == "verified" and tier in values:
             name, _, price = values[tier].partition(": ")
-            rows.append(f"<tr><td>{E_(tier)}</td><td><b>{E_((price or name).rstrip('.'))}</b></td><td>Official list price, before tax</td></tr>")
+            rows.append(f"<tr><td>{E_(tier)}</td><td><b>{E_((price or name).rstrip('.'))}</b></td><td>Official US web list price, before tax</td></tr>")
     legacy = [t for t in groups.get("legacy", []) if status.get(t) != "verified"]
     notes = list(dict.fromkeys(values[t] for t in legacy if t in values))
     if legacy:

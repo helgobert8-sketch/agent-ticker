@@ -58,6 +58,7 @@ class SubscriptionTests(unittest.TestCase):
             self.assertIn(tier, html)
         self.assertIn("USD $8/month or $80/year", html)
         self.assertIn("No published price", html)
+        self.assertIn("US web list price", html)
         self.assertIn(cell["source_url"], html)
         self.assertNotIn("recheck these prices", html)
         self.assertEqual(site.subscription_prices_html("claude-code", baseline, {}), "")
