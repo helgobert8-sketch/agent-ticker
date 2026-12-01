@@ -339,11 +339,13 @@
         return Number(capabilityState(b) === "Not included") - Number(capabilityState(a) === "Not included") || Number(marked.has(b.row.id)) - Number(marked.has(a.row.id)) || rank(a) - rank(b);
       }).map(result => {
         const options = comparison.alternatives.filter(plan => {
-          return !plan.legacy && plan.checks.some(check => check.rowId === result.row.id && ["verified", "conditional"].includes(check.status));
+          return !plan.legacy && plan.checks.some(check => check.rowId === result.row.id && (["verified", "conditional"].includes(check.status) || check.recheckPending));
         }).map(plan => ({
           plan: plan.plan,
           vendor: plan.vendor,
           status: plan.checks.find(check => check.rowId === result.row.id).status,
+          recheckPending: plan.checks.find(check => check.rowId === result.row.id).recheckPending,
+          coverageNote: plan.checks.find(check => check.rowId === result.row.id).recheckPending ? recheckLabel({ name: plan.plan, vendor: plan.vendor }, result.row) : "",
           detail: plan.checks.find(check => check.rowId === result.row.id).value,
           scope: plan.checks.find(check => check.rowId === result.row.id).scope,
           note: result.row.cells[plan.vendor]?.note || "",
@@ -642,7 +644,7 @@
       "## Missing first: documented options",
       ...(data.opportunities.length ? data.opportunities.flatMap(need => [
         `### ${need.capability}${need.mustHave ? " (must-have)" : ""}: ${need.missing ? "excluded from every selected plan" : "not established, not a proven exclusion"}`,
-        ...need.options.map(option => `- ${option.plan} (${option.status === "conditional" ? "included with conditions" : "confirmed"})${option.price ? " — " + option.price : ""}: ${option.scope === "vendor" ? "Vendor-wide context: " : ""}${option.detail}${option.note ? " " + option.note : ""}${option.euNote ? " " + option.euNote : ""} Sources: ${option.sources.map(url=>`[official](<${url}>)`).join(", ")}`),
+        ...need.options.map(option => `- ${option.plan} (${option.recheckPending ? option.coverageNote : option.status === "conditional" ? "included with conditions" : "confirmed"})${option.price ? " — " + option.price : ""}: ${option.scope === "vendor" ? "Vendor-wide context: " : ""}${option.detail}${option.note ? " " + option.note : ""}${option.euNote ? " " + option.euNote : ""} Sources: ${option.sources.map(url=>`[official](<${url}>)`).join(", ")}`),
         ...(!need.options.length ? ["- No documented current-plan alternative is established in this snapshot."] : []),
       ]) : ["Nothing is left open or explicitly excluded here. See the snapshot for confirmed access, conditions and any source rechecks; do not invent a missing category."]),
       "",
@@ -915,7 +917,7 @@
       if (need.options.length) {
         card.append(node("h5", "Documented current-plan options"));
         const names = node("ul", null, "stack-need-options");
-        names.append(...need.options.map(option => node("li", option.plan + (option.status === "conditional" ? " · Included with conditions" : ""))));
+        names.append(...need.options.map(option => node("li", option.plan + (option.status === "conditional" ? " · Included with conditions" : option.recheckPending ? " · Recheck pending" : ""))));
         card.append(names);
         const facts = node("details", null, "stack-need-details");
         facts.append(node("summary", "What these plans change · official sources"));
@@ -924,6 +926,7 @@
           const optionCard = node("section", null, "stack-need-option");
           optionCard.append(node("h5",option.plan),node("p",`${option.scope === "vendor" ? "Vendor-wide context: " : ""}${option.detail}${option.note ? " " + option.note : ""}${option.euNote ? " " + option.euNote : ""}`));
           if (option.status === "conditional") optionCard.append(node("p","Included with conditions; retain the eligibility and access limits above.","stack-state"));
+          if (option.recheckPending) optionCard.append(node("p",option.coverageNote + "; reconfirm in the official source before relying on it.","stack-state"));
           if (option.price) optionCard.append(node("p",option.price,"muted"));
           const citations = node("p",null,"muted");
           for (const [index,url] of option.sources.entries()) {
