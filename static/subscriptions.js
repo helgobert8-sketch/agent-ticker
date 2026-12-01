@@ -257,6 +257,13 @@
       note: "Quoted monthly bases, not your actual bill. Annual prices are not converted. Country examples, tax and extra usage remain as stated in each quote. Different currencies are not converted or combined." };
   }
 
+  function coveragePlans(item) {
+    const parts = [[item.kind === "terms" ? "Documented for" : "You have this in", item.confirmedIn],
+      ["With conditions in", item.includedWithConditionsIn], ["Recheck pending in", item.recheckPendingIn],
+      [item.kind === "terms" ? "Check terms for" : "Open for", item.checkAccessFor], ["Not included in", item.notIncludedIn]];
+    return parts.filter(([, plans]) => plans.length).map(([label, plans]) => label + ": " + plans.join(", ")).join(" · ");
+  }
+
   function coverageMeaning(item) {
     if (item.kind === "terms") return { label: item.state, explanation: "" };
     const planCount = new Set([...item.confirmedIn, ...item.includedWithConditionsIn, ...item.recheckPendingIn, ...item.checkAccessFor, ...item.notIncludedIn]).size;
@@ -708,6 +715,7 @@
     module.exports.gapGroups = gapGroups;
     module.exports.customerSnapshot = customerSnapshot;
     module.exports.coverageMeaning = coverageMeaning;
+    module.exports.coveragePlans = coveragePlans;
     module.exports.missingFirst = missingFirst;
     module.exports.nextStep = nextStep;
     module.exports.alternativeVerdict = alternativeVerdict;
@@ -900,8 +908,6 @@
         node("p", tier.message, "muted"));
       for (const fact of tier.differences) {
         const section = node("details", null, "stack-tier-difference");
-        section.open = ["price_plans", "usage_limits", "top_model_access"].includes(fact.rowId) ||
-          (fact.current.status === "not included" && fact.next.status !== "not included");
         section.append(node("summary", fact.label));
         const pair = node("div", null, "stack-tier-values");
         for (const [label, entry] of [["Your tier", fact.current], ["Next tier", fact.next]]) {
@@ -966,12 +972,14 @@
       return card;
     }) : [node("p","No compared capability is left open or explicitly excluded. See Your coverage for confirmed access, any conditions and any pending source rechecks before adding another subscription.")]));
     document.querySelector("#stack-snapshot").replaceChildren(...customerSnapshot(comparison, marked).map(item => {
-      const card = node("article", null, "stack-capability");
+      const row = node("details", null, "stack-capability");
       const meaning = coverageMeaning(item);
-      card.append(node("h4", item.capability + (item.mustHave ? " · Your priority" : "")), node("p", meaning.label, "stack-state"));
+      const head = node("summary");
+      head.append(node("span", item.capability + (item.mustHave ? " · Your priority" : ""), "stack-capability-name"),
+        node("span", meaning.label, "stack-state"), node("span", coveragePlans(item), "stack-capability-plans"));
+      const card = node("div", null, "stack-capability-body");
+      row.append(head, card);
       if (meaning.explanation) card.append(node("p", meaning.explanation, "stack-state-meaning"));
-      if (item.confirmedIn.length) card.append(node("p", `${item.kind === "terms" ? "Documented for" : "You have this in"}: ${item.confirmedIn.join(", ")}.`));
-      if (item.includedWithConditionsIn.length) card.append(node("p", `Included with conditions in: ${item.includedWithConditionsIn.join(", ")}.`));
       for (const [label, facts] of [["Conditions for included benefits", item.conditionalFacts], ["", item.recheckFacts], [item.kind === "terms" ? "Selected-plan terms to check" : "", item.unconfirmedFacts]]) {
         if (!facts.length) continue;
         if (label) card.append(node("h5", label));
@@ -996,7 +1004,7 @@
       }
       if (item.confirmedFacts.length) {
         const facts = node("details", null);
-        facts.open = item.kind === "capability";
+        facts.open = true;
         facts.append(node("summary", item.kind === "terms" ? "Plan allowances & conditions" : "Selected-tier facts & limits"));
         for (const fact of item.confirmedFacts) {
           facts.append(node("h5", fact.plan), node("p", (fact.scope === "vendor" ? "Vendor-wide context: " : "") +
@@ -1020,11 +1028,10 @@
         }
         card.append(facts);
       }
-      if (item.notIncludedIn.length) card.append(node("p", `Not included in: ${item.notIncludedIn.join(", ")}.`));
       const link = node("a", "See official evidence ↓");
       link.href = `${evidenceUrl}#${item.rowId}`;
       card.append(link);
-      return card;
+      return row;
     }));
     document.querySelector("#stack-overlap").textContent = comparison.overlap
       ? `Where your plans overlap: ${comparison.overlapRows.join(", ")}. Confirmed in at least two picked plans; not a reason by itself to cancel one.`
