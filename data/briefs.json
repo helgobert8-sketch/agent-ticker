@@ -73,5 +73,17 @@
   "bullets": [],
   "editor": "rules",
   "count": 0
+ },
+ "2026-12-01": {
+  "headline": "39 changes across Claude Code, Devin, Gemini, Grok",
+  "bullets": [
+   "Grok: Grok 4.20 and Grok 4.20 multi-agent models are now live",
+   "Grok: Image generation model now available on the Grok API",
+   "Gemini: Antigravity CLI adds mouse support in /diff and hook redaction",
+   "Grok: Grok adds per-request priority processing via service_tier",
+   "Grok: Grok streaming STT adds Smart Turn end-of-turn detection"
+  ],
+  "editor": "rules",
+  "count": 39
  }
 }

@@ -40,7 +40,7 @@ Chat: Grok 4.7
 Images: Image 2.0
 Videos: Video 1.5
 Voice: Grok Voice API
-## Additional Information Regarding Models
+## Additional information regarding models
 No access to realtime events without search tools enabled
 Grok has no knowledge of current events or data beyond what was present in its training data.
 To incorporate realtime data with your request, enable server-side search tools (Web Search / X Search). See Web Search and X Search.
@@ -61,7 +61,7 @@ On the Responses API, grok-4.7 always returns reasoning.encrypted_content, even 
 > [!NOTE]
 >
 > The knowledge cut-off date of Grok 4.7 is May 2026.
-## Model Aliases
+## Model aliases
 Some models have aliases to help users automatically migrate to the next version of the same model. In general:
 is aliased to the latest stable version.
 -latest is aliased to the latest version. This is suitable for users who want to access the latest features.

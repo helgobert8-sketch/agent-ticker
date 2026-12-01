@@ -27,8 +27,9 @@
     "note": "Highest priority support, dedicated account management, SCIM, RBAC, dedicated deployment"
    }
   ],
-  "checked": "2026-11-30",
-  "url": "https://devin.ai/pricing"
+  "checked": "2026-12-01",
+  "url": "https://devin.ai/pricing",
+  "stale": true
  },
  "codex": {
   "plans": [
@@ -63,8 +64,9 @@
     "note": "Priority processing, SCIM, EKM, RBAC, audit logs, data residency controls"
    }
   ],
-  "checked": "2026-11-30",
-  "url": "https://developers.openai.com/codex/pricing.md"
+  "checked": "2026-12-01",
+  "url": "https://developers.openai.com/codex/pricing.md",
+  "stale": true
  },
  "cursor": {
   "plans": [
@@ -99,8 +101,9 @@
     "note": "4-50x Plus usage, centralized billing, SAML/OIDC SSO"
    }
   ],
-  "checked": "2026-11-30",
-  "url": "https://cursor.com/pricing"
+  "checked": "2026-12-01",
+  "url": "https://cursor.com/pricing",
+  "stale": true
  },
  "grok": {
   "plans": [
@@ -130,8 +133,9 @@
     "note": "Plus $0.004 / text input"
    }
   ],
-  "checked": "2026-11-30",
-  "url": "https://docs.x.ai/docs/models.md"
+  "checked": "2026-12-01",
+  "url": "https://docs.x.ai/docs/models.md",
+  "stale": true
  },
  "claude-code": {
   "plans": [
@@ -161,8 +165,9 @@
     "note": "For teams of 2 to 150; all Claude features, plus more usage than Pro."
    }
   ],
-  "checked": "2026-11-30",
-  "url": "https://claude.com/pricing"
+  "checked": "2026-12-01",
+  "url": "https://claude.com/pricing",
+  "stale": true
  },
  "gemini": {
   "plans": [
@@ -187,7 +192,8 @@
     "note": "5x or 20x usage vs AI Pro, Gemini 4 Carbon, 20+ TB storage, 10k/25k Flow Credits"
    }
   ],
-  "checked": "2026-11-30",
-  "url": "https://gemini.google/subscriptions/"
+  "checked": "2026-12-01",
+  "url": "https://gemini.google/subscriptions/",
+  "stale": true
  }
 }

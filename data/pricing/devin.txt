@@ -1,6 +1,6 @@
 # Devin Plans and Pricing
 Choose the perfect plan for your journey
-SWE-2, our latest model, is now available →
+SWE-2.1, our latest model, is now available →
 INDIVIDUAL PLANS
 Free
 $0
@@ -18,6 +18,7 @@ Full model availability
 Free use of SWE-2
 Access to cloud agents (Devin Cloud)
 Purchase extra usage at API pricing
+2 concurrent sessions in Free mode
 Use your ChatGPT plan
 MaxNEW
 $200per month
@@ -25,6 +26,7 @@ Select plan
 Everything in Pro, plus:
 Access to Devin Bots
 Significantly higher quotas
+4 concurrent sessions in Free mode
 Use your ChatGPT plan
 TEAM PLANS
 Teams
@@ -82,15 +84,19 @@ Ask Devin
 Advanced capabilities
 Sharing and collaboration
 Concurrent sessions limit
-Up to 10
-Up to 10
-Unlimited
+Up to 150
+Up to 150
+Up to 150 per user
 Unlimited
 Concurrent sessions in Free mode
+2
+4
 2 per user
 Integrations
-Slack and Teams
-Linear and Jira
+Slack
+Microsoft Teams
+Linear
+Jira
 GitHub, GitLab, and Bitbucket
 Custom git provider support
 Account support
@@ -114,14 +120,16 @@ Centralized enterprise admin controls
 Teamspace isolation
 ## Frequently Asked Questions
 How does usage work?
-Each paid plan comes with a usage allowance that refreshes automatically on a daily and weekly basis. For the majority of users, this quota will be enough to fully cover all agent usage. Cost per message varies based on the model used, the task size and complexity, and the reasoning required.
+Pro and Max include a usage allowance that refreshes automatically: daily and weekly on Pro, weekly on Max. Teams has no per-member allowance: every member's usage draws from the team's shared on-demand credits. Cost per message varies based on the model used, the task size and complexity, and the reasoning required.
 What happens when I reach my usage limit?
-Most users will never hit their limits. If you do go beyond your included usage on a paid plan, you can purchase extra usage which is consumed at API pricing.
+On Pro and Max, once you use up your allowance you can keep working with on-demand credits, consumed at API pricing. On Teams, admins can top up the team's shared on-demand credits or turn on auto-reload at any time, and can cap each member's usage with up to 3 usage tiers.
 How can I make my usage limits last longer?
 Control the size of your prompts. Be precise with your instructions, but remove unnecessary context.\
 \
 Switch to smaller models for routine tasks. Using mini models like Haiku, GPT 5.2 Mini, and open source models like Kimi K2.5 will extend your usage.
 What is the Max plan?
 The Max plan is for power users who need significantly higher usage quotas. It includes everything in Pro, plus significantly higher quotas.
+How does Teams pricing work?
+Teams is a flat $80/month for up to 100 members, with no per-seat price. The subscription is added to your team's shared on-demand credits each month, and any usage beyond that draws from on-demand credits that admins top up as needed.
 What is included in the Free plan?
 The Free plan includes a light quota to code with agents, limited model availability, unlimited inline edits, and unlimited Tab completions.
