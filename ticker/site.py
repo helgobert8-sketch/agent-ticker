@@ -142,16 +142,18 @@ def hold_sources_text(hold):
     return ", ".join(f"{AGENTS[a]['name'] if a in AGENTS else a} {n} new" for a, n in sorted((hold or {}).get("sources", {}).items()))
 
 
-def hold_note_html(hold):
-    """Today and day pages say plainly that the day is held and why."""
+def hold_note_html(hold, campaign=None):
+    """Today and day pages say plainly that the day is marked for review, why, and whether the newsletter went out."""
     if not hold:
         return ""
-    return (f'<p class="review-hold-note"><b>Held for review</b> · The newsletter for this day was not sent: '
-            f'one collection brought {E_(hold_sources_text(hold))}, more than the {hold.get("limit", BURST_NEW_PER_SOURCE)} new entries per source '
-            f'that trigger a review. The entries stay listed as collected until the day is checked.</p>')
+    reason = (f'one collection brought {E_(hold_sources_text(hold))}, more than the {hold.get("limit", BURST_NEW_PER_SOURCE)} new entries per source '
+              f'that trigger a review. The entries stay listed as collected until the day is checked.')
+    if (campaign or {}).get("id"):
+        return f'<p class="review-hold-note"><b>Marked for review</b> · The newsletter for this day had already gone out; {reason}</p>'
+    return f'<p class="review-hold-note"><b>Held for review</b> · The newsletter for this day was not sent: {reason}</p>'
 
 
-def brief_html(day, brief, link=False, extra="", hold=None):
+def brief_html(day, brief, link=False, extra="", hold=None, campaign=None):
     bullets = "".join(f"<li>{E_(b)}</li>" for b in brief.get("bullets", []))
     shown, count = len(brief.get("bullets", [])), brief.get("count") or 0
     if count > shown and shown:
@@ -160,7 +162,7 @@ def brief_html(day, brief, link=False, extra="", hold=None):
     by = "AI editor" if brief.get("editor") == "ai" else "rule-based editor"
     note = f'<p class="muted source-note">{E_(brief["source_note"])}</p>' if brief.get("source_note") else ""
     return f"""<section class="brief"><div class="kicker">Daily brief · {nice_date(day)} · by the {by}</div>
-{hold_note_html(hold)}<h2>{title}</h2>{f'<ul>{bullets}</ul>' if bullets else ''}{note}{extra}</section>"""
+{hold_note_html(hold, campaign)}<h2>{title}</h2>{f'<ul>{bullets}</ul>' if bullets else ''}{note}{extra}</section>"""
 
 
 def is_quiet_brief(brief):
@@ -377,7 +379,7 @@ def build(data_dir="data", out_dir="public"):
     signup_url = os.environ.get("BREVO_SIGNUP_URL") or newsletter_state.get("signup_url")
     body = hero + telemetry_html(runs) + (tape(entries) if entries else "")
     if latest_brief_day:
-        body += '<div class="section-heading" id="daily-brief"><span class="eyebrow">01 / Daily intelligence</span><span>One brief. Official changes.</span></div>' + brief_html(latest_brief_day, briefs[latest_brief_day], extra=latest_earlier_change_html(latest_brief_day, entries) if is_quiet_brief(briefs[latest_brief_day]) else "", hold=day_hold(runs, latest_brief_day))
+        body += '<div class="section-heading" id="daily-brief"><span class="eyebrow">01 / Daily intelligence</span><span>One brief. Official changes.</span></div>' + brief_html(latest_brief_day, briefs[latest_brief_day], extra=latest_earlier_change_html(latest_brief_day, entries) if is_quiet_brief(briefs[latest_brief_day]) else "", hold=day_hold(runs, latest_brief_day), campaign=(newsletter_state.get("campaigns") or {}).get(latest_brief_day))
     body += (f'<div class="section-heading"><span class="eyebrow">02 / Agent activity</span><a href="archive.html">Full archive ↗</a></div><section class="cards" aria-label="Filter by agent">{cards}</section>{filters()}<p id="stale-note" class="stale"></p><p id="filter-empty" class="stale" hidden>No changes match these filters.</p><div id="timeline">{"".join(timeline)}</div>'
              '<p class="muted archive-link"><a href="archive.html">See the full archive</a></p>')
     body += follow_html(signup_url)
@@ -390,7 +392,7 @@ def build(data_dir="data", out_dir="public"):
         b = briefs.get(d)
         n = len([e for e in by_day.get(d, [])])
         if b or n:
-            day_body = brief_html(d, b, hold=day_hold(runs, d)) if b else f"<h1>{nice_date(d)}</h1>"
+            day_body = brief_html(d, b, hold=day_hold(runs, d), campaign=(newsletter_state.get("campaigns") or {}).get(d)) if b else f"<h1>{nice_date(d)}</h1>"
             published = by_day.get(d, [])
             if b:
                 # Match the brief's input: first seen that day, excluding old backfill.

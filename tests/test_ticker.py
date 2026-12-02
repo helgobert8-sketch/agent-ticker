@@ -781,6 +781,14 @@ class PipelineTests(unittest.TestCase):
         self.assertIn("<td>held for review</td>", autonomy)
         self.assertIn('Days held for review so far: <a href="day-2026-12-02.html">2026-12-02</a> (Grok 21 new).', autonomy)
 
+    def test_hold_on_a_day_already_sent_does_not_claim_it_was_held(self):
+        data, out, log = self.burst_run(util.BURST_NEW_PER_SOURCE + 1)
+        util.save_json(os.path.join(data, "newsletter.json"), {"campaigns": {"2026-12-02": {"id": 12, "status": "sent"}}})
+        site.build(data, out)
+        today = open(os.path.join(out, "index.html")).read()
+        self.assertIn("<b>Marked for review</b> · The newsletter for this day had already gone out", today)
+        self.assertNotIn("was not sent", today)
+
     def test_normal_day_is_not_held_and_newsletter_sends(self):
         from ticker import brevo
         data, out, log = self.burst_run(util.BURST_NEW_PER_SOURCE)
