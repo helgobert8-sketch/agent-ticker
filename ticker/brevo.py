@@ -240,6 +240,9 @@ def save_state(data_dir, state):
     save_json(os.path.join(data_dir, STATE_FILE), state)
 
 
+UNSENT = (None, "draft", "error", "held")
+
+
 def send_daily_brief(data_dir="data", day=None, site_url="https://agent-ticker.one", key=None):
     """Send today's brief once. Returns a JSON-safe result and never raises for Brevo/API failures."""
     day = day or now_iso()[:10]
@@ -256,10 +259,10 @@ def send_daily_brief(data_dir="data", day=None, site_url="https://agent-ticker.o
     prior = campaigns.get(day) or {}
     name = campaign_name(day)
     hold = day_hold(load_json(os.path.join(data_dir, "runs.json"), []), day)
-    if hold and not prior.get("id"):
+    if hold and prior.get("status") in UNSENT:
         record = {"name": name, "status": "held", "hold": hold}
         if {k: prior.get(k) for k in record} != record:  # backup slots must not rewrite an unchanged hold
-            campaigns[day] = {**record, "checked": now_iso()}
+            campaigns[day] = {**prior, **record, "checked": now_iso()}
             save_state(data_dir, state)
         return {"status": "held", "reason": "day held for review: unusual burst of new entries", "hold": hold, "date": day}
     try:
@@ -345,7 +348,7 @@ def verify_daily_brief(data_dir="data", day=None, key=None):
         return {"status": "error", "error": "BREVO_API_KEY is not set", "date": day}
     state = load_json(os.path.join(data_dir, STATE_FILE), {})
     prior = (state.get("campaigns") or {}).get(day) or {}
-    if prior.get("status") == "held" and not prior.get("id"):
+    if prior.get("status") == "held":
         return {"status": "held", "hold": prior.get("hold"), "date": day}
     try:
         cid = prior.get("id") or (find_campaign(key, day) or {}).get("id")

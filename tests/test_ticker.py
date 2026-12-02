@@ -789,6 +789,19 @@ class PipelineTests(unittest.TestCase):
         self.assertIn("<b>Marked for review</b> · The newsletter for this day had already gone out", today)
         self.assertNotIn("was not sent", today)
 
+    def test_hold_covers_an_unsent_draft_and_outlives_the_capped_run_log(self):
+        from ticker import brevo
+        data, out, log = self.burst_run(util.BURST_NEW_PER_SOURCE + 1)
+        util.save_json(os.path.join(data, "newsletter.json"), {"campaigns": {"2026-12-02": {"id": 12, "status": "draft"}}})
+        with mock.patch.object(brevo, "api", side_effect=AssertionError("held draft must not be sent")):
+            self.assertEqual(brevo.send_daily_brief(data, "2026-12-02", key="k")["status"], "held")
+            self.assertEqual(brevo.verify_daily_brief(data, "2026-12-02", key="k")["status"], "held")
+        self.assertEqual(json.load(open(os.path.join(data, "newsletter.json")))["campaigns"]["2026-12-02"]["id"], 12)
+        util.save_json(os.path.join(data, "runs.json"), [])
+        site.build(data, out)
+        self.assertIn("<b>Held for review</b> · The newsletter for this day was not sent", open(os.path.join(out, "day-2026-12-02.html")).read())
+        self.assertIn('Days held for review so far: <a href="day-2026-12-02.html">2026-12-02</a> (Grok 21 new).', open(os.path.join(out, "autonomy.html")).read())
+
     def test_normal_day_is_not_held_and_newsletter_sends(self):
         from ticker import brevo
         data, out, log = self.burst_run(util.BURST_NEW_PER_SOURCE)

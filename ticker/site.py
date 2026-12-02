@@ -142,13 +142,18 @@ def hold_sources_text(hold):
     return ", ".join(f"{AGENTS[a]['name'] if a in AGENTS else a} {n} new" for a, n in sorted((hold or {}).get("sources", {}).items()))
 
 
+def recorded_hold(runs, campaigns, day):
+    """The run log is capped, so an older day's hold also comes from the newsletter state it was recorded in."""
+    return day_hold(runs, day) or ((campaigns or {}).get(day) or {}).get("hold")
+
+
 def hold_note_html(hold, campaign=None):
     """Today and day pages say plainly that the day is marked for review, why, and whether the newsletter went out."""
     if not hold:
         return ""
     reason = (f'one collection brought {E_(hold_sources_text(hold))}, more than the {hold.get("limit", BURST_NEW_PER_SOURCE)} new entries per source '
               f'that trigger a review. The entries stay listed as collected until the day is checked.')
-    if (campaign or {}).get("id"):
+    if (campaign or {}).get("status") not in (None, "draft", "error", "held"):
         return f'<p class="review-hold-note"><b>Marked for review</b> · The newsletter for this day had already gone out; {reason}</p>'
     return f'<p class="review-hold-note"><b>Held for review</b> · The newsletter for this day was not sent: {reason}</p>'
 
@@ -379,7 +384,7 @@ def build(data_dir="data", out_dir="public"):
     signup_url = os.environ.get("BREVO_SIGNUP_URL") or newsletter_state.get("signup_url")
     body = hero + telemetry_html(runs) + (tape(entries) if entries else "")
     if latest_brief_day:
-        body += '<div class="section-heading" id="daily-brief"><span class="eyebrow">01 / Daily intelligence</span><span>One brief. Official changes.</span></div>' + brief_html(latest_brief_day, briefs[latest_brief_day], extra=latest_earlier_change_html(latest_brief_day, entries) if is_quiet_brief(briefs[latest_brief_day]) else "", hold=day_hold(runs, latest_brief_day), campaign=(newsletter_state.get("campaigns") or {}).get(latest_brief_day))
+        body += '<div class="section-heading" id="daily-brief"><span class="eyebrow">01 / Daily intelligence</span><span>One brief. Official changes.</span></div>' + brief_html(latest_brief_day, briefs[latest_brief_day], extra=latest_earlier_change_html(latest_brief_day, entries) if is_quiet_brief(briefs[latest_brief_day]) else "", hold=recorded_hold(runs, newsletter_state.get("campaigns"), latest_brief_day), campaign=(newsletter_state.get("campaigns") or {}).get(latest_brief_day))
     body += (f'<div class="section-heading"><span class="eyebrow">02 / Agent activity</span><a href="archive.html">Full archive ↗</a></div><section class="cards" aria-label="Filter by agent">{cards}</section>{filters()}<p id="stale-note" class="stale"></p><p id="filter-empty" class="stale" hidden>No changes match these filters.</p><div id="timeline">{"".join(timeline)}</div>'
              '<p class="muted archive-link"><a href="archive.html">See the full archive</a></p>')
     body += follow_html(signup_url)
@@ -392,7 +397,7 @@ def build(data_dir="data", out_dir="public"):
         b = briefs.get(d)
         n = len([e for e in by_day.get(d, [])])
         if b or n:
-            day_body = brief_html(d, b, hold=day_hold(runs, d), campaign=(newsletter_state.get("campaigns") or {}).get(d)) if b else f"<h1>{nice_date(d)}</h1>"
+            day_body = brief_html(d, b, hold=recorded_hold(runs, newsletter_state.get("campaigns"), d), campaign=(newsletter_state.get("campaigns") or {}).get(d)) if b else f"<h1>{nice_date(d)}</h1>"
             published = by_day.get(d, [])
             if b:
                 # Match the brief's input: first seen that day, excluding old backfill.
@@ -532,9 +537,9 @@ def autonomy_html(runs, entries, newsletter=None):
         ("Ship", "The merge rebuilds and deploys the site through the same pipeline as the daily collection."),
     ]
     loop_html = "".join(f"<li><b>{E_(a)}</b><p>{E_(b)}</p></li>" for a, b in loop)
-    held_days = sorted({r["date"] for r in runs if r.get("hold")}, reverse=True)
+    held_days = sorted({r["date"] for r in runs if r.get("hold")} | {d for d, c in campaigns.items() if (c or {}).get("hold")}, reverse=True)
     held_html = ("Days held for review so far: " + ", ".join(
-        f'<a href="day-{E_(d)}.html">{E_(d)}</a> ({E_(hold_sources_text(day_hold(runs, d)))})' for d in held_days) + "."
+        f'<a href="day-{E_(d)}.html">{E_(d)}</a> ({E_(hold_sources_text(recorded_hold(runs, campaigns, d)))})' for d in held_days) + "."
                  if held_days else "No day has been held for review since this check started.")
     hero = page_hero("autonomy", kicker="Behind the signal", title="How Agent-Ticker", accent="runs itself.",
                      description="From official source to daily brief.", continuation="A visible trail, not a black box.",
