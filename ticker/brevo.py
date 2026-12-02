@@ -13,7 +13,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-from .util import load_json, now_iso, save_json
+from .util import day_hold, load_json, now_iso, save_json
 
 API_URL = "https://api.brevo.com/v3"
 STATE_FILE = "newsletter.json"
@@ -255,6 +255,13 @@ def send_daily_brief(data_dir="data", day=None, site_url="https://agent-ticker.o
     campaigns = state.setdefault("campaigns", {})
     prior = campaigns.get(day) or {}
     name = campaign_name(day)
+    hold = day_hold(load_json(os.path.join(data_dir, "runs.json"), []), day)
+    if hold and not prior.get("id"):
+        record = {"name": name, "status": "held", "hold": hold}
+        if {k: prior.get(k) for k in record} != record:  # backup slots must not rewrite an unchanged hold
+            campaigns[day] = {**record, "checked": now_iso()}
+            save_state(data_dir, state)
+        return {"status": "held", "reason": "day held for review: unusual burst of new entries", "hold": hold, "date": day}
     try:
         if prior.get("id") and prior.get("status") not in (None, "draft", "error"):
             report = report_campaign(key, prior["id"])
@@ -338,6 +345,8 @@ def verify_daily_brief(data_dir="data", day=None, key=None):
         return {"status": "error", "error": "BREVO_API_KEY is not set", "date": day}
     state = load_json(os.path.join(data_dir, STATE_FILE), {})
     prior = (state.get("campaigns") or {}).get(day) or {}
+    if prior.get("status") == "held" and not prior.get("id"):
+        return {"status": "held", "hold": prior.get("hold"), "date": day}
     try:
         cid = prior.get("id") or (find_campaign(key, day) or {}).get("id")
         if not cid:

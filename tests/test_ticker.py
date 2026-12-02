@@ -734,6 +734,87 @@ class PipelineTests(unittest.TestCase):
             self.assertGreater(log["ai_backlog"], 10)
             self.assertTrue(all(e["headline"].startswith("AI ") for e in store if e.get("editor") == "ai"))
 
+    def burst_run(self, grok_new):
+        """One collection on 2026-12-02 after an earlier day, with `grok_new` fresh Grok entries."""
+        d = tempfile.mkdtemp()
+        self.addCleanup(lambda: __import__("shutil").rmtree(d, ignore_errors=True))
+        data, out = os.path.join(d, "data"), os.path.join(d, "public")
+        os.makedirs(data)
+        existing = FAKE["devin"]()[0]
+        existing["first_seen"] = "2026-12-01"
+        util.save_json(os.path.join(data, "entries.json"), [existing])
+        for name, value in (("briefs.json", {}), ("plans.json", {}), ("seen.json", []), ("runs.json", [])):
+            util.save_json(os.path.join(data, name), value)
+        fresh = [{
+            "id": f"grok-{i}", "agent": "grok", "title": f"Grok change {i}", "body": f"Detail {i}",
+            "url": f"https://docs.x.ai/docs/release-notes#{i}", "published": "2026-12-02",
+            "date_precision": "day", "source": "https://docs.x.ai/docs/release-notes",
+        } for i in range(grok_new)]
+        collect = lambda agent, **kw: [dict(e) for e in fresh] if agent == "grok" else []
+        with mock.patch.object(sources, "collect", side_effect=collect), \
+             mock.patch.object(pricing, "fetch", return_value="Pro\n$20 per month"), \
+             mock.patch.object(run, "today", return_value="2026-12-02"):
+            log = run.run(data, out, backfill_days=30, editor=ai.Editor(token=""))
+        return data, out, log
+
+    def test_burst_day_holds_newsletter_and_marks_day_for_review(self):
+        from ticker import brevo
+        data, out, log = self.burst_run(util.BURST_NEW_PER_SOURCE + 1)
+        self.assertEqual(log["new_by_source"], {"grok": 21})
+        self.assertEqual(log["hold"], {"reason": "burst", "limit": 20, "sources": {"grok": 21}})
+        self.assertEqual(json.load(open(os.path.join(data, "runs.json")))[-1]["hold"]["sources"], {"grok": 21})
+        with mock.patch.object(brevo, "api", side_effect=AssertionError("held day must not call Brevo")):
+            result = brevo.send_daily_brief(data, "2026-12-02", key="k")
+            state = open(os.path.join(data, "newsletter.json")).read()
+            again = brevo.send_daily_brief(data, "2026-12-02", key="k")
+            verify = brevo.verify_daily_brief(data, "2026-12-02", key="k")
+        self.assertEqual((result["status"], again["status"], verify["status"]), ("held", "held", "held"))
+        self.assertEqual(open(os.path.join(data, "newsletter.json")).read(), state)  # backup slots must not create timestamp-only commits
+        self.assertEqual(json.loads(state)["campaigns"]["2026-12-02"]["status"], "held")
+        site.build(data, out)
+        today = open(os.path.join(out, "index.html")).read()
+        self.assertIn('class="review-hold-note"><b>Held for review</b> · The newsletter for this day was not sent: one collection brought Grok 21 new', today)
+        self.assertIn("Grok change 0", today)  # entries stay listed as collected
+        self.assertIn("Held for review", open(os.path.join(out, "day-2026-12-02.html")).read())
+        autonomy = open(os.path.join(out, "autonomy.html")).read()
+        self.assertIn('<td>21 <span class="warn review-hold">· held for review: Grok 21 new</span></td>', autonomy)
+        self.assertIn("<td>held for review</td>", autonomy)
+        self.assertIn('Days held for review so far: <a href="day-2026-12-02.html">2026-12-02</a> (Grok 21 new).', autonomy)
+
+    def test_normal_day_is_not_held_and_newsletter_sends(self):
+        from ticker import brevo
+        data, out, log = self.burst_run(util.BURST_NEW_PER_SOURCE)
+        self.assertEqual(log["new_by_source"], {"grok": 20})
+        self.assertNotIn("hold", log)
+        self.assertIsNone(util.day_hold(json.load(open(os.path.join(data, "runs.json"))), "2026-12-02"))
+        with mock.patch.object(brevo, "find_campaign", return_value=None), \
+             mock.patch.object(brevo, "choose_list", return_value={"id": 7, "name": "Agent-Ticker Daily"}), \
+             mock.patch.object(brevo, "choose_sender", return_value={"id": 3, "name": "Agent-Ticker"}), \
+             mock.patch.object(brevo, "api", return_value={"id": 42, "status": "sent"}) as api:
+            result = brevo.send_daily_brief(data, "2026-12-02", key="k")
+        self.assertEqual(result["status"], "sent")
+        self.assertIn(("POST", "/emailCampaigns/42/sendNow"), [c.args[1:3] for c in api.call_args_list])
+        today = open(os.path.join(out, "index.html")).read()
+        self.assertNotIn("review-hold-note", today)
+        autonomy = open(os.path.join(out, "autonomy.html")).read()
+        self.assertNotIn("review-hold", autonomy)
+        self.assertIn("No day has been held for review since this check started.", autonomy)
+        self.assertIn("Improvement shipped from the loop on 2 December 2026:", autonomy)
+        self.assertIn("If one source brings more than 20 new entries in a single collection, the newsletter is held for that day", autonomy)
+
+    def test_first_run_backfill_is_not_held(self):
+        self.assertIsNone(run.burst_hold({"devin": 20, "grok": 3}))
+        self.assertEqual(run.burst_hold({"devin": 276})["sources"], {"devin": 276})
+        with tempfile.TemporaryDirectory() as d:
+            data, out = os.path.join(d, "data"), os.path.join(d, "public")
+            big = [{"id": f"d{i}", "agent": "devin", "title": f"T{i}", "body": f"B{i}", "url": "https://docs.devin.ai/x", "published": "2026-11-20", "date_precision": "day"} for i in range(30)]
+            with mock.patch.object(sources, "collect", side_effect=lambda a, **kw: [dict(e) for e in big] if a == "devin" else []), \
+                 mock.patch.object(pricing, "fetch", return_value="Pro\n$20 per month"), \
+                 mock.patch.object(run, "today", return_value="2026-11-24"):
+                log = run.run(data, out, backfill_days=30, editor=ai.Editor(token=""))
+            self.assertEqual(log["new_by_source"], {"devin": 30})
+            self.assertNotIn("hold", log)
+
     def test_merge_keeps_month_published_separate_from_first_seen_and_drops_old_reworded_items(self):
         existing = [sources.entry("grok", "Already tracked", "Body", "https://docs.x.ai", "2026-11-01", sources.SOURCES["grok"], precision="month")]
         existing[0]["first_seen"] = "2026-11-24"

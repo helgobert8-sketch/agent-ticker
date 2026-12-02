@@ -164,3 +164,4 @@ button.btn{cursor:pointer;font-family:inherit;font-size:inherit;border:0}.brief 
 .sponsor-card{margin:14px 0;padding:16px 18px;border:1px dashed #a8904c;border-radius:6px;background:#17170f}.sponsor-card .cat{color:#ffd77a;font:10px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;text-transform:uppercase;letter-spacing:1.2px}
 .sponsor-card h3{margin:6px 0 4px;font-size:17px}.sponsor-card p{margin:0;color:var(--muted);font-size:13px}
 @media(max-width:760px){.sponsor-line .wrap{font-size:11px}.sl-live{padding-right:10px}.sponsor-line .sl-ad{flex:none;padding-left:9px;gap:8px}.sponsor-line .sl-ad .sl-rot{flex:none;width:7.5ch}.sl-ad i{display:none}.sl-tag{display:none}}
+.review-hold-note{margin:0 0 12px;padding:10px 12px;border:1px solid #f5a524;border-radius:8px;color:#f5a524;font-size:14px}

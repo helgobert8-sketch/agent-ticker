@@ -14,7 +14,7 @@ from .hero import render as page_hero
 from . import panels
 from .pricing import PRICING_PAGES
 from .sources import AGENTS
-from .util import load_json
+from .util import BURST_NEW_PER_SOURCE, day_hold, load_json
 
 FILTER_WINDOW_DAYS = 30
 
@@ -138,7 +138,20 @@ def filters():
     return f'<div class="filters"><button class="chip on" data-all>All</button>{sep}{agents}{sep}{cats}</div>'
 
 
-def brief_html(day, brief, link=False, extra=""):
+def hold_sources_text(hold):
+    return ", ".join(f"{AGENTS[a]['name'] if a in AGENTS else a} {n} new" for a, n in sorted((hold or {}).get("sources", {}).items()))
+
+
+def hold_note_html(hold):
+    """Today and day pages say plainly that the day is held and why."""
+    if not hold:
+        return ""
+    return (f'<p class="review-hold-note"><b>Held for review</b> · The newsletter for this day was not sent: '
+            f'one collection brought {E_(hold_sources_text(hold))}, more than the {hold.get("limit", BURST_NEW_PER_SOURCE)} new entries per source '
+            f'that trigger a review. The entries stay listed as collected until the day is checked.</p>')
+
+
+def brief_html(day, brief, link=False, extra="", hold=None):
     bullets = "".join(f"<li>{E_(b)}</li>" for b in brief.get("bullets", []))
     shown, count = len(brief.get("bullets", [])), brief.get("count") or 0
     if count > shown and shown:
@@ -147,7 +160,7 @@ def brief_html(day, brief, link=False, extra=""):
     by = "AI editor" if brief.get("editor") == "ai" else "rule-based editor"
     note = f'<p class="muted source-note">{E_(brief["source_note"])}</p>' if brief.get("source_note") else ""
     return f"""<section class="brief"><div class="kicker">Daily brief · {nice_date(day)} · by the {by}</div>
-<h2>{title}</h2>{f'<ul>{bullets}</ul>' if bullets else ''}{note}{extra}</section>"""
+{hold_note_html(hold)}<h2>{title}</h2>{f'<ul>{bullets}</ul>' if bullets else ''}{note}{extra}</section>"""
 
 
 def is_quiet_brief(brief):
@@ -364,7 +377,7 @@ def build(data_dir="data", out_dir="public"):
     signup_url = os.environ.get("BREVO_SIGNUP_URL") or newsletter_state.get("signup_url")
     body = hero + telemetry_html(runs) + (tape(entries) if entries else "")
     if latest_brief_day:
-        body += '<div class="section-heading" id="daily-brief"><span class="eyebrow">01 / Daily intelligence</span><span>One brief. Official changes.</span></div>' + brief_html(latest_brief_day, briefs[latest_brief_day], extra=latest_earlier_change_html(latest_brief_day, entries) if is_quiet_brief(briefs[latest_brief_day]) else "")
+        body += '<div class="section-heading" id="daily-brief"><span class="eyebrow">01 / Daily intelligence</span><span>One brief. Official changes.</span></div>' + brief_html(latest_brief_day, briefs[latest_brief_day], extra=latest_earlier_change_html(latest_brief_day, entries) if is_quiet_brief(briefs[latest_brief_day]) else "", hold=day_hold(runs, latest_brief_day))
     body += (f'<div class="section-heading"><span class="eyebrow">02 / Agent activity</span><a href="archive.html">Full archive ↗</a></div><section class="cards" aria-label="Filter by agent">{cards}</section>{filters()}<p id="stale-note" class="stale"></p><p id="filter-empty" class="stale" hidden>No changes match these filters.</p><div id="timeline">{"".join(timeline)}</div>'
              '<p class="muted archive-link"><a href="archive.html">See the full archive</a></p>')
     body += follow_html(signup_url)
@@ -377,7 +390,7 @@ def build(data_dir="data", out_dir="public"):
         b = briefs.get(d)
         n = len([e for e in by_day.get(d, [])])
         if b or n:
-            day_body = brief_html(d, b) if b else f"<h1>{nice_date(d)}</h1>"
+            day_body = brief_html(d, b, hold=day_hold(runs, d)) if b else f"<h1>{nice_date(d)}</h1>"
             published = by_day.get(d, [])
             if b:
                 # Match the brief's input: first seen that day, excluding old backfill.
@@ -463,6 +476,8 @@ def newsletter_cell(campaign):
     if not campaign:
         return "no record"
     status = campaign.get("status") or "unknown"
+    if status == "held":
+        return "held for review"
     recipients = campaign.get("recipients")
     if status == "sent":
         if recipients is None:
@@ -491,8 +506,9 @@ def autonomy_html(runs, entries, newsletter=None):
         newsletter_status = newsletter_cell(campaigns.get(r.get("date"))) if latest_newsletter_row.get(r.get("date")) == i else "–"
         ai_calls = r.get("ai_calls", 0)
         ai_usage = str(ai_calls) if r.get("ai_attempts", ai_calls) == ai_calls else f"{ai_calls}/{r.get('ai_attempts')}"
+        held = f' <span class="warn review-hold">· held for review: {E_(hold_sources_text(r["hold"]))}</span>' if r.get("hold") else ""
         rows.append(
-            f"<tr><td>{run_time(r)}</td><td>{TRIGGERS.get(r.get('trigger'), r.get('trigger') or '–')}</td><td>{ok}/{len(r['sources'])}{warn}</td><td>{r.get('new', 0)}</td>"
+            f"<tr><td>{run_time(r)}</td><td>{TRIGGERS.get(r.get('trigger'), r.get('trigger') or '–')}</td><td>{ok}/{len(r['sources'])}{warn}</td><td>{r.get('new', 0)}{held}</td>"
             f"<td>{r.get('pricing_changes', 0)}</td><td>{ai_usage}</td><td>{ai_errors}</td><td>{map_failed if map_failed is not None else '–'}</td>"
             f"<td>{E_(newsletter_status)}</td><td>{r.get('seconds', '')}s</td></tr>"
         )
@@ -503,8 +519,8 @@ def autonomy_html(runs, entries, newsletter=None):
         ("Watch the map", "Each run re-reads the map's sources and flags cells whose source changed. Related ticker items can also mark a cell as worth checking. It never rewrites a cell; a flagged cell waits for a check."),
         ("Edit", "An AI editor (Google Gemini, on its free tier) tags every new item as feature, model, pricing, removal or fix, writes a one-line takeaway and the daily brief. If the AI is unavailable, rule-based editing takes over so the site never stalls."),
         ("Publish", "It rebuilds this site, the RSS feed and the JSON API, commits the data and deploys to GitHub Pages."),
-        ("Send", "The daily brief goes to the newsletter list once per day."),
-        ("Report", "Every collection run is logged below with what started it, source failures, and a warning when a source suddenly returns far fewer items."),
+        ("Send", f"The daily brief goes to the newsletter list once per day. If one source brings more than {BURST_NEW_PER_SOURCE} new entries in a single collection, the newsletter is held for that day and the day is marked for review."),
+        ("Report", "Every collection run is logged below with what started it, source failures, a warning when a source suddenly returns far fewer items, and a review mark when one source brings an unusual burst of new entries."),
     ]
     step_html = "".join(f"<li><b>{E_(a)}</b><p>{E_(b)}</p></li>" for a, b in steps)
     loop = [
@@ -514,6 +530,10 @@ def autonomy_html(runs, entries, newsletter=None):
         ("Ship", "The merge rebuilds and deploys the site through the same pipeline as the daily collection."),
     ]
     loop_html = "".join(f"<li><b>{E_(a)}</b><p>{E_(b)}</p></li>" for a, b in loop)
+    held_days = sorted({r["date"] for r in runs if r.get("hold")}, reverse=True)
+    held_html = ("Days held for review so far: " + ", ".join(
+        f'<a href="day-{E_(d)}.html">{E_(d)}</a> ({E_(hold_sources_text(day_hold(runs, d)))})' for d in held_days) + "."
+                 if held_days else "No day has been held for review since this check started.")
     hero = page_hero("autonomy", kicker="Behind the signal", title="How Agent-Ticker", accent="runs itself.",
                      description="From official source to daily brief.", continuation="A visible trail, not a black box.",
                      panel=panels.autonomy(total_runs, [title for title, _ in steps], scheduled))
@@ -523,9 +543,10 @@ def autonomy_html(runs, entries, newsletter=None):
 <div><b>{ai_items}</b><span>items written by AI</span></div><div><b>{run_time(last) if last else "–"}</b><span>last run{(" (" + TRIGGERS.get(last.get("trigger"), "") + ")") if last and last.get("trigger") in TRIGGERS else ""}</span></div></div>
 <div class="section-heading"><span class="eyebrow">The daily pipeline</span><span>Automated, with a rule-based fallback</span></div>
 <ol class="steps">{step_html}</ol><p class="system-note">Only official, publicly offered sources are read. Before every page fetch the ticker checks the site's robots.txt and skips anything it disallows; GitHub releases come from GitHub's REST API. The human only steers: which agents to track, what the site looks like, which corrections to flagged map cells are approved, and which daily improvement suggestion gets built.</p>
-<div class="section-heading" id="improvement-loop"><span class="eyebrow">The daily improvement loop</span><span>First improvement shipped on 1 December 2026</span></div>
+<div class="section-heading" id="improvement-loop"><span class="eyebrow">The daily improvement loop</span><span>Latest improvement shipped on 2 December 2026</span></div>
 <ol class="steps">{loop_html}</ol><p class="system-note">The site does not measure visitors: no analytics, no tracking, no traffic or search figures. The suggestions therefore rest only on the run log above and the published pages themselves.</p>
 <p class="system-note"><b>First improvement shipped from the loop, on 1 December 2026:</b> on a quiet day, Today also shows the most recent earlier change with its date, labelled as an earlier change and not as today's news. The brief still says it was a quiet day.</p>
+<p class="system-note" id="burst-hold"><b>Improvement shipped from the loop on 2 December 2026:</b> when one source brings more than {BURST_NEW_PER_SOURCE} new entries in a single collection, the newsletter is held for that day and the day is marked for review in the run log below and on Today. On 1 December reworded older Grok entries arrived as new and went out in the newsletter; apart from the launch backfill and the 29 November source expansion, no daily collection has brought more than 14 from one source. {held_html}</p>
 <div class="section-heading" id="run-log"><h2>Run log</h2><span>Recorded history · scroll for all columns →</span></div><div class="table-scroll" tabindex="0" role="region" aria-label="Run log, scroll horizontally for all columns"><table class="log"><tr><th>Started</th><th>Trigger</th><th>Sources OK</th><th>New items</th><th>Price changes</th><th>AI calls/attempts</th><th>AI errors</th><th>Map sources failed</th><th>Newsletter for this UTC day</th><th>Runtime</th></tr>{''.join(rows)}</table></div>"""
 
 
