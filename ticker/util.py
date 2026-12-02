@@ -104,6 +104,24 @@ def now_iso():
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
 
 
+# Per-source new entries in one collection above which the day is held for review.
+# Daily collections (launch backfill and the 2026-11-29 source expansion aside) stayed at or
+# below 14 per source; the 2026-12-01 run brought 70 Grok entries, mostly reworded older ones.
+BURST_NEW_PER_SOURCE = 20
+
+
+def day_hold(runs, day):
+    """The review hold a collection run put on this UTC day, or None."""
+    holds = [r["hold"] for r in runs if r.get("date") == day and r.get("hold")]
+    if not holds:
+        return None
+    burst = {}
+    for h in holds:
+        for agent, n in (h.get("sources") or {}).items():
+            burst[agent] = max(n, burst.get(agent, 0))
+    return {"reason": holds[0].get("reason", "burst"), "limit": holds[0].get("limit", BURST_NEW_PER_SOURCE), "sources": burst}
+
+
 class _TextExtractor(HTMLParser):
     BLOCK = {"p", "div", "li", "h1", "h2", "h3", "h4", "h5", "h6", "tr", "br", "section", "ul", "ol", "table"}
     SKIP = {"script", "style", "noscript", "svg", "head", "template"}

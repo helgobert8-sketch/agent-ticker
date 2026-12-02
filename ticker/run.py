@@ -7,12 +7,13 @@ import argparse
 import os
 import time
 import traceback
+from collections import Counter
 from datetime import date, timedelta
 from urllib.parse import urlparse
 
 from . import pricing, site, sources, subscriptions
 from .ai import Editor
-from .util import days_between, load_json, now_iso, save_json, today
+from .util import BURST_NEW_PER_SOURCE, days_between, load_json, now_iso, save_json, today
 
 AGENT_NAMES = {k: v["name"] for k, v in sources.AGENTS.items()}
 
@@ -83,6 +84,16 @@ def merge(store, fresh, day, backfill_days, seen=None):
     return new
 
 
+def new_by_source(new):
+    return dict(sorted(Counter(e["agent"] for e in new if not e.get("pricing")).items()))
+
+
+def burst_hold(counts, limit=BURST_NEW_PER_SOURCE):
+    """Hold the newsletter when one source suddenly yields more new entries than a normal day."""
+    burst = {agent: n for agent, n in counts.items() if n > limit}
+    return {"reason": "burst", "limit": limit, "sources": burst} if burst else None
+
+
 def find_source_gaps(source_status, pricing_status=None):
     """Map collection health to unavailable/partially read sources for the daily brief."""
     gaps = {}
@@ -126,7 +137,12 @@ def run(data_dir="data", out_dir="public", backfill_days=30, agents=None, editor
         except Exception as exc:
             log["sources"][agent] = {"ok": False, "error": f"{type(exc).__name__}: {exc}"[:200]}
 
+    first_run = not store and not seen
     new = merge(store, fresh, day, backfill_days, seen)
+    log["new_by_source"] = new_by_source(new)
+    hold = None if first_run else burst_hold(log["new_by_source"])
+    if hold:
+        log["hold"] = hold
     editor.enrich(new, AGENT_NAMES)
     for e in new:
         e.pop("body_full", None)
@@ -266,6 +282,8 @@ def main():
         print("source failures:", failed)
     if "subscription_map" in log:
         print("subscription map:", log["subscription_map"])
+    if log.get("hold"):
+        print("newsletter held for review:", log["hold"])
 
 
 if __name__ == "__main__":
