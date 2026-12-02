@@ -2,7 +2,7 @@
  "sources": {
   "https://claude.com/pricing": {
    "hash": "67ddf4d6553e14e9102c0601d101a374ec79825a190e3387d2cd76cd3718210e",
-   "checked": "2026-12-01",
+   "checked": "2026-12-02",
    "version": 4,
    "line_hashes": [
     "dfe95783edfef791",
@@ -938,7 +938,7 @@
   },
   "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers": {
    "hash": "d6bf388d3de569c3536bd42a84664894ed9ef5344318038195825979cace7ab6",
-   "checked": "2026-12-01",
+   "checked": "2026-12-02",
    "version": 4,
    "changed": "2026-11-28",
    "line_hashes": [
@@ -1014,7 +1014,7 @@
   },
   "https://docs.x.ai/x-subscription/pricing": {
    "hash": "81e54e4972700fc84bdeafc38cb68e3229ec00c43e52e2c2f1c9b0fdae8d9bc7",
-   "checked": "2026-12-01",
+   "checked": "2026-12-02",
    "version": 4,
    "line_hashes": [
     "7e3c5bb9d1e10f09",
@@ -1054,7 +1054,7 @@
   },
   "https://devin.ai/pricing": {
    "hash": "93539318da4e3fbe8f838ae64ed4e1a714693c237d5eb840044036f6e2f51e98",
-   "checked": "2026-12-01",
+   "checked": "2026-12-02",
    "version": 4,
    "line_hashes": [
     "ee38a194eecfb053",
@@ -1203,8 +1203,8 @@
    ]
   },
   "https://one.google.com/intl/de_de/about/google-ai-plans/": {
-   "hash": "4cd762fef1a407ed91815c2f5149d16f2a10e3d4af7fa5932f9b6ec55be81b76",
-   "checked": "2026-12-01",
+   "hash": "fdc00d59d1866e4c853d323a5262b6bdfc8d4e30bcae0b096ce79e9fe1741750",
+   "checked": "2026-12-02",
    "version": 4,
    "line_hashes": [
     "75c2d03f0753f335",
@@ -1276,7 +1276,7 @@
     "3973e022e93220f9",
     "c983bb9da0ec9406",
     "3973e022e93220f9",
-    "696ebfcb71010209",
+    "d8fe7f94c6d87d63",
     "3973e022e93220f9",
     "66e23a5f723d18b6",
     "3973e022e93220f9",
@@ -1331,7 +1331,7 @@
     "3973e022e93220f9",
     "9cdcf8cafd03328a",
     "3973e022e93220f9",
-    "b43a9d1c3de7359a",
+    "b1475435314ab412",
     "3973e022e93220f9",
     "9f68fc7df8088eb5",
     "3973e022e93220f9",
@@ -1719,7 +1719,7 @@
     "3973e022e93220f9",
     "cf8443b2b58916d6",
     "3973e022e93220f9",
-    "a8e039af704013bd",
+    "2dc31036fb1eb249",
     "3973e022e93220f9",
     "f18295bd16ea1bb9",
     "3973e022e93220f9",
@@ -1748,7 +1748,7 @@
     "3973e022e93220f9",
     "6ef8ba65cd35a6cd",
     "3973e022e93220f9",
-    "38d70c171a92e981",
+    "b8231b03f644d63c",
     "3973e022e93220f9",
     "aef6a2eae97c29fa",
     "3973e022e93220f9",
@@ -1790,18 +1790,17 @@
     "40045270b7a97434",
     "fc1dec4c9f81120a"
    ],
-   "changed": "2026-12-01",
+   "changed": "2026-12-02",
    "changed_lines": [
-    "Es gelten die Angebotsbedingungen.",
-    "Erweiterter Zugriff auf Modelle zur Bild-, Musik- und Videogenerierung in Gemini und der Google Suche",
-    "Es gelten die Angebotsbedingungen.",
-    "Zugriff auf Gemini Spark.",
-    "Erweiterter Zugriff auf Modelle zur Bild-, Musik- und Videogenerierung in Gemini, der Google Suche und Google Flow sowie zusätzliche Vorteile in Google Fotos…"
+    "Get expanded access to powerful accelerators and longer runtimes in Google Colab with 200 compute units per month.",
+    "Get higher access to powerful accelerators and longer runtimes in Google Colab with 2,000 compute units per month.",
+    "Google Colab: Get expanded access to powerful accelerators and longer runtimes with 200 compute units per month",
+    "Google Colab: Get higher access to powerful accelerators and longer runtimes with 2,000 compute units per month"
    ]
   },
   "https://cursor.com/docs/account/pricing/legacy-cursor-plans": {
    "hash": "f8ce65a4868beb4ff20c059c77930d76d80fa67cbae8866a99fe1b1b6e15f418",
-   "checked": "2026-12-01",
+   "checked": "2026-12-02",
    "version": 4,
    "line_hashes": [
     "ffe2de38cc89d1f3",
@@ -1876,8 +1875,8 @@
    ]
   },
   "https://help.openai.com/en/articles/12642688-using-credits-for-flexible-usage-in-chatgpt-personal-plans": {
-   "hash": "a6a15917a589b9767321ebb4c81016bf045cd801db132d391968302997614695",
-   "checked": "2026-12-01",
+   "hash": "b8e153fa915b5367cb1e72e1d8e5ea93dda6df62666bb69fb8a9c86d3e65f4ce",
+   "checked": "2026-12-02",
    "version": 4,
    "line_hashes": [
     "cf27b7f3ea32dc04",
@@ -1907,6 +1906,16 @@
     "9686373e678f58b9",
     "e41221b83151534d",
     "8018373c7ac72062",
+    "bce1d15944b706a6",
+    "3973e022e93220f9",
+    "a25cd6787cacd16e",
+    "3973e022e93220f9",
+    "4587aa949b9ed633",
+    "3973e022e93220f9",
+    "b65116edd4b8e359",
+    "2d90cf6fa8997980",
+    "a228277d4ff8c627",
+    "f35987457bf95bf6",
     "030e51298926afde",
     "802125a86bb06614",
     "f583f58c87605050",
@@ -1947,11 +1956,19 @@
     "a3e17ab3508e1756",
     "ee1950a8b16db884",
     "b2a2195f02bc3dcd"
+   ],
+   "changed": "2026-12-02",
+   "changed_lines": [
+    "Review your Work and Codex credits",
+    "In the Codex desktop app, open Settings.",
+    "Select Usage & billing.",
+    "Select Analytics.",
+    "Credits history shows credits used over time, grouped by product. Select a period that includes the day you want to check."
    ]
   },
   "https://docs.devin.ai/admin/billing/self-serve": {
    "hash": "8d0828804986ac99b7c032aeaa6c529aba84ef6f9b2bfc69f1bba708e27eedf5",
-   "checked": "2026-12-01",
+   "checked": "2026-12-02",
    "version": 4,
    "line_hashes": [
     "3ac8bbca9a74cfbd",
@@ -2029,7 +2046,7 @@
   },
   "https://support.google.com/googleone/answer/16287445?hl=en": {
    "hash": "35cfac05dd9ab89998ab6d8986847c4eea2cf4b6445ab54c8041edd0f2fc2231",
-   "checked": "2026-12-01",
+   "checked": "2026-12-02",
    "version": 4,
    "line_hashes": [
     "824aae271d70ca2a",
@@ -2095,7 +2112,7 @@
   },
   "https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans": {
    "hash": "68528bd56c987b5cd64090cf7fc16cddea70d115d53967bfc628b5c6b5b976a0",
-   "checked": "2026-12-01",
+   "checked": "2026-12-02",
    "version": 4,
    "line_hashes": [
     "f8805521f1c21e41",
@@ -2198,8 +2215,8 @@
    ]
   },
   "https://help.openai.com/en/articles/20001516-managing-usage-with-gpt-6-astra-in-work-and-codex": {
-   "hash": "097639c696f1b8734b66d73948b0d3fe29fd3bb2eb1971e243a3ff2f89a9da2a",
-   "checked": "2026-12-01",
+   "hash": "2994edc81e8063bc88c5f5bc2d3f1f369ab757e66beacb9ef72278d57d23ac5f",
+   "checked": "2026-12-02",
    "version": 4,
    "line_hashes": [
     "a8dfb09aad5773cb",
@@ -2298,24 +2315,43 @@
     "9ee15fea43067e87",
     "006808759de0caee",
     "61e545e2c63235f1",
-    "11b8cf832a0cd2d1",
+    "1e4d6f9170b87b40",
+    "36d50aa9b228edb2",
+    "8d00a8bf3150795e",
+    "6d1186618b0fc91a",
+    "3973e022e93220f9",
+    "01ad7fb8551d0105",
+    "3973e022e93220f9",
+    "4587aa949b9ed633",
+    "3973e022e93220f9",
+    "b65116edd4b8e359",
+    "3973e022e93220f9",
+    "2d90cf6fa8997980",
+    "3973e022e93220f9",
+    "8a03fa8b56dc5205",
+    "3973e022e93220f9",
+    "a228277d4ff8c627",
+    "58b51382d82d2557",
+    "ae70ba96e0427261",
+    "326e4fdd83b91e26",
+    "d5e642106080a1a8",
     "245e0c12e15bdd83",
     "7dd8a66e3b7cd1f5",
     "1d6657160e1c02a8",
     "9ce99b868c493ae6"
    ],
-   "changed": "2026-12-01",
+   "changed": "2026-12-02",
    "changed_lines": [
-    "A reset restores your allowance, but your plan’s normal limits still apply. If your plan has both five-hour and weekly limits, you can reach the five-hour…",
-    "Can Support investigate my Work or Codex usage?",
-    "On personal plans, Support can’t investigate why you reached a limit sooner than you expected or why you used more credits than you expected. We don’t audit…",
-    "You can check your remaining allowance and reset times in Settings → Usage. Learn more about how much usage your plan includes and why some tasks use more…",
-    "Does using Codex guarantee that my task will be completed successfully?"
+    "Learn more about how much usage your plan includes and why some tasks use more than others.",
+    "How can I review my usage?",
+    "On a personal plan, open Settings > Usage in ChatGPT to check your remaining allowance, reset times, and credit balance.",
+    "In the Codex desktop app:",
+    "Open Settings."
    ]
   },
   "https://docs.x.ai/x-subscription/usage-limits": {
    "hash": "47fa0c15494475d94dbcd8982ed5b145fc9e08164aae0da250e17f496af092e6",
-   "checked": "2026-12-01",
+   "checked": "2026-12-02",
    "version": 4,
    "line_hashes": [
     "7e3c5bb9d1e10f09",
@@ -2354,7 +2390,7 @@
   },
   "https://support.google.com/gemini/answer/16275805?hl=en-GB": {
    "hash": "da40dd10291ec9a4345a0e2688e1c991c14ccbbeee2df97a6607a54b620e970b",
-   "checked": "2026-12-01",
+   "checked": "2026-12-02",
    "version": 4,
    "line_hashes": [
     "2d899d9fb26859b1",
@@ -2797,7 +2833,7 @@
   },
   "https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan": {
    "hash": "049410a92bf05975624971ec94c4ef7a02c1910a638a3c0f89ffa2a21e29cb68",
-   "checked": "2026-12-01",
+   "checked": "2026-12-02",
    "version": 4,
    "line_hashes": [
     "dbe26e15d27aeab9",
@@ -2856,7 +2892,7 @@
   },
   "https://help.openai.com/en/articles/20001354-gpt-6-and-other-models-in-chatgpt": {
    "hash": "53f8cfc10c01c024f46e55686084c0acf45b75da61a488b8aa476dd04ff39664",
-   "checked": "2026-12-01",
+   "checked": "2026-12-02",
    "version": 4,
    "line_hashes": [
     "1747615f1b64f07b",
@@ -2982,7 +3018,7 @@
   },
   "https://cursor.com/docs/models-and-pricing": {
    "hash": "b33c0b0645f0d867b9590612ec89e7ccf35fbe15b2c6ccf7435510f34e8b68f4",
-   "checked": "2026-12-01",
+   "checked": "2026-12-02",
    "version": 4,
    "line_hashes": [
     "d17d2d78d76e6a6c",
@@ -3431,8 +3467,8 @@
    ]
   },
   "https://docs.devin.ai/desktop/models": {
-   "hash": "8bbf4042706f67d5e82ce06780d8b53f08cb504d8544cc69c2cffa666c807d51",
-   "checked": "2026-12-01",
+   "hash": "8c2f4b2a2a269c7b6a7b1c000d33daa80efe99834a0f6f3f5873a9736e67210f",
+   "checked": "2026-12-02",
    "version": 4,
    "line_hashes": [
     "936a161c39314b05",
@@ -3460,7 +3496,7 @@
     "12e54de52c84d5c0",
     "fb10c19a1f19fa54",
     "9c3a74dde44cff8d",
-    "e74b90b7e2450dad",
+    "a8c183824915fa7e",
     "b160b901d78864b9",
     "9265c9ee1b448662",
     "4c7817b8ee9084e2",
@@ -3477,11 +3513,15 @@
     "78b2e76dbaee5ae6",
     "27b3a36854d56fea",
     "e6e19a0c934cd941"
+   ],
+   "changed": "2026-12-02",
+   "changed_lines": [
+    "SWE-2.1 is available in Devin Desktop and Devin CLI with Low, Medium, High, XHigh, and Max reasoning levels; Medium is the default. SWE-2.1 Ultrafast runs the…"
    ]
   },
   "https://support.google.com/gemini/answer/18648722?co=GENIE.Platform%3DDesktop&hl=en": {
    "hash": "6334310aee77335fb814f6c4ff60e4e5bbaecd58fd7be82c0d8ad0f40379dd21",
-   "checked": "2026-12-01",
+   "checked": "2026-12-02",
    "version": 4,
    "line_hashes": [
     "62d0c339989924ec",
@@ -3558,8 +3598,8 @@
    ]
   },
   "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan": {
-   "hash": "2fcb8aa33b7d5ca82af24d95a90db6fd53cb1409ec56cd0f31c9b9f7a510cacf",
-   "checked": "2026-12-01",
+   "hash": "df986151f4a101c46224a5f3e5bfac72dbf2861667d0e38a434efe43c5c3ba00",
+   "checked": "2026-12-02",
    "version": 4,
    "line_hashes": [
     "2bff8ab62faa55a2",
@@ -3666,7 +3706,26 @@
     "72ffc2ead8b22f2a",
     "006808759de0caee",
     "61e545e2c63235f1",
-    "4eed330de1ea5bc5",
+    "36d50aa9b228edb2",
+    "8d00a8bf3150795e",
+    "6d1186618b0fc91a",
+    "3973e022e93220f9",
+    "01ad7fb8551d0105",
+    "3973e022e93220f9",
+    "4587aa949b9ed633",
+    "3973e022e93220f9",
+    "b65116edd4b8e359",
+    "3973e022e93220f9",
+    "2d90cf6fa8997980",
+    "3973e022e93220f9",
+    "8a03fa8b56dc5205",
+    "3973e022e93220f9",
+    "a228277d4ff8c627",
+    "58b51382d82d2557",
+    "cff0737f0b1a6b8a",
+    "ae70ba96e0427261",
+    "326e4fdd83b91e26",
+    "d5e642106080a1a8",
     "245e0c12e15bdd83",
     "7dd8a66e3b7cd1f5",
     "1d6657160e1c02a8",
@@ -3744,18 +3803,18 @@
     "b71743ca2eb1ffba",
     "69c7bd35d5c9b64e"
    ],
-   "changed": "2026-12-01",
+   "changed": "2026-12-02",
    "changed_lines": [
-    "Can Support investigate my Work or Codex usage?",
-    "On personal plans, Support can’t investigate why you reached a limit sooner than you expected or why you used more credits than you expected. We don’t audit…",
-    "You can check your remaining allowance and reset times in Settings → Usage. Learn how the five-hour and weekly limits work and why some tasks use more of your…",
-    "Does using Codex guarantee that my task will be completed successfully?",
-    "No. On personal plans, your subscription provides access to Codex and includes a usage allowance. It does not guarantee that Codex will complete a task…"
+    "How can I review my usage?",
+    "On a personal plan, open Settings > Usage in ChatGPT to check your remaining allowance, reset times, and credit balance.",
+    "In the Codex desktop app:",
+    "Open Settings.",
+    "Select Usage & billing."
    ]
   },
   "https://x.ai/pricing": {
    "hash": "f2452aeba79b37be3b9df8bb585f24da0194103d86bb072f85ca0162a6e5c43d",
-   "checked": "2026-12-01",
+   "checked": "2026-12-02",
    "version": 4,
    "line_hashes": [
     "f411a1fb62758b4c",
@@ -3840,7 +3899,7 @@
   },
   "https://antigravity.google/docs/plans/": {
    "hash": "0be845aa8c0491996a6c139ca92deb5652816d505c10c868b19ca6c40f52f72c",
-   "checked": "2026-12-01",
+   "checked": "2026-12-02",
    "version": 4,
    "line_hashes": [
     "f04f4355273dc2ea",
@@ -3907,7 +3966,7 @@
   },
   "https://cursor.com/docs/agent/overview": {
    "hash": "9139250a673a2ab2bfd096ec503ad80a3d1bf8572246c8810f05858db3fa30b9",
-   "checked": "2026-12-01",
+   "checked": "2026-12-02",
    "version": 4,
    "line_hashes": [
     "11b39c93777e8f1f",
@@ -3999,7 +4058,7 @@
   },
   "https://code.claude.com/docs/en/routines": {
    "hash": "cc492a1fa426ece907f0dd0d49e0f41c6e308be851c689bdc0826d58799c00aa",
-   "checked": "2026-12-01",
+   "checked": "2026-12-02",
    "version": 4,
    "line_hashes": [
     "e3f6be2ff6e49490",
@@ -4323,7 +4382,7 @@
   },
   "https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt": {
    "hash": "a3702694310f07f32337e1c3086ba09c403dbdb274f6262af8a1422d4b08332c",
-   "checked": "2026-12-01",
+   "checked": "2026-12-02",
    "version": 4,
    "line_hashes": [
     "3b9fd8c5b1962bba",
@@ -4465,8 +4524,8 @@
    ]
   },
   "https://docs.x.ai/grok-bot/skills-routines-and-automations": {
-   "hash": "aa57b5c90be771d54fcf8b1eb7b0aabaecfc0ff388e6f98b80253980ad210c43",
-   "checked": "2026-12-01",
+   "hash": "d34d895e3bcd15a66b10d1b0cd0d039c7987c04931df2595ea10a148f3178fc6",
+   "checked": "2026-12-02",
    "version": 4,
    "line_hashes": [
     "0c9da8b3540c04c7",
@@ -4475,11 +4534,13 @@
     "de9329fb5a72feb3",
     "973a46b0b5f31a6d",
     "828620e175e1ec30",
-    "390e0c21a3917255",
-    "b55b8a10d6f311c3",
-    "c0e808820793f841",
+    "a3941edd053eff1e",
+    "132bcbb50d34f488",
     "9a2b8e797dfbda18",
     "3eb63d9a869d1267",
+    "5b2bfcebcffb50bd",
+    "5b2bfcebcffb50bd",
+    "a7743748b4005edd",
     "dcfdcfcb4ff7e024",
     "62b22500a1c0e67d",
     "eed0ed15cf8cf49f",
@@ -4563,44 +4624,20 @@
     "25a27c3372913b83",
     "cc58d217f68dd945",
     "49c1de2214714586",
-    "df843d69f94350f1",
-    "ec0f76fe593a27e5",
-    "53f1c13b32379b13",
-    "1c0397941834efb0",
-    "e179593b783c406c",
-    "04e4a1437a4e0257",
-    "3352888999087d9b",
-    "b9f073578e1c414d",
-    "85324f0c879e15ae",
+    "a087a31d797fab9c",
+    "719c12183ca41bad",
     "79e2941b0ab7fbd7",
     "fc473db07b0e455f",
     "f626dff0fe7acc3c",
     "7ef7024c3521f946",
-    "bf4b7b0e1f5c31f4",
-    "523ae4d164957009",
-    "201423158847fe9d",
-    "c41702ff0f6bf794",
-    "40d56e3a0d37081d",
-    "3798152cae22e328",
-    "65e42379f8235201",
-    "c02883bd48e7ea4b",
-    "075a5a6914752741",
-    "74e4508f32ccc6e1",
-    "e5b44b9b3d7ec196",
-    "e24186bd2c6f421d",
-    "96c216ecef1284dc",
-    "45808d75bf8911fa",
-    "d381f6f539125eda",
-    "fd216a88bf5531ef",
-    "21e887e72a6eb237",
-    "955a3253fd11bc3f",
-    "fda37bddbc2435a2",
-    "a321a7232a7dadce",
-    "5e9909560bbf8df0",
-    "de1a97c4953e8abe",
-    "8c847c70b3a9504f",
-    "8e594362698a033e",
-    "cedf36be30ef39d3",
+    "cfc66c5acf657066",
+    "e7ca8f3375c3b1f6",
+    "3cec30c41c026e9c",
+    "63bc6672c886d9c9",
+    "dfa459eb64bdc23c",
+    "e9e5bf4b40bfa01f",
+    "ba7ba38b929d7b05",
+    "57d42a4a1aff1b43",
     "3a27d5afb18758e3",
     "229493528403317e",
     "465b67ea04b7aab5",
@@ -4637,34 +4674,22 @@
     "daeeec10afd350bf",
     "5c1892214abc6fd6",
     "1a409df283886241",
-    "5afa32382946de39",
-    "c01d088d9bfdd147",
-    "d70d31e747a3d1af",
-    "af2c7144a1b33979",
-    "fb053fda9f8ebcc3",
-    "8917cfa00addee2e",
-    "b03a836bd4e8ca33",
-    "1f8714cc662e7a51",
-    "5c3e65f77cbf5f6f",
-    "716d44ced087f761",
+    "b02af5916a0b23fb",
+    "8345a1daec0c32d1",
+    "746b5f4f90a2db1b",
+    "7e485df28b2592fb",
+    "96b7451758c70e69",
+    "e6b900e5af6fd81b",
+    "e70869e37cf7f7f3",
     "5583a499a54dc283",
     "88a05a17693051d4",
     "bb1c766b9e56423b",
     "b572fb386ad276e8",
     "125cb41f1a976409",
-    "5ab8dc1c158a2bb9",
-    "1761df6d4b30ce59",
-    "e1dd48a0380099d0",
-    "6ed021f7e822e17d",
-    "cdef7c3c8438ed13",
-    "e4c2c77f992c8e62",
-    "8c32910bd3d81e1c",
-    "4d6d8c518a707d3f",
-    "61021008c602efdd",
-    "697fc8912e2f6fe8",
-    "a6ca283971099579",
-    "67e96a6ce3dac8a8",
-    "f5598cd1a7a0b217",
+    "f6ef1408ada980ca",
+    "b72f36140d6ef3f1",
+    "7492a810cd6c1350",
+    "ed111288aecac7ef",
     "1f59a63142d343b1",
     "f13c053fa288fe09",
     "73060123e965a8a5",
@@ -4678,7 +4703,7 @@
     "b393a3fbf42b71c9",
     "7045618e9de7fdb1",
     "df6251487b2abdbc",
-    "211875ebb6807a99",
+    "bfb6cf2330e2f313",
     "91db57d05c71ccf3",
     "665edc5b47ab3c90",
     "0b65957c30c6b7bd",
@@ -4687,23 +4712,33 @@
     "2d8ba28913426468",
     "99c3fafa8a0c102b",
     "9455958812ef2544",
-    "0b9c79362dff4650",
-    "1d66ada6d2673c4d",
-    "aaff08ef42fce89b",
-    "6e54b093560c030c",
-    "98fb517bcbc5e837"
+    "a3aae40a974e7f32",
+    "46ac0df536cd1830",
+    "543bce96ad0173fa",
+    "3b73900b8d29f963",
+    "d2e7a40435fdada0",
+    "cfada97ae8aba19c",
+    "3b73900b8d29f963",
+    "9d75df01315175c5",
+    "8b88a9e6d940650a",
+    "3b73900b8d29f963",
+    "89ebfd8ecafdfe17",
+    "db86e806569f88fb",
+    "3b73900b8d29f963",
+    "fce910d281dcd681"
    ],
-   "changed": "2026-12-01",
+   "changed": "2026-12-02",
    "changed_lines": [
-    "because it performs the work. See How much does Grok Bot",
-    "cost? for weekly usage and the",
-    "Schedules and time zones and Trigger work from an event. See Settings and notifications for time zone",
-    "Last updated: November 23, 2026"
+    "A routine tells one Bot when to run a workflow: on a schedule, or as soon",
+    "as something happens in an app you use.",
+    "Launch Bot",
+    "Launch Bot",
+    "A request in chat becomes a routine that the Bot runs each time it’s triggered."
    ]
   },
   "https://docs.devin.ai/product-guides/automations": {
    "hash": "53514313d6a7c12619d125d380c8161e141c7c99ecd44c41628b02081dbed1c6",
-   "checked": "2026-12-01",
+   "checked": "2026-12-02",
    "version": 4,
    "line_hashes": [
     "8b8f7ee4b9eedb0f",
@@ -5006,7 +5041,7 @@
   },
   "https://support.google.com/gemini/answer/16316416": {
    "hash": "d580591ebf30644e66f74005b220f1e149c0bd05bee5974373089ed9e05e1fb3",
-   "checked": "2026-12-01",
+   "checked": "2026-12-02",
    "version": 4,
    "line_hashes": [
     "cfae59ac03e0dc2a",
@@ -5080,7 +5115,7 @@
   },
   "https://cursor.com/docs/cloud-agent/automations": {
    "hash": "e3681209af9cbf5dd93f120195f1817cebb7bd1232a28f3477bd53cfdaa804e8",
-   "checked": "2026-12-01",
+   "checked": "2026-12-02",
    "version": 4,
    "line_hashes": [
     "b993ad31365e3827",
@@ -5286,8 +5321,8 @@
    ]
   },
   "https://code.claude.com/docs/en/claude-code-on-the-web": {
-   "hash": "929043785b8128d4dd6f1cfa4b2a2344f6c922b0d902529dfa38ccd7702a3103",
-   "checked": "2026-12-01",
+   "hash": "281ff71db517c761dbf510859b2f908d8b0379e282f6aa2e2ed38c175de60553",
+   "checked": "2026-12-02",
    "version": 4,
    "line_hashes": [
     "e3f6be2ff6e49490",
@@ -5493,7 +5528,8 @@
     "cc1e036765095e11",
     "ff9e6481a1cf5658",
     "db783ca366b315fd",
-    "59ceda43eec55e94",
+    "9d3294d039a324cb",
+    "c5229d9c2584cabe",
     "cae6221f37bbabb1",
     "099c9e2e3c1e5d9c",
     "c3af076f92c5ed8d",
@@ -5541,7 +5577,7 @@
     "4c41f697e0fa2c34",
     "8a8445df02fc1655",
     "363fc971a2d024f0",
-    "e647df389e2b8562",
+    "9dab9559de05e303",
     "69b1b67de5ef98be",
     "a2b84eacbd5bdd84",
     "f727c8c166284e0b",
@@ -5560,18 +5596,16 @@
     "82cb07385bee7af7",
     "facdbdba08ac9a88"
    ],
-   "changed": "2026-12-01",
+   "changed": "2026-12-02",
    "changed_lines": [
-    "Open the session on claude.ai or the Claude mobile app to check progress or interact directly.",
-    "A file you expected can be missing from the diff view’s file list when it compares against the base branch:",
-    "On these models, a cloud session can reach the context limit before it compacts:",
-    "Claude Haiku 4.5, Claude Sonnet 4.5, Claude Opus 4.5, and earlier models",
-    "Sonnet 4.6 and Opus 4.6 with extended context"
+    "By default, a cloud session runs its shell commands and file edits in an isolated, Anthropic-managed VM. Sessions your organization routes to a self-hosted…",
+    "Network access controls: in Anthropic-hosted environments, network access from the session’s VM is limited by default and can be disabled. See Network access…",
+    "Session-scoped scheduled tasks: Ask Claude to schedule the tasks again, or rerun your earlier /loop command."
    ]
   },
   "https://cursor.com/docs/cloud-agent": {
    "hash": "83eb6a381671436ad9980125a158dda5f77c69723d1b75bb0d3f63346e58b32f",
-   "checked": "2026-12-01",
+   "checked": "2026-12-02",
    "version": 4,
    "line_hashes": [
     "b993ad31365e3827",
@@ -5681,7 +5715,7 @@
   },
   "https://docs.devin.ai/desktop/devin": {
    "hash": "cded4fbb2a473f31366b855967060c330315ff700de2b0d7a717f15a4c9373a9",
-   "checked": "2026-12-01",
+   "checked": "2026-12-02",
    "version": 4,
    "line_hashes": [
     "18ce63f692e1a73f",
@@ -5717,7 +5751,7 @@
   },
   "https://antigravity.google/docs/remote-agents/": {
    "hash": "3dff704e92d3cb44bbe1b7152c9b38089ef08e3a83f3c2e438df087a0e446edc",
-   "checked": "2026-12-01",
+   "checked": "2026-12-02",
    "version": 4,
    "line_hashes": [
     "9fab6b34d1e0cf6e",
@@ -5985,7 +6019,7 @@
   },
   "https://support.google.com/gemini/answer/17094710?co=GENIE.Platform%3DDesktop&hl=en": {
    "hash": "b0c087b9b4a54cd2224ff9fafb9c63c136d911fb09aef9d1a5bd29a7b76f449c",
-   "checked": "2026-12-01",
+   "checked": "2026-12-02",
    "version": 4,
    "line_hashes": [
     "2ed30acb98bb6fe6",
@@ -6123,8 +6157,8 @@
    ]
   },
   "https://code.claude.com/docs/en/claude-projects": {
-   "hash": "41c4675e5a10b7372cafcc47ecd46ff4f63f90558e47e319c098a30c9b8f3b5c",
-   "checked": "2026-12-01",
+   "hash": "6b86af029819010e1ecaab3a78dad770666cde62d1f43adec092e607131dd483",
+   "checked": "2026-12-02",
    "version": 4,
    "line_hashes": [
     "f3a5180a7af6a43e",
@@ -6145,7 +6179,7 @@
     "8679538aa1c89310",
     "1b5bb83e33cb51e1",
     "c27a863e274cdd03",
-    "780db3c4e25f4ad9",
+    "45074ee877ce96b7",
     "1f5bfd38bb25e14b",
     "d4751de5ce9f4597",
     "e58b827d73683c4e",
@@ -6181,6 +6215,7 @@
     "6038f68c4371ee1a",
     "96993893a19e2ac0",
     "47be0376962761a7",
+    "4ead9559885ddb85",
     "81d0d9f9fdbfcefb",
     "565dcbb7d1251cd6",
     "617891dd9bc184ab",
@@ -6200,7 +6235,7 @@
     "25c173f6ced6f99e",
     "c31828e7947d9168",
     "3fd147f8f8073143",
-    "fbe87e7f8f61e6b7",
+    "15df9dade0d3ce26",
     "b02e22794c9e6ae0",
     "896c0dc32ac91f33",
     "b8a1c2d57cfe4b2e",
@@ -6272,7 +6307,7 @@
     "6efba05718a06629",
     "b297e79c9e294525",
     "b2328bccefdc2215",
-    "e006949bbc0e8b83",
+    "48f191082557fb9a",
     "1e4dbe0708e23881",
     "36d5f8b592b4d7ad",
     "00cb39e26e2f142e",
@@ -6370,16 +6405,15 @@
     "4598408ddef30767",
     "789922dc08811c47",
     "ddf1fe98002bae65",
-    "ed161bfa742d703d",
+    "d2205b5d08c04519",
     "5c27f0ebf8b349b9",
     "ce5242a3bfd68919",
     "b23b868f86284d53",
     "2e472be761bef12b",
     "3c99c4826d1c08a1",
     "9a28bee7bc68425c",
-    "4242d03fea0e87cc",
     "cd57d9fe1b883f71",
-    "8f5c786be6464b8b",
+    "2630843eb283ba68",
     "527d4da7b9e14e24",
     "ae873e113e562f26",
     "fa2c506b0537e002",
@@ -6396,6 +6430,7 @@
     "35907ce25a01be84",
     "e6b15c23a7a6b9f4",
     "16ad4d48765857dd",
+    "871d1e7b9b205956",
     "f3b010d3e0c74c59",
     "db77da251e334ea2",
     "82b095e6ea3b5f3a",
@@ -6511,18 +6546,18 @@
     "b0a212b1c39cc476",
     "3a903d2baddab0f4"
    ],
-   "changed": "2026-12-01",
+   "changed": "2026-12-02",
    "changed_lines": [
-    "Projects are in public beta on Pro, Max, Ultra, Team, and Enterprise plans. Look for the Projects item in the sidebar at claude.ai/code or in the Code tab of…",
-    "Pro, Max, and Ultra: Projects are rolling out gradually. If you don’t see the Projects item, join the waitlist.",
-    "Team and Enterprise: if you don’t see the Projects item, ask an Owner to turn Projects on. If you see “Project coordinator is off for your organization” or…",
-    "Enterprise Standard and Chat seats: select Projects in the sidebar at claude.ai. Your seat doesn’t include Claude Code, so the Code tab isn’t available to you.",
-    "To run work in parallel without Projects, see Run agents in parallel."
+    "Classic projects are the earlier kind of project in claude.ai chat and Cowork. They group conversations and reference files but have no threads.",
+    "Team and Enterprise: Projects must be on for your organization. On the Projects page in claude.ai chat or Cowork, a New project button isn’t a sign that…",
+    "Post Setup recommendations: repositories to add and scheduled tasks to create. Each recommended repository and scheduled task is on by default. Turn off the…",
+    "Threads compact automatically, and the conversation works from recent messages, recent threads, and project memory rather than its full history. Put anything…",
+    "Repositories in every threadEnvironmentThe repositories new cloud threads clone"
    ]
   },
   "https://help.openai.com/en/articles/20001530-getting-started-with-your-dot": {
    "hash": "d1220f31c45d540d8356cfd16281b7cce8a39bd1a3bf1c6deae0024d08e5492d",
-   "checked": "2026-12-01",
+   "checked": "2026-12-02",
    "version": 4,
    "line_hashes": [
     "d1855bd201e6e3eb",
@@ -6703,7 +6738,7 @@
   },
   "https://docs.x.ai/grok-bot/faq": {
    "hash": "aeff25cdb662a2173286f0a15eb29370e52cb444157bbb8b2221054ef0dd078e",
-   "checked": "2026-12-01",
+   "checked": "2026-12-02",
    "version": 4,
    "line_hashes": [
     "71bf90935fc231d2",
@@ -7017,7 +7052,7 @@
   },
   "https://cursor.com/docs/agent/projects": {
    "hash": "c90f235d14b05b7b193231be9f2a9003c704bf1199bd4de8367aa50b4bea01e2",
-   "checked": "2026-12-01",
+   "checked": "2026-12-02",
    "version": 4,
    "line_hashes": [
     "11b39c93777e8f1f",
@@ -7097,7 +7132,7 @@
   },
   "https://developers.openai.com/codex/multi-agent/": {
    "hash": "6696eea6d9f466132bf995b9e3bf9fdb09a8c288ae8d684fde2aaad95343850b",
-   "checked": "2026-12-01",
+   "checked": "2026-12-02",
    "version": 4,
    "line_hashes": [
     "69a89f0d66373211",
@@ -7482,7 +7517,7 @@
   },
   "https://docs.devin.ai/work-with-devin/bots": {
    "hash": "0f4c64ea6933344ad4359d05ec43c3225c6351e99057784b946934d4551552b9",
-   "checked": "2026-12-01",
+   "checked": "2026-12-02",
    "version": 4,
    "line_hashes": [
     "518d69eda6e198c7",
@@ -7570,7 +7605,7 @@
   },
   "https://antigravity.google/docs/features/": {
    "hash": "c71074183759dd7a313ca12803d43b9cfb6b7a5052a02b5c5e277bb19153ffd0",
-   "checked": "2026-12-01",
+   "checked": "2026-12-02",
    "version": 4,
    "line_hashes": [
     "f0291c9605b383fd",
@@ -7872,10 +7907,10 @@
     "title": "GPT-6.1 Terra in Work and Codex"
    },
    "gemini": {
-    "date": "2026-11-29",
-    "id": "652fa57ab0de",
-    "published": "2026-10-26",
-    "title": "Antigravity IDE 2.6.0"
+    "date": "2026-12-02",
+    "id": "935c7eec7f11",
+    "published": "2026-11-25",
+    "title": "Antigravity IDE 2.9.0"
    },
    "grok": {
     "date": "2026-11-29",
@@ -7886,10 +7921,10 @@
   },
   "usage_limits": {
    "gemini": {
-    "date": "2026-12-01",
-    "id": "72cd19f41eca",
-    "published": "2026-11-30",
-    "title": "Antigravity App 2.37.0"
+    "date": "2026-12-02",
+    "id": "17605db646ef",
+    "published": "2026-12-02",
+    "title": "Antigravity CLI 1.5.22"
    },
    "grok": {
     "date": "2026-11-29",
@@ -7932,6 +7967,44 @@
     "id": "ab5c235f4bd8",
     "published": "2026-10-24",
     "title": "Auto-review rule cards and smarter connectors (0.75.8)"
+   }
+  },
+  "price_plans": {
+   "claude": {
+    "date": "2026-12-02",
+    "id": "cc455cb2e1b0",
+    "published": "2026-12-01",
+    "title": "Claude Code 2.1.334"
+   },
+   "gemini": {
+    "date": "2026-12-02",
+    "id": "bb1da185a368",
+    "published": "2026-12-02",
+    "title": "Gemini pricing page text changed"
+   }
+  },
+  "persistent_agent": {
+   "grok": {
+    "date": "2026-12-02",
+    "id": "01de5349aa4e",
+    "published": "2026-11-30",
+    "title": "Events, routines that buy, and broker opt-outs (1.4.0)"
+   }
+  },
+  "bot_teams": {
+   "grok": {
+    "date": "2026-12-02",
+    "id": "01de5349aa4e",
+    "published": "2026-11-30",
+    "title": "Events, routines that buy, and broker opt-outs (1.4.0)"
+   }
+  },
+  "event_triggered_agent": {
+   "grok": {
+    "date": "2026-12-02",
+    "id": "01de5349aa4e",
+    "published": "2026-11-30",
+    "title": "Events, routines that buy, and broker opt-outs (1.4.0)"
    }
   }
  }

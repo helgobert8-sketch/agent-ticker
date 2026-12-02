@@ -1,5 +1,3 @@
-College students get a free Pro plan for one year. Learn more
-Close
 Skip to main content
 -
 For Students
@@ -43,6 +41,7 @@ Choose a plan that is right for you.
 Personal
 Business
 Developer
+Cancel anytime. By subscribing, you agree to terms for Google One, YouTube, and offers. See how Google handles data.
 United States
 Free
 Get everyday help from Google AI to tackle tasks at work, school or home.
@@ -92,7 +91,6 @@ Gemini in Chrome
 Access Chrome auto browse to help complete tasks for you
 Storage
 400 GB of cloud storage across Gmail, Drive, and Photos
-Google AI Plus is available in more than 160 countries and territories - see full list of countries.
 Includes Gemini 4 Neon
 Google AI Pro
 Get higher access to new and powerful features to boost your productivity and creativity.
@@ -125,7 +123,6 @@ YouTube Premium Lite individual plan
 Most videos ad-free, offline, and in the background
 Storage
 5 TB of cloud storage across Gmail, Drive, and Photos
-Google AI Pro is available in more than 150 countries and territories - see full list of countries.
 Includes Gemini 4 Carbon
 Google AI Ultra
 Unlock the highest level of access to the best of Google AI and exclusive features.
@@ -165,8 +162,7 @@ YouTube Premium family plan
 YouTube ad-free, offline, and in the background for you and up to 5 household members.
 Storage
 Cloud storage starting at 20 TB across Gmail, Drive, and Photos
-Google AI Ultra is available in more than 150 countries — see full list of countries.
-YouTube Premium Family plan is available in over 100 countries — see full list of countries.
+Google AI Plus, Pro, and Ultra plans are available in more than 150 countries and territories — see full list of countries. Age restrictions, language availability, system requirements and other restrictions may apply. Your Google Account gives you 15 GB of storage, which is included as part of the total storage offered in Google One plans.
 Create
 Learn
 Work
@@ -386,16 +382,16 @@ Enterprise security, data privacy, and centralized agent governance
 Cancel anytime. No refunds for partial billing periods, except as required by applicable law. By subscribing, you agree to terms for Google One, Google, and offers. See how Google handles data. Google AI plans and Gemini for Gmail, Docs, and more are only available for ages 18+. Gemini for Gmail, Docs and more is available in select languages. Rate limits may apply.
 -
 1.
-Google AI Plus, Pro, and Ultra plans are available in more than 150 countries and territories — see full list of countries. Certain AI benefits are only available for those aged 18+. Learn more.
--
-2.
 Usage access limits in the Gemini app: For the Gemini app, compute-based usage limits factor in the complexity of your prompt, the features you use, and the length of your chat. Your limit refreshes every 5 hours until you reach your weekly limit. You can extend your limits by purchasing AI credits. To learn more about usage access and how to use AI credits, please visit our Help Center.
 -
-3.
+2.
 Google Flow features may vary by Google AI subscription tier, platform (web vs. mobile), and region. 18+. See Google Flow Help Center for more info.
 -
-4.
+3.
 Gemini 4 Carbon model and Nano Banana Pro in AI Mode are available in select countries — see full list of countries with Gemini 4 Carbon in AI Mode and full list of countries with Nano Banana Pro in AI Mode.
+-
+4.
+Chrome auto browse is available in the US and India. Learn more.
 -
 5.
 Requires Google Home app, Wi-Fi, and internet connection. Features subject to change; available in select countries and languages. Gemini features work independently of Gemini apps. Check responses for accuracy; results may vary.
@@ -411,7 +407,7 @@ Project Genie is available in more than 140 countries — see full list of count
 YouTube Premium Family plan is included in Google AI Ultra in over 100 countries — see full list of countries. Google AI Ultra must be purchased by a family manager to enable YouTube Premium Family sharing, which can only be shared with family members in the same household.
 -
 9.
-Chrome auto browse is available in the US and India. Learn more.
+Veo 3.1 is available in more than 140 countries and territories — see full list of countries.
 What Gemini Can Do
 -
 Gemini Live

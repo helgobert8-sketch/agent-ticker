@@ -1480,5 +1480,79 @@
   ],
   "ai_model": "gemini-4-hydrogen",
   "seconds": 370.2
+ },
+ {
+  "date": "2026-12-02",
+  "started": "2026-12-02T08:05:03+00:00",
+  "trigger": "schedule",
+  "sources": {
+   "claude-code": {
+    "ok": true,
+    "items": 30
+   },
+   "codex": {
+    "ok": true,
+    "items": 209
+   },
+   "gemini": {
+    "ok": true,
+    "items": 303
+   },
+   "grok": {
+    "ok": true,
+    "items": 335
+   },
+   "cursor": {
+    "ok": true,
+    "items": 150
+   },
+   "devin": {
+    "ok": true,
+    "items": 1238
+   }
+  },
+  "pricing": {
+   "claude-code": {
+    "ok": true,
+    "changed": false
+   },
+   "codex": {
+    "ok": true,
+    "changed": false
+   },
+   "gemini": {
+    "ok": true,
+    "changed": true
+   },
+   "grok": {
+    "ok": true,
+    "changed": false
+   },
+   "cursor": {
+    "ok": true,
+    "changed": false
+   },
+   "devin": {
+    "ok": true,
+    "changed": false
+   }
+  },
+  "new": 9,
+  "subscription_map": {
+   "source_pages": 40,
+   "failed": 0,
+   "ticker_matches": 9
+  },
+  "ai_backlog": 0,
+  "pricing_changes": 1,
+  "ai_calls": 11,
+  "ai_attempts": 18,
+  "ai_error_count": 2,
+  "ai_errors": [
+   "HTTP 503: UNAVAILABLE: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+   "HTTP 429: RESOURCE_EXHAUSTED: Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-4-hydrogen, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits."
+  ],
+  "ai_model": "gemini-4-hydrogen",
+  "seconds": 212.7
  }
 ]

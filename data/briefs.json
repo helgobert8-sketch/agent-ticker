@@ -85,5 +85,17 @@
   ],
   "editor": "rules",
   "count": 19
+ },
+ "2026-12-02": {
+  "headline": "Codex, Claude Code, Gemini, and Grok add CLI hooks, sandboxing, and pricing page edits",
+  "bullets": [
+   "Gemini pricing page removed the free one-year Pro plan for college students line and updated Google AI Plus, Pro, and Ultra restriction and storage copy.",
+   "Codex CLI adds blocking PreToolUse hooks via onFailure to stop unsafe tool runs and shares MCP connections by default.",
+   "Claude Code adds /model search, folder-level REVIEW.md support for local /code-review, and claude --desktop on Windows Arm.",
+   "Gemini Antigravity CLI adds agy usage to check account quota without starting a chat and atomic multi-hunk edits via edit_file.",
+   "Grok Build adds --sandbox enabled for isolated workspaces, --output-format stream-json for headless output, and --resume=-1 for the latest session."
+  ],
+  "editor": "ai",
+  "count": 8
  }
 }
