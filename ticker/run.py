@@ -12,7 +12,7 @@ from datetime import date, timedelta
 from urllib.parse import urlparse
 
 from . import pricing, site, sources, subscriptions
-from .ai import Editor
+from .ai import ENRICH_BATCH, Editor
 from .util import BURST_NEW_PER_SOURCE, days_between, load_json, now_iso, save_json, today
 
 AGENT_NAMES = {k: v["name"] for k, v in sources.AGENTS.items()}
@@ -149,6 +149,7 @@ def run(data_dir="data", out_dir="public", backfill_days=30, agents=None, editor
 
     pricing_changes = []
     pricing_items = []
+    to_extract = {}
     for agent in agents or sources.AGENTS:
         try:
             res = pricing.check(agent, data_dir)
@@ -161,15 +162,19 @@ def run(data_dir="data", out_dir="public", backfill_days=30, agents=None, editor
                 pricing_changes.append(res)
                 pricing_items.append(pricing_entry(res, day, editor))
             if res["changed"] or res["first"] or res["rebased"] or agent not in plans or plans[agent].get("stale"):
-                extracted = editor.summarize_pricing(AGENT_NAMES[agent], res["text"])
-                if extracted:
-                    plans[agent] = {"plans": extracted, "checked": day, "url": res["url"]}
-                elif agent in plans:
-                    plans[agent]["stale"] = True  # retried on the next run; the page says it is outdated
+                to_extract[agent] = res  # extracted together in one request after the loop
             if agent in plans:
                 plans[agent]["checked"] = day
         except Exception as exc:
             log["pricing"][agent] = {"ok": False, "error": f"{type(exc).__name__}: {exc}"[:200]}
+    if to_extract:
+        extracted = editor.summarize_pricing_pages({AGENT_NAMES[a]: res["text"] for a, res in to_extract.items()})
+        for agent, res in to_extract.items():
+            got = extracted.get(AGENT_NAMES[agent])
+            if got:
+                plans[agent] = {"plans": got, "checked": day, "url": res["url"]}
+            elif agent in plans:
+                plans[agent]["stale"] = True  # retried on the next run; the page says it is outdated
 
     source_gaps = find_source_gaps(log["sources"], log["pricing"])
     subscription_checks = subscriptions.refresh(data_dir, [*new, *pricing_items], day)
@@ -191,15 +196,20 @@ def run(data_dir="data", out_dir="public", backfill_days=30, agents=None, editor
     else:
         briefs[day] = {"headline": "Agent-Ticker went live and loaded the last 30 days of official changes.", "bullets": [], "editor": "rules", "count": 0}
 
-    backlog_calls = int(os.environ.get("AI_BACKLOG_CALLS", "4"))
-    if editor.enabled and backlog_calls > 0:
-        for e in [e for e in store if e.get("editor") == "pricing-watch" and e.get("pricing")][:2]:
-            note = editor.pricing_note(AGENT_NAMES[e["agent"]], e["pricing"]["added"], e["pricing"]["removed"])
+    # Optional re-editing of older rule-written items: only on a clean run, one attempt per request, within the cap.
+    backlog_calls = min(int(os.environ.get("AI_BACKLOG_CALLS", "2")), editor.max_calls - editor.attempts)
+    if editor.enabled and not editor.errors and backlog_calls > 0:
+        for e in [e for e in store if e.get("editor") == "pricing-watch" and e.get("pricing") and e.get("first_seen") != day][:1]:
+            note = editor.pricing_note(AGENT_NAMES[e["agent"]], e["pricing"]["added"], e["pricing"]["removed"], retry=False)
+            backlog_calls -= 1
             if note["editor"] == "ai":
                 e.update(note)
-        backlog = [e for e in store if e.get("editor") == "rules"][: backlog_calls * 8]
+        backlog = [e for e in store if e.get("editor") == "rules"][: max(backlog_calls, 0) * ENRICH_BATCH]
         before = {e["id"]: (e.get("category"), e.get("headline"), e.get("takeaway")) for e in backlog}
-        editor.enrich(backlog, AGENT_NAMES)
+        for i in range(0, len(backlog), ENRICH_BATCH):
+            if editor.errors:  # one failed request ends the optional work for this run
+                break
+            editor.enrich(backlog[i : i + ENRICH_BATCH], AGENT_NAMES, retry=False)
         for e in backlog:  # a failed call must not overwrite earlier text with rule output of a different shape
             if e.get("editor") != "ai":
                 e["category"], e["headline"], e["takeaway"] = before[e["id"]]

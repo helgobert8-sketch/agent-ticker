@@ -10,7 +10,7 @@ A fence of off-peak GitHub Actions cron slots (`.github/workflows/daily.yml`, st
 
 1. **Collect** official sources only: release notes, RSS feeds, GitHub releases via the REST API and pricing pages (see `ticker/sources.py`). Every page fetch checks the site's robots.txt first.
 2. **Dedupe** against everything seen before (`data/entries.json`, `data/seen.json`).
-3. **Edit** with an LLM (Google Gemini free tier by default, or any OpenAI-compatible API): category, headline, one-line takeaway, and the daily brief. Without a token or on quota errors it falls back to rules, so the ticker never stalls.
+3. **Edit** with an LLM (Google Gemini free tier by default, or any OpenAI-compatible API): category, headline, one-line takeaway, and the daily brief. Changelog items go 16 per request and all pricing pages that need their plans read go in one request, so a normal day needs about 6 requests. Without a token or on quota errors it falls back to rules, so the ticker never stalls.
 4. **Watch pricing**: normalized snapshots in `data/pricing/` are diffed daily; price lines that move become a pricing item, written up by the AI editor. When the page cleanup changes, `NORMALIZE_VERSION` in `ticker/pricing.py` is bumped so snapshots are re-based without an alert.
 5. **Publish** a static site, RSS (`feed.xml`) and JSON (`data.json`) to GitHub Pages, and commit the data back.
 
@@ -25,8 +25,8 @@ Every run is logged on the site's *How it runs* page with its trigger, plus a wa
 | `AI_MODEL` | variable | `gemini-4-hydrogen` (e.g. `gpt-4.1-mini` for OpenAI) |
 
 Rule-based editing is the fallback whenever the AI is missing or fails.
-| `AI_MAX_CALLS` | env | `18` per run (Gemini free tier allows 20 requests a day) |
-| `AI_BACKLOG_CALLS` | env | `4` per run: AI re-edits up to 32 older rule-written items a day |
+| `AI_MAX_CALLS` | env | `12` requests per run, retries included (Gemini free tier allows 20 requests a day) |
+| `AI_BACKLOG_CALLS` | env | `2` requests per run: AI re-edits up to 32 older rule-written items (16 per request), only on a run without AI errors and without retries |
 | `BREVO_API_KEY` | secret | sends the stored daily brief as one Brevo email campaign per UTC day; unset or unavailable: newsletter step skips/logs without failing the run |
 | `BREVO_LIST_ID` / `BREVO_LIST_NAME` | variable | optional contact-list override; otherwise the sender discovers the Agent-Ticker list through the API and pins it in `data/newsletter.json` |
 | `BREVO_SENDER_ID` / `BREVO_SENDER_EMAIL` | variable | optional sender override; otherwise the first active Brevo sender is used, falling back to the repository owner's public account email when the restricted key cannot read senders |
