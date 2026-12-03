@@ -97,5 +97,16 @@
   ],
   "editor": "ai",
   "count": 8
+ },
+ "2026-12-03": {
+  "headline": "Devin pricing page updates, plus Claude Code, Gemini, and Grok CLI upgrades",
+  "bullets": [
+   "Devin: Pricing page diff shows $80/month, shared on-demand credits for up to 100 members, and cost controls with 3 usage tiers.",
+   "Claude Code: Adds claude mcp add --web for claude.ai connectors, click-to-view file paths beside chat, and .claude/skills in cloud sessions.",
+   "Gemini: Antigravity CLI adds ! bash mode in --remote-agent sandboxes, ACP session/fork conversation branching, and adaptive terminal colors.",
+   "Grok: Grok Build speeds up headless startup by skipping MCP waits, improves MCP sign-in URL copying in SSH/tmux, and fixes repeated CLI flags."
+  ],
+  "editor": "ai",
+  "count": 4
  }
 }

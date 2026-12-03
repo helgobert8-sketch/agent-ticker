@@ -4,30 +4,30 @@
    {
     "plan": "Free",
     "price": "$0/month",
-    "note": "Light agent quota, limited models, unlimited inline edits & Tab completions"
+    "note": "Light agent quota, limited models, unlimited inline edits and Tab completions"
    },
    {
     "plan": "Pro",
     "price": "$20/month",
-    "note": "Increased quotas, full model availability, free SWE-2, Devin Cloud"
+    "note": "Full model availability, cloud agents, Free SWE model, 2 concurrent Free sessions"
    },
    {
     "plan": "Max",
     "price": "$200/month",
-    "note": "Everything in Pro plus Devin Bots, significantly higher quotas"
+    "note": "Significantly higher quotas, Devin Bots, 4 concurrent Free sessions"
    },
    {
     "plan": "Teams",
     "price": "$80/month",
-    "note": "Up to 100 users, Devin Bots, multiplayer sessions, SAML/OIDC SSO"
+    "note": "Shared on-demand credits for up to 100 members, Devin Bots, SAML/OIDC SSO"
    },
    {
     "plan": "Enterprise",
     "price": "Let's talk",
-    "note": "Unlimited users, highest priority support, SCIM, dedicated deployment"
+    "note": "Dedicated account management, SCIM, RBAC, centralized admin, dedicated deployment"
    }
   ],
-  "checked": "2026-12-02",
+  "checked": "2026-12-03",
   "url": "https://devin.ai/pricing"
  },
  "codex": {
@@ -63,7 +63,7 @@
     "note": "Priority processing, SCIM, EKM, RBAC, audit logs, data residency."
    }
   ],
-  "checked": "2026-12-02",
+  "checked": "2026-12-03",
   "url": "https://developers.openai.com/codex/pricing.md"
  },
  "cursor": {
@@ -99,7 +99,7 @@
     "note": "Custom rate limits, dedicated support, SSO & SCIM, data residency, volume pricing"
    }
   ],
-  "checked": "2026-12-02",
+  "checked": "2026-12-03",
   "url": "https://cursor.com/pricing"
  },
  "grok": {
@@ -130,7 +130,7 @@
     "note": "$4.80 / hr; $0.004 / text input"
    }
   ],
-  "checked": "2026-12-02",
+  "checked": "2026-12-03",
   "url": "https://docs.x.ai/docs/models.md"
  },
  "claude-code": {
@@ -138,32 +138,26 @@
    {
     "plan": "Free",
     "price": "$0",
-    "note": "Limited usage every 5 hours and weekly; chat, web search, code, Artifacts."
+    "note": "Limited usage every 5h/week; chat, web search, artifacts, memory, and connectors"
    },
    {
     "plan": "Pro",
     "price": "$17/month (annual) or $20/month",
-    "note": "More usage than Free, Claude Code, Projects, Claude Science, Fable via credits."
+    "note": "More usage, Claude Code, Claude Science, Projects, more models, Fable w/ credits"
    },
    {
     "plan": "Max",
-    "price": "$100 Per month",
-    "note": "5x Pro usage, Fable up to half weekly limit, $100/month in API credits."
+    "price": "$100/month",
+    "note": "5x Pro usage, Fable included, $100/mo API credits, priority & early access"
    },
    {
     "plan": "Ultra",
-    "price": "$200 Per month",
-    "note": "No 5-hour limit, 10x Pro weekly usage, $200/month in API credits."
-   },
-   {
-    "plan": "Team (Standard seat)",
-    "price": "$20 Per seat / month if billed annually",
-    "note": "For teams of 2 to 150; all Claude features, plus more usage than Pro."
+    "price": "$200/month",
+    "note": "No 5-hour limit, 10x Pro usage, $200/mo API credits"
    }
   ],
-  "checked": "2026-12-02",
-  "url": "https://claude.com/pricing",
-  "stale": true
+  "checked": "2026-12-03",
+  "url": "https://claude.com/pricing"
  },
  "gemini": {
   "plans": [
@@ -188,7 +182,7 @@
     "note": "5x ($99.99) or 20x ($199.99) vs Pro, 20 TB+ storage, Gemini 4 Carbon, YouTube family"
    }
   ],
-  "checked": "2026-12-02",
+  "checked": "2026-12-03",
   "url": "https://gemini.google/subscriptions/"
  }
 }

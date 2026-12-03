@@ -1,5 +1,88 @@
 [
  {
+  "id": "a161fabe8f63",
+  "agent": "devin",
+  "title": "Devin pricing page text changed",
+  "headline": "Devin pricing page text changed",
+  "takeaway": "Pricing page text changed, with lines for $80 per month and 100 members added and SWE-2 text removed, but no price or plan change is confirmed.",
+  "body": "Lines added since the previous scan: # Plans and pricing; $80per month; Shared on-demand credits for up to 100 members; - 2 concurrent sessions in Free mode per user; - Cost controls with 3 usage tiers; - Use your ChatGPT plan\nLines removed since the previous scan: # Devin Plans and Pricing; Choose the perfect plan for your journey; INDIVIDUAL PLANS; Select plan; Increased quotas, including access to frontier models from OpenAI, Claude, Gemini, and SpaceXAI, plus leading open source models; Free use of SWE-2",
+  "url": "https://devin.ai/pricing",
+  "published": "2026-12-03",
+  "first_seen": "2026-12-03",
+  "date_precision": "day",
+  "category": "pricing",
+  "source": "https://devin.ai/pricing",
+  "editor": "ai",
+  "pricing": {
+   "agent": "devin",
+   "added": [
+    "# Plans and pricing",
+    "$80per month",
+    "Shared on-demand credits for up to 100 members",
+    "- 2 concurrent sessions in Free mode per user",
+    "- Cost controls with 3 usage tiers",
+    "- Use your ChatGPT plan",
+    "- Light quota to code with agents",
+    "- Increased quotas, including frontier models from OpenAI, Claude, Gemini, and SpaceXAI"
+   ],
+   "removed": [
+    "# Devin Plans and Pricing",
+    "Choose the perfect plan for your journey",
+    "INDIVIDUAL PLANS",
+    "Select plan",
+    "Increased quotas, including access to frontier models from OpenAI, Claude, Gemini, and SpaceXAI, plus leading open source models",
+    "Free use of SWE-2",
+    "2 concurrent sessions in Free mode",
+    "Use your ChatGPT plan"
+   ]
+  }
+ },
+ {
+  "id": "06a8627be5d7",
+  "agent": "claude-code",
+  "title": "Claude Code 2.1.335",
+  "body": "What's changed:\n• Added claude mcp add --web to add a remote MCP server as a claude.ai connector from your terminal, on paid plans\n• Added Tab completion for /model, /effort, /mcp, /advisor, /tui and /color arguments; in these and the /plugin and /config menus, Enter runs what you typed unless you arrow to a row\n• Added click to view: in fullscreen outside VS Code, in a git repository and a window 110 columns or wider, click a file path in a reply or tool row to see the file beside the chat, at the line named\n• Added support for cloud sessions loading the plugins and mods in a repository's .claude/skills; a hook that reaches out of its plugin's folder with ../ fails there and can block shell commands\n• Added a way to finish signing in to your organization's gateway through its identity provider from /login, over SSH or on Linux with no display\n• Linux: Added /desktop and claude --desktop on Linux desktops\n• Added /claude-api harness-audit to find agent harness code written for older models (loop limits, sub-agents, context management, injected reminders, session-start code) and propose fixes as a diff\n• Added support for mods calling on() inside their session.start hook, so hooks can be registered based on a fetch or MCP call\n• Added source and via to the session.stop mod event, saying who sent the Stop and how it arrived\n• Added requiredByOrganization to claude plugin list --json for plugins your organization requires\n• Added an Interrupt hook event that fires when a turn…",
+  "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.335",
+  "published": "2026-12-03",
+  "date_precision": "day",
+  "source": "https://api.github.com/repos/anthropics/claude-code/releases/466942621",
+  "first_seen": "2026-12-03",
+  "category": "feature",
+  "headline": "Claude Code adds claude mcp add --web and click-to-view files",
+  "takeaway": "Add remote MCP servers as claude.ai connectors from your terminal, click file paths to view them beside chat, and load .claude/skills in cloud sessions.",
+  "editor": "ai"
+ },
+ {
+  "id": "f3ee9b7a7b06",
+  "agent": "gemini",
+  "title": "Antigravity CLI 1.5.23",
+  "body": "• Added an adaptive option to Color Scheme in /config (and colorScheme: \"adaptive\" in settings.json) that automatically switches between configurable Light and Dark color schemes (lightColorScheme and darkColorScheme, defaulting to light and dark) when your terminal's background changes.\n• Added support for the standard ACP session/fork method in agy acp (advertised via sessionCapabilities.fork in initialize), letting clients branch an existing conversation into a new active session that is immediately ready for prompts without replaying inherited history.\n• Added ! bash mode support in --remote-agent sessions, running commands in a fresh remote sandbox terminal with streamed output and cancellation.\n• Improved agy plugin validate to support Agent Plugins 1.1.0 manifests, validating mcp.json against the declared specification version and checking 1.1.0 portable hooks.json files (including UserPromptSubmit and missing local script paths).\n• Improved Editor Mode in /config to stay as a directly editable row while set to default, opening the Editor Mode sub-page only when switched to vim and returning to the top-level row when switched back.\n• Improved standalone AGENTS.md and GEMINI.md workspace rule files to read optional YAML frontmatter description (or summary) fields so the agent sees rule summaries when large rule sets exceed the rules budget and are listed as pointers.\n• Fixed mouse wheel and trackpad scrolling in full screen (altscreen) rendering mode feeling sluggish…",
+  "url": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.23",
+  "published": "2026-12-03",
+  "date_precision": "day",
+  "source": "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/467389900",
+  "first_seen": "2026-12-03",
+  "category": "feature",
+  "headline": "Antigravity CLI adds ! bash mode in remote sessions and session/fork",
+  "takeaway": "Run shell commands in --remote-agent sandboxes with !, branch conversations via ACP session/fork, and use adaptive terminal color schemes.",
+  "editor": "ai"
+ },
+ {
+  "id": "7ad2fffa1ef9",
+  "agent": "grok",
+  "title": "Grok Build 2.0.7",
+  "body": "- Headless mode starts faster by listing MCP servers without waiting for connections\n- MCP sign-in URLs are easier to copy over SSH or inside tmux\n- grok plugin marketplace list --format json includes gitUrl, gitRef, and scope\n- Repeated flags are accepted: switches turn on, a single-value flag keeps the last value, and tool lists join\n- --stream-partial-output fails early in text and json headless runs with a clear error\n- grok update explains when it cannot write its files and when the update server cannot be reached\n- grok ls and session search clean titles and snippets the same way\n- grok plugin marketplace add no longer suggests --force when a pinned commit does not match the remote\n- Sessions start on Linux filesystems that refuse to change socket permissions",
+  "url": "https://grok.com/product/build/changelog#v2.0.7",
+  "published": "2026-12-02",
+  "date_precision": "day",
+  "source": "https://x.ai/changelog/build/rss.xml",
+  "first_seen": "2026-12-03",
+  "category": "feature",
+  "headline": "Grok Build speeds up headless startup and improves MCP sign-in",
+  "takeaway": "Headless mode starts faster without waiting on MCP connections, MCP sign-in URLs copy cleanly in SSH or tmux, and repeated CLI flags now work.",
+  "editor": "ai"
+ },
+ {
   "id": "bb1da185a368",
   "agent": "gemini",
   "title": "Gemini pricing page text changed",
