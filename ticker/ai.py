@@ -47,6 +47,8 @@ def heuristic_takeaway(entry):
 OPENAI = "https://api.openai.com/v1"
 GEMINI = "https://generativelanguage.googleapis.com/v1beta/openai"
 GEMINI_MODEL = "gemini-4-hydrogen"
+ENRICH_BATCH = 16  # changelog items per request; each item keeps its own text and output budget
+MAX_ATTEMPTS = 12  # requests per run, retries included; the Gemini free tier allows 20 a day
 
 
 def explicit_price_change(added, removed):
@@ -79,7 +81,7 @@ class Editor:
         openai_key = (self.token or "").startswith("sk-")  # never send an OpenAI key to the Gemini default
         self.base_url = base_url or os.environ.get("AI_BASE_URL") or (OPENAI if openai_key else GEMINI)
         self.model = model or os.environ.get("AI_MODEL") or ("gpt-4.1-mini" if openai_key else GEMINI_MODEL)
-        self.max_calls = max_calls if max_calls is not None else int(os.environ.get("AI_MAX_CALLS", "18"))
+        self.max_calls = max_calls if max_calls is not None else int(os.environ.get("AI_MAX_CALLS") or MAX_ATTEMPTS)
         self.calls = 0
         self.attempts = 0
         self.errors = []
@@ -87,7 +89,8 @@ class Editor:
         self.gemini = "generativelanguage.googleapis.com" in self.base_url
         self.pace = float(os.environ.get("AI_PACE_SECONDS") or 7)
 
-    def chat(self, system, user, max_tokens=1500):
+    def chat(self, system, user, max_tokens=1500, retry=True):
+        """One request; `retry=False` for optional work, so an overloaded model costs a single attempt."""
         if not self.enabled or self.attempts >= self.max_calls:
             return None
         if self.calls and self.gemini:
@@ -102,7 +105,8 @@ class Editor:
         if self.gemini:
             # Gemini 3+/4 always think and thinking tokens count against max_tokens
             payload.update(reasoning_effort="low", max_tokens=max_tokens + 4096)
-        for attempt in range(3):
+        tries = 3 if retry else 1
+        for attempt in range(tries):
             if self.attempts >= self.max_calls:
                 return None
             self.attempts += 1
@@ -124,8 +128,8 @@ class Editor:
                 raw = exc.read() or b""
                 code = self._error_code(exc, raw)
                 exhausted = "insufficient_quota" in code or bool(re.search(rb"per ?day", raw, re.I))
-                if exc.code in (429, 500, 502, 503, 504) and not exhausted and attempt < 2:
-                    time.sleep(5 * (attempt + 1))  # rate limit or overload: wait and retry
+                if exc.code in (429, 500, 502, 503, 504) and not exhausted and attempt < tries - 1:
+                    time.sleep(15 * (attempt + 1))  # rate limit or overload: wait long enough for the spike to pass
                     continue
                 self.errors.append(f"HTTP {exc.code}: {code}")
                 if exc.code in (401, 403) or exhausted:
@@ -133,8 +137,8 @@ class Editor:
                 return None
             except Exception as exc:  # network or schema: degrade to rules after transient retries
                 timeout = isinstance(exc, TimeoutError) or "timed out" in str(exc).lower() or "timeout" in type(exc).__name__.lower()
-                if timeout and attempt < 2:
-                    time.sleep(5 * (attempt + 1))
+                if timeout and attempt < tries - 1:
+                    time.sleep(15 * (attempt + 1))
                     continue
                 self.errors.append(f"{type(exc).__name__}: {clip(str(exc), 160)}")
                 return None
@@ -165,7 +169,7 @@ class Editor:
         except json.JSONDecodeError:
             return None
 
-    def enrich(self, entries, agent_names, batch=8):
+    def enrich(self, entries, agent_names, batch=ENRICH_BATCH, retry=True):
         """Set category, headline and takeaway on each entry (in place)."""
         system = (
             "You edit Agent-Ticker, a daily briefing for vibe coders on AI coding agents. "
@@ -183,7 +187,7 @@ class Editor:
                 {"id": e["id"], "agent": agent_names[e["agent"]], "title": e["title"], "text": clip(e["body"], 900)}
                 for e in chunk
             ]
-            parsed = self._json(self.chat(system, json.dumps(items, ensure_ascii=False)))
+            parsed = self._json(self.chat(system, json.dumps(items, ensure_ascii=False), 200 * len(chunk) + 100, retry=retry))
             by_id = {}
             if isinstance(parsed, dict):
                 by_id = {str(x.get("id")): x for x in (parsed.get("items") or []) if isinstance(x, dict)}
@@ -278,7 +282,7 @@ class Editor:
             out["source_note"] = source_note
         return out
 
-    def pricing_note(self, agent_name, added, removed):
+    def pricing_note(self, agent_name, added, removed, retry=True):
         """Return {'headline','takeaway','editor'} saying what changed on a pricing page."""
         system = (
             "Lines were added to and removed from an official pricing page since yesterday. Return JSON "
@@ -289,7 +293,7 @@ class Editor:
             "price or limit changing. Facts only from the lines."
         )
         user = json.dumps({"product": agent_name, "added": added[:8], "removed": removed[:8]}, ensure_ascii=False)
-        parsed = self._json(self.chat(system, user, 400))
+        parsed = self._json(self.chat(system, user, 400, retry=retry))
         if isinstance(parsed, dict) and all(isinstance(parsed.get(k), str) and parsed[k].strip() for k in ("headline", "takeaway")):
             return {"headline": clip(parsed["headline"], 100), "takeaway": clip(parsed["takeaway"], 220), "editor": "ai"}
         headline = f"{agent_name} pricing page text changed"
@@ -299,16 +303,29 @@ class Editor:
 
     def summarize_pricing(self, agent_name, text):
         """Extract current plans as [{'plan','price','note'}] from a pricing page snapshot."""
+        return self.summarize_pricing_pages({agent_name: text}).get(agent_name)
+
+    def summarize_pricing_pages(self, pages):
+        """Extract current plans for several pricing pages ({product: text}) in one request: {product: plans or None}."""
+        if not pages:
+            return {}
         system = (
-            "Extract the current paid and free plans from this pricing page text. Return JSON "
-            "{\"plans\":[{\"plan\":name,\"price\":as written e.g. '$20/month' or 'Contact sales',\"note\":max 90 chars}]}. "
-            "At most 6 plans; for API price tables give the flagship model rows instead. Only facts from the text."
+            "Extract the current paid and free plans from each product's pricing page text. Return JSON "
+            "{\"products\":[{\"product\":name exactly as given,\"plans\":[{\"plan\":name,\"price\":as written e.g. '$20/month' "
+            "or 'Contact sales',\"note\":max 90 chars}]}]}. Per product at most 6 plans; for API price tables give the "
+            "flagship model rows instead. Keep the products apart. Only facts from that product's own text."
         )
-        parsed = self._json(self.chat(system, f"{agent_name} pricing page:\n{clip(text, 6000)}", 700))
-        if isinstance(parsed, dict) and isinstance(parsed.get("plans"), list):
-            return [
+        user = "\n\n".join(f"=== {name} pricing page:\n{clip(text, 6000)}" for name, text in pages.items())
+        parsed = self._json(self.chat(system, user, 700 * len(pages)))
+        found = {}
+        if isinstance(parsed, dict) and isinstance(parsed.get("products"), list):
+            found = {str(p.get("product")): p.get("plans") for p in parsed["products"] if isinstance(p, dict)}
+        out = {}
+        for name in pages:
+            plans = found.get(name)
+            out[name] = [
                 {"plan": clip(str(p.get("plan", "")), 60), "price": clip(str(p.get("price", "")), 60), "note": clip(str(p.get("note", "")), 110)}
-                for p in parsed["plans"][:6]
+                for p in plans[:6]
                 if isinstance(p, dict)
-            ]
-        return None
+            ] if isinstance(plans, list) else None
+        return out

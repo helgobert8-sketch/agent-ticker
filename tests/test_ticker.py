@@ -284,7 +284,7 @@ class EditorTests(unittest.TestCase):
         self.assertEqual(note["editor"], "pricing-watch")
 
         class FakeAI(ai.Editor):
-            def chat(self, system, user, max_tokens=1500):
+            def chat(self, system, user, max_tokens=1500, retry=True):
                 return json.dumps({"headline": "Codex Plus rises to $25", "takeaway": "Plus costs $5 more a month."})
 
         note = FakeAI(token="x").pricing_note("Codex", ["Plus $25/month"], ["Plus $20/month"])
@@ -401,6 +401,39 @@ class EditorRobustnessTests(unittest.TestCase):
         with mock.patch("urllib.request.urlopen", side_effect=[TimeoutError("timed out"), ok_response()]), mock.patch("time.sleep"):
             self.assertEqual(ed.chat("s", "u"), "ok")
         self.assertEqual((ed.calls, ed.attempts, ed.errors), (1, 2, []))
+
+    def test_enrich_sends_sixteen_items_per_request(self):
+        ed = ai.Editor(token="t")
+        items = [{"id": str(i), "agent": "grok", "title": f"t{i}", "body": "b"} for i in range(17)]
+        with mock.patch.object(ed, "chat", return_value=None) as chat:
+            ed.enrich(items[:9], run.AGENT_NAMES)
+            self.assertEqual(chat.call_count, 1)
+            ed.enrich(items, run.AGENT_NAMES)
+        self.assertEqual(chat.call_count, 3)
+        self.assertEqual(len(json.loads(chat.call_args_list[1][0][1])), 16)
+        self.assertEqual(chat.call_args_list[1][0][2], 200 * 16 + 100)  # output budget grows with the batch
+
+    def test_pricing_pages_are_extracted_in_one_request(self):
+        ed = ai.Editor(token="t")
+        reply = json.dumps({"products": [
+            {"product": "Devin", "plans": [{"plan": "Pro", "price": "$20/month", "note": "n"}]},
+            {"product": "Cursor", "plans": "unreadable"},
+        ]})
+        with mock.patch.object(ed, "chat", return_value=reply) as chat:
+            got = ed.summarize_pricing_pages({"Devin": "Pro $20", "Cursor": "Pro $20", "Grok": "SuperGrok $30"})
+        self.assertEqual(chat.call_count, 1)
+        self.assertIn("=== Grok pricing page:", chat.call_args[0][1])
+        self.assertEqual(got, {"Devin": [{"plan": "Pro", "price": "$20/month", "note": "n"}], "Cursor": None, "Grok": None})
+
+    def test_optional_request_is_not_retried_and_default_cap_is_twelve(self):
+        import urllib.error
+        err = urllib.error.HTTPError("u", 503, "Unavailable", {}, io.BytesIO(b'{"error": {"status": "UNAVAILABLE"}}'))
+        ed = ai.Editor(token="k", base_url=ai.OPENAI)
+        with mock.patch.dict(os.environ, {"AI_MAX_CALLS": ""}):
+            self.assertEqual(ai.Editor(token="k").max_calls, 12)
+        with mock.patch("urllib.request.urlopen", side_effect=err) as op, mock.patch("time.sleep"):
+            self.assertIsNone(ed.chat("s", "u", retry=False))
+        self.assertEqual((op.call_count, ed.attempts), (1, 1))
 
     def test_gemini_daily_quota_error_is_spelled_out_and_stops(self):
         import urllib.error
@@ -700,8 +733,8 @@ class PipelineTests(unittest.TestCase):
 
     def test_run_log_keeps_full_ai_error_count(self):
         class FlakyEditor(ai.Editor):
-            def enrich(self, entries, agent_names, batch=8):
-                out = super().enrich(entries, agent_names, batch)
+            def enrich(self, entries, agent_names, batch=ai.ENRICH_BATCH, retry=True):
+                out = super().enrich(entries, agent_names, batch, retry)
                 self.errors.extend(f"error {i}" for i in range(7))
                 return out
 
@@ -717,7 +750,7 @@ class PipelineTests(unittest.TestCase):
 
     def test_ai_rewrites_rule_backlog(self):
         class FakeAI(ai.Editor):
-            def chat(self, system, user, max_tokens=1500):
+            def chat(self, system, user, max_tokens=1500, retry=True):
                 self.calls += 1
                 if user.startswith("["):
                     return json.dumps({"items": [{"id": x["id"], "category": "feature", "headline": "AI " + x["title"], "takeaway": "ok"} for x in json.loads(user)]})
@@ -733,6 +766,77 @@ class PipelineTests(unittest.TestCase):
             store = json.load(open(os.path.join(data, "entries.json")))
             self.assertGreater(log["ai_backlog"], 10)
             self.assertTrue(all(e["headline"].startswith("AI ") for e in store if e.get("editor") == "ai"))
+
+    def counting_ai(self, fail=()):
+        """Editor that answers every request and records its kind; kinds in `fail` get no answer."""
+        class CountingAI(ai.Editor):
+            kinds = []
+
+            def chat(self, system, user, max_tokens=1500, retry=True):
+                kind = ("note" if system.startswith("Lines were added") else "extract" if "pricing page text" in system
+                        else "brief" if "Agent-Ticker daily brief" in system else "backlog" if not retry else "enrich")
+                self.kinds.append(kind)
+                self.calls += 1
+                self.attempts += 1
+                if kind in fail:
+                    self.errors.append("HTTP 503: UNAVAILABLE")
+                    return None
+                if kind in ("enrich", "backlog"):
+                    return json.dumps({"items": [{"id": x["id"], "category": "feature", "headline": "AI " + x["title"], "takeaway": "ok"} for x in json.loads(user)]})
+                if kind == "extract":
+                    names = re.findall(r"^=== (.+) pricing page:", user, re.M)
+                    return json.dumps({"products": [{"product": n, "plans": [{"plan": "Pro", "price": "$20/month", "note": ""}]} for n in names]})
+                if kind == "brief":
+                    return json.dumps({"headline": "h", "bullets": ["Devin: b"]})
+                return json.dumps({"headline": "Codex pricing", "takeaway": "t"})
+        CountingAI.kinds = []
+        return CountingAI(token="x")
+
+    def pipeline_day(self, editor, collect_fresh=True):
+        d = tempfile.mkdtemp()
+        self.addCleanup(lambda: __import__("shutil").rmtree(d, ignore_errors=True))
+        data, out = os.path.join(d, "data"), os.path.join(d, "public")
+        with mock.patch.object(sources, "collect", side_effect=lambda a, **kw: FAKE[a]()), \
+             mock.patch.object(pricing, "fetch", return_value="Pro\n$20 per month"), \
+             mock.patch.object(run, "today", return_value="2026-11-24"):
+            run.run(data, out, backfill_days=30, editor=ai.Editor(token=""))
+        plans = util.load_json(os.path.join(data, "plans.json"), {})
+        for p in plans.values():
+            p["stale"] = True  # as on 2 December: every pricing page still needed its plans
+        util.save_json(os.path.join(data, "plans.json"), plans)
+        fresh = {a: FAKE[a]() for a in FAKE}
+        for i in range(9):  # 9 new entries, as collected on 2 December
+            e = dict(fresh["grok"][0], id=f"grok-new-{i}", title=f"Grok change {i}", published="2026-11-25")
+            fresh["grok"].append(e)
+        with mock.patch.object(sources, "collect", side_effect=lambda a, **kw: fresh[a]), \
+             mock.patch.object(pricing, "fetch", return_value="Pro\n$25 per month"), \
+             mock.patch.object(run, "today", return_value="2026-11-25"):
+            log = run.run(data, out, backfill_days=30, editor=editor)
+        return data, log
+
+    def test_daily_run_stays_well_under_the_free_tier_limit(self):
+        editor = self.counting_ai()
+        data, log = self.pipeline_day(editor)
+        self.assertEqual(log["new"], 9)
+        self.assertEqual(log["pricing_changes"], 6)
+        notes = log["pricing_changes"]
+        self.assertEqual(editor.kinds.count("enrich"), 1)
+        self.assertEqual(editor.kinds.count("extract"), 1)  # six pricing pages, one request
+        self.assertEqual(editor.kinds.count("brief"), 1)
+        self.assertEqual(editor.kinds.count("note"), notes)
+        self.assertEqual(editor.kinds.count("backlog"), 2)
+        self.assertEqual(log["ai_attempts"], 5 + notes)
+        self.assertLessEqual(log["ai_attempts"], editor.max_calls)
+        plans = util.load_json(os.path.join(data, "plans.json"), {})
+        self.assertTrue(all(not p.get("stale") and p["plans"][0]["price"] == "$20/month" for p in plans.values()))
+
+    def test_backlog_waits_after_a_failed_request_and_keeps_todays_pricing_note(self):
+        editor = self.counting_ai(fail=("note",))
+        data, log = self.pipeline_day(editor)
+        self.assertNotIn("backlog", editor.kinds)
+        self.assertEqual(editor.kinds.count("note"), log["pricing_changes"])  # not asked again in the same run
+        store = util.load_json(os.path.join(data, "entries.json"), [])
+        self.assertEqual(sum(1 for e in store if e.get("editor") == "pricing-watch"), log["pricing_changes"])
 
     def burst_run(self, grok_new):
         """One collection on 2026-12-02 after an earlier day, with `grok_new` fresh Grok entries."""
@@ -821,6 +925,8 @@ class PipelineTests(unittest.TestCase):
         self.assertNotIn("review-hold", autonomy)
         self.assertIn("No day has been held for review since this check started.", autonomy)
         self.assertIn("Improvement shipped from the loop on 2 December 2026:", autonomy)
+        self.assertIn("Improvement shipped from the loop on 3 December 2026:</b> the daily run needs fewer AI requests.", autonomy)
+        self.assertIn("Latest improvement shipped on 3 December 2026", autonomy)
         self.assertIn("If one source brings more than 20 new entries in a single collection, the newsletter is held for that day", autonomy)
 
     def test_first_run_backfill_is_not_held(self):
