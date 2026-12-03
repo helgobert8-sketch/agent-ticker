@@ -206,7 +206,10 @@ def run(data_dir="data", out_dir="public", backfill_days=30, agents=None, editor
                 e.update(note)
         backlog = [e for e in store if e.get("editor") == "rules"][: max(backlog_calls, 0) * ENRICH_BATCH]
         before = {e["id"]: (e.get("category"), e.get("headline"), e.get("takeaway")) for e in backlog}
-        editor.enrich(backlog, AGENT_NAMES, retry=False)
+        for i in range(0, len(backlog), ENRICH_BATCH):
+            if editor.errors:  # one failed request ends the optional work for this run
+                break
+            editor.enrich(backlog[i : i + ENRICH_BATCH], AGENT_NAMES, retry=False)
         for e in backlog:  # a failed call must not overwrite earlier text with rule output of a different shape
             if e.get("editor") != "ai":
                 e["category"], e["headline"], e["takeaway"] = before[e["id"]]

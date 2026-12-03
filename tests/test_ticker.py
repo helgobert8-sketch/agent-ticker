@@ -838,6 +838,12 @@ class PipelineTests(unittest.TestCase):
         store = util.load_json(os.path.join(data, "entries.json"), [])
         self.assertEqual(sum(1 for e in store if e.get("editor") == "pricing-watch"), log["pricing_changes"])
 
+    def test_backlog_stops_after_its_first_failed_request(self):
+        editor = self.counting_ai(fail=("backlog",))
+        data, log = self.pipeline_day(editor)
+        self.assertEqual(editor.kinds.count("backlog"), 1)
+        self.assertEqual(log["ai_backlog"], 0)
+
     def burst_run(self, grok_new):
         """One collection on 2026-12-02 after an earlier day, with `grok_new` fresh Grok entries."""
         d = tempfile.mkdtemp()
