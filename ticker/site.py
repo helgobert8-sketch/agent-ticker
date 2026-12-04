@@ -163,10 +163,10 @@ def hold_note_html(hold, campaign=None):
     reason = (f'one collection brought {E_(hold_sources_text(hold))}, more than the {hold.get("limit", BURST_NEW_PER_SOURCE)} new entries per source '
               f'that trigger a review. The entries stay listed as collected until the day is checked.')
     if hold.get("released"):
-        sent = (campaign or {}).get("status") not in (None, "draft", "error", "held")
+        sent = (campaign or {}).get("status") == "sent"
         return (f'<p class="review-hold-note"><b>Released after review</b> · One collection brought {E_(hold_sources_text(hold))}, more than the '
                 f'{hold.get("limit", BURST_NEW_PER_SOURCE)} new entries per source that trigger a review. The entries were checked and are genuine, '
-                f'so the hold was released and the newsletter for this day {"went out" if sent else "is being sent"}.</p>')
+                f'so the hold was released and the newsletter for this day {"went out" if sent else "was handed to Brevo for sending"}.</p>')
     if (campaign or {}).get("status") not in (None, "draft", "error", "held"):
         return f'<p class="review-hold-note"><b>Marked for review</b> · The newsletter for this day had already gone out; {reason}</p>'
     return f'<p class="review-hold-note"><b>Held for review</b> · The newsletter for this day was not sent: {reason}</p>'
