@@ -110,16 +110,26 @@ def now_iso():
 BURST_NEW_PER_SOURCE = 20
 
 
-def day_hold(runs, day):
-    """The review hold a collection run put on this UTC day, or None."""
+def day_hold(runs, day, include_released=False):
+    """The review hold a collection run put on this UTC day, or None.
+
+    A hold the owner released after review (`"released": <iso time>` on the run's hold) no longer holds the
+    newsletter; with include_released it is still returned, carrying that "released" time.
+    """
     holds = [r["hold"] for r in runs if r.get("date") == day and r.get("hold")]
+    released = [h["released"] for h in holds if h.get("released")]
+    if not include_released:
+        holds = [h for h in holds if not h.get("released")]
     if not holds:
         return None
     burst = {}
     for h in holds:
         for agent, n in (h.get("sources") or {}).items():
             burst[agent] = max(n, burst.get(agent, 0))
-    return {"reason": holds[0].get("reason", "burst"), "limit": holds[0].get("limit", BURST_NEW_PER_SOURCE), "sources": burst}
+    out = {"reason": holds[0].get("reason", "burst"), "limit": holds[0].get("limit", BURST_NEW_PER_SOURCE), "sources": burst}
+    if include_released and len(released) == len(holds):
+        out["released"] = max(released)
+    return out
 
 
 class _TextExtractor(HTMLParser):
