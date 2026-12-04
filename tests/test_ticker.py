@@ -190,6 +190,28 @@ class PricingTests(unittest.TestCase):
             self.assertIn("$20 per month", moved["removed"])
 
 
+    def test_changed_price_is_a_price_change_and_other_wording_is_a_text_change(self):
+        with tempfile.TemporaryDirectory() as d:
+            pricing.check("devin", d, raw="# Pricing\nPro\n$20 per month\nTeams\n$80 per month\nTeams $80 per month, billed annually")
+            reworded = pricing.check("devin", d, raw="# Pricing\nPro\n$20 per month\nTeams\n$80 per month\nTeams $80 per month, billed yearly")
+            self.assertTrue(reworded["changed"])
+            self.assertEqual(reworded["kind"], "text")
+            self.assertEqual((reworded["figures_added"], reworded["figures_removed"]), ([], []))
+            repriced = pricing.check("devin", d, raw="# Pricing\nPro\n$25 per month\nTeams\n$80 per month\nTeams $80 per month, billed yearly")
+            self.assertEqual(repriced["kind"], "price")
+            self.assertEqual((repriced["figures_added"], repriced["figures_removed"]), (["$25"], ["$20"]))
+
+    def test_plan_limits_count_as_plan_figures(self):
+        old = "Pro $20/month\nIncludes 100 credits per month\nUp to 100 users"
+        self.assertEqual(pricing.classify(old, old.replace("100 credits", "125 credits"), ["Includes 125 credits per month"], ["Includes 100 credits per month"])["kind"], "price")
+        self.assertEqual(pricing.classify(old, old.replace("Up to 100 users", "Up to 1,000 users"), [], [])["kind"], "price")
+        # the same limit worded differently, a moved line and new eligibility text are not figure changes
+        self.assertEqual(pricing.classify(old, old.replace("Up to 100 users", "Shared by up to 100 members"), [], [])["kind"], "text")
+        moved = "Up to 100 users\nPro $20/month\nIncludes 100 credits per month\nStudents get 15 GB of storage"
+        self.assertEqual(pricing.classify(old + "\nStudents get 15 GB of storage", moved, [], [])["kind"], "text")
+        self.assertEqual(pricing.figures("Pro $1,250/month, 2 concurrent sessions, 20% off, 5x usage"),
+                         {"$1250", "2 concurrent session", "20%", "5x"})
+
     def test_renumbered_footnote_link_is_not_a_pricing_alert_but_price_is(self):
         page = lambda n, price: f"""<html><div>YouTube Premium Lite individual plan<a class="footnoteButton"
           aria-label="Show footnote {n}" href="#footnote:ytp_lite"><sup>{n}</sup></a></div>
@@ -316,6 +338,32 @@ class EditorTests(unittest.TestCase):
         self.assertIn("pricing page text changed", brief["bullets"][0])
         self.assertIn("no price or plan change is confirmed", brief["bullets"][0])
 
+
+    def test_text_change_is_reported_as_text_after_the_news_and_price_change_names_figures(self):
+        ed = ai.Editor(token="")
+        changes = [{"agent": "gemini", "added": ["Eligible students get 15 GB"], "removed": ["Students only"], "kind": "text"},
+                   {"agent": "codex", "added": ["125 credits"], "removed": ["100 credits"], "kind": "price",
+                    "figures_added": ["125 credit"], "figures_removed": ["100 credit"]}]
+        entries = [{"agent": "devin", "title": "Devin 3.0", "category": "feature", "published": "2026-11-28"}]
+        bullets = ed.brief("2026-11-28", entries, changes, run.AGENT_NAMES)["bullets"]
+        self.assertEqual(bullets[0], "Codex: price or plan figures changed on the pricing page (new: 125 credit; gone: 100 credit).")
+        self.assertEqual(bullets[-1], "Gemini: pricing page text changed; no price or plan figure changed.")
+        text = ed.pricing_note("Gemini", changes[0]["added"], changes[0]["removed"], kind="text")
+        self.assertEqual(text["headline"], "Gemini pricing page text changed")
+        self.assertIn("Text change only", text["takeaway"])
+        price = ed.pricing_note("Codex", changes[1]["added"], changes[1]["removed"], kind="price", figures_added=["125 credit"], figures_removed=["100 credit"])
+        self.assertEqual(price["headline"], "Codex pricing page: price or plan figures changed")
+        self.assertIn("new: 125 credit; gone: 100 credit", price["takeaway"])
+
+    def test_site_labels_text_changes_and_run_log_counts_them_apart(self):
+        text = {"id": "t1", "agent": "gemini", "category": "pricing", "title": "Gemini pricing page text changed", "url": "https://x",
+                "published": "2026-12-02", "first_seen": "2026-12-02", "pricing": {"agent": "gemini", "added": [], "removed": [], "kind": "text"}}
+        price = dict(text, id="p1", agent="codex", pricing={"agent": "codex", "added": [], "removed": [], "kind": "price"})
+        self.assertIn(">Text change<", site.entry_html(text))
+        self.assertIn(">Price change<", site.entry_html(price))
+        self.assertIn(">Pricing<", site.entry_html(dict(text, pricing={"agent": "gemini", "added": [], "removed": []})))
+        self.assertEqual(site.pricing_counts({"pricing": {"gemini": {"changed": True, "kind": "text"}, "codex": {"changed": True, "kind": "price"}, "devin": {"changed": False}}}), (1, 1))
+        self.assertEqual(site.pricing_counts({"pricing_changes": 1, "pricing": {"gemini": {"changed": True}}}), (1, "–"))
 
     def test_changelog_outage_note_does_not_claim_the_pricing_page_failed(self):
         ed = ai.Editor(token="")
@@ -932,7 +980,7 @@ class PipelineTests(unittest.TestCase):
         self.assertIn("No day has been held for review since this check started.", autonomy)
         self.assertIn("Improvement shipped from the loop on 2 December 2026:", autonomy)
         self.assertIn("Improvement shipped from the loop on 3 December 2026:</b> the daily run needs fewer AI requests.", autonomy)
-        self.assertIn("Latest improvement shipped on 3 December 2026", autonomy)
+        self.assertIn("Latest improvement shipped on 4 December 2026", autonomy)
         self.assertIn("If one source brings more than 20 new entries in a single collection, the newsletter is held for that day", autonomy)
 
     def test_first_run_backfill_is_not_held(self):

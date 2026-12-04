@@ -2,9 +2,9 @@
  {
   "id": "be15c9a53727",
   "agent": "codex",
-  "title": "Codex pricing page text changed",
-  "headline": "Codex pricing page text changed",
-  "takeaway": "This is a page-text diff, not a confirmed price or plan change. Lines added: - Ultrafast (on eligible tiers); plan's current limits.; 125 credits; 12.5 credits. Lines removed: access on Pro $500; GPT-5.6 Sol, Terra,…",
+  "title": "Codex pricing page: price or plan figures changed",
+  "headline": "Codex pricing page: price or plan figures changed",
+  "takeaway": "Price or plan figures changed: gone: 100 credit, 500 credit. Lines added: - Ultrafast (on eligible tiers); plan's current limits.; 125 credits; 12.5 credits. Lines removed: access on Pro $500; GPT-5.6 Sol, Terra, and…",
   "body": "Lines added since the previous scan: - Ultrafast (on eligible tiers); plan's current limits.; 125 credits; 12.5 credits; 750 credits; 125 credits\nLines removed since the previous scan: access on Pro $500; GPT-5.6 Sol, Terra, and Luna rates remain unchanged. Credit prices alone don't determine; 100 credits; 10 credits; 500 credits; 100 credits",
   "url": "https://developers.openai.com/codex/pricing.md",
   "published": "2026-12-04",
@@ -34,6 +34,12 @@
     "100 credits",
     "10 credits",
     "500 credits"
+   ],
+   "kind": "price",
+   "figures_added": [],
+   "figures_removed": [
+    "100 credit",
+    "500 credit"
    ]
   }
  },
@@ -162,7 +168,10 @@
     "Free use of SWE-2",
     "2 concurrent sessions in Free mode",
     "Use your ChatGPT plan"
-   ]
+   ],
+   "kind": "text",
+   "figures_added": [],
+   "figures_removed": []
   }
  },
  {
@@ -616,7 +625,10 @@
     "College students get a free Pro plan for one year. Learn more",
     "YouTube Premium Family plan is available in over 100 countries — see full list of countries.",
     "Google AI Plus, Pro, and Ultra plans are available in more than 150 countries and territories — see full list of countries. Certain AI benefits are only available for those aged 18+. Learn more."
-   ]
+   ],
+   "kind": "text",
+   "figures_added": [],
+   "figures_removed": []
   }
  },
  {
@@ -1711,7 +1723,10 @@
    ],
    "removed": [
     "Sites is available in public beta on eligible plans. Availability depends on your region and workspace settings. Hosting is free through December 31, 2026. See Sites usage and cost for plan allowances, hosting rates, and a monthly cost estimate."
-   ]
+   ],
+   "kind": "text",
+   "figures_added": [],
+   "figures_removed": []
   }
  },
  {

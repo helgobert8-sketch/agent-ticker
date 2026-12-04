@@ -154,6 +154,8 @@ def run(data_dir="data", out_dir="public", backfill_days=30, agents=None, editor
         try:
             res = pricing.check(agent, data_dir)
             log["pricing"][agent] = {"ok": True, "changed": res["changed"]}
+            if res["changed"]:
+                log["pricing"][agent]["kind"] = res["kind"]  # "price": a price or plan figure changed; "text": other wording only
             if res.get("ignored_text_changed"):
                 log["pricing"][agent]["ignored_text_changed"] = True  # X-Money/cashback/APY-only diff: logged, no pricing alert
             if res["rebased"]:
@@ -200,7 +202,7 @@ def run(data_dir="data", out_dir="public", backfill_days=30, agents=None, editor
     backlog_calls = min(int(os.environ.get("AI_BACKLOG_CALLS", "2")), editor.max_calls - editor.attempts)
     if editor.enabled and not editor.errors and backlog_calls > 0:
         for e in [e for e in store if e.get("editor") == "pricing-watch" and e.get("pricing") and e.get("first_seen") != day][:1]:
-            note = editor.pricing_note(AGENT_NAMES[e["agent"]], e["pricing"]["added"], e["pricing"]["removed"], retry=False)
+            note = editor.pricing_note(AGENT_NAMES[e["agent"]], e["pricing"]["added"], e["pricing"]["removed"], retry=False, **pricing_kind(e["pricing"]))
             backlog_calls -= 1
             if note["editor"] == "ai":
                 e.update(note)
@@ -217,7 +219,8 @@ def run(data_dir="data", out_dir="public", backfill_days=30, agents=None, editor
 
     log.update(
         new=len(new),
-        pricing_changes=len(pricing_changes),
+        pricing_changes=sum(1 for p in pricing_changes if p["kind"] == "price"),
+        pricing_text_changes=sum(1 for p in pricing_changes if p["kind"] == "text"),
         ai_calls=editor.calls,
         ai_attempts=editor.attempts,
         ai_error_count=len(editor.errors),
@@ -236,17 +239,28 @@ def run(data_dir="data", out_dir="public", backfill_days=30, agents=None, editor
     return log
 
 
+def pricing_kind(p):
+    """The price/text classification of a pricing change, as pricing_note keyword arguments."""
+    return {"kind": p.get("kind"), "figures_added": p.get("figures_added") or [], "figures_removed": p.get("figures_removed") or []}
+
+
+def pricing_title(agent, kind):
+    name = AGENT_NAMES[agent]
+    return f"{name} pricing page: price or plan figures changed" if kind == "price" else f"{name} pricing page text changed"
+
+
 def pricing_entry(res, day, editor):
     from .util import stable_id
 
     added = "; ".join(res["added"][:6])
     removed = "; ".join(res["removed"][:6])
     body = (f"Lines added since the previous scan: {added}" if added else "") + (f"\nLines removed since the previous scan: {removed}" if removed else "")
-    note = editor.pricing_note(AGENT_NAMES[res["agent"]], res["added"], res["removed"])
+    kind = pricing_kind(res)
+    note = editor.pricing_note(AGENT_NAMES[res["agent"]], res["added"], res["removed"], **kind)
     return {
         "id": stable_id(res["agent"], "pricing", day),
         "agent": res["agent"],
-        "title": f"{AGENT_NAMES[res['agent']]} pricing page text changed",
+        "title": pricing_title(res["agent"], res["kind"]),
         "headline": note["headline"],
         "takeaway": note["takeaway"],
         "body": body.strip(),
@@ -257,7 +271,7 @@ def pricing_entry(res, day, editor):
         "category": "pricing",
         "source": res["url"],
         "editor": note["editor"],
-        "pricing": {"agent": res["agent"], "added": res["added"][:8], "removed": res["removed"][:8]},
+        "pricing": {"agent": res["agent"], "added": res["added"][:8], "removed": res["removed"][:8], **kind},
     }
 
 
@@ -286,7 +300,7 @@ def main():
     except Exception:
         traceback.print_exc()
         raise
-    print({k: log[k] for k in ("date", "new", "pricing_changes", "ai_calls", "seconds")})
+    print({k: log[k] for k in ("date", "new", "pricing_changes", "pricing_text_changes", "ai_calls", "seconds")})
     failed = [a for a, s in log["sources"].items() if not s["ok"]]
     if failed:
         print("source failures:", failed)

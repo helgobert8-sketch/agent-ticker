@@ -638,7 +638,8 @@
    },
    "codex": {
     "ok": true,
-    "changed": true
+    "changed": true,
+    "kind": "text"
    },
    "cursor": {
     "ok": true,
@@ -657,7 +658,8 @@
   ],
   "ai_model": "gemini-4-hydrogen",
   "seconds": 10.4,
-  "trigger": "workflow_dispatch"
+  "trigger": "workflow_dispatch",
+  "pricing_text_changes": 1
  },
  {
   "date": "2026-11-25",
@@ -1367,7 +1369,8 @@
    },
    "gemini": {
     "ok": true,
-    "changed": true
+    "changed": true,
+    "kind": "text"
    },
    "grok": {
     "ok": true,
@@ -1400,7 +1403,8 @@
    "HTTP 503: UNAVAILABLE: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
   ],
   "ai_model": "gemini-4-hydrogen",
-  "seconds": 260.5
+  "seconds": 260.5,
+  "pricing_text_changes": 1
  },
  {
   "date": "2026-12-01",
@@ -1522,7 +1526,8 @@
    },
    "gemini": {
     "ok": true,
-    "changed": true
+    "changed": true,
+    "kind": "text"
    },
    "grok": {
     "ok": true,
@@ -1553,7 +1558,8 @@
    "HTTP 429: RESOURCE_EXHAUSTED: Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-4-hydrogen, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits."
   ],
   "ai_model": "gemini-4-hydrogen",
-  "seconds": 212.7
+  "seconds": 212.7,
+  "pricing_text_changes": 1
  },
  {
   "date": "2026-12-03",
@@ -1608,7 +1614,8 @@
    },
    "devin": {
     "ok": true,
-    "changed": true
+    "changed": true,
+    "kind": "text"
    }
   },
   "new": 3,
@@ -1631,7 +1638,8 @@
    "HTTP 503: UNAVAILABLE: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
   ],
   "ai_model": "gemini-4-hydrogen",
-  "seconds": 117.8
+  "seconds": 117.8,
+  "pricing_text_changes": 1
  },
  {
   "date": "2026-12-04",
@@ -1670,7 +1678,8 @@
    },
    "codex": {
     "ok": true,
-    "changed": true
+    "changed": true,
+    "kind": "price"
    },
    "gemini": {
     "ok": true,
@@ -1719,6 +1728,7 @@
    "HTTP 503: UNAVAILABLE: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
   ],
   "ai_model": "gemini-4-hydrogen",
-  "seconds": 414.4
+  "seconds": 414.4,
+  "pricing_text_changes": 0
  }
 ]
