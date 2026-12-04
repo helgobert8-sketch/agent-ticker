@@ -988,6 +988,13 @@ class PipelineTests(unittest.TestCase):
         self.assertIn("<b>Released after review</b> · One collection brought Grok 21 new", open(os.path.join(out, "index.html")).read())
         self.assertIn("the newsletter for this day went out", open(os.path.join(out, "index.html")).read())
         self.assertIn("· held for review, released: Grok 21 new", open(os.path.join(out, "autonomy.html")).read())
+        state = json.load(open(os.path.join(data, "newsletter.json")))
+        state["campaigns"]["2026-12-02"]["status"] = "in_process"
+        util.save_json(os.path.join(data, "newsletter.json"), state)
+        site.build(data, out)
+        today = open(os.path.join(out, "index.html")).read()
+        self.assertIn("the newsletter for this day was handed to Brevo for sending", today)
+        self.assertNotIn("went out", today)
 
     def test_normal_day_is_not_held_and_newsletter_sends(self):
         from ticker import brevo
