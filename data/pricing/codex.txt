@@ -72,8 +72,7 @@ footnoteLabel="Compare Pro plans and usage limits."
 footnoteHref="https://help.openai.com/en/articles/9793128-about-chatgpt-pro-plans"
 >
 - Plans at $100, $200, or $500 USD per month
-- Ultrafast mode
-access on Pro $500
+- Ultrafast (on eligible tiers)
 - Other ChatGPT features as part of the
 Pro plan
 </PricingCard>
@@ -244,9 +243,8 @@ tokens, cached input tokens, and output tokens. Learn more about
 tokens.
 Codex credit billing has no separate cache-write charge. API-key usage follows
 API pricing.
-GPT-5.6 Sol, Terra, and Luna rates remain unchanged. Credit prices alone don't determine
-included subscription usage; check your
-usage dashboard for current limits.
+Check your usage dashboard for your
+plan's current limits.
 A small subset of Enterprise customers should continue using the legacy rate
 card until we migrate you to the new token-based pricing. For more information,
 contact OpenAI
@@ -284,13 +282,13 @@ GPT-6 Luna
 0.25 credits
 12.5 credits
 GPT-5.6 Sol
-100 credits
-10 credits
-500 credits
+125 credits
+12.5 credits
+750 credits
 Daybreak Blue
-100 credits
-10 credits
-500 credits
+125 credits
+12.5 credits
+750 credits
 Daybreak Red
 312.5 credits
 31.25 credits
@@ -323,7 +321,7 @@ GPT-Image-2 (text)
 125 credits
 31.25 credits
 250 credits
-A typical GPT-5.6 Sol task may use 2-15 credits.
+A typical Codex task with GPT-6.2 Sol may use 2–15 credits.
 For USD usage-based billing, GPT-6.2 Astra at Standard speed costs $8
 per million input tokens, $0.40 per million cached input tokens, and
 $40 per million output tokens. GPT-6.2 Sol costs $2, $0.10, and $10
@@ -335,7 +333,9 @@ Cyber approval.
 Daybreak Blue uses GPT-5.6 Sol credit rates. Daybreak Red requires
 separate approval and provisioning.
 GPT‑6 Rosalind Research promotional pricing is available at least through December 31, 2026.
-GPT-5.6 Sol’s promotional pricing is available at least through November 21, 2026.
+The GPT-5.6 Sol promotion for purchased credits ran at least through
+November 21, 2026, and has now ended. For past usage, the rates in effect at
+the time still apply.
 Learn more about credits in ChatGPT Plus and
 Pro.
 Learn more about credits in ChatGPT Business, Enterprise, and

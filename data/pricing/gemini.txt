@@ -32,8 +32,6 @@ What's New
 -
 Gemini for desktop
 -
-Gemini Drops
--
 Latest News
 - Try Gemini
 Get more out of Gemini
@@ -108,7 +106,7 @@ Get four times higher usage limits than Free and access to more features like vi
 Google Flow
 Get 1,000 Google Flow Credits to use across our AI creative studio to create cinematic scenes and stories with access to Gemini Omni Flash and custom tool creation.
 Google Search
-Higher access to Nano Banana, agentic capabilities, and more.
+Access to Gemini 4 Carbon and Gemini 4 Neon, higher access to Nano Banana, agentic capabilities, and more.
 Google Antigravity
 Entry rate limits to agent model in Google Antigravity, our agentic development platform
 Gemini Notebook
@@ -144,7 +142,7 @@ Get up to 20x higher usage limits in Gemini than the Pro plan, plus first access
 Google Flow
 Get 10,000 or 25,000 Google Flow Credits to use across our AI creative studio to create cinematic scenes and stories with access to Gemini Omni Flash and custom tool creation.
 Google Search
-Highest access to Gemini 4 Carbon, Nano Banana, agentic capabilities, and more.
+Highest access to Gemini 4 Carbon, Gemini 4 Neon, Nano Banana, agentic capabilities, and more.
 Google Antigravity
 Ultra 5x: Higher rate limits to agent model in Google Antigravity, our agentic development platform
 Ultra 20x: Highest rate limits to agent model in Google Antigravity, our agentic development platform
@@ -408,6 +406,34 @@ YouTube Premium Family plan is included in Google AI Ultra in over 100 countries
 -
 9.
 Veo 3.1 is available in more than 140 countries and territories — see full list of countries.
+-
+10.
+Google AI subscribers get more access to Tasks in Gemini. Availability varies by country – see availability details.
+-
+11.
+“Take notes for me” in Google Meet is available in select countries — see full list of countries.
+-
+12.
+Gmail Live and Docs Live is available to Google AI Pro and Ultra subscribers on iOS & Android in the US.
+-
+13.
+Keep Live is available to Google AI Pro and Ultra subscribers on IOS in the US.
+-
+14.
+Chrome auto browse is available in the US and India. Learn more.
+-
+15.
+Deep Search in Google Finance is only available in the US.
+-
+16.
+The Gemini API Additional Terms of Service and the Google Privacy Policy apply to your use of Google AI Studio. Learn more about data use.
+AI Studio is available in more than 140 countries - see full list of countries. AI Studio is only available for age 18+.
+-
+17.
+Google Colab is available in select countries — see full list of countries.
+-
+18.
+Playground is available in select countries. Learn more.
 What Gemini Can Do
 -
 Gemini Live
@@ -446,8 +472,6 @@ Overview
 Our Approach
 -
 Policy Guidelines
--
-Gemini Drops
 -
 Latest News
 -
