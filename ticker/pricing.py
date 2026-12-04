@@ -24,6 +24,16 @@ HTML_TAG = re.compile(r"</?[a-z][a-z0-9]*\b[^>]*>")  # lowercase only: MDX compo
 NOISE = re.compile(r"(dpl_[A-Za-z0-9]+|\?[^ )]*&w=\d+[^ )]*|\b\d{10,}\b)")
 IGNORED_PRICE_TEXT = re.compile(r"(?:𝕏\s*Money|\bAPY\b|cashback)", re.I)
 
+_NUM = r"\d[\d,]*(?:\.\d+)?"
+PLAN_UNITS = r"credits?|acus?|tokens?|requests?|prompts?|messages?|queries|calls|sessions?|seats?|users?|members?|agents?|gb|tb|hours?|minutes?|images?|videos?"
+# A price or plan figure: an amount of money, a percentage, a multiplier, or a count of a plan unit ("2 concurrent sessions").
+FIGURE = re.compile(
+    rf"(?:[$€£]\s?{_NUM}(?:\s?[km]\b)?|\b{_NUM}\s?(?:usd|eur)\b|\b{_NUM}\s?%|\b{_NUM}\s?x\b"
+    rf"|(?<![A-Za-z]-)(?<![\w.]){_NUM}\s?(?:[km]\s)?(?:(?!years?\b)[a-z][a-z-]*\s)?(?:{PLAN_UNITS})\b)",
+    re.I,
+)
+SEAT_WORDS = re.compile(r"\b(?:users?|members?|seats?)$")
+
 
 def normalize(raw, prefer_article=False):
     looks_html = raw.lstrip().startswith("<")
@@ -55,6 +65,57 @@ def diff(old, new, limit=40):
     return added[:limit], removed[:limit]
 
 
+def figure_list(text):
+    """The price and plan figures in text, in order, normalized ("1,250 credits" -> "1250 credit", "$0.050" -> "$0.05")."""
+    out = []
+    for line in text.splitlines():
+        if IGNORED_PRICE_TEXT.search(line):
+            continue
+        for match in FIGURE.finditer(line):
+            figure = re.sub(r"\s+", " ", match.group(0).lower().replace(",", "")).strip()
+            figure = re.sub(r"(\d)\.(\d*?)0+(?!\d)", lambda m: m.group(1) + ("." + m.group(2) if m.group(2) else ""), figure)
+            figure = SEAT_WORDS.sub("seat", figure)  # "100 users" and "100 members" are the same plan limit
+            out.append(re.sub(r"(?<=[a-z])s$", "", figure))
+    return out
+
+
+def figures(text):
+    """The set of price and plan figures on a page."""
+    return set(figure_list(text))
+
+
+def explicit_price_change(added, removed):
+    """Return (plan, old, new) when the same plan's explicit monthly price changed."""
+    pat = re.compile(r"^(?P<plan>.*?)\$(?P<amount>\d+(?:\.\d+)?)(?P<period>\s*/\s*(?:mo|month)\b)", re.I)
+
+    def price(line):
+        match = pat.search(line)
+        if not match:
+            return None
+        plan = re.sub(r"\s+", " ", match.group("plan")).strip()
+        if not plan or re.search(r"\b(?:credits?|usage|limits?|up to)\b", plan, re.I):
+            return None
+        return plan, match.group("amount"), match.group("period")
+
+    for new_line in added:
+        new_price = price(new_line)
+        if not new_price:
+            continue
+        for old_line in removed:
+            old_price = price(old_line)
+            if old_price and old_price[0].lower() == new_price[0].lower() and old_price[1] != new_price[1]:
+                return new_price[0], f"${old_price[1]}{old_price[2]}", f"${new_price[1]}{new_price[2]}"
+    return None
+
+
+def classify(old, new, added, removed):
+    """'price' when a price or plan figure is new to the page or gone from it, else 'text' (wording, eligibility, layout)."""
+    old_figures, new_figures = figures(old), figures(new)
+    gained, lost = sorted(new_figures - old_figures), sorted(old_figures - new_figures)
+    kind = "price" if gained or lost or explicit_price_change(added, removed) else "text"
+    return {"kind": kind, "figures_added": gained[:12], "figures_removed": lost[:12]}
+
+
 def snapshot_path(data_dir, agent):
     return os.path.join(data_dir, "pricing", f"{agent}.txt")
 
@@ -80,6 +141,8 @@ def check(agent, data_dir, raw=None):
         added, removed = diff(old, text)
         significant = [line for line in added + removed if not IGNORED_PRICE_TEXT.search(line)]
         result.update(changed=bool(significant), ignored_text_changed=bool((added or removed) and not significant), added=added, removed=removed)
+        if significant:
+            result.update(classify(old, text, added, removed))
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w") as f:
         f.write(text + "\n")

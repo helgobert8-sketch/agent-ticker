@@ -115,14 +115,23 @@ def is_admin(e):
     return e["agent"] == "devin" and e.get("section") in ADMIN_SECTIONS
 
 
+PRICING_KIND_LABEL = {"price": "Price change", "text": "Text change"}
+
+
+def pricing_kind(e):
+    return (e.get("pricing") or {}).get("kind")
+
+
 def entry_html(e):
     a = AGENTS[e["agent"]]
     cat = e.get("category", "feature")
+    kind = pricing_kind(e) if cat == "pricing" else None
+    cat_label = PRICING_KIND_LABEL.get(kind) or CAT_LABEL.get(cat, cat)
     when = nice_date(e["published"], e.get("date_precision", "day"))
     editor = {"ai": "AI editor", "rules": "rule-based", "pricing-watch": "price watch"}.get(e.get("editor"), e.get("editor") or "unmarked")
     admin = is_admin(e)
     return f"""<article class="item" id="item-{E_(e['id'])}" data-agent="{e['agent']}" data-cat="{cat}"{" data-admin" if admin else ""}>
-<div class="meta"><span class="agent a-{e['agent']}">{E_(a['name'])}</span><span class="cat c-{cat}">{CAT_LABEL.get(cat, cat)}</span>{'<span class="cat c-admin">' + ADMIN_LABEL + '</span>' if admin else ""}<span class="cat editor">{E_(editor)}</span><time>{when}</time></div>
+<div class="meta"><span class="agent a-{e['agent']}">{E_(a['name'])}</span><span class="cat c-{cat}{' c-pricing-' + kind if kind else ''}">{E_(cat_label)}</span>{'<span class="cat c-admin">' + ADMIN_LABEL + '</span>' if admin else ""}<span class="cat editor">{E_(editor)}</span><time>{when}</time></div>
 <h3><a href="{E_(entry_link(e))}" rel="noopener">{E_(e.get('headline') or e['title'])}</a></h3>
 <p>{E_(e.get('takeaway') or '')}</p></article>"""
 
@@ -433,18 +442,19 @@ def build(data_dir="data", out_dir="public"):
     rows = []
     for k, v in AGENTS.items():
         p = plans.get(k)
-        last_price = next((e for e in entries if e["agent"] == k and e.get("category") == "pricing"), None)
+        last_price = next((e for e in entries if e["agent"] == k and e.get("category") == "pricing" and pricing_kind(e) != "text"), None)
+        last_text = next((e for e in entries if e["agent"] == k and e.get("category") == "pricing" and pricing_kind(e) == "text"), None)
         plan_rows = "".join(f"<tr><td>{E_(x['plan'])}</td><td><b>{E_(x['price'])}</b></td><td>{E_(x['note'])}</td></tr>" for x in (p or {}).get("plans", []))
         rows.append(
             f"""<details class="pricebox a-border-{k}" id="price-{k}"><summary><h3><span class="agent a-{k}">{E_(v['name'])}</span></h3></summary><div class="pricebox-body">
 <p class="muted">Checked {E_((p or {}).get('checked', 'daily'))} · <a href="{E_(PRICING_PAGES[k])}">official {'API ' if k in SUBSCRIPTION_PRICES else ''}pricing page</a>
-{(' · last change: ' + nice_date(last_price['published'])) if last_price else ''}</p>
+{(' · last price change: ' + nice_date(last_price['published'])) if last_price else ''}{(' · last text change: ' + nice_date(last_text['published'])) if last_text else ''}</p>
 {subscription_prices_html(k, baseline, monitor)}{'<p class="muted">The pricing page changed; this summary is being refreshed.</p>' if (p or {}).get('stale') else ''}
 {f'<table>{plan_rows}</table>' if plan_rows else '<p class="muted">The plan table is filled in by the AI editor; until then, open the official pricing page.</p>'}</div></details>"""
         )
     pricing_hero = page_hero("pricing", kicker="Official pricing / daily comparison", title="Price watch.", accent="Spot the changes.",
                              description="Every day the ticker re-reads each official pricing page,",
-                             continuation="compares it with yesterday and flags any price or plan line that changed.",
+                             continuation="compares it with yesterday and reports a price change only when a price or plan figure changed; other edits show as text changes.",
                              panel=panels.pricing(plans, {k: AGENTS.get(k, {}).get('name', k) for k in plans}))
     write(out_dir, "pricing.html", page("Agent-Ticker · Price watch", pricing_hero + "".join(rows), "pricing", legal=legal_enabled, path="pricing.html"))
 
@@ -493,6 +503,14 @@ def newsletter_cell(campaign):
     return status
 
 
+def pricing_counts(r):
+    """(price changes, text changes) of one run; runs before the split only recorded a total."""
+    changed = [s for s in (r.get("pricing") or {}).values() if s.get("changed")]
+    if changed and all(s.get("kind") for s in changed):
+        return sum(1 for s in changed if s["kind"] == "price"), sum(1 for s in changed if s["kind"] == "text")
+    return r.get("pricing_changes", 0), r.get("pricing_text_changes", "–")
+
+
 def autonomy_html(runs, entries, newsletter=None):
     total_runs = len(runs)
     scheduled = sum(1 for r in runs if r.get("trigger") == "schedule")
@@ -513,16 +531,17 @@ def autonomy_html(runs, entries, newsletter=None):
         newsletter_status = newsletter_cell(campaigns.get(r.get("date"))) if latest_newsletter_row.get(r.get("date")) == i else "–"
         ai_calls = r.get("ai_calls", 0)
         ai_usage = str(ai_calls) if r.get("ai_attempts", ai_calls) == ai_calls else f"{ai_calls}/{r.get('ai_attempts')}"
+        price_count, text_count = pricing_counts(r)
         held = f' <span class="warn review-hold">· held for review: {E_(hold_sources_text(r["hold"]))}</span>' if r.get("hold") else ""
         rows.append(
             f"<tr><td>{run_time(r)}</td><td>{TRIGGERS.get(r.get('trigger'), r.get('trigger') or '–')}</td><td>{ok}/{len(r['sources'])}{warn}</td><td>{r.get('new', 0)}{held}</td>"
-            f"<td>{r.get('pricing_changes', 0)}</td><td>{ai_usage}</td><td>{ai_errors}</td><td>{map_failed if map_failed is not None else '–'}</td>"
+            f"<td>{price_count}</td><td>{text_count}</td><td>{ai_usage}</td><td>{ai_errors}</td><td>{map_failed if map_failed is not None else '–'}</td>"
             f"<td>{E_(newsletter_status)}</td><td>{r.get('seconds', '')}s</td></tr>"
         )
     steps = [
         ("Every day", "A fence of off-peak GitHub Actions schedule slots starts the job from 08:17 UTC. GitHub can delay or drop one slot, so after the daily quota reset the first code push can also start a missing collection. Later pushes or slots rebuild without collecting. No server, no human."),
         ("Collect", "It reads the official changelogs: Devin release notes, Claude Code and Codex GitHub releases, the ChatGPT/Codex changelog, Cursor's changelog and product release feeds, Google Antigravity releases, and xAI's API, Grok Build and Grok Bot notes."),
-        ("Watch prices", "It re-reads each official pricing page and diffs the price and plan lines against yesterday's snapshot."),
+        ("Watch prices", "It re-reads each official pricing page and diffs the price and plan lines against yesterday's snapshot. A change counts as a price change only when a price or plan figure is new to the page or gone from it; any other edit is logged and shown as a text change."),
         ("Watch the map", "Each run re-reads the map's sources and flags cells whose source changed. Related ticker items can also mark a cell as worth checking. It never rewrites a cell; a flagged cell waits for a check."),
         ("Edit", "An AI editor (Google Gemini, on its free tier) tags every new item as feature, model, pricing, removal or fix, writes a one-line takeaway and the daily brief. If the AI is unavailable, rule-based editing takes over so the site never stalls."),
         ("Publish", "It rebuilds this site, the RSS feed and the JSON API, commits the data and deploys to GitHub Pages."),
@@ -550,12 +569,13 @@ def autonomy_html(runs, entries, newsletter=None):
 <div><b>{ai_items}</b><span>items written by AI</span></div><div><b>{run_time(last) if last else "–"}</b><span>last run{(" (" + TRIGGERS.get(last.get("trigger"), "") + ")") if last and last.get("trigger") in TRIGGERS else ""}</span></div></div>
 <div class="section-heading"><span class="eyebrow">The daily pipeline</span><span>Automated, with a rule-based fallback</span></div>
 <ol class="steps">{step_html}</ol><p class="system-note">Only official, publicly offered sources are read. Before every page fetch the ticker checks the site's robots.txt and skips anything it disallows; GitHub releases come from GitHub's REST API. The human only steers: which agents to track, what the site looks like, which corrections to flagged map cells are approved, and which daily improvement suggestion gets built.</p>
-<div class="section-heading" id="improvement-loop"><span class="eyebrow">The daily improvement loop</span><span>Latest improvement shipped on 3 December 2026</span></div>
+<div class="section-heading" id="improvement-loop"><span class="eyebrow">The daily improvement loop</span><span>Latest improvement shipped on 4 December 2026</span></div>
 <ol class="steps">{loop_html}</ol><p class="system-note">The site does not measure visitors: no analytics, no tracking, no traffic or search figures. The suggestions therefore rest only on the run log above and the published pages themselves.</p>
 <p class="system-note"><b>First improvement shipped from the loop, on 1 December 2026:</b> on a quiet day, Today also shows the most recent earlier change with its date, labelled as an earlier change and not as today's news. The brief still says it was a quiet day.</p>
 <p class="system-note" id="burst-hold"><b>Improvement shipped from the loop on 2 December 2026:</b> when one source brings more than {BURST_NEW_PER_SOURCE} new entries in a single collection, the newsletter is held for that day and the day is marked for review in the run log below and on Today. On 1 December reworded older Grok entries arrived as new and went out in the newsletter; apart from the launch backfill and the 29 November source expansion, no daily collection has brought more than 14 from one source. {held_html}</p>
 <p class="system-note" id="fewer-ai-requests"><b>Improvement shipped from the loop on 3 December 2026:</b> the daily run needs fewer AI requests. Changelog items go to the AI editor 16 at a time instead of 8, all pricing pages that need their plans read go in one request, and older rule-written items are re-edited only on a run without AI errors, with no retries. A run may now use at most 12 requests, retries included, instead of 18; the Gemini free tier allows 20 a day. From 30 November to 2 December every run used all 18 attempts and recorded AI errors, on 2 December including the daily limit. With the inputs recorded on 2 December (9 new items, one pricing change, six pricing pages to read) a run now plans 6 requests instead of 14. Each item still gets its own text and output room, so the summaries are written the same way.</p>
-<div class="section-heading" id="run-log"><h2>Run log</h2><span>Recorded history · scroll for all columns →</span></div><div class="table-scroll" tabindex="0" role="region" aria-label="Run log, scroll horizontally for all columns"><table class="log"><tr><th>Started</th><th>Trigger</th><th>Sources OK</th><th>New items</th><th>Price changes</th><th>AI calls/attempts</th><th>AI errors</th><th>Map sources failed</th><th>Newsletter for this UTC day</th><th>Runtime</th></tr>{''.join(rows)}</table></div>"""
+<p class="system-note" id="price-or-text"><b>Improvement shipped from the loop on 4 December 2026:</b> Price watch reports a pricing page change as a price change only when a price or plan figure changed: an amount of money, a percentage, a multiplier, or a number of credits, tokens, requests, sessions, seats or storage that is new to the page or gone from it. A change that only touches other text is shown as a text change, in the run log below, on Today and Price watch, and in the newsletter, where it comes after the real news. Checked against the stored snapshots, the Gemini changes of 30 November (a renumbered footnote) and 2 December (eligibility and storage wording) and the Devin change of 3 December (reworded plan cards, the same $80 Teams price and 100-member limit) are text changes; the Codex change of 4 December, where credit amounts changed, is a price change.</p>
+<div class="section-heading" id="run-log"><h2>Run log</h2><span>Recorded history · scroll for all columns →</span></div><div class="table-scroll" tabindex="0" role="region" aria-label="Run log, scroll horizontally for all columns"><table class="log"><tr><th>Started</th><th>Trigger</th><th>Sources OK</th><th>New items</th><th>Price changes</th><th>Text changes</th><th>AI calls/attempts</th><th>AI errors</th><th>Map sources failed</th><th>Newsletter for this UTC day</th><th>Runtime</th></tr>{''.join(rows)}</table></div>"""
 
 
 def rss(entries, briefs):

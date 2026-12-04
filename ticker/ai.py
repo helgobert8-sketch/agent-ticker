@@ -10,6 +10,7 @@ import time
 import urllib.error
 import urllib.request
 
+from .pricing import explicit_price_change  # noqa: F401  (re-exported for callers of ai.explicit_price_change)
 from .util import clip
 
 CATEGORIES = ("feature", "model", "pricing", "deprecation", "fix")
@@ -51,28 +52,10 @@ ENRICH_BATCH = 16  # changelog items per request; each item keeps its own text a
 MAX_ATTEMPTS = 12  # requests per run, retries included; the Gemini free tier allows 20 a day
 
 
-def explicit_price_change(added, removed):
-    """Return (plan, old, new) when the same plan's explicit monthly price changed."""
-    pat = re.compile(r"^(?P<plan>.*?)\$(?P<amount>\d+(?:\.\d+)?)(?P<period>\s*/\s*(?:mo|month)\b)", re.I)
-
-    def price(line):
-        match = pat.search(line)
-        if not match:
-            return None
-        plan = re.sub(r"\s+", " ", match.group("plan")).strip()
-        if not plan or re.search(r"\b(?:credits?|usage|limits?|up to)\b", plan, re.I):
-            return None
-        return plan, match.group("amount"), match.group("period")
-
-    for new_line in added:
-        new_price = price(new_line)
-        if not new_price:
-            continue
-        for old_line in removed:
-            old_price = price(old_line)
-            if old_price and old_price[0].lower() == new_price[0].lower() and old_price[1] != new_price[1]:
-                return new_price[0], f"${old_price[1]}{old_price[2]}", f"${new_price[1]}{new_price[2]}"
-    return None
+def figure_summary(p):
+    """'new: 125 credit; gone: 100 credit' for a price-kind pricing change."""
+    parts = [f"{label}: {', '.join(list(p.get(key) or [])[:4])}" for label, key in (("new", "figures_added"), ("gone", "figures_removed")) if p.get(key)]
+    return "; ".join(parts) or "see the changed lines"
 
 
 class Editor:
@@ -248,13 +231,19 @@ class Editor:
             for e in entries[:30]
         ]
         for p in pricing_changes:
-            items.append({"agent": agent_names[p["agent"]], "category": "pricing", "added": p["added"][:8], "removed": p["removed"][:8]})
+            item = {"agent": agent_names[p["agent"]], "category": "pricing", "added": p["added"][:8], "removed": p["removed"][:8]}
+            if p.get("kind"):
+                item.update(change=p["kind"], figures_added=p.get("figures_added") or [], figures_removed=p.get("figures_removed") or [])
+            items.append(item)
         system = (
             "You write the Agent-Ticker daily brief for vibe coders. Return JSON {\"headline\": max 90 chars, "
-            "\"bullets\": 3 to 5 strings, each max 180 chars, starting with the agent name}. Lead with pricing "
+            "\"bullets\": 3 to 5 strings, each max 180 chars, starting with the agent name}. Lead with price "
             "and model changes, then the most useful features. Pricing-watch input is a diff of lines from a pricing "
             "page, not proof of a price or plan change; never say prices, plans or limits changed unless the lines "
-            "explicitly show that change. No hype, no invented facts."
+            "explicitly show that change. A pricing item with change 'text' changed only other wording: call it a text "
+            "change on the pricing page, never a price, plan or limit change, and never lead with it. A pricing item "
+            "with change 'price' has price or plan figures that are new to the page (figures_added) or gone from it "
+            "(figures_removed); name those figures. No hype, no invented facts."
         )
         parsed = self._json(self.chat(system, f"Date: {day}\n" + json.dumps(items, ensure_ascii=False), 700))
         if isinstance(parsed, dict) and isinstance(parsed.get("headline"), str) and isinstance(parsed.get("bullets"), list):
@@ -266,15 +255,20 @@ class Editor:
                 return out
         order = {"pricing": 0, "model": 1, "deprecation": 2, "feature": 3, "fix": 4}
         ranked = sorted(entries, key=lambda e: order.get(e.get("category"), 5))
-        bullets = []
+        bullets, text_bullets = [], []
         for p in pricing_changes:
+            name = agent_names[p["agent"]]
             change = explicit_price_change(p["added"], p["removed"])
             if change:
                 plan, old_price, new_price = change
-                bullets.append(f"{agent_names[p['agent']]}: {plan} price changed from {old_price} to {new_price}.")
+                bullets.append(f"{name}: {plan} price changed from {old_price} to {new_price}.")
+            elif p.get("kind") == "price":
+                bullets.append(f"{name}: price or plan figures changed on the pricing page ({figure_summary(p)}).")
+            elif p.get("kind") == "text":
+                text_bullets.append(f"{name}: pricing page text changed; no price or plan figure changed.")
             else:
-                bullets.append(f"{agent_names[p['agent']]}: pricing page text changed; no price or plan change is confirmed.")
-        bullets += [f"{agent_names[e['agent']]}: {e.get('headline') or e['title']}" for e in ranked]
+                bullets.append(f"{name}: pricing page text changed; no price or plan change is confirmed.")
+        bullets += [f"{agent_names[e['agent']]}: {e.get('headline') or e['title']}" for e in ranked] + text_bullets
         agents = sorted({agent_names[e["agent"]] for e in entries} | {agent_names[p["agent"]] for p in pricing_changes})
         n = len(entries) + len(pricing_changes)
         out = {"headline": f"{n} change{'s' if n != 1 else ''} across {', '.join(agents)}", "bullets": bullets[:5], "editor": "rules"}
@@ -282,23 +276,45 @@ class Editor:
             out["source_note"] = source_note
         return out
 
-    def pricing_note(self, agent_name, added, removed, retry=True):
-        """Return {'headline','takeaway','editor'} saying what changed on a pricing page."""
+    def pricing_note(self, agent_name, added, removed, retry=True, kind=None, figures_added=(), figures_removed=()):
+        """Return {'headline','takeaway','editor'} saying what changed on a pricing page.
+
+        kind is Price watch's classification: 'price' when a price or plan figure is new to the page or gone
+        from it, 'text' when only other wording changed; None for changes recorded before the split.
+        """
+        if kind == "text":
+            rule = ("Price watch found no price or plan figure added to or removed from the page: only other text "
+                    "changed. Say the pricing page text changed; never say a price, plan or limit changed.")
+        elif kind == "price":
+            rule = ("Price watch found price or plan figures that are new to the page (figures_added) or no longer "
+                    "on it (figures_removed). Say which figures changed; name a plan only when the lines show it.")
+        else:
+            rule = ("Never infer a price, plan or limit change from a line appearing or disappearing; say that pricing "
+                    "page text changed and no price or plan change is confirmed unless the lines explicitly show the same plan, "
+                    "price or limit changing.")
         system = (
             "Lines were added to and removed from an official pricing page since yesterday. Return JSON "
             "{\"headline\": max 80 chars saying what changed, starting with the product name, \"takeaway\": max 170 chars "
             "on what it means for someone paying for it}. These lines are fragments without their surrounding page "
-            "context. Never infer a price, plan or limit change from a line appearing or disappearing; say that pricing "
-            "page text changed and no price or plan change is confirmed unless the lines explicitly show the same plan, "
-            "price or limit changing. Facts only from the lines."
+            "context. " + rule + " Facts only from the lines."
         )
-        user = json.dumps({"product": agent_name, "added": added[:8], "removed": removed[:8]}, ensure_ascii=False)
+        payload = {"product": agent_name, "added": added[:8], "removed": removed[:8]}
+        if kind == "price":
+            payload.update(figures_added=list(figures_added)[:12], figures_removed=list(figures_removed)[:12])
+        user = json.dumps(payload, ensure_ascii=False)
         parsed = self._json(self.chat(system, user, 400, retry=retry))
         if isinstance(parsed, dict) and all(isinstance(parsed.get(k), str) and parsed[k].strip() for k in ("headline", "takeaway")):
             return {"headline": clip(parsed["headline"], 100), "takeaway": clip(parsed["takeaway"], 220), "editor": "ai"}
         headline = f"{agent_name} pricing page text changed"
         parts = ([f"Lines added: {'; '.join(added[:4])}."] if added else []) + ([f"Lines removed: {'; '.join(removed[:3])}."] if removed else [])
         caveat = "This is a page-text diff, not a confirmed price or plan change."
+        if kind == "text":
+            caveat = "Text change only: no price or plan figure was added to or removed from the page."
+        elif kind == "price":
+            headline = f"{agent_name} pricing page: price or plan figures changed"
+            change = explicit_price_change(added, removed)
+            caveat = (f"{change[0]} price changed from {change[1]} to {change[2]}." if change
+                      else f"Price or plan figures changed: {figure_summary({'figures_added': figures_added, 'figures_removed': figures_removed})}.")
         return {"headline": headline, "takeaway": clip(" ".join([caveat] + parts), 220), "editor": "pricing-watch"}
 
     def summarize_pricing(self, agent_name, text):
