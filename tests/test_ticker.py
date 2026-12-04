@@ -211,6 +211,8 @@ class PricingTests(unittest.TestCase):
         self.assertEqual(pricing.classify(old + "\nStudents get 15 GB of storage", moved, [], [])["kind"], "text")
         self.assertEqual(pricing.figures("Pro $1,250/month, 2 concurrent sessions, 20% off, 5x usage"),
                          {"$1250", "2 concurrent session", "20%", "5x"})
+        # trailing decimal zeros, model versions and ages are not plan figures
+        self.assertEqual(pricing.figures("$0.050 per second, $20.00, GPT-5.5 credits, 18-year-old users"), {"$0.05", "$20"})
 
     def test_renumbered_footnote_link_is_not_a_pricing_alert_but_price_is(self):
         page = lambda n, price: f"""<html><div>YouTube Premium Lite individual plan<a class="footnoteButton"

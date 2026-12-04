@@ -29,7 +29,7 @@ PLAN_UNITS = r"credits?|acus?|tokens?|requests?|prompts?|messages?|queries|calls
 # A price or plan figure: an amount of money, a percentage, a multiplier, or a count of a plan unit ("2 concurrent sessions").
 FIGURE = re.compile(
     rf"(?:[$€£]\s?{_NUM}(?:\s?[km]\b)?|\b{_NUM}\s?(?:usd|eur)\b|\b{_NUM}\s?%|\b{_NUM}\s?x\b"
-    rf"|\b{_NUM}\s?(?:[km]\s)?(?:[a-z-]+\s)?(?:{PLAN_UNITS})\b)",
+    rf"|(?<![A-Za-z]-)(?<![\w.]){_NUM}\s?(?:[km]\s)?(?:(?!years?\b)[a-z][a-z-]*\s)?(?:{PLAN_UNITS})\b)",
     re.I,
 )
 SEAT_WORDS = re.compile(r"\b(?:users?|members?|seats?)$")
@@ -65,17 +65,23 @@ def diff(old, new, limit=40):
     return added[:limit], removed[:limit]
 
 
-def figures(text):
-    """The set of price and plan figures on a page, normalized ("1,250 credits" -> "1250 credit")."""
-    out = set()
+def figure_list(text):
+    """The price and plan figures in text, in order, normalized ("1,250 credits" -> "1250 credit", "$0.050" -> "$0.05")."""
+    out = []
     for line in text.splitlines():
         if IGNORED_PRICE_TEXT.search(line):
             continue
         for match in FIGURE.finditer(line):
             figure = re.sub(r"\s+", " ", match.group(0).lower().replace(",", "")).strip()
+            figure = re.sub(r"(\d)\.(\d*?)0+(?!\d)", lambda m: m.group(1) + ("." + m.group(2) if m.group(2) else ""), figure)
             figure = SEAT_WORDS.sub("seat", figure)  # "100 users" and "100 members" are the same plan limit
-            out.add(re.sub(r"(?<=[a-z])s$", "", figure))
+            out.append(re.sub(r"(?<=[a-z])s$", "", figure))
     return out
+
+
+def figures(text):
+    """The set of price and plan figures on a page."""
+    return set(figure_list(text))
 
 
 def explicit_price_change(added, removed):
