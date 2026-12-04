@@ -124,7 +124,7 @@
   "2026-12-04": {
    "id": 14,
    "name": "Agent-Ticker daily brief 2026-12-04",
-   "status": "in_process",
+   "status": "sent",
    "created": "2026-12-04T21:02:26+00:00",
    "listIds": [
     3
@@ -139,8 +139,8 @@
     "released": "2026-12-04T20:52:47+00:00"
    },
    "recipients": 2,
-   "sentDate": null,
-   "checked": "2026-12-04T21:07:04+00:00"
+   "sentDate": "2026-12-04T22:09:01.000+01:00",
+   "checked": "2026-12-04T21:10:19+00:00"
   }
  },
  "list": {
