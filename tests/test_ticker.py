@@ -980,6 +980,10 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual([c.args[1:3] for c in api.call_args_list].count(("POST", "/emailCampaigns/42/sendNow")), 1)
         campaign = json.load(open(os.path.join(data, "newsletter.json")))["campaigns"]["2026-12-02"]
         self.assertEqual(campaign["hold"]["released"], "2026-12-02T20:00:00+00:00")
+        util.save_json(os.path.join(data, "newsletter.json"), {"campaigns": {"2026-12-02": {"id": 12, "status": "draft", "hold": log["hold"]}}})
+        with mock.patch.object(brevo, "api", return_value={"id": 12, "status": "sent"}):
+            self.assertEqual(brevo.send_daily_brief(data, "2026-12-02", key="k")["status"], "sent")
+        self.assertEqual(json.load(open(os.path.join(data, "newsletter.json")))["campaigns"]["2026-12-02"]["hold"]["released"], "2026-12-02T20:00:00+00:00")
         site.build(data, out)
         self.assertIn("<b>Released after review</b> · One collection brought Grok 21 new", open(os.path.join(out, "index.html")).read())
         self.assertIn("the newsletter for this day went out", open(os.path.join(out, "index.html")).read())
