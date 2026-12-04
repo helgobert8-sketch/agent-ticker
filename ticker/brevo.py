@@ -302,6 +302,9 @@ def send_daily_brief(data_dir="data", day=None, site_url="https://agent-ticker.o
             if not cid:
                 raise BrevoError("campaign creation returned no id")
             campaigns[day] = {"id": cid, "name": name, "status": "draft", "created": now_iso(), "listIds": [contact_list["id"]]}
+            released = day_hold(load_json(os.path.join(data_dir, "runs.json"), []), day, include_released=True)
+            if released:
+                campaigns[day]["hold"] = released  # the run log is capped; the day keeps its released-hold mark here
             save_state(data_dir, state)
         else:
             campaigns.setdefault(day, {**prior, "id": cid, "name": name})

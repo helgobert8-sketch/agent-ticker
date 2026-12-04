@@ -962,6 +962,29 @@ class PipelineTests(unittest.TestCase):
         self.assertIn("<b>Held for review</b> · The newsletter for this day was not sent", open(os.path.join(out, "day-2026-12-02.html")).read())
         self.assertIn('Days held for review so far: <a href="day-2026-12-02.html">2026-12-02</a> (Grok 21 new).', open(os.path.join(out, "autonomy.html")).read())
 
+    def test_released_hold_sends_once_and_stays_marked(self):
+        from ticker import brevo
+        data, out, log = self.burst_run(util.BURST_NEW_PER_SOURCE + 1)
+        runs = json.load(open(os.path.join(data, "runs.json")))
+        runs[-1]["hold"]["released"] = "2026-12-02T20:00:00+00:00"
+        util.save_json(os.path.join(data, "runs.json"), runs)
+        util.save_json(os.path.join(data, "newsletter.json"), {"campaigns": {"2026-12-02": {"name": "x", "status": "held", "hold": log["hold"]}}})
+        self.assertIsNone(util.day_hold(runs, "2026-12-02"))
+        self.assertEqual(util.day_hold(runs, "2026-12-02", include_released=True)["released"], "2026-12-02T20:00:00+00:00")
+        with mock.patch.object(brevo, "find_campaign", return_value=None), \
+             mock.patch.object(brevo, "choose_list", return_value={"id": 7, "name": "Agent-Ticker Daily"}), \
+             mock.patch.object(brevo, "choose_sender", return_value={"id": 3, "name": "Agent-Ticker"}), \
+             mock.patch.object(brevo, "api", return_value={"id": 42, "status": "sent"}) as api:
+            self.assertEqual(brevo.send_daily_brief(data, "2026-12-02", key="k")["status"], "sent")
+            self.assertEqual(brevo.send_daily_brief(data, "2026-12-02", key="k")["status"], "skipped")
+        self.assertEqual([c.args[1:3] for c in api.call_args_list].count(("POST", "/emailCampaigns/42/sendNow")), 1)
+        campaign = json.load(open(os.path.join(data, "newsletter.json")))["campaigns"]["2026-12-02"]
+        self.assertEqual(campaign["hold"]["released"], "2026-12-02T20:00:00+00:00")
+        site.build(data, out)
+        self.assertIn("<b>Released after review</b> · One collection brought Grok 21 new", open(os.path.join(out, "index.html")).read())
+        self.assertIn("the newsletter for this day went out", open(os.path.join(out, "index.html")).read())
+        self.assertIn("· held for review, released: Grok 21 new", open(os.path.join(out, "autonomy.html")).read())
+
     def test_normal_day_is_not_held_and_newsletter_sends(self):
         from ticker import brevo
         data, out, log = self.burst_run(util.BURST_NEW_PER_SOURCE)
