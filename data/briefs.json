@@ -120,5 +120,17 @@
   ],
   "editor": "rules",
   "count": 32
+ },
+ "2026-12-05": {
+  "headline": "Gemini pricing page updates figures; Claude Code, Devin, and Grok add workflow features",
+  "bullets": [
+   "Gemini: Pricing page added $10, $40, $100, 30 tb, 4k image, and 4k video figures while removing 18 seat, 1m token, 2x, 4x, and 5 household seat.",
+   "Claude Code: Install plugins via /plugin install <git address> and run skills in the background across Desktop, cloud, and Remote Control sessions.",
+   "Gemini: Set AGY_CLI_GRAPHICS=kitty for tmux inline images, use setup.sh for --remote-agent projects, export redacted logs, and send with Ctrl+Enter.",
+   "Devin: Added PR review and Linear/Jira label-to-PR automation templates, Linear comment session resume, Azure DevOps inline replies, and MCP 401 sign-in prompts.",
+   "Grok: iPhone Grok Bot adds Apple Health access, flight cards, and in-chat cart; Android adds flight/financial cards and a full-screen draft editor."
+  ],
+  "editor": "ai",
+  "count": 20
  }
 }
