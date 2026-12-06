@@ -132,5 +132,17 @@
   ],
   "editor": "ai",
   "count": 20
+ },
+ "2026-12-06": {
+  "headline": "Devin adds auto-remediation for threat scans, PR rollups, and uncapped / and @ menus",
+  "bullets": [
+   "Devin: Threat auto-triage scans can now automatically start fixes for uncovered findings using an auto-remediation rule.",
+   "Devin: Collapsed sidebar rows now roll up child sessions' PR badges and menus so you can jump straight to them.",
+   "Devin: Composer / and @ menus now show all matching commands, skills, and items in a virtualized list instead of capping at 9.",
+   "Devin: Custom MCP OAuth clients can now send credentials via HTTP Basic auth on token exchange and refresh, and linked Slack messages preview inline.",
+   "Gemini: Text change on the pricing page updates wording around using your own Gemini API key in Antigravity App (v2.38.0+)."
+  ],
+  "editor": "ai",
+  "count": 8
  }
 }

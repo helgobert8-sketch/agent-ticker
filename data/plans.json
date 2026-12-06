@@ -27,7 +27,7 @@
     "note": "Dedicated account management, SCIM, RBAC, centralized admin, dedicated deployment"
    }
   ],
-  "checked": "2026-12-05",
+  "checked": "2026-12-06",
   "url": "https://devin.ai/pricing"
  },
  "codex": {
@@ -63,7 +63,7 @@
     "note": "Priority processing, SCIM, EKM, RBAC, audit logs, data residency controls."
    }
   ],
-  "checked": "2026-12-05",
+  "checked": "2026-12-06",
   "url": "https://developers.openai.com/codex/pricing.md"
  },
  "cursor": {
@@ -99,7 +99,7 @@
     "note": "Custom rate limits, dedicated support, SSO & SCIM, data residency, volume pricing"
    }
   ],
-  "checked": "2026-12-05",
+  "checked": "2026-12-06",
   "url": "https://cursor.com/pricing"
  },
  "grok": {
@@ -130,7 +130,7 @@
     "note": "$4.80 / hr; $0.004 / text input"
    }
   ],
-  "checked": "2026-12-05",
+  "checked": "2026-12-06",
   "url": "https://docs.x.ai/docs/models.md"
  },
  "claude-code": {
@@ -156,38 +156,38 @@
     "note": "No 5-hour limit, 10x Pro usage, $200/mo API credits"
    }
   ],
-  "checked": "2026-12-05",
+  "checked": "2026-12-06",
   "url": "https://claude.com/pricing"
  },
  "gemini": {
   "plans": [
    {
     "plan": "Free",
-    "price": "$0/mo",
-    "note": "Access to Gemini and 15 GB of cloud storage with a Google Account."
+    "price": "$0 per month",
+    "note": "Access to Gemini, 15 GB of cloud storage"
    },
    {
     "plan": "Google AI Plus",
-    "price": "$4.99/mo",
-    "note": "Gemini 4 Hydrogen, Gemini in Gmail, and 400 GB of cloud storage."
+    "price": "$4.99 per month",
+    "note": "More access to Gemini, Gemini 4 Hydrogen, Gemini in Gmail, 400 GB cloud storage"
    },
    {
     "plan": "Google AI Pro",
-    "price": "$19.99/mo",
-    "note": "Gemini 4 Neon, Gemini in Docs/Sheets/Drive, YouTube Premium Lite, 5 TB storage."
+    "price": "$19.99 per month",
+    "note": "Expanded access, Gemini 4 Neon, Gemini in Docs/Sheets/Drive, 5 TB storage"
    },
    {
     "plan": "Google AI Ultra 5x",
-    "price": "$99.99/mo",
-    "note": "5x Pro usage, Gemini 4 Carbon, YouTube Premium family, 20 TB cloud storage."
+    "price": "$99.99 per month",
+    "note": "5x Pro usage, Gemini 4 Carbon, 20 TB storage, YouTube Premium family plan"
    },
    {
     "plan": "Google AI Ultra 20x",
-    "price": "$199.99/mo",
-    "note": "20x Pro usage, Gemini 4 Carbon, YouTube Premium family, 30 TB cloud storage."
+    "price": "$199.99 per month",
+    "note": "20x Pro usage, Gemini 4 Carbon, 30 TB storage, YouTube Premium family plan"
    }
   ],
-  "checked": "2026-12-05",
-  "url": "https://gemini.google/subscriptions/"
+  "checked": "2026-12-06",
+  "url": "https://antigravity.google/docs/plans.md"
  }
 }

@@ -1811,5 +1811,82 @@
   ],
   "ai_model": "gemini-4-hydrogen",
   "seconds": 422.2
+ },
+ {
+  "date": "2026-12-06",
+  "started": "2026-12-06T17:15:04+00:00",
+  "trigger": "schedule",
+  "sources": {
+   "claude-code": {
+    "ok": true,
+    "items": 30
+   },
+   "codex": {
+    "ok": true,
+    "items": 198
+   },
+   "gemini": {
+    "ok": true,
+    "items": 307
+   },
+   "grok": {
+    "ok": true,
+    "items": 357
+   },
+   "cursor": {
+    "ok": true,
+    "items": 150
+   },
+   "devin": {
+    "ok": true,
+    "items": 1282
+   }
+  },
+  "pricing": {
+   "claude-code": {
+    "ok": true,
+    "changed": false
+   },
+   "codex": {
+    "ok": true,
+    "changed": false
+   },
+   "gemini": {
+    "ok": true,
+    "changed": true,
+    "kind": "text"
+   },
+   "grok": {
+    "ok": true,
+    "changed": false
+   },
+   "cursor": {
+    "ok": true,
+    "changed": false
+   },
+   "devin": {
+    "ok": true,
+    "changed": false
+   }
+  },
+  "new": 23,
+  "new_by_source": {
+   "devin": 7,
+   "gemini": 16
+  },
+  "subscription_map": {
+   "source_pages": 40,
+   "failed": 0,
+   "ticker_matches": 5
+  },
+  "ai_backlog": 16,
+  "pricing_changes": 0,
+  "pricing_text_changes": 1,
+  "ai_calls": 7,
+  "ai_attempts": 7,
+  "ai_error_count": 0,
+  "ai_errors": [],
+  "ai_model": "gemini-4-hydrogen",
+  "seconds": 123.8
  }
 ]

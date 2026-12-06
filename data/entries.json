@@ -1,5 +1,33 @@
 [
  {
+  "id": "fa243fa39b75",
+  "agent": "gemini",
+  "title": "Gemini pricing page text changed",
+  "headline": "Gemini pricing page text changed for bringing your own API key",
+  "takeaway": "Personal Google Account users can use a Gemini API key in Antigravity (v2.38.0+) for local chats and commits, billing at API pricing instead of plan quota.",
+  "body": "Lines added since the previous scan: If you have a personal Google Account, you can use your own Gemini API key from Google AI Studio to bill local conversation model usage directly at Gemini Developer API pricing instead of using your Antigravity plan quota:; Antigravity App (desktop, v2.38.0+): Add your key in Settings > Models > API Keys and relaunch the app. Applies to local conversations and commit message generation only (Gemini models); cloud conversations and other features continue using your Antigravity plan. Refer to Bring your own Gemini API key for setup steps and limitations.\nLines removed since the previous scan: Bring-your-own-key (BYOK) or bring-your-own-endpoint for additional rate limits",
+  "url": "https://antigravity.google/docs/plans.md",
+  "published": "2026-12-06",
+  "first_seen": "2026-12-06",
+  "date_precision": "day",
+  "category": "pricing",
+  "source": "https://antigravity.google/docs/plans.md",
+  "editor": "ai",
+  "pricing": {
+   "agent": "gemini",
+   "added": [
+    "If you have a personal Google Account, you can use your own Gemini API key from Google AI Studio to bill local conversation model usage directly at Gemini Developer API pricing instead of using your Antigravity plan quota:",
+    "Antigravity App (desktop, v2.38.0+): Add your key in Settings > Models > API Keys and relaunch the app. Applies to local conversations and commit message generation only (Gemini models); cloud conversations and other features continue using your Antigravity plan. Refer to Bring your own Gemini API key for setup steps and limitations."
+   ],
+   "removed": [
+    "Bring-your-own-key (BYOK) or bring-your-own-endpoint for additional rate limits"
+   ],
+   "kind": "text",
+   "figures_added": [],
+   "figures_removed": []
+  }
+ },
+ {
   "id": "62f4a67db580",
   "agent": "gemini",
   "title": "Gemini pricing page: price or plan figures changed",
@@ -141,8 +169,8 @@
   "first_seen": "2026-12-05",
   "category": "feature",
   "headline": "Closing workspace tabs returns to their opener",
-  "takeaway": "Editor and other workspace tabs now use Chromium-style opener order when closed: Devin returns to a related tab or the tab that opened it before falling back to recent tabs. Closing a newly opened…",
-  "editor": "rules"
+  "takeaway": "Closing a file or link tab now jumps back to the tab that opened it before falling back to recent tabs.",
+  "editor": "ai"
  },
  {
   "id": "83ab1e228e94",
@@ -157,8 +185,8 @@
   "first_seen": "2026-12-05",
   "category": "feature",
   "headline": "High contrast available on sign-in pages",
-  "takeaway": "Signed-out users can now open an accessibility menu on authentication pages and turn on high contrast before logging in. The control is localized and uses the existing high-contrast theme setting.",
-  "editor": "rules"
+  "takeaway": "Signed-out users can now enable the high-contrast theme from an accessibility menu on authentication pages.",
+  "editor": "ai"
  },
  {
   "id": "31cdda369922",
@@ -172,9 +200,9 @@
   "section": "Sessions & Workspace",
   "first_seen": "2026-12-05",
   "category": "feature",
-  "headline": "Keyboard access for CodeMaps",
-  "takeaway": "Trace sections, trace guides, and linked code nodes in CodeMaps can now be expanded and opened from the keyboard. The controls also expose their expanded state to assistive technology.",
-  "editor": "rules"
+  "headline": "Keyboard access added for CodeMaps",
+  "takeaway": "You can now expand and open CodeMaps trace sections, guides, and linked code nodes using the keyboard.",
+  "editor": "ai"
  },
  {
   "id": "14f672c088c7",
@@ -189,8 +217,8 @@
   "first_seen": "2026-12-05",
   "category": "feature",
   "headline": "Rendered previews for saved file citations",
-  "takeaway": "Complete SVG, HTML, CSV, TSV, and patch files captured in a file citation now open in rendered Preview mode in the workspace, with a Code view for the source. CSV and TSV previews use the same…",
-  "editor": "rules"
+  "takeaway": "Saved SVG, HTML, CSV, TSV, and patch citations now open in rendered Preview mode, with sortable tables for CSV and TSV.",
+  "editor": "ai"
  },
  {
   "id": "33f31ff9dd9a",
@@ -204,9 +232,9 @@
   "section": "Sessions & Workspace",
   "first_seen": "2026-12-05",
   "category": "feature",
-  "headline": "Send design-mode selections immediately",
-  "takeaway": "In browser preview design mode, Cmd+Enter (Ctrl+Enter on Windows and Linux) now sends the selected element and caption to Devin immediately. Enter still stages the selection in the chat input.",
-  "editor": "rules"
+  "headline": "Send design-mode selections immediately with Cmd+Enter",
+  "takeaway": "In browser preview design mode, Cmd+Enter (or Ctrl+Enter) now sends the selected element and caption to Devin immediately.",
+  "editor": "ai"
  },
  {
   "id": "4f0e2f545e5c",
@@ -220,9 +248,9 @@
   "section": "Sessions & Workspace",
   "first_seen": "2026-12-05",
   "category": "feature",
-  "headline": "Write code blocks in the composer",
-  "takeaway": "The message composer now treats fenced code as one code block instead of separate text lines. Typing three backticks starts a block, pasted or restored code keeps its structure and language, and…",
-  "editor": "rules"
+  "headline": "Message composer now supports fenced code blocks",
+  "takeaway": "Typing three backticks in the composer creates a single code block that preserves structure and language as standard Markdown.",
+  "editor": "ai"
  },
  {
   "id": "faafdea90a05",
@@ -236,9 +264,9 @@
   "section": "Enterprise & Settings",
   "first_seen": "2026-12-05",
   "category": "feature",
-  "headline": "Larger interface font sizes",
-  "takeaway": "Appearance settings now allow interface text up to 26px, twice the default size. This gives users who need larger text more room to scale the Devin web app.",
-  "editor": "rules"
+  "headline": "Interface font sizes now scale up to 26px",
+  "takeaway": "Appearance settings now let you scale Devin web app interface text up to 26px, twice the default size.",
+  "editor": "ai"
  },
  {
   "id": "836c173d8de3",
@@ -253,8 +281,8 @@
   "first_seen": "2026-12-05",
   "category": "feature",
   "headline": "Choose which organizations get an enterprise plugin",
-  "takeaway": "Enterprise admins can now choose which organizations receive an enterprise plugin — all organizations, only selected ones, or all except selected — from the plugin's Organizations control in…",
-  "editor": "rules"
+  "takeaway": "Enterprise admins can now target plugins—including their skills, hooks, rules, agents, and MCP servers—to specific organizations.",
+  "editor": "ai"
  },
  {
   "id": "2b05d30701f5",
@@ -268,9 +296,9 @@
   "section": "Integrations & MCPs",
   "first_seen": "2026-12-05",
   "category": "feature",
-  "headline": "Azure DevOps inline review-thread replies",
-  "takeaway": "Devin can now reply inside existing inline review threads on Azure DevOps pull requests. This brings Azure DevOps to parity with GitHub, GitLab, and Bitbucket when responding to review feedback.",
-  "editor": "rules"
+  "headline": "Devin can reply in Azure DevOps inline review threads",
+  "takeaway": "Devin now responds inside existing inline PR review threads on Azure DevOps, matching GitHub, GitLab, and Bitbucket.",
+  "editor": "ai"
  },
  {
   "id": "87781ad3b3ba",
@@ -285,8 +313,8 @@
   "first_seen": "2026-12-05",
   "category": "feature",
   "headline": "Invite a teammate to connect a repository",
-  "takeaway": "When a repository is not connected, the “Who can connect?” help can now include a form to email a teammate who can connect it. After sending, the user receives a copyable invite link.",
-  "editor": "rules"
+  "takeaway": "When a repo isn't connected, you can email a teammate from the help menu and get a copyable invite link.",
+  "editor": "ai"
  },
  {
   "id": "6b37016e926c",
@@ -301,8 +329,8 @@
   "first_seen": "2026-12-05",
   "category": "feature",
   "headline": "Linear comment replies can resume Devin sessions",
-  "takeaway": "When Devin posts a new top-level Linear comment through its Linear tool, replies in that comment thread are routed back to the session so it can continue the work. Private user-started sessions are…",
-  "editor": "rules"
+  "takeaway": "Replies in a Linear thread started by Devin's tool now route back to that session to continue the work.",
+  "editor": "ai"
  },
  {
   "id": "b13e51208a92",
@@ -316,9 +344,9 @@
   "section": "Integrations & MCPs",
   "first_seen": "2026-12-05",
   "category": "feature",
-  "headline": "MCP sign-in prompts after authorization failures",
-  "takeaway": "When an OAuth-protected MCP server rejects a session-machine tool call with HTTP 401, Devin now starts the sign-in flow instead of surfacing a generic tool failure. MCP servers configured with…",
-  "editor": "rules"
+  "headline": "MCP OAuth 401 errors now trigger sign-in prompts",
+  "takeaway": "When an OAuth-protected MCP server returns HTTP 401, Devin now starts the sign-in flow instead of showing a generic tool failure.",
+  "editor": "ai"
  },
  {
   "id": "335e131278cf",
@@ -356,8 +384,8 @@
   "id": "be15c9a53727",
   "agent": "codex",
   "title": "Codex pricing page: price or plan figures changed",
-  "headline": "Codex pricing page: price or plan figures changed",
-  "takeaway": "Price or plan figures changed: gone: 100 credit, 500 credit. Lines added: - Ultrafast (on eligible tiers); plan's current limits.; 125 credits; 12.5 credits. Lines removed: access on Pro $500; GPT-5.6 Sol, Terra, and…",
+  "headline": "Codex increases credit amounts from 10, 100, and 500 to 12.5, 125, and 750",
+  "takeaway": "Credit amounts rose from 10, 100, and 500 to 12.5, 125, and 750, while Pro $500 access was removed and Ultrafast was added on eligible tiers.",
   "body": "Lines added since the previous scan: - Ultrafast (on eligible tiers); plan's current limits.; 125 credits; 12.5 credits; 750 credits; 125 credits\nLines removed since the previous scan: access on Pro $500; GPT-5.6 Sol, Terra, and Luna rates remain unchanged. Credit prices alone don't determine; 100 credits; 10 credits; 500 credits; 100 credits",
   "url": "https://developers.openai.com/codex/pricing.md",
   "published": "2026-12-04",
@@ -365,7 +393,7 @@
   "date_precision": "day",
   "category": "pricing",
   "source": "https://developers.openai.com/codex/pricing.md",
-  "editor": "pricing-watch",
+  "editor": "ai",
   "pricing": {
    "agent": "codex",
    "added": [
@@ -407,9 +435,9 @@
   "source": "https://api.github.com/repos/openai/codex/releases/468588976",
   "first_seen": "2026-12-04",
   "category": "feature",
-  "headline": "Codex CLI 0.174.0",
-  "takeaway": "Start a Cloud chat with codex --cloud, or reopen one with codex resume --cloud. Use --env <ENV_ID> to choose an environment for a new chat. The terminal also remembers the environment you select for…",
-  "editor": "rules"
+  "headline": "Codex CLI 0.174.0 adds --cloud chats and Agent Command Center",
+  "takeaway": "Start or resume Cloud chats with codex --cloud and --env <ENV_ID>, browse local and Cloud tasks together, and view /diff beside chat.",
+  "editor": "ai"
  },
  {
   "id": "f1c041fb808f",
@@ -422,9 +450,121 @@
   "source": "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/468753742",
   "first_seen": "2026-12-04",
   "category": "feature",
-  "headline": "Antigravity CLI 1.5.24",
-  "takeaway": "Added the /theme slash command to open the Color Scheme picker directly with live preview, or switch schemes immediately with /theme <scheme> and tab completion.",
-  "editor": "rules"
+  "headline": "Antigravity CLI 1.5.24 adds /theme, voice dictation, and remote routing",
+  "takeaway": "Adds /theme <scheme> with live preview, /voice dictation in --remote-agent sessions, and routes all slash commands and skills remotely.",
+  "editor": "ai"
+ },
+ {
+  "id": "a867b17c6411",
+  "agent": "devin",
+  "title": "Collapsed sidebar rows roll up child sessions' PRs",
+  "body": "A collapsed parent session in the sidebar now includes pull requests from its loaded child sessions in its PR badges and menus, and picking a child's PR opens it directly in that child session.",
+  "url": "https://docs.devin.ai/release-notes/overview",
+  "published": "2026-12-03",
+  "date_precision": "day",
+  "source": "https://docs.devin.ai/release-notes/overview.md",
+  "section": "Sessions & Workspace",
+  "first_seen": "2026-12-06",
+  "category": "feature",
+  "headline": "Collapsed sidebar rows roll up child sessions' PRs",
+  "takeaway": "When a parent session is collapsed, its PR badges and menus include child session PRs, letting you jump straight to them.",
+  "editor": "ai"
+ },
+ {
+  "id": "0c02c89d91d1",
+  "agent": "devin",
+  "title": "Inline previews for linked Slack messages in transcripts",
+  "body": "Slack message links with saved previews now show a short excerpt inline in the session transcript; hover to read the quote or click to open the message in Slack.",
+  "url": "https://docs.devin.ai/release-notes/overview",
+  "published": "2026-12-03",
+  "date_precision": "day",
+  "source": "https://docs.devin.ai/release-notes/overview.md",
+  "section": "Sessions & Workspace",
+  "first_seen": "2026-12-06",
+  "category": "feature",
+  "headline": "Inline previews for linked Slack messages in transcripts",
+  "takeaway": "Saved Slack message links now show a short excerpt inline in transcripts; hover to read or click to open in Slack.",
+  "editor": "ai"
+ },
+ {
+  "id": "da5169d29d0c",
+  "agent": "devin",
+  "title": "Slash and mention menus list all matches",
+  "body": "The / and @ menus in the composer now list every matching command, skill, and item in a virtualized list instead of capping at 9 rows.",
+  "url": "https://docs.devin.ai/release-notes/overview",
+  "published": "2026-12-03",
+  "date_precision": "day",
+  "source": "https://docs.devin.ai/release-notes/overview.md",
+  "section": "Sessions & Workspace",
+  "first_seen": "2026-12-06",
+  "category": "feature",
+  "headline": "Slash and mention menus list all matching items",
+  "takeaway": "The / and @ menus in the composer now show every matching command, skill, and item in a virtualized list instead of capping at 9.",
+  "editor": "ai"
+ },
+ {
+  "id": "0be0d80ec2e3",
+  "agent": "devin",
+  "title": "Auto-remediation for threat auto-triage scans",
+  "body": "Threat auto-triage scans can now automatically start fixes for findings they uncover via an auto-remediation rule on the threat scan action.",
+  "url": "https://docs.devin.ai/release-notes/overview",
+  "published": "2026-12-03",
+  "date_precision": "day",
+  "source": "https://docs.devin.ai/release-notes/overview.md",
+  "section": "Security",
+  "first_seen": "2026-12-06",
+  "category": "feature",
+  "headline": "Auto-remediation for threat auto-triage scans",
+  "takeaway": "Threat auto-triage scans can now automatically start fixes for uncovered findings using an auto-remediation rule.",
+  "editor": "ai"
+ },
+ {
+  "id": "ced6a33655e8",
+  "agent": "devin",
+  "title": "Configurable batch size for code scans and scan automations",
+  "body": "New-scan forms and code-scan automations now include a batch size field, prefilled from the selected scan Skill.",
+  "url": "https://docs.devin.ai/release-notes/overview",
+  "published": "2026-12-03",
+  "date_precision": "day",
+  "source": "https://docs.devin.ai/release-notes/overview.md",
+  "section": "Security",
+  "first_seen": "2026-12-06",
+  "category": "feature",
+  "headline": "Configurable batch size for code scans and scan automations",
+  "takeaway": "New-scan forms and code-scan automations now include a batch size field prefilled from the selected scan Skill.",
+  "editor": "ai"
+ },
+ {
+  "id": "1fb2e94facb2",
+  "agent": "devin",
+  "title": "Classic Security page limited to Classic-only organizations",
+  "body": "The Classic Security page is no longer available unless your organization is configured for the Classic Security experience; security scan links now open their findings on the Findings page.",
+  "url": "https://docs.devin.ai/release-notes/overview",
+  "published": "2026-12-03",
+  "date_precision": "day",
+  "source": "https://docs.devin.ai/release-notes/overview.md",
+  "section": "Security",
+  "first_seen": "2026-12-06",
+  "category": "deprecation",
+  "headline": "Classic Security page limited to Classic-only organizations",
+  "takeaway": "The Classic Security page is removed unless your org uses the Classic Security experience; scan links now open on the Findings page.",
+  "editor": "ai"
+ },
+ {
+  "id": "3cbdb9795cd3",
+  "agent": "devin",
+  "title": "HTTP Basic client authentication for custom MCP OAuth servers",
+  "body": "Manually configured custom MCP OAuth clients can now send client credentials using HTTP Basic authentication on token exchange and refresh, supporting providers like X that require it.",
+  "url": "https://docs.devin.ai/release-notes/overview",
+  "published": "2026-12-03",
+  "date_precision": "day",
+  "source": "https://docs.devin.ai/release-notes/overview.md",
+  "section": "Integrations & MCPs",
+  "first_seen": "2026-12-06",
+  "category": "feature",
+  "headline": "HTTP Basic client auth for custom MCP OAuth servers",
+  "takeaway": "Custom MCP OAuth clients can now send credentials via HTTP Basic auth on token exchange and refresh for providers like X.",
+  "editor": "ai"
  },
  {
   "id": "5c7cac7dede3",
@@ -437,9 +577,9 @@
   "source": "https://api.github.com/repos/anthropics/claude-code/releases/468155424",
   "first_seen": "2026-12-04",
   "category": "feature",
-  "headline": "Claude Code 2.1.336",
-  "takeaway": "Added hooks and a status line to the settings that Claude Code applies from an organization managed in Anthropic's Enterprise Admin Console, including hooks already saved in the console",
-  "editor": "rules"
+  "headline": "Claude Code 2.1.336 adds Enterprise hooks and Remote Control prompts",
+  "takeaway": "Applies Enterprise Admin Console hooks and status lines, adds Bedrock proxy /login, and lets you answer teammate permission prompts via Remote Control.",
+  "editor": "ai"
  },
  {
   "id": "36999639c98a",
@@ -452,9 +592,9 @@
   "source": "https://antigravity.google/docs/changelog.md",
   "first_seen": "2026-12-04",
   "category": "feature",
-  "headline": "Antigravity App 2.38.0",
-  "takeaway": "Added a Hide name and email toggle in Settings under Account to mask your display name, email address, and profile photo across Antigravity when screen-sharing or streaming.",
-  "editor": "rules"
+  "headline": "Antigravity App 2.38.0 lets scheduled automations reuse conversations",
+  "takeaway": "Scheduled automations can now continue in the same conversation across runs, plus a Hide name and email toggle for screen-sharing.",
+  "editor": "ai"
  },
  {
   "id": "cb923b388b74",
@@ -1015,6 +1155,21 @@
   "editor": "ai"
  },
  {
+  "id": "32d9cdcb9f29",
+  "agent": "gemini",
+  "title": "Antigravity IDE extensions 1.0.261130.0",
+  "body": "Multiline chat pasting fixes, inline diff review updates, and keyboard navigation fixes.\nFixes keyboard navigation and multiline pasting in the chat input, and improves reliability when rejecting suggested edits in the editor.\nFixes:\nKeyboard Navigation: Fixed an issue where pressing the Home or End keys in the chat input switched tool window tabs.\nChat Input Formatting: Fixed an issue where pasting multiline text into the chat prompt stripped line breaks.\nDiff Review: Fixed an issue where rejecting suggested edits could fail to revert changes in the editor.\n---\nModel launch·November 18, 2026\n### Gemini 4 Neon\nGemini 4 Neon is now available on Google AI Ultra, Google AI Pro, and Gemini Enterprise, and it's the default model if you haven't chosen one, with four thinking levels and Orchestrator (Neon) for planning with Gemini 4 Neon and implementing with Gemini 4 Hydrogen.\nRead on the Antigravity blog",
+  "url": "https://antigravity.google/docs/ide/extensions/visual-studio",
+  "published": "2026-12-01",
+  "date_precision": "day",
+  "source": "https://antigravity.google/docs/changelog.md",
+  "first_seen": "2026-12-06",
+  "category": "model",
+  "headline": "Gemini 4 Neon launches as default model alongside Antigravity 1.0.261130.0",
+  "takeaway": "Gemini 4 Neon is now the default model on Google AI Ultra, Pro, and Enterprise with four thinking levels, paired with multiline paste and diff review fixes.",
+  "editor": "ai"
+ },
+ {
   "id": "10563c1bb616",
   "agent": "grok",
   "title": "Widgets, Skills, and Special Bot deals (iPhone 1.29.0)",
@@ -1118,6 +1273,21 @@
   "category": "feature",
   "headline": "Antigravity CLI adds mouse support in /diff and hook redaction",
   "takeaway": "Click and drag to select clean code in /diff, and use overwriteResult in PostToolUse hooks to redact or replace tool output.",
+  "editor": "ai"
+ },
+ {
+  "id": "6277e1034c14",
+  "agent": "gemini",
+  "title": "Antigravity IDE extensions 1.14.0",
+  "body": "Download Logs for Support, chat link detection, Ctrl+Enter send option, subagent grouping, and conversation scrolling fixes\nIntroduces a Download Logs for Support command, adds automatic link detection and an optional Ctrl+Enter send shortcut in chat, groups subagent launches, and resolves scrolling, queued message, inline diff, and rendering issues.\nImprovements:\nDownload Logs for Support: Added an Antigravity: Download Logs for Support command that saves a redacted diagnostics archive locally, including chat interface logs.\nChat Link Detection: Added automatic linking of URLs typed or pasted into the chat input and shown in sent messages.\nSend Message Shortcut: Added an optional setting to send messages with Ctrl+Enter / Cmd+Enter so Enter inserts a new line.\nOlder Message Loading: Added loading and error indicators, with a retry option, when loading earlier messages in long conversations.\nSubagent Launch Grouping: Added a single collapsible row that groups consecutive subagent launches in the conversation.\nQueued Message Status: Updated the queued messages card to show what a waiting message is blocked on, such as running tasks.\nFixes:\nProvide Feedback Reliability: Fixed Provide Feedback sending a report without opening the feedback form while the extension reconnected.\nInline Diff Syntax Highlighting: Fixed inline diff reviews breaking syntax highlighting when agent edits touched multi-line comment or docstring boundaries.\nEditor Comment Delivery: Fixed editor comments…",
+  "url": "https://antigravity.google/docs/ide/extensions/vscode",
+  "published": "2026-11-30",
+  "date_precision": "day",
+  "source": "https://antigravity.google/docs/changelog.md",
+  "first_seen": "2026-12-06",
+  "category": "feature",
+  "headline": "Antigravity 1.14.0 adds Ctrl+Enter send, log downloads, and subagent grouping",
+  "takeaway": "Lets you send chat messages with Ctrl+Enter/Cmd+Enter, group subagent launches, auto-link pasted URLs, and export redacted diagnostics logs.",
   "editor": "ai"
  },
  {
@@ -3166,6 +3336,21 @@
   "editor": "ai"
  },
  {
+  "id": "c6edb8b72f25",
+  "agent": "gemini",
+  "title": "Antigravity IDE extensions 1.2.0",
+  "body": "In-IDE issue reporting and retry actions, improved mid-session crash recovery, and sign-in flow reliability improvements\nIntroduces in-IDE issue reporting and recovery actions on error panels alongside reliability fixes for browser authentication and session stability.\nImprovements:\nIn-IDE Feedback Reporting: Added direct issue reporting and retry actions to error views across chat, settings, and artifact panels.\nFixes:\nService Crash Recovery: Fixed an issue where unexpected service terminations were not detected and displayed across open tool views.\nSign-In Experience: Fixed an issue where completing sign-in prompted to launch an external desktop application instead of returning to the editor.\n---\nModel launch·November 18, 2026\n### Gemini 4 Neon\nGemini 4 Neon is now available on Google AI Ultra, Google AI Pro, and Gemini Enterprise, and it's the default model if you haven't chosen one, with four thinking levels and Orchestrator (Neon) for planning with Gemini 4 Neon and implementing with Gemini 4 Hydrogen.\nRead on the Antigravity blog\n---\nModel launch·November 12, 2026\n### Gemini 4 Hydrogen\nGemini 4 Hydrogen brings fast, dependable coding and agentic execution across four reasoning effort levels, alongside Orchestrator for dynamic multi-model planning and execution with Gemini 4 Carbon.\nRead on the Antigravity blog\n---\nModel launch·November 10, 2026\n### Gemini 4 Carbon\nGemini 4 Carbon is our strongest model for long-horizon software engineering, knowledge work, scientific…",
+  "url": "https://antigravity.google/docs/ide/extensions/eclipse",
+  "published": "2026-11-19",
+  "date_precision": "day",
+  "source": "https://antigravity.google/docs/changelog.md",
+  "first_seen": "2026-12-06",
+  "category": "model",
+  "headline": "Gemini 4 Neon launches alongside Antigravity 1.2.0 crash recovery",
+  "takeaway": "Gemini 4 Neon becomes the default model on Google AI Ultra, Pro, and Enterprise, paired with in-IDE issue reporting, retry actions, and crash recovery.",
+  "editor": "ai"
+ },
+ {
   "id": "56bde0f4e671",
   "agent": "grok",
   "title": "Grok Build 1.0.92",
@@ -4499,6 +4684,36 @@
   "category": "feature",
   "headline": "Codex CLI 0.169.1 maintenance release",
   "takeaway": "No verified release highlights are listed for this update; check the full GitHub compare link for details.",
+  "editor": "ai"
+ },
+ {
+  "id": "bb7df2822400",
+  "agent": "gemini",
+  "title": "Antigravity IDE extensions 1.13.0",
+  "body": "Keybinding scheme selector, standardized shortcuts, voice dictation, file attachments, and inline diff fixes\nIntroduces a keybinding scheme selector in Shortcuts settings with standardized commands and shortcuts, adds microphone voice dictation and Explorer file attachment actions, and resolves image download, inline diff, authentication, and layout issues.\nImprovements:\nKeybinding Scheme Selector: Added a Shortcuts settings page with VS Code Default and Antigravity (AGY) Style schemes and a native shortcuts link.\nStandardized Commands & Shortcuts: Added keyboard shortcuts for conversation search, settings, model selection, history navigation, and canceling generation under consistent command titles.\nVoice Dictation Support: Added microphone capture support in the chat input for dictating prompts directly inside the extension.\nContext Menu Attachment: Added Antigravity: Add to Antigravity Chat to Explorer menus, editor tabs, and Ctrl+L / Cmd+L without a selection.\nProxy Certificate Fallback: Added fallback support for standard Node.js trusted certificate environment variables during extension sign-in and proxy connections.\nTurn Navigation Shortcuts: Added keyboard shortcuts (Ctrl+Alt+[ / Ctrl+Alt+] or Cmd+Option+[ / Cmd+Option+]) to jump between conversation prompts.\nSkill Pill Navigation: Updated skill pills so clicking a pill opens its definition file directly.\nFixes:\nChat File Drag-and-Drop: Fixed dragging and dropping local files, folders, and remote workspace items…",
+  "url": "https://antigravity.google/docs/ide/extensions/vscode",
+  "published": "2026-11-16",
+  "date_precision": "day",
+  "source": "https://antigravity.google/docs/changelog.md",
+  "first_seen": "2026-12-06",
+  "category": "feature",
+  "headline": "Antigravity 1.13.0 adds voice dictation and keybinding schemes",
+  "takeaway": "Adds microphone voice dictation in chat, Explorer file attachment actions, standardized shortcuts, and a VS Code Default or Antigravity (AGY) Style keybinding selector.",
+  "editor": "ai"
+ },
+ {
+  "id": "5c22363ce0b0",
+  "agent": "gemini",
+  "title": "Antigravity IDE extensions 1.0.261116.0",
+  "body": "Voice dictation support in the chat interface, and improved reliability when reviewing inline diffs.\nIntroduces microphone-based voice dictation in the chat interface and improves inline diff review reliability across editor sessions.\nImprovements:\nVoice Dictation Support: Added microphone support for voice dictation in the chat interface.\nFixes:\nInline Diff Review: Fixed an issue where rejecting suggested code changes in the editor could fail.\n---\nModel launch·November 12, 2026\n### Gemini 4 Hydrogen\nGemini 4 Hydrogen brings fast, dependable coding and agentic execution across four reasoning effort levels, alongside Orchestrator for dynamic multi-model planning and execution with Gemini 4 Carbon.\nRead on the Antigravity blog\n---\nModel launch·November 10, 2026\n### Gemini 4 Carbon\nGemini 4 Carbon is our strongest model for long-horizon software engineering, knowledge work, scientific discovery, and cybersecurity.\nRead on the Antigravity blog",
+  "url": "https://antigravity.google/docs/ide/extensions/visual-studio",
+  "published": "2026-11-16",
+  "date_precision": "day",
+  "source": "https://antigravity.google/docs/changelog.md",
+  "first_seen": "2026-12-06",
+  "category": "model",
+  "headline": "Gemini 4 Hydrogen and Carbon launch alongside Antigravity 1.0.261116.0",
+  "takeaway": "Adds Gemini 4 Hydrogen for fast agentic coding and Gemini 4 Carbon for long-horizon engineering, plus microphone voice dictation in chat.",
   "editor": "ai"
  },
  {
@@ -6379,6 +6594,66 @@
   "editor": "rules"
  },
  {
+  "id": "51af0001d8ef",
+  "agent": "gemini",
+  "title": "Antigravity IDE extensions 1.5.0",
+  "body": "Multi-root workspace support, per-turn token breakdowns, expanded model options, and MCP tool and sign-in fixes\nIntroduces multi-root workspace support and per-turn token usage breakdowns, expands available model options, and resolves MCP tool attribution and Linux sign-in issues.\nImprovements:\nMulti-Root Workspace Support: Added support for secondary project folders in multi-root workspaces across file tools, project skills, and session hooks.\nPer-Turn Token Breakdowns: Added end-of-turn token usage summaries covering input, output, thinking, and cached tokens.\nContext Window Reporting: Enabled immediate context window capacity updates when starting a session or switching models and thinking levels.\nExpanded Model Options: Expanded available model options across supported clients.\nFixes:\nMCP Tool Attribution: Fixed MCP tool calls missing server and tool names in permission prompts, live streaming, and session history.\nLinux Sign-In Reliability: Fixed an issue on Linux where opening the browser during sign-in or running terminal commands could fail.\nIPv4 Environment Startup: Fixed an issue where the agent service failed to start in IPv4-only container and workstation environments.\nSign-In Error Clarity: Fixed an issue where sign-in error messages displayed blank details when no verification link was needed.\nSession Cleanup Reliability: Fixed background subprocesses remaining open when session startup failed or disconnection was canceled.",
+  "url": "https://antigravity.google/docs/ide/extensions/jetbrains",
+  "published": "2026-11-10",
+  "date_precision": "day",
+  "source": "https://antigravity.google/docs/changelog.md",
+  "first_seen": "2026-12-06",
+  "category": "feature",
+  "headline": "Antigravity 1.5.0 adds multi-root workspaces and per-turn token breakdowns",
+  "takeaway": "Supports secondary project folders across file tools and hooks, shows end-of-turn token usage summaries, and fixes MCP tool attribution in permission prompts.",
+  "editor": "ai"
+ },
+ {
+  "id": "9ffe6288cadf",
+  "agent": "gemini",
+  "title": "Antigravity IDE extensions 1.5.0",
+  "body": "Multi-root workspace support, per-turn token breakdowns, expanded model options, and MCP tool and sign-in fixes\nIntroduces multi-root workspace support and per-turn token usage breakdowns, expands available model options, and resolves MCP tool attribution and Linux sign-in issues.\nImprovements:\nMulti-Root Workspace Support: Added support for secondary project folders in multi-root workspaces across file tools, project skills, and session hooks.\nPer-Turn Token Breakdowns: Added end-of-turn token usage summaries covering input, output, thinking, and cached tokens.\nContext Window Reporting: Enabled immediate context window capacity updates when starting a session or switching models and thinking levels.\nExpanded Model Options: Expanded available model options across supported clients.\nFixes:\nMCP Tool Attribution: Fixed MCP tool calls missing server and tool names in permission prompts, live streaming, and session history.\nLinux Sign-In Reliability: Fixed an issue on Linux where opening the browser during sign-in or running terminal commands could fail.\nIPv4 Environment Startup: Fixed an issue where the agent service failed to start in IPv4-only container and workstation environments.\nSign-In Error Clarity: Fixed an issue where sign-in error messages displayed blank details when no verification link was needed.\nSession Cleanup Reliability: Fixed background subprocesses remaining open when session startup failed or disconnection was canceled.",
+  "url": "https://antigravity.google/docs/ide/extensions/zed",
+  "published": "2026-11-10",
+  "date_precision": "day",
+  "source": "https://antigravity.google/docs/changelog.md",
+  "first_seen": "2026-12-06",
+  "category": "feature",
+  "headline": "Antigravity 1.5.0 adds multi-root workspaces and per-turn token breakdowns",
+  "takeaway": "Supports secondary project folders across file tools and hooks, shows end-of-turn token usage summaries, and fixes MCP tool attribution in permission prompts.",
+  "editor": "ai"
+ },
+ {
+  "id": "3d5e42424fb8",
+  "agent": "gemini",
+  "title": "Antigravity IDE extensions 1.5.0",
+  "body": "Multi-root workspace support, per-turn token breakdowns, expanded model options, and MCP tool and sign-in fixes\nIntroduces multi-root workspace support and per-turn token usage breakdowns, expands available model options, and resolves MCP tool attribution and Linux sign-in issues.\nImprovements:\nMulti-Root Workspace Support: Added support for secondary project folders in multi-root workspaces across file tools, project skills, and session hooks.\nPer-Turn Token Breakdowns: Added end-of-turn token usage summaries covering input, output, thinking, and cached tokens.\nContext Window Reporting: Enabled immediate context window capacity updates when starting a session or switching models and thinking levels.\nExpanded Model Options: Expanded available model options across supported clients.\nFixes:\nMCP Tool Attribution: Fixed MCP tool calls missing server and tool names in permission prompts, live streaming, and session history.\nLinux Sign-In Reliability: Fixed an issue on Linux where opening the browser during sign-in or running terminal commands could fail.\nIPv4 Environment Startup: Fixed an issue where the agent service failed to start in IPv4-only container and workstation environments.\nSign-In Error Clarity: Fixed an issue where sign-in error messages displayed blank details when no verification link was needed.\nSession Cleanup Reliability: Fixed background subprocesses remaining open when session startup failed or disconnection was canceled.",
+  "url": "https://antigravity.google/docs/ide/extensions/xcode",
+  "published": "2026-11-10",
+  "date_precision": "day",
+  "source": "https://antigravity.google/docs/changelog.md",
+  "first_seen": "2026-12-06",
+  "category": "feature",
+  "headline": "Antigravity 1.5.0 adds multi-root workspaces and per-turn token breakdowns",
+  "takeaway": "Supports secondary project folders across file tools and hooks, shows end-of-turn token usage summaries, and fixes MCP tool attribution in permission prompts.",
+  "editor": "ai"
+ },
+ {
+  "id": "0cc5ff3c2d9d",
+  "agent": "gemini",
+  "title": "Antigravity IDE extensions 1.1.0",
+  "body": "Terminal context in chat, changelog viewer menu, external link handling, and editor persistence fixes\nIntroduces terminal context referencing in chat conversations, external link navigation from extension views, a dedicated changelog viewer, and key stability fixes across theme switching and editor persistence.\nImprovements:\nTerminal Context: Added support for referencing terminal and console output in chat conversations.\nChangelog Navigation: Added a View Changelog option to the Antigravity menu to view extension release notes.\nExternal Link Handling: Added support for opening web links and email addresses from extension views in the system browser.\nFixes:\nTheme Synchronization: Fixed an issue where switching themes did not reliably update across all open extension views.\nArtifact Tab Restoration: Fixed an issue where open artifact tabs could restore as empty tabs following an unexpected restart.\nFeedback Options: Fixed an issue where the feedback menu option was incorrectly displayed.\nAddressed other minor user interface issues.",
+  "url": "https://antigravity.google/docs/ide/extensions/eclipse",
+  "published": "2026-11-10",
+  "date_precision": "day",
+  "source": "https://antigravity.google/docs/changelog.md",
+  "first_seen": "2026-12-06",
+  "category": "feature",
+  "headline": "Antigravity 1.1.0 adds terminal context in chat and changelog viewer",
+  "takeaway": "Lets you reference terminal and console output in chat, open web links in the system browser, and fixes theme sync and empty artifact tab restoration.",
+  "editor": "ai"
+ },
+ {
   "id": "3f37348b5ce6",
   "agent": "grok",
   "title": "Place search, share sheet, and 26 new languages (iPhone 1.24.1)",
@@ -6587,6 +6862,36 @@
   "headline": "Codex CLI 0.167.1",
   "takeaway": "Full Changelog: https://github.com/openai/codex/compare/rust-v0.167.0...rust-v0.167.1",
   "editor": "rules"
+ },
+ {
+  "id": "4869d53dbfa2",
+  "agent": "gemini",
+  "title": "Antigravity IDE extensions 1.12.0",
+  "body": "Background update checks, instant startup, remote sign-in port forwarding, and Windows recovery fixes\nIntroduces background update checks with instant backend startup, adds automatic port tunneling for remote sign-in and in-conversation search shortcuts, and resolves Windows notification routing and background recovery issues.\nImprovements:\nStartup Readiness Budget: Increased the default backend startup readiness timeout from 30 to 60 seconds to improve startup reliability on Windows.\nRemote Workspace Sign-In: Added automatic port forwarding and authorization code fallback for sign-in across remote development environments.\nFast Background Startup: Enabled immediate startup on installed backend binaries without blocking editor activation on release checks.\nBackground Update Checks: Added recurring background release checks and a notification prompt to restart when an update is ready.\nConversation Search Shortcuts: Added keyboard shortcuts to search within conversations when the Antigravity chat panel is focused.\nScreen Reader Navigation: Added visually hidden semantic headings to conversation messages to improve turn-by-turn navigation for screen readers.\nEnterprise Proxy Authentication: Added support for custom root certificate authorities and proxy configurations during extension sign-in.\nFixes:\nWindows Recovery Handling: Fixed background recovery loops attempting doomed restarts during Windows desktop logoff or system shutdown.\nBackend Binary Management: Fixed an issue…",
+  "url": "https://antigravity.google/docs/ide/extensions/vscode",
+  "published": "2026-11-09",
+  "date_precision": "day",
+  "source": "https://antigravity.google/docs/changelog.md",
+  "first_seen": "2026-12-06",
+  "category": "feature",
+  "headline": "Antigravity 1.12.0 brings instant startup and remote sign-in forwarding",
+  "takeaway": "Speeds up editor activation with immediate backend startup, adds background update checks, and enables automatic port forwarding for remote workspace sign-in.",
+  "editor": "ai"
+ },
+ {
+  "id": "68f4f2b6fd26",
+  "agent": "gemini",
+  "title": "Antigravity IDE extensions 1.0.261109.0",
+  "body": "Voice-to-text input support, smoother sign-in flow, and update and gateway reliability improvements.\nIntroduces voice-to-text input support in Visual Studio and improves sign-in, update, and gateway reliability.\nImprovements:\nVoice Input: Enabled microphone access to support voice-to-text dictation within the chat tool window.\nFixes:\nSign-In Flow: Fixed an issue where completing sign-in prompted to open an external application instead of returning to the editor.\nUpdate Reliability: Fixed an issue where installed background components could be downgraded when checking for updates.\nGateway Error Handling: Fixed an issue where reasoning responses from custom gateways could trigger an unexpected empty output error.",
+  "url": "https://antigravity.google/docs/ide/extensions/visual-studio",
+  "published": "2026-11-09",
+  "date_precision": "day",
+  "source": "https://antigravity.google/docs/changelog.md",
+  "first_seen": "2026-12-06",
+  "category": "feature",
+  "headline": "Antigravity 1.0.261109.0 adds voice-to-text input in Visual Studio",
+  "takeaway": "Enables microphone voice-to-text dictation in the Visual Studio chat window and fixes sign-in, update, and custom gateway empty output errors.",
+  "editor": "ai"
  },
  {
   "id": "44bbde258d0c",
@@ -8179,6 +8484,36 @@
   "editor": "rules"
  },
  {
+  "id": "8e7b0d93e5e7",
+  "agent": "gemini",
+  "title": "Antigravity IDE extensions 1.11.0",
+  "body": "Clickable terminal context pills, status bar and editor menus, scoped diff review commands, and multi-window sign-in sync\nIntroduces clickable terminal context pills with snippet previews and dedicated terminal shortcuts, adds quick-access status bar, editor context, and view title menus, disambiguates diff accept and reject commands by scope, and delivers faster Cloud Workstation startup alongside multi-turn diff review, Auto Save, and multi-window authentication fixes.\nImprovements:\nImproved Antigravity: Add Terminal Selection or Output to Chat (antigravity.insertTerminalSnippet, Ctrl+L or Ctrl+Alt+L on Windows and Linux when text is selected, Ctrl+Alt+L when no text is selected, and Cmd+L on macOS) with a dedicated bottom terminal context-menu group, clickable <terminal>: <snippet preview> composer pills that focus the originating terminal on click, fallback terminal:<name> pills on fresh terminals, and lossless clipboard preservation when terminal.integrated.copyOnSelection is enabled.\nAdded three quick-access command surfaces in VS Code: a grouped status bar menu (Antigravity: Show Menu, antigravity.statusMenu) for Chat, Review, Settings, Help, and Account actions, an Antigravity editor right-click submenu with selection, comment, inline diff, and panel focus commands, and New Conversation (+), Provide Feedback, and More Actions... (...) actions in the Antigravity view title bar.\nUpdated diff review commands in the Command Palette and Antigravity editor context submenu…",
+  "url": "https://antigravity.google/docs/ide/extensions/vscode",
+  "published": "2026-11-02",
+  "date_precision": "day",
+  "source": "https://antigravity.google/docs/changelog.md",
+  "first_seen": "2026-12-06",
+  "category": "feature",
+  "headline": "Antigravity 1.11.0 adds clickable terminal context pills and scoped diffs",
+  "takeaway": "Lets you insert terminal selections into chat with clickable preview pills that focus the originating terminal, plus scoped diff accept/reject commands.",
+  "editor": "ai"
+ },
+ {
+  "id": "5d753dc67fa9",
+  "agent": "gemini",
+  "title": "Antigravity IDE extensions 1.0.261102.0",
+  "body": "Inline diffs enabled by default with syntax highlighting, Tools Options configuration, review card diffs, Help menu feedback\nIntroduces in-editor inline diffs enabled by default with syntax-highlighted deletion blocks, read-only side-by-side diff views from conversation review cards, and a Help > Antigravity: Provide Feedback command in Visual Studio.\nImprovements:\nEnabled syntax highlighting for deleted code blocks within inline diff views.\nAdded the Enable In-Place Inline Diff setting (enabled by default) under Tools > Options > Antigravity > General to review agent code changes inline with per-hunk and file-level Accept and Reject controls.\nAdded support for opening read-only side-by-side file comparisons directly from conversation review cards and deduplicated open comparison tabs.\nAdded the Help > Antigravity: Provide Feedback command for eligible accounts.\nFixes:\nResolved an issue where reopening a document with an active diff session failed to rebind the editor buffer.\nFixed an issue where the editor typing caret remained visible during active inline diff sessions.",
+  "url": "https://antigravity.google/docs/ide/extensions/visual-studio",
+  "published": "2026-11-02",
+  "date_precision": "day",
+  "source": "https://antigravity.google/docs/changelog.md",
+  "first_seen": "2026-12-06",
+  "category": "feature",
+  "headline": "Antigravity 1.0.261102.0 enables syntax-highlighted inline diffs by default",
+  "takeaway": "Lets you review agent code changes inline with per-hunk Accept/Reject controls and open read-only side-by-side diffs from conversation review cards.",
+  "editor": "ai"
+ },
+ {
   "id": "5e6f8da09047",
   "agent": "grok",
   "title": "Team Bots, calls by your Bot, and weather cards (iPhone 1.19.0)",
@@ -9146,6 +9481,21 @@
   "editor": "rules"
  },
  {
+  "id": "67576c9813e4",
+  "agent": "gemini",
+  "title": "Antigravity IDE extensions 1.0.0",
+  "body": "Initial release of Antigravity for Eclipse with agentic chat, side-by-side diff review, artifact previews, workspace trust, and theme synchronization.\nIntroduces Antigravity for Eclipse with an embedded agentic chat view, side-by-side compare editor diffs, interactive artifact previews, smart project import suggestions, workspace trust controls, and automatic Eclipse theme synchronization.\nImprovements:\nAdded the Antigravity chat view, a top-level Antigravity menu, a main toolbar toggle button, and automatic first-launch view docking alongside the Eclipse editor area.\nAdded editor, Terminal, and Console context menu actions to send selected code or terminal output to Antigravity chat, along with automatic tracking of open editors and cursor selection.\nAdded cross-platform keyboard shortcuts and two-key chords to toggle Antigravity chat (Ctrl+Alt+K on Windows and Linux, Cmd+Option+E on macOS), focus the prompt input, send selections to chat, return focus to the active editor (Escape or F12), and accept or reject agent steps.\nAdded side-by-side Eclipse Compare editor diff review for agent file edits with Accept and Reject actions, divergence detection for unsaved editor buffers, and single-step undo via Edit > Undo Antigravity Agent Edit.\nAdded dedicated Eclipse editor tabs for previewing agent-generated artifacts (such as implementation plans and markdown reports) and managing Antigravity account settings and feedback.\nAdded automatic workspace synchronization across open…",
+  "url": "https://antigravity.google/docs/ide/extensions/eclipse",
+  "published": "2026-10-27",
+  "date_precision": "day",
+  "source": "https://antigravity.google/docs/changelog.md",
+  "first_seen": "2026-12-06",
+  "category": "feature",
+  "headline": "Antigravity 1.0.0 launches for Eclipse with agentic chat and diff review",
+  "takeaway": "Brings Antigravity to Eclipse with embedded agentic chat, side-by-side compare editor diffs, interactive artifact previews, and workspace trust controls.",
+  "editor": "ai"
+ },
+ {
   "id": "f47df3b26e4d",
   "agent": "grok",
   "title": "Shopping cards, order cards, and Import memory (iPhone 1.18.0)",
@@ -9324,6 +9674,36 @@
   "headline": "Claude Code 2.1.312",
   "takeaway": "Added oidc.user_id_claim to the Claude apps gateway, to identify people by an id_token claim other than sub, such as Microsoft Entra ID's oid",
   "editor": "rules"
+ },
+ {
+  "id": "ea328cfc2e76",
+  "agent": "gemini",
+  "title": "Antigravity IDE extensions 1.10.0",
+  "body": "Agent editor comments, status bar sign-in indicator and Sign Out command, automatic backend recovery, and sidecar startup caching\nIntroduces inline editor and diff commenting to queue feedback for the agent, adds a live status bar sign-in indicator and Command Palette sign-out action, enables automatic background server recovery and webview reconnection by default, and improves startup performance with sidecar version caching and cross-window install locking alongside port fallback, CPU diagnostic, and VS Code Web origin fixes.\nImprovements:\nAdded inline editor and diff commenting for the agent (antigravity.enableComments, enabled by default), providing + commenting gutters on local, remote, Git, and diff documents along with Antigravity: Add Comment (antigravity.commentForSelection, Ctrl+Alt+M on Windows and Linux or Cmd+Alt+M on macOS) and Antigravity: Clear All Comments (antigravity.clearComments) to queue line-scoped code comments for your next prompt.\nAdded the Antigravity: Sign Out (antigravity.signOut) Command Palette command, added an Open Antigravity panel button to the Authentication Required card in standalone Antigravity - Settings tabs when signed out, and updated the status bar item to reflect live sign-in status (\"Antigravity: Sign in\" when signed out, or \"Antigravity — signed in as <email>\" on hover when signed in) and route clicks to the sign-in sidebar (antigravity.signIn) or the Antigravity: command menu (antigravity.statusMenu).\nEnabled automatic…",
+  "url": "https://antigravity.google/docs/ide/extensions/vscode",
+  "published": "2026-10-26",
+  "date_precision": "day",
+  "source": "https://antigravity.google/docs/changelog.md",
+  "first_seen": "2026-12-06",
+  "category": "feature",
+  "headline": "Antigravity 1.10.0 adds inline agent comments and auto backend recovery",
+  "takeaway": "Queue feedback for the agent directly in editor and diff gutters via antigravity.enableComments, with automatic background server recovery enabled by default.",
+  "editor": "ai"
+ },
+ {
+  "id": "81c4f70553f8",
+  "agent": "gemini",
+  "title": "Antigravity IDE extensions 1.0.261026.0",
+  "body": "Terminal and Output window context (@terminal), Send to Terminal chat action, VSIX changelog, and unified telemetry settings\nIntroduces @terminal context mentions and context-menu actions for Visual Studio's integrated terminal and Output window, adds a Send to Terminal action in chat, bundles the extension changelog with a Help > Antigravity Changelog command, and unifies telemetry settings alongside initialization, diff tracking, and feedback reporting fixes.\nImprovements:\nAdded @terminal context integration in chat to reference open Visual Studio integrated terminals (such as Developer PowerShell and Developer Command Prompt) with up to 8 KB of recent terminal output, as well as non-empty Output window panes (Output: <pane>, up to 8 KB), with click-to-focus support from context pills.\nAdded Add Terminal/Output Selection to Chat (Ctrl+\\, Ctrl+Alt+T) to the Output window right-click context menu (falling back to the trailing 8 KB of pane output when no text is selected) and Add Terminal Selection to Chat to the integrated terminal's Shift+Right-Click menu, reading terminal selections directly without overwriting the system clipboard.\nAdded Send to Terminal to the chat right-click context menu to insert selected commands or text directly at the active or newly opened integrated terminal prompt without auto-executing them, prompting for confirmation before inserting multi-line snippets.\nAdded a bundled CHANGELOG.md, a Visual Studio Marketplace Release Notes link, and a Help…",
+  "url": "https://antigravity.google/docs/ide/extensions/visual-studio",
+  "published": "2026-10-26",
+  "date_precision": "day",
+  "source": "https://antigravity.google/docs/changelog.md",
+  "first_seen": "2026-12-06",
+  "category": "feature",
+  "headline": "Antigravity 1.0.261026.0 adds @terminal and Output window context in VS",
+  "takeaway": "Lets you reference up to 8 KB of Visual Studio integrated terminal or Output window text in chat via @terminal and send commands directly to the terminal.",
+  "editor": "ai"
  },
  {
   "id": "f24570e417b5",
