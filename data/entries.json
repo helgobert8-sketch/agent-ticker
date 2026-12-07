@@ -470,21 +470,6 @@
   "editor": "ai"
  },
  {
-  "id": "29a7670190e1",
-  "agent": "cursor",
-  "title": "Grok Build 2.0.9",
-  "body": "- grok about shows version, account, and system details in text or JSON\n- grok generate-rule helps create project or user rule files interactively\n- --resume=-N resumes the Nth most recent session in the current directory\n- Workflow can be named in --tools and --disallowed-tools in Grok Build 2.0\n- --api-key and --auth-token flags work the same as their environment-variable counterparts\n- The Grok Build 2.0 installer creates a cursor-agent command when that name is free, and the Windows installer includes Git\n- Headless --output-format stream-json writes file reads as readToolCall and shell commands as shellToolCall\n- --add-dir works again in Grok Build 2.0, except when every folder shares one parent\n- Long messages waiting for a subagent appear in full in the queue\n- Cloud sends (&, grok cloud send) upload far less data, and explain when a custom model endpoint cannot start a cloud session\n- Messages typed while a & send is starting go to the cloud session, and canceled sends with queued messages no longer restore the send text\n- MCP sign-in works with servers that only support client metadata documents, and continues when the saved credential store cannot be read\n- A forked session in Grok Build 2.0 keeps images, attached files, and code citations from the source prompts\n- Rewind from a selected steer opens on that steer\n- A prompt returned to the composer unsent keeps its literal and run-alone options\n- A prompt blocked by a submit hook is not sent to the model on the…",
-  "url": "https://grok.com/product/build/changelog#v2.0.9",
-  "published": "2026-12-03",
-  "date_precision": "day",
-  "source": "https://cursor.com/docs/release-notes/rss.xml",
-  "first_seen": "2026-12-07",
-  "category": "feature",
-  "headline": "Grok Build 2.0.9",
-  "takeaway": "grok about shows version, account, and system details in text or JSON",
-  "editor": "rules"
- },
- {
   "id": "a867b17c6411",
   "agent": "devin",
   "title": "Collapsed sidebar rows roll up child sessions' PRs",
@@ -726,21 +711,6 @@
   "headline": "Antigravity CLI adds ! bash mode in remote sessions and session/fork",
   "takeaway": "Run shell commands in --remote-agent sandboxes with !, branch conversations via ACP session/fork, and use adaptive terminal color schemes.",
   "editor": "ai"
- },
- {
-  "id": "24d1fbe0c8e1",
-  "agent": "cursor",
-  "title": "Grok Build 2.0.7",
-  "body": "- Headless mode starts faster by listing MCP servers without waiting for connections\n- MCP sign-in URLs are easier to copy over SSH or inside tmux\n- grok plugin marketplace list --format json includes gitUrl, gitRef, and scope\n- Repeated flags are accepted: switches turn on, a single-value flag keeps the last value, and tool lists join\n- --stream-partial-output fails early in text and json headless runs with a clear error\n- grok update explains when it cannot write its files and when the update server cannot be reached\n- grok ls and session search clean titles and snippets the same way\n- grok plugin marketplace add no longer suggests --force when a pinned commit does not match the remote\n- Sessions start on Linux filesystems that refuse to change socket permissions",
-  "url": "https://grok.com/product/build/changelog#v2.0.7",
-  "published": "2026-12-02",
-  "date_precision": "day",
-  "source": "https://cursor.com/docs/release-notes/rss.xml",
-  "first_seen": "2026-12-07",
-  "category": "feature",
-  "headline": "Grok Build 2.0.7",
-  "takeaway": "Headless mode starts faster by listing MCP servers without waiting for connections",
-  "editor": "rules"
  },
  {
   "id": "7dcc492fe02c",
@@ -1200,21 +1170,6 @@
   "editor": "ai"
  },
  {
-  "id": "bfba850072c8",
-  "agent": "cursor",
-  "title": "Grok Build 2.0.6",
-  "body": "- Session pickers show which sessions are already open\n- grok --sandbox enabled starts the workspace sandbox\n- Headless runs can write a newline-delimited JSON event stream with --output-format stream-json, including workflow agent output\n- grok plugin marketplace add --git-ref pins a source to a branch, tag, or commit, lists the source's plugins, and refuses a source that has none\n- grok plugin marketplace update accepts a git URL or path, and list, remove, and update print one-line results\n- --system-prompt accepts a file path\n- --resume=-1 resumes the most recent session\n- grok install <version> is an alias for grok update --version <version>\n- Auto theme follows more terminal and editor variables for light and dark\n- The Tasks pane shows nested subagents indented under their parent\n- The dashboard lists the session a /fork came from after you quit and reopen, and scrolls by the lines the wheel or trackpad sends\n- Long option labels on the sign-in screen wrap onto a second line\n- grok -p --show-thinking fails with a clear error instead of ignoring the flag\n- grok update explains how to fix a missing npm on PATH, refuses a download that reports the wrong version, and no longer stays stuck after that download\n- Resuming a damaged session reports what is wrong",
-  "url": "https://grok.com/product/build/changelog#v2.0.6",
-  "published": "2026-12-01",
-  "date_precision": "day",
-  "source": "https://cursor.com/docs/release-notes/rss.xml",
-  "first_seen": "2026-12-07",
-  "category": "feature",
-  "headline": "Grok Build 2.0.6",
-  "takeaway": "Session pickers show which sessions are already open",
-  "editor": "rules"
- },
- {
   "id": "32d9cdcb9f29",
   "agent": "gemini",
   "title": "Antigravity IDE extensions 1.0.261130.0",
@@ -1334,51 +1289,6 @@
   "headline": "Antigravity CLI adds mouse support in /diff and hook redaction",
   "takeaway": "Click and drag to select clean code in /diff, and use overwriteResult in PostToolUse hooks to redact or replace tool output.",
   "editor": "ai"
- },
- {
-  "id": "7057a7060177",
-  "agent": "cursor",
-  "title": "Grok Build 2.0.5",
-  "body": "- Grok Build 2.0 unifies the Grok Build terminal interface with Cursor's upgraded agent harness, bringing third-party models, JavaScript workflows, agent messaging, and Remote Control into one CLI\n- Switch from the legacy Grok CLI with grok update --channel unified or from the legacy Cursor CLI with cursor-agent update --channel grok, keeping your settings, MCP servers, skills, hooks, and sessions, as the Grok Build 2.0 guide explains\n- Use third-party and open-weight models alongside Grok in /model, including models from Anthropic, Google, and OpenAI depending on your plan, with per-model speed and Auto \"Optimize For\" tiers\n- Agents in a session can message each other directly to steer or queue updates, shown as expandable rows in the transcript; press Enter on a running subagent and Space to message or steer it yourself, and nest subagents up to five levels deep\n- Write workflows as JavaScript modules in .grok/workflows/<name>.js or ~/.grok/workflows/<name>.js to orchestrate parallel subagents, with automatic conversion of legacy .rhai workflows and on-the-fly scripts that Grok writes and runs as Execute rows in the foreground or background with a live code and output viewer\n- Remote Control (/remote) lets you start, follow, steer, and approve tool calls on local terminal sessions from Grok Build for iOS or another computer, with pairing codes, a pause switch, and local permissions and sandbox enforcement\n- Cloud send hands the open session and uncommitted git changes off…",
-  "url": "https://grok.com/product/build/changelog#v2.0.5",
-  "published": "2026-11-30",
-  "date_precision": "day",
-  "source": "https://cursor.com/docs/release-notes/rss.xml",
-  "first_seen": "2026-12-07",
-  "category": "feature",
-  "headline": "Grok Build 2.0.5",
-  "takeaway": "Grok Build 2.0 unifies the Grok Build terminal interface with Cursor's upgraded agent harness, bringing third-party models, JavaScript workflows, agent messaging, and Remote Control into one CLI",
-  "editor": "rules"
- },
- {
-  "id": "c233a0a38fed",
-  "agent": "cursor",
-  "title": "Grok Build 1.0.96",
-  "body": "- Subagent activity labels match the wording shown in the turn status row",
-  "url": "https://grok.com/product/build/changelog#v1.0.96",
-  "published": "2026-11-30",
-  "date_precision": "day",
-  "source": "https://cursor.com/docs/release-notes/rss.xml",
-  "first_seen": "2026-12-07",
-  "category": "feature",
-  "headline": "Grok Build 1.0.96",
-  "takeaway": "Subagent activity labels match the wording shown in the turn status row",
-  "editor": "rules"
- },
- {
-  "id": "363affd0b81e",
-  "agent": "cursor",
-  "title": "Grok Build 1.0.95",
-  "body": "- Approval prompts now handle narrow or short terminal windows without letting hidden options be chosen by accident\n- Quoted grep patterns no longer trigger unnecessary permission prompts\n- Permission prompts no longer treat a number inside typed text, or Enter right after a number key, as an answer\n- Approving a plan keeps the permission mode you entered plan from, including Auto-review, instead of switching to ask\n- Dashboard now shows Esc:back when Esc returns to the screen you opened it from\n- Contextual hints no longer appear under a session load spinner\n- Messages sent from the welcome screen after /cd on the dashboard now run in the new folder\n- Ctrl+U on the welcome screen now acts only when the line that offers it is visible\n- Resuming large sessions is faster",
-  "url": "https://grok.com/product/build/changelog#v1.0.95",
-  "published": "2026-11-30",
-  "date_precision": "day",
-  "source": "https://cursor.com/docs/release-notes/rss.xml",
-  "first_seen": "2026-12-07",
-  "category": "feature",
-  "headline": "Grok Build 1.0.95",
-  "takeaway": "Approval prompts now handle narrow or short terminal windows without letting hidden options be chosen by accident",
-  "editor": "rules"
  },
  {
   "id": "6277e1034c14",
@@ -2182,21 +2092,6 @@
   "editor": "ai"
  },
  {
-  "id": "c15b7fb0d811",
-  "agent": "cursor",
-  "title": "Grok Build 1.0.94",
-  "body": "- --image flag lets headless prompts (-p, --prompt-file, etc.) attach image files\n- Auto-review failures now show a reason when the permission card is expanded with Ctrl+F\n- New grok mcp list-tools <name> prints the tools (with argument names) offered by the named MCP server, and grok mcp login <name> lets you sign in through the browser\n- Permission prompts now ask less often and show clearer options for Bash commands\n- Copies inside tmux 3.3+ now reach the terminal clipboard by default\n- Queued follow-up messages now send as soon as you press Enter\n- Sign-in that finishes after Esc still signs you in and shows a notice, and sign-in notices still appear when a startup session picker closes without a pick\n- --sandbox disabled now starts a session without confinement when no custom profile of that name exists\n- Shell permission prompts after an \"Always allow\" now start the cursor on \"Yes, proceed\" instead of the command-specific row\n- Turn token count now includes tokens from tool calls and their results\n- Login wait screen now shows the full sign-in URL wrapped across rows\n- MCP server sign-in in the /mcps panel now reruns a configured headers helper when one is available, instead of always starting OAuth",
-  "url": "https://grok.com/product/build/changelog#v1.0.94",
-  "published": "2026-11-25",
-  "date_precision": "day",
-  "source": "https://cursor.com/docs/release-notes/rss.xml",
-  "first_seen": "2026-12-07",
-  "category": "feature",
-  "headline": "Grok Build 1.0.94",
-  "takeaway": "New grok mcp list-tools <name> prints the tools (with argument names) offered by the named MCP server, and grok mcp login <name> lets you sign in through the browser",
-  "editor": "rules"
- },
- {
   "id": "935c7eec7f11",
   "agent": "gemini",
   "title": "Antigravity IDE 2.9.0",
@@ -2966,21 +2861,6 @@
   "editor": "ai"
  },
  {
-  "id": "c320168af1c7",
-  "agent": "cursor",
-  "title": "Grok Build 1.0.93",
-  "body": "- Collapsed shell rows now show links printed by shell commands so you can copy or open them without expanding\n- Subagent task output no longer shows a duplicate \"Worked for …\" line\n- Image paste with grok wrap now turns off both paste routes together, including when wrap requirements cannot be read\n- Pasted xAI API keys now retry on transient timeout errors\n- Subagent stop failure messages no longer repeat the prefix text\n- Queued follow-up messages still send when Enter is pressed repeatedly",
-  "url": "https://grok.com/product/build/changelog#v1.0.93",
-  "published": "2026-11-20",
-  "date_precision": "day",
-  "source": "https://cursor.com/docs/release-notes/rss.xml",
-  "first_seen": "2026-12-07",
-  "category": "feature",
-  "headline": "Grok Build 1.0.93",
-  "takeaway": "Collapsed shell rows now show links printed by shell commands so you can copy or open them without expanding",
-  "editor": "rules"
- },
- {
   "id": "cbfcf7773ddb",
   "agent": "grok",
   "title": "Grok Build 1.0.93",
@@ -3469,36 +3349,6 @@
   "headline": "Codex CLI adds GPT-6.2 Sol and Astra models",
   "takeaway": "GPT-6.2 Sol (default) and Astra are now in the model catalog, alongside a default TUI workspace, codex exec --remote, and /rc remote control.",
   "editor": "ai"
- },
- {
-  "id": "ff4275a49d71",
-  "agent": "cursor",
-  "title": "Grok Build 1.0.92",
-  "body": "- MCP tool results that contain images now include those images in headless streaming and JSON output\n- Clickable file:// links to local files now open the file the same way bare paths do\n- Question cards in minimal mode now keep the first option visible instead of scrolling it off-screen\n- Session resume errors now give the same helpful instruction on every route instead of suggesting the TUI picker\n- grok inspect now shows the hooks a headless run would actually load, with a note for those that still need folder trust\n- Image paste with grok wrap now works when Grok runs inside a remote tmux or through a second wrap\n- grok no longer watches every directory when only tracking the current git branch",
-  "url": "https://grok.com/product/build/changelog#v1.0.92",
-  "published": "2026-11-19",
-  "date_precision": "day",
-  "source": "https://cursor.com/docs/release-notes/rss.xml",
-  "first_seen": "2026-12-07",
-  "category": "feature",
-  "headline": "Grok Build 1.0.92",
-  "takeaway": "MCP tool results that contain images now include those images in headless streaming and JSON output",
-  "editor": "rules"
- },
- {
-  "id": "9743f05a1c54",
-  "agent": "cursor",
-  "title": "Grok Build 1.0.91",
-  "body": "- Arrow keys on the welcome screen now move through the menu directly from the prompt\n- Ctrl+F or /fork now offers to fork a session that another Grok window has open, shown as a notice instead of a turn-failed error\n- --system-prompt-file <path> lets you load a system prompt override from a file\n- -p now accepts flags after it and joins any extra words into the prompt; bare -p reads from stdin\n- Ctrl+[ and Ctrl+] now switch between all open sessions, including fresh ones that have no typed content yet\n- Headless JSON errors now preserve any reply text already printed before failure\n- Hooks list now shows the timeout and command of each hook on collapsed rows\n- Mouse wheel in Konsole now scrolls three lines per notch, as in Konsole itself\n- Direct MCP tool calls now truncate oversized results and spill them to files",
-  "url": "https://grok.com/product/build/changelog#v1.0.91",
-  "published": "2026-11-19",
-  "date_precision": "day",
-  "source": "https://cursor.com/docs/release-notes/rss.xml",
-  "first_seen": "2026-12-07",
-  "category": "feature",
-  "headline": "Grok Build 1.0.91",
-  "takeaway": "Arrow keys on the welcome screen now move through the menu directly from the prompt",
-  "editor": "rules"
  },
  {
   "id": "c6edb8b72f25",
@@ -4146,21 +3996,6 @@
   "editor": "ai"
  },
  {
-  "id": "baff5081cc7b",
-  "agent": "cursor",
-  "title": "Grok Build 1.0.90",
-  "body": "- /mcps now shows the hosted connectors section even before any have been added, and lets you re-authenticate a hosted connector with i then y to choose fresh permissions\n- Answering No with text on a subagent card shows the subagent reply in the main chat\n- Sessions switch models when their model is removed from the available list\n- Queued subagent messages no longer show the queued label or surrounding quotes; the marker reads read-only\n- Caret no longer disappears when typing fills the last row of the prompt\n- LaTeX math renders paired bars, \\middle, and angle brackets correctly\n- Terms notice disappears automatically once the matching account is known\n- Account, tier and access gate from a slow sign-in are applied even if they arrive after startup\n- Resumed long sessions show older history before queued prompts are sent\n- Local question cards no longer show an unused free-text input\n- Goal paused after 3 rounds without progress explains why it stopped itself\n- Tab completion list on very short terminals no longer hides the selected entry\n- Settings saves write only the keys you changed, and clearing a setting removes its key from config.toml\n- Background tasks interrupted by quitting a session show as cancelled\n- Headless --continue gives a clearer message when the local session list is permanently incomplete instead of always suggesting a retry\n- Outcome line for /compact appears before any prompt typed during the compaction\n- Worktree forks preserve the original…",
-  "url": "https://grok.com/product/build/changelog#v1.0.90",
-  "published": "2026-11-18",
-  "date_precision": "day",
-  "source": "https://cursor.com/docs/release-notes/rss.xml",
-  "first_seen": "2026-12-07",
-  "category": "feature",
-  "headline": "Grok Build 1.0.90",
-  "takeaway": "/mcps now shows the hosted connectors section even before any have been added, and lets you re-authenticate a hosted connector with i then y to choose fresh permissions",
-  "editor": "rules"
- },
- {
   "id": "2cb282e607d5",
   "agent": "grok",
   "title": "Grok Build 1.0.90",
@@ -4572,21 +4407,6 @@
   "editor": "ai"
  },
  {
-  "id": "8b3318a07cc0",
-  "agent": "cursor",
-  "title": "Grok Build 1.0.89",
-  "body": "- New /rename command on the dashboard renames the selected session without opening it\n- New /models command refreshes the available model list from the server\n- /hooks rows now show the hook file name and list settings in readable fields instead of dumping raw commands\n- /mcps now shows hosted sections expanded by default unless they contain more than ten servers\n- Enter on a workflow in the /workflows list now opens its file for viewing and searching\n- A new contextual hint appears when you keep collapsing thoughts while expand-all is on, showing the chord that turns it off\n- Typed or pasted answers on question cards are no longer misinterpreted as shortcuts\n- Ctrl+W now deletes the previous word in the dashboard dispatch and peek reply boxes\n- Dashboard peek still accepts keys and pastes while a dispatch send waits on an image\n- Background tasks and workflows now appear in the correct place in the transcript after resuming a session\n- grok mcp disable (and enable) now correctly stops servers inside already-running TUI sessions\n- grok inspect now reports the correct project .grok/config.toml or .mcp.json file for project-defined MCP servers\n- Block viewer search bar no longer selects the line hidden under it\n- Search and filter bars now show bad pattern when the regex is invalid\n- Question card lists no longer scroll past the last option while typing an answer\n- Dead links in replies now appear as plain text rather than clickable links\n- Phase timers after /goal pause now…",
-  "url": "https://grok.com/product/build/changelog#v1.0.89",
-  "published": "2026-11-17",
-  "date_precision": "day",
-  "source": "https://cursor.com/docs/release-notes/rss.xml",
-  "first_seen": "2026-12-07",
-  "category": "feature",
-  "headline": "Grok Build 1.0.89",
-  "takeaway": "New /rename command on the dashboard renames the selected session without opening it",
-  "editor": "rules"
- },
- {
   "id": "0b9607398e4a",
   "agent": "grok",
   "title": "Grok Build 1.0.89",
@@ -4880,21 +4700,6 @@
   "headline": "Codex CLI 0.169.1 maintenance release",
   "takeaway": "No verified release highlights are listed for this update; check the full GitHub compare link for details.",
   "editor": "ai"
- },
- {
-  "id": "db64e472e686",
-  "agent": "cursor",
-  "title": "Grok Build 1.0.88",
-  "body": "- /release-notes, /docs and /help now open when the dashboard is active\n- MCP servers can now specify a headers_helper command to provide dynamic request headers\n- Links keep showing the hand pointer when Cmd is pressed or released while the pointer rests on them\n- The dashboard peek now highlights the selected permission or question option with the same caret and band used elsewhere\n- Prompt border and mode banner now truncate long model or mode names with an ellipsis\n- Tokyo Night theme now dims the unfocused input border correctly\n- Selecting a multi-line field in a persona now highlights every row, and the collapsed-instructions hint shows the true remaining line count\n- Dashboard now labels actions \"Resume Session\" and \"Enable Worktree\", and the free-text row says \"Type your answer here\"\n- Welcome bar on narrow terminals keeps the current folder name visible by shortening the branch first\n- /resume search bar on narrow terminals no longer lets the filter chip cover the query text, and now shows which source filter is active when width permits\n- Scrollback now applies the same selection highlight to Task, Subagent and Workflow rows\n- Tasks pane on narrow terminals no longer paints buttons or timers over the status icon; filtering keeps each row's icon, time and buttons on its own row; keys act on the highlighted row; clicks in a scrolled pane select the task under the pointer; the pane no longer loses its search bar, shows stale rows after a filter update, or selects a…",
-  "url": "https://grok.com/product/build/changelog#v1.0.88",
-  "published": "2026-11-16",
-  "date_precision": "day",
-  "source": "https://cursor.com/docs/release-notes/rss.xml",
-  "first_seen": "2026-12-07",
-  "category": "feature",
-  "headline": "Grok Build 1.0.88",
-  "takeaway": "/release-notes, /docs and /help now open when the dashboard is active",
-  "editor": "rules"
  },
  {
   "id": "bb7df2822400",
@@ -5238,36 +5043,6 @@
   "editor": "ai"
  },
  {
-  "id": "df74502069a5",
-  "agent": "cursor",
-  "title": "Grok Build 1.0.87",
-  "body": "- Key hints in fullscreen dialogs now appear with consistent capitalization\n- Persona names and descriptions in the agents modal no longer overflow the window when they contain wide characters\n- The /mcps panel in minimal mode now shows the same loading, error and layout style as the full view, plus a search bar and the full set of action hints, and opens forms when their keys are pressed\n- Dragging to select text now skips collapsed tool calls and the turn summary line, copying only the actual conversation\n- Typing on the permission card now sends your text as feedback to the model instead of changing the selected row\n- Text left by another program on the same terminal is now cleared at the end of a tool call, the end of a turn, or when the window regains focus\n- Cmd+A now selects the entire prompt text when using the Rex terminal\n- Links in replies now highlight when you move the mouse over them, showing they can be clicked\n- Resume search snippets now fit the list width and keep the matching text visible instead of cutting it off\n- Expanded agent details in /agents now end with an ellipsis instead of being clipped at the modal edge\n- /voice on macOS now tells you exactly which app (your terminal) is missing Microphone permission and how to fix it\n- Voice error messages are now saved to scrollback when the toast cuts them off, and toast text no longer shows stray spaces or double ellipses\n- Settings rows in very narrow terminals now show their label instead of a cut…",
-  "url": "https://grok.com/product/build/changelog#v1.0.87",
-  "published": "2026-11-14",
-  "date_precision": "day",
-  "source": "https://cursor.com/docs/release-notes/rss.xml",
-  "first_seen": "2026-12-07",
-  "category": "feature",
-  "headline": "Grok Build 1.0.87",
-  "takeaway": "Key hints in fullscreen dialogs now appear with consistent capitalization",
-  "editor": "rules"
- },
- {
-  "id": "9e72ff849128",
-  "agent": "cursor",
-  "title": "Grok Build 1.0.86",
-  "body": "- Pretty mode shows reference-style links the same as inline links\n- Loading messages and input placeholders use a consistent Unicode ellipsis character\n- Resume session cards keep long text and their ellipsis on a single line\n- Auth token box on the welcome screen has rounded corners\n- Long file paths shown in narrow columns stay recognizable\n- Settings toggles and feedback messages use consistent labels\n- Status messages and terminal titles follow consistent capitalization\n- Todo lists in goal overlays match the main Todo pane styling\n- /export status messages match the style of other notices\n- List tool rows show the correct number of files and folders\n- The transcript line for nothing to retry no longer ends with a period\n- Message previews and picker rows no longer get cut off by wide characters\n- Pending action labels in the extensions modal start with a capital letter\n- Image preview overlays show dimensions with the multiplication sign\n- Minimal-mode /mcps list shows server source and tool summaries\n- Result notices after extension actions stay visible as long as other messages\n- Feedback and settings modals show an Esc hint when the terminal is too small\n- Toast messages for settings resets and voice errors follow a consistent format\n- Update notices on the welcome screen align consistently\n- Error messages for failed actions include the reason in a single sentence, and errors for grok -p --resume when other flags are present are clearer\n- The cancel-turn panel…",
-  "url": "https://grok.com/product/build/changelog#v1.0.86",
-  "published": "2026-11-14",
-  "date_precision": "day",
-  "source": "https://cursor.com/docs/release-notes/rss.xml",
-  "first_seen": "2026-12-07",
-  "category": "feature",
-  "headline": "Grok Build 1.0.86",
-  "takeaway": "Pretty mode shows reference-style links the same as inline links",
-  "editor": "rules"
- },
- {
   "id": "886fc31fea5f",
   "agent": "grok",
   "title": "Hotel search and rooms to compare (iPhone 1.25.0)",
@@ -5371,21 +5146,6 @@
   "headline": "Antigravity CLI 1.5.9",
   "takeaway": "Added the run_workflow tool for everyone: the agent can run a Python workflow script that fans work out to many subagents in parallel or in stages and then combines their results. It uses the Python…",
   "editor": "rules"
- },
- {
-  "id": "ea701e3f89ad",
-  "agent": "cursor",
-  "title": "Grok Build 1.0.85",
-  "body": "- Question, MCP input, and plan-approval cards now send the same terminal notification as permission requests\n- The /resume picker now searches session contents as you type and lets you open a match\n- /skills with a name now opens the Skills tab filtered to that name\n- Slash command autocomplete now shows each command's argument hint after the name\n- grok inspect now counts hooks and MCP servers from inline plugins\n- --fork-session alone now starts a new session instead of failing\n- Double-clicking a thinking block now selects text instead of folding or expanding it\n- Network-restricted sandbox profiles now start on a Mac when OrbStack is installed\n- Typing a full skill name in the slash menu now reliably selects the exact match\n- Dashboard dispatch box now correctly labels what Enter does when a row is selected\n- An unchanged plan-revision draft is no longer shown again after it is sent\n- A subagent that hits its turn limit now returns its work and wakes the parent\n- Session titles no longer show raw color codes or control characters\n- Follow-ups sent into a running turn are no longer dropped when that turn stops at its cap or on repeated tool calls\n- A second Ctrl+C within one second now arms quit instead of cancelling the next queued prompt\n- Clicks on a hidden question-card answer no longer move the caret\n- Dictation no longer starts a new recording while the last clip is still processing\n- The stop panel now closes when the turn it belongs to finishes\n- Ctrl+C now…",
-  "url": "https://grok.com/product/build/changelog#v1.0.85",
-  "published": "2026-11-13",
-  "date_precision": "day",
-  "source": "https://cursor.com/docs/release-notes/rss.xml",
-  "first_seen": "2026-12-07",
-  "category": "feature",
-  "headline": "Grok Build 1.0.85 adds live /resume search and /skills filtering",
-  "takeaway": "You can search session contents as you type in /resume, filter /skills by name, and get terminal notifications for question and plan-approval cards.",
-  "editor": "ai"
  },
  {
   "id": "37a260174e50",
@@ -5824,21 +5584,6 @@
   "category": "feature",
   "headline": "Codex CLI 0.168.0 adds side-by-side chats and audio attachments",
   "takeaway": "Enable features.tui_workspace for split-pane side chats, attach audio recordings, browse model providers, and generate GIFs with features.image_generation_animation.",
-  "editor": "ai"
- },
- {
-  "id": "f52c2ece4f5f",
-  "agent": "cursor",
-  "title": "Grok Build 1.0.84",
-  "body": "- Open /model and /context-window dropdowns now update their rows and markers immediately when the session's model list changes\n- Model picker now updates its list live when your account models change or another client switches the model\n- A newer settings pick is no longer overwritten by a delayed older write\n- grok update now explains when it ran from a different copy and what to do next\n- API-key model note now appears only in the first list the user actually sees and does not reappear under modals\n- Pressing Ctrl+N on a mid-session sign-in screen no longer opens an extra session after you later sign in\n- Shift+Enter (or Alt+Enter) in multiline mode now correctly sends a line that ends with a backslash\n- Send-now and double-Enter no longer cancel a turn that the first press just started\n- Typing long answers on short terminals no longer crashes\n- Queued follow-ups are no longer lost when a permission prompt is rejected or cancelled\n- Double-tapping Ctrl+O in minimal mode on Apple Terminal no longer cancels the just-sent prompt",
-  "url": "https://grok.com/product/build/changelog#v1.0.84",
-  "published": "2026-11-12",
-  "date_precision": "day",
-  "source": "https://cursor.com/docs/release-notes/rss.xml",
-  "first_seen": "2026-12-07",
-  "category": "fix",
-  "headline": "Grok Build 1.0.84 fixes live model list updates and multiline sends",
-  "takeaway": "Model pickers update live when account models change, and Shift+Enter in multiline mode no longer breaks on trailing backslashes.",
   "editor": "ai"
  },
  {
@@ -6423,51 +6168,6 @@
   "headline": "Claude Code 2.1.323",
   "takeaway": "Added Code Mode, an experimental opt-in in which Claude writes JavaScript to call its tools; see https://code.claude.com/docs/en/code-mode to turn it on, or to turn it off for an organization",
   "editor": "rules"
- },
- {
-  "id": "7991ac9cd9fc",
-  "agent": "cursor",
-  "title": "Grok Build 1.0.83",
-  "body": "- Welcome screens display correctly on terminals with one or two rows or fewer than eight columns\n- A follow-up click after you accept the consent notice or trust a folder no longer acts on the next screen before it is drawn\n- Bundled MinGit on Windows uses the schannel backend for HTTPS operations",
-  "url": "https://grok.com/product/build/changelog#v1.0.83",
-  "published": "2026-11-11",
-  "date_precision": "day",
-  "source": "https://cursor.com/docs/release-notes/rss.xml",
-  "first_seen": "2026-12-07",
-  "category": "fix",
-  "headline": "Grok Build 1.0.83 fixes small-terminal welcome screens and Windows HTTPS",
-  "takeaway": "Welcome screens render on tiny terminals, accidental post-consent clicks are ignored, and bundled MinGit on Windows uses schannel for HTTPS.",
-  "editor": "ai"
- },
- {
-  "id": "7e62c59a775b",
-  "agent": "cursor",
-  "title": "Grok Build 1.0.82",
-  "body": "- grok update now delegates to the self-updating build in ~/.grok/bin when needed\n- Enter (or Ctrl+F) expands or collapses long user messages directly in the transcript\n- The API-key model note now appears only the first time you open any model list and never again\n- New minimal sandbox profile and workspace_write option let custom profiles control launch-folder writes\n- Ctrl+O now copies the latest assistant reply\n- Sign-in screen now renders correctly on the legacy Windows console, and starts fresh after logout or a cancelled login\n- Hooks no longer share an identity when Grok's own Node settings are present\n- Folder trust prompt no longer accepts keystrokes typed before the question appears on screen\n- Queued prompt edits keep your composer draft when the queued row disappears under an open question\n- Caret no longer flickers when resizing the window in minimal mode or opening the sign-in chooser\n- grok -p --resume now requires a valid session ID and refuses empty values early\n- Drag selection from transcript text now autoscrolls immediately at the pane edge\n- /debug tps excludes model retry and auto-compaction waits from the tokens-per-second rate\n- Windows Git helpers now use the bundled MinGit binary\n- Up arrow in a question's text answer moves to the previous option when at the top line\n- Headless runs no longer trigger unnecessary turn-summary model calls\n- Copied text from tables, question cards and the fullscreen viewer now includes backticks around inline code\n-…",
-  "url": "https://grok.com/product/build/changelog#v1.0.82",
-  "published": "2026-11-11",
-  "date_precision": "day",
-  "source": "https://cursor.com/docs/release-notes/rss.xml",
-  "first_seen": "2026-12-07",
-  "category": "feature",
-  "headline": "Grok Build 1.0.82 adds minimal sandbox profile and Ctrl+O reply copy",
-  "takeaway": "Custom sandboxes can control launch-folder writes via workspace_write, Ctrl+O copies the latest reply, and Enter/Ctrl+F toggles long messages.",
-  "editor": "ai"
- },
- {
-  "id": "e48896a7eea9",
-  "agent": "cursor",
-  "title": "Grok Build 1.0.81",
-  "body": "- Tasks pane and list panes now correctly align search status and truncate scheduled-task previews when prompts contain wide Unicode characters\n- Labels for MCP servers, LSP servers and URL copy hints now use consistent uppercase spelling throughout the UI\n- Foldable rows in modals now show a down chevron when open, making expanded groups easier to distinguish from leaf rows\n- Send-now and interjection failure toasts now clearly state the original error before noting the requeue; fork refusals use consistent wording\n- One-sentence system notices, slash errors, modal messages, plan-approval notices and CLI success messages no longer end with a period\n- Navigation hints in several modal footers now consistently use arrow keys instead of j/k\n- Key hints throughout the UI now use consistent Ctrl+ notation and Title-case key names\n- Collapsible rows now use the same disclosure glyphs everywhere and fall back correctly on legacy consoles\n- Contextual tips for SSH wrap, word selection and context usage now match the style of other tips\n- Long pasted content previews now show an ellipsis that renders correctly on all terminals\n- Selected rows in the feedback Drafts list now show the same highlight band used elsewhere; other text colors are consistent\n- Plan approval status now reads \"Waiting for plan approval\" and the empty command-pattern field uses sentence case\n- Various labels throughout settings, goal details and titles now use consistent sentence case\n- Terminal window titles…",
-  "url": "https://grok.com/product/build/changelog#v1.0.81",
-  "published": "2026-11-11",
-  "date_precision": "day",
-  "source": "https://cursor.com/docs/release-notes/rss.xml",
-  "first_seen": "2026-12-07",
-  "category": "fix",
-  "headline": "Grok Build 1.0.81 standardizes UI labels, key hints, and toast errors",
-  "takeaway": "Send-now failure toasts now show the original error, and UI labels, disclosure glyphs, and arrow-key navigation hints are consistent across modals.",
-  "editor": "ai"
  },
  {
   "id": "6d3b51c3bf2e",
@@ -7179,21 +6879,6 @@
   "editor": "rules"
  },
  {
-  "id": "43f9d02159e8",
-  "agent": "cursor",
-  "title": "Grok Build 1.0.80",
-  "body": "- Failed web fetches now show the actual error reason when expanded\n- Grep results now display tab characters as spaces so columns line up correctly\n- Thinking blocks stay expanded while streaming after pressing Ctrl+E to expand all\n- Pending todos now render correctly on legacy Windows consoles\n- Usage modal no longer clips the credit bar or billing URL on narrow terminals\n- Numbered lists in workflow phases and tool search now align correctly for 10+ items\n- Read headers and video overlays now handle narrow terminals and CJK text correctly\n- Dashboard peek now shows all options and keeps input visible on narrow terminals, and uses compact session rows at 40-43 columns\n- Scrollback glyphs now render correctly on legacy Windows consoles\n- Plan review buttons remain visible and clickable on narrower terminals\n- Shift+drag selection beside the scrollbar no longer copies an extra block character at the end of each row\n- Large pasted text no longer stalls for many seconds when the terminal lacks bracketed-paste support\n- Faster startup on Linux when the system bus is slow or unresponsive, and when a Kitty-capable terminal never answers the keyboard protocol query",
-  "url": "https://grok.com/product/build/changelog#v1.0.80",
-  "published": "2026-11-09",
-  "date_precision": "day",
-  "source": "https://cursor.com/docs/release-notes/rss.xml",
-  "first_seen": "2026-12-07",
-  "category": "fix",
-  "headline": "Grok Build 1.0.80 fixes narrow-terminal layouts and web fetch errors",
-  "takeaway": "Failed web fetches show the actual error reason, grep aligns tabs, and usage modals, plan buttons, and legacy Windows consoles render cleanly.",
-  "editor": "ai"
- },
- {
   "id": "4869d53dbfa2",
   "agent": "gemini",
   "title": "Antigravity IDE extensions 1.12.0",
@@ -7630,21 +7315,6 @@
   "editor": "rules"
  },
  {
-  "id": "6898705f9d58",
-  "agent": "cursor",
-  "title": "Grok Build 1.0.79",
-  "body": "- /rewind now works in place for paged sessions without reloading every turn\n- Link cards now appear by default for links that cannot be opened\n- /vim-mode all enables full Vim editing inside the agent prompt\n- Auto-review mode now tints the entire prompt bar blue, matching plan and ask modes\n- /doctor now warns when tmux holds Esc for more than 50 ms\n- Vim Normal mode now appears as a section in the keyboard shortcuts cheatsheet when enabled\n- End-of-turn marker now shows how many background commands are still running\n- Copy buttons under code blocks remain clickable while slash or other menus are open\n- Deleted sessions no longer appear in resume lists or title searches\n- Delete error messages now show their full text instead of being cut off\n- Text remains visible when running through an 8-color tmux session\n- Authentication error messages during sign-in no longer repeat the underlying cause\n- Ctrl+E in minimal mode now moves the cursor to the end of line when editing a draft\n- macOS documentation now recommends Ctrl+V to paste screenshots\n- Mermaid diagrams now correctly break lines on \\n and <br> instead of printing the literal characters\n- MCP sign-in URL copy feedback now correctly indicates verification status\n- Double-clicking a view close no longer accidentally stops a background task or subagent\n- Tab completion now works immediately after startup even before skills load\n- Saved feedback drafts now open correctly from the full session view\n- Markdown links…",
-  "url": "https://grok.com/product/build/changelog#v1.0.79",
-  "published": "2026-11-08",
-  "date_precision": "day",
-  "source": "https://cursor.com/docs/release-notes/rss.xml",
-  "first_seen": "2026-12-07",
-  "category": "feature",
-  "headline": "Grok Build 1.0.79 adds /vim-mode all and in-place /rewind",
-  "takeaway": "Full Vim editing works inside the agent prompt, /rewind no longer reloads every turn, and /doctor warns if tmux holds Esc over 50 ms.",
-  "editor": "ai"
- },
- {
   "id": "18ee98983f97",
   "agent": "grok",
   "title": "Grok Build 1.0.79",
@@ -7688,21 +7358,6 @@
   "headline": "Antigravity App 2.29.1",
   "takeaway": "Voice mode fixes for sign-in, links, and transcripts",
   "editor": "rules"
- },
- {
-  "id": "3a95782716be",
-  "agent": "cursor",
-  "title": "Grok Build 1.0.78",
-  "body": "- @ file chips can now be edited in place; typed @~/ paths resolve to the home folder\n- Dragging in the transcript now selects and copies colored text across message blocks instead of whole blocks\n- @ mentions now support :N line suffixes and @!hidden files\n- Always-approve help text now correctly says the setting is saved to config\n- Dropped-image notice no longer appears inside the user's own message in transcripts or history\n- grok update --channel now gives a clear error and steps when bin/grok was installed by npm\n- grok update and channel switches now work correctly for Homebrew cask installs and show the right commands\n- grok export of sessions containing large shell output is now faster and uses less memory",
-  "url": "https://grok.com/product/build/changelog#v1.0.78",
-  "published": "2026-11-06",
-  "date_precision": "day",
-  "source": "https://cursor.com/docs/release-notes/rss.xml",
-  "first_seen": "2026-12-07",
-  "category": "feature",
-  "headline": "Grok Build 1.0.78 adds :N line suffixes and @!hidden file mentions",
-  "takeaway": "@ file chips edit in place with @~/ home resolution, transcript dragging copies colored text, and grok export is faster with large shell output.",
-  "editor": "ai"
  },
  {
   "id": "bcf5bca79173",
@@ -8227,21 +7882,6 @@
   "editor": "rules"
  },
  {
-  "id": "0e4f3435ab46",
-  "agent": "cursor",
-  "title": "Grok Build 1.0.77",
-  "body": "- [ui] kitty_keyboard = \"query\" lets Shift+Enter insert newlines in unidentified terminals\n- Quote copy now preserves & in links, and double-clicks no longer fold thoughts when missing text\n- MCP server connections no longer restart unnecessarily on session reloads or updates\n- Ctrl+L now works on more screens, and copy hints match what actually copies to the clipboard\n- Context usage shown in the footer no longer drops to zero or shows stale values after a rewind\n- Rows in the /resume list now expand and collapse the same way they do inside a session",
-  "url": "https://grok.com/product/build/changelog#v1.0.77",
-  "published": "2026-11-05",
-  "date_precision": "day",
-  "source": "https://cursor.com/docs/release-notes/rss.xml",
-  "first_seen": "2026-12-07",
-  "category": "feature",
-  "headline": "Grok Build 1.0.77 adds kitty_keyboard = \"query\" for Shift+Enter",
-  "takeaway": "Shift+Enter inserts newlines in unidentified terminals, MCP servers avoid unnecessary restarts, and context usage stays accurate after a rewind.",
-  "editor": "ai"
- },
- {
   "id": "bb1040b07ff4",
   "agent": "grok",
   "title": "Grok Build 1.0.77",
@@ -8375,36 +8015,6 @@
   "headline": "Build Live Apps in Cursor",
   "takeaway": "Agents have lowered the cost of writing code, but most apps and tools that users build never make it off of localhost.",
   "editor": "rules"
- },
- {
-  "id": "716860e2b3f5",
-  "agent": "cursor",
-  "title": "Grok Build 1.0.76",
-  "body": "- Ctrl+L redraws the screen after a terminal clear without flashing\n- Shell commands correctly handle startup functions containing special characters",
-  "url": "https://grok.com/product/build/changelog#v1.0.76",
-  "published": "2026-11-04",
-  "date_precision": "day",
-  "source": "https://cursor.com/docs/release-notes/rss.xml",
-  "first_seen": "2026-12-07",
-  "category": "fix",
-  "headline": "Grok Build 1.0.76 fixes Ctrl+L screen redraws and shell startup",
-  "takeaway": "Ctrl+L redraws without flashing after a terminal clear, and shell commands handle startup functions with special characters.",
-  "editor": "ai"
- },
- {
-  "id": "197ad83fe74b",
-  "agent": "cursor",
-  "title": "Grok Build 1.0.75",
-  "body": "- Permission rules that do not load, such as a rule that does not parse or a .claude/settings.json that is not valid JSON, show a warning when a session opens instead of being skipped silently\n- Cmd+Up/Cmd+Down and Ctrl+Home/Ctrl+End move the cursor to the start or end of the whole prompt, and with Shift they select to there\n- Send now shows as Enter Enter in the footer where Ctrl+Enter arrives as plain Enter, such as inside tmux with its default settings\n- Clicking a link or file that cannot open, such as over SSH with no display, shows why, for example \"Can't open links over SSH\"\n- Left on an empty prompt opens the dashboard from any session or the welcome screen, not only from a session you opened from the dashboard\n- Workflow status lines say how many agents are still running instead of how many exist\n- Ctrl+L in the scrollback adds the selected message or highlighted text to the prompt as a quote; open Extensions with /plugins instead\n- Notes above a queued prompt, such as a model switch result or a ready worktree, stay on screen when the prompt starts instead of scrolling out of view\n- Stop buttons in the dock stop a background run while its approval card is open, instead of doing nothing until you answer the card\n- Rejecting a change keeps edits you saved to the file yourself, even when Grok missed the save, instead of overwriting them\n- grok --resume <id> opens the session in the folder it was recorded in, wherever you launch Grok from, instead of refusing\n-…",
-  "url": "https://grok.com/product/build/changelog#v1.0.75",
-  "published": "2026-11-04",
-  "date_precision": "day",
-  "source": "https://cursor.com/docs/release-notes/rss.xml",
-  "first_seen": "2026-12-07",
-  "category": "feature",
-  "headline": "Grok Build 1.0.75 warns on invalid permission rules at session open",
-  "takeaway": "Broken .claude/settings.json or unparseable rules surface warnings instead of failing silently, and Cmd+Up/Down or Ctrl+Home/End jump the prompt.",
-  "editor": "ai"
  },
  {
   "id": "ed18263f7462",
@@ -8887,21 +8497,6 @@
   "headline": "Claude Code 2.1.317",
   "takeaway": "Added a warning to /schedule when a new cloud scheduled task gets connectors you did not ask for, with how to remove them",
   "editor": "rules"
- },
- {
-  "id": "a8adc90fdac7",
-  "agent": "cursor",
-  "title": "Grok Build 1.0.74",
-  "body": "- Messages between subagents appear as left-aligned rows under the bullet that name the sender and recipient, replacing the centered rows\n- Shift+Enter inserts a newline in VS Code and other xterm.js-based terminals that use the Kitty keyboard protocol\n- /mcps: when a browser cannot open an MCP server's sign-in URL, the URL shows in a panel you can copy with c or the [copy the url] button\n- Shell approval cards say when Auto-review blocked a command or could not review it, and Ctrl+F shows the reviewer's explanation\n- ! mode Tab completion offers commands installed as symlinks, such as Homebrew, npm, rustup and Debian alternatives binaries\n- Quotes in replies get a [Copy] button that copies the whole quote as Markdown without its > markers\n- Named subagent links open on a plain click, so they work over SSH from macOS where a modified click cannot reach Grok\n- @ paths outside the workspace: an @ path that starts with /, ~/ or ../ lists files from that folder; set [ui] at_picker_outside_workspace = false to turn it off\n- Picked @ files in the prompt can be edited in place: Backspace at the end of one reopens the picker on its path, and Left or Right puts the cursor inside it to change the path\n- Built-in skills, agents and workflows are refreshed when their local cache's manifest is missing or corrupt, instead of staying outdated or failing every sync\n- Ctrl+Y on a question card no longer closes it without an answer; while you type an answer, it pastes back text cut with…",
-  "url": "https://grok.com/product/build/changelog#v1.0.74",
-  "published": "2026-11-02",
-  "date_precision": "day",
-  "source": "https://cursor.com/docs/release-notes/rss.xml",
-  "first_seen": "2026-12-07",
-  "category": "feature",
-  "headline": "Grok Build 1.0.74 adds Shift+Enter newlines in VS Code and xterm.js",
-  "takeaway": "VS Code terminals support Shift+Enter newlines, /mcps shows copyable sign-in URLs, and shell approval cards explain Auto-review blocks.",
-  "editor": "ai"
  },
  {
   "id": "8e7b0d93e5e7",
@@ -9699,21 +9294,6 @@
   "editor": "rules"
  },
  {
-  "id": "b9817f1d64cf",
-  "agent": "cursor",
-  "title": "Grok Build 1.0.73",
-  "body": "- Page Up/Page Down, Home and End move the selection in /skills and other pickers\n- Automatic updates stop retrying a new version that fails to start on this machine until a newer version is out, and each launch says to run grok update to see why\n- Gruvbox dark theme (gruvbox-dark-hard), selectable with /theme\n- Start in multiline in /settings ([ui] multiline_default) starts new sessions and the dashboard in multiline mode, where Enter inserts a newline\n- Windows: quitting Grok ends grok.exe once the terminal is restored, so the shell no longer sometimes waits with no prompt\n- Several Send nows in a row no longer label the turns they stop \"Turn cancelled by user\" or jump the transcript view\n- --restore-code: when the code restore fails, your uncommitted and untracked files stay in the working tree instead of in a stash\n- Windows: shortcuts typed with Shift-held symbols or AZERTY digit keys work\n- Queued images show as green chips in the queue pane, as in the prompt\n- Typing while the transcript has focus moves any character, including non-ASCII text, to the prompt, and leaves a pending card or plan approval as it is\n- Worktree creation notes stay on screen when a queued prompt starts\n- Session load errors show the whole reason instead of cutting out the middle of a long message\n- Lines with | that are not a Markdown table wrap like other text instead of being cut off at the terminal edge\n- Transcript selection stays on the same row when a row above it is removed\n- Kitty…",
-  "url": "https://grok.com/product/build/changelog#v1.0.73",
-  "published": "2026-10-28",
-  "date_precision": "day",
-  "source": "https://cursor.com/docs/release-notes/rss.xml",
-  "first_seen": "2026-12-07",
-  "category": "feature",
-  "headline": "Grok Build 1.0.73 adds gruvbox-dark-hard theme and multiline default",
-  "takeaway": "You can start sessions in multiline mode via [ui] multiline_default, pick gruvbox-dark-hard in /theme, and keep working trees intact on --restore-code failure.",
-  "editor": "ai"
- },
- {
   "id": "50456860c1f7",
   "agent": "grok",
   "title": "Grok Build 1.0.73",
@@ -9916,21 +9496,6 @@
   "editor": "rules"
  },
  {
-  "id": "1ee56a28a704",
-  "agent": "cursor",
-  "title": "Grok Build 1.0.72",
-  "body": "- Relative file paths in the agent's output, such as src/app/main.rs, open on click when the file exists under the session's folder, as absolute paths already do\n- Subagent and background task ids mentioned in the transcript open that subagent's view or the task's output on click\n- Pull-request numbers such as #123 in the agent's replies open that pull request on the session repository's forge\n- Subagents named in a reply show as the subagent's label instead of its raw id once the reply finishes, as a link that opens its transcript\n- /workflow runs detail view: → or a click focuses a phase's agent list, ↑/↓ pick an agent, Enter opens it, and ← returns to the phases\n- Feedback draft rows show on their own instead of inside a group of tool rows, and opening one shows the /feedback Drafts tab with that draft selected\n- Warp: clicking a URL that wraps across rows opens the whole URL instead of only its first row\n- /delete confirmation starts on Cancel, so pressing Enter no longer deletes the session; press 1 to delete\n- Max thoughts width (/settings, [ui].max_thoughts_width) sets how wide thinking blocks wrap; it previously had no effect\n- Dashboard shows the new folder on the dispatch box's top border right after a Ctrl+L or /cd pick\n- Custom models on the Responses API with a custom base_url no longer fail every turn with an HTTP 400 schema error for use_tool\n- /feedback Drafts tab keeps the selected draft when the list reloads, such as after leaving Drafts and coming back\n-…",
-  "url": "https://grok.com/product/build/changelog#v1.0.72",
-  "published": "2026-10-27",
-  "date_precision": "day",
-  "source": "https://cursor.com/docs/release-notes/rss.xml",
-  "first_seen": "2026-12-07",
-  "category": "feature",
-  "headline": "Grok Build 1.0.72 makes relative paths, PRs, and subagent IDs clickable",
-  "takeaway": "Clicking relative file paths, #123 PR numbers, or subagent/task IDs in agent replies opens them directly, and /workflow runs detail gains arrow navigation.",
-  "editor": "ai"
- },
- {
   "id": "67576c9813e4",
   "agent": "gemini",
   "title": "Antigravity IDE extensions 1.0.0",
@@ -10124,21 +9689,6 @@
   "headline": "Claude Code 2.1.312",
   "takeaway": "Added oidc.user_id_claim to the Claude apps gateway, to identify people by an id_token claim other than sub, such as Microsoft Entra ID's oid",
   "editor": "rules"
- },
- {
-  "id": "b3d321d86640",
-  "agent": "cursor",
-  "title": "Grok Build 1.0.71",
-  "body": "- ui.single_ctrl_c_quit = true lets a single Ctrl+C quit when no draft or unfinished work would be lost. It is also under Editor in /settings; the default still asks for a second press\n- Image chips in the prompt use the same green as sent images in the transcript\n- Hovering an image chip in the transcript shows the image that was sent, or why it was not attached\n- Hooks accept \"failClosed\": true: when such a hook times out or crashes, the tool call is denied or the prompt is blocked instead of going ahead\n- Vim editing in the prompt (experimental): set [keys] vim = \"all\" in config.toml for Insert and Normal modes with vim motions, operators, counts and undo. The prompt's info line shows NORMAL or INSERT\n- Inline images display in Noctty on Windows\n- Answers to the agent's questions show one row per question and answer, and end in … only when the text is cut\n- Prompt vim cursor is a block in Normal mode and a bar in Insert mode; ui.cursor_blink sets whether they blink\n- Minimal mode starts its info row with the prompt's vim mode (NORMAL or INSERT), and NORMAL is shown in bold\n- Image chips in your messages stay whole on one row when the message wraps\n- Images the server rejects are removed from the conversation, so the notice that images were left out no longer repeats, and grows, on every later turn\n- Feedback draft rows show the draft's state: drafted, declined, cancelled or failed\n- A slash menu closed with Esc no longer reopens by itself when the command list refreshes,…",
-  "url": "https://grok.com/product/build/changelog#v1.0.71",
-  "published": "2026-10-26",
-  "date_precision": "day",
-  "source": "https://cursor.com/docs/release-notes/rss.xml",
-  "first_seen": "2026-12-07",
-  "category": "feature",
-  "headline": "Grok Build 1.0.71 adds failClosed hooks and experimental prompt Vim",
-  "takeaway": "Hooks with \"failClosed\": true block tool calls on crash or timeout, ui.single_ctrl_c_quit = true enables single Ctrl+C exit, and [keys] vim = \"all\" adds Vim mode.",
-  "editor": "ai"
  },
  {
   "id": "ea328cfc2e76",
@@ -10520,36 +10070,6 @@
   "category": "feature",
   "headline": "Antigravity CLI 1.4.7",
   "takeaway": "Added lastUserInput to the JSON that hook commands receive on stdin, so a hook can inspect the latest message you sent, for example to screen prompts before the agent acts on them.",
-  "editor": "rules"
- },
- {
-  "id": "42526eb665ba",
-  "agent": "cursor",
-  "title": "Grok Build 1.0.70",
-  "body": "- Answered questions now have a blank line between them, except in compact mode (/compact-mode)\n- /plugins now counts only the plugin skills that load, and says how many were skipped because they link outside the plugin folder",
-  "url": "https://grok.com/product/build/changelog#v1.0.70",
-  "published": "2026-10-23",
-  "date_precision": "day",
-  "source": "https://cursor.com/docs/release-notes/rss.xml",
-  "first_seen": "2026-12-07",
-  "category": "fix",
-  "headline": "Grok Build 1.0.70 spaces answered questions and fixes /plugins counts",
-  "takeaway": "Answered questions get a blank line between them outside /compact-mode, and /plugins reports only loaded skills plus how many external links were skipped.",
-  "editor": "ai"
- },
- {
-  "id": "8d86d0b59e9f",
-  "agent": "cursor",
-  "title": "Grok Build 1.0.69",
-  "body": "- Dashboard directory grouping now shows a header with the folder path and agent count above each folder of agents\n- Dashboard location (branch and folder) now sits on the dispatch box top border instead of its own header row\n- /resume on the dashboard now lists sessions from every folder, with the current folder and its checkouts first\n- Welcome menu now lists Resume session (Ctrl+R) above New worktree (Ctrl+W)\n- [ui] simple_mode is retired and no longer has any effect; sessions always open with the prompt focused\n- grok doctor and /doctor now point out a leftover [ui] vim_mode key (now [keys] vim) or the retired [ui] simple_mode key in your config\n- Quitting Grok returns you to your shell sooner",
-  "url": "https://grok.com/product/build/changelog#v1.0.69",
-  "published": "2026-10-23",
-  "date_precision": "day",
-  "source": "https://cursor.com/docs/release-notes/rss.xml",
-  "first_seen": "2026-12-07",
-  "category": "feature",
-  "headline": "Grok Build 1.0.69",
-  "takeaway": "Dashboard directory grouping now shows a header with the folder path and agent count above each folder of agents",
   "editor": "rules"
  },
  {

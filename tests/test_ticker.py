@@ -132,14 +132,24 @@ Adds another editor integration fix.
 
     def test_extra_rss_uses_guid_so_same_day_updates_do_not_collide(self):
         xml = """<?xml version='1.0'?><rss version='2.0'><channel>
+        <link>https://cursor.com/docs/release-notes</link>
         <item><title>Origin CLI: October 28, 2026 release</title><link>https://x#one</link><guid>origin-cli:one</guid><pubDate>Wed, 28 Oct 2026 00:00:00 GMT</pubDate><description>First update.</description></item>
         <item><title>Origin CLI: October 28, 2026 release</title><link>https://x#two</link><guid>origin-cli:two</guid><pubDate>Wed, 28 Oct 2026 00:00:00 GMT</pubDate><description>Second update.</description></item>
         </channel></rss>"""
         items = sources.parse_rss("cursor", xml, "source", "https://x", guid_ids=True)
         self.assertNotEqual(items[0]["id"], items[1]["id"])
 
+    def test_foreign_rss_channel_is_rejected(self):
+        xml = """<?xml version='1.0'?><rss version='2.0'><channel>
+        <title>Grok Build Changelog</title><link>https://grok.com/product/build/changelog</link>
+        <item><title>Grok Build 2.0.9</title><link>https://grok.com/product/build/changelog#v2.0.9</link><pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate><description>Update.</description></item>
+        </channel></rss>"""
+        with self.assertRaisesRegex(ValueError, "foreign host"):
+            sources.parse_rss("cursor", xml, "https://cursor.com/docs/release-notes/rss.xml", "https://cursor.com/docs/release-notes", guid_ids=True)
+
     def test_codex_changelog_drops_duplicate_cli_releases(self):
         xml = """<?xml version='1.0'?><rss version='2.0' xmlns:content='http://purl.org/rss/1.0/modules/content/'><channel>
+        <link>https://developers.openai.com/</link>
         <item><title>Codex CLI Release: 0.172.0</title><link>https://x/cli</link><pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate><content:encoded># CLI\n- Duplicate release notes</content:encoded></item>
         <item><title>Codex app</title><link>https://x/app</link><pubDate>Mon, 23 Nov 2026 00:00:00 GMT</pubDate><content:encoded># Codex app\n## New features\n- Open CSV files as tables</content:encoded></item>
         </channel></rss>"""
@@ -150,6 +160,7 @@ Adds another editor integration fix.
 
     def test_codex_changelog_keeps_cli_releases_missing_from_github_window(self):
         xml = """<?xml version='1.0'?><rss version='2.0'><channel>
+        <link>https://developers.openai.com/</link>
         <item><title>Codex CLI Release: 0.166.0</title><link>https://x/cli</link><pubDate>Thu, 06 Nov 2026 00:00:00 GMT</pubDate><description>CLI release notes with enough detail.</description></item>
         </channel></rss>"""
         items = sources.parse_codex_changelog(xml, {"0.172.0"})
@@ -159,6 +170,7 @@ Adds another editor integration fix.
 
     def test_extra_rss_html_is_converted_to_text(self):
         xml = """<?xml version='1.0'?><rss version='2.0' xmlns:content='http://purl.org/rss/1.0/modules/content/'><channel>
+        <link>https://cursor.com/docs/release-notes</link>
         <item><title>Cursor IDE: 3.31</title><link>https://x</link><pubDate>Thu, 20 Nov 2026 00:00:00 GMT</pubDate><content:encoded><![CDATA[<h3>Agent and chat</h3><ul><li>Fewer failed tool calls</li></ul>]]></content:encoded></item>
         </channel></rss>"""
         item = sources.parse_rss("cursor", xml, "source", "https://x")[0]
