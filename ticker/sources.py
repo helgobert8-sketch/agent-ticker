@@ -2,7 +2,7 @@
 import json
 import re
 import xml.etree.ElementTree as ET
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlparse
 
 from .util import clip, clip_lines, fetch, github_headers, html_to_text, md_structure, md_to_text, parse_date, stable_id
 
@@ -34,6 +34,12 @@ EXTRA_RSS_SOURCES = {
         "https://x.ai/changelog/build/rss.xml",
         "https://x.ai/changelog/bot/rss.xml",
     ],
+}
+
+RSS_CHANNEL_HOSTS = {
+    "codex": {"chatgpt.com", "openai.com"},
+    "cursor": {"cursor.com"},
+    "grok": {"grok.com", "x.ai"},
 }
 
 GITHUB_RELEASES_API = {
@@ -133,9 +139,27 @@ def feed_body(text):
     return html_to_text(text) if re.match(r"\s*<[a-z][a-z0-9]*[\s>]", text or "", re.I) else md_to_text(md_structure(text or ""))
 
 
+def _host_matches(url, allowed_hosts):
+    host = urlparse(url).netloc.lower().removeprefix("www.")
+    return any(host == allowed or host.endswith("." + allowed) for allowed in allowed_hosts)
+
+
+def validate_rss_channel(root, agent):
+    """Reject a feed whose own channel identity belongs to another product."""
+    allowed_hosts = RSS_CHANNEL_HOSTS.get(agent)
+    if not allowed_hosts:
+        return
+    channel_link = root.findtext(".//channel/link") or ""
+    if not channel_link:
+        raise ValueError(f"{agent} RSS feed has no channel link to verify")
+    if not _host_matches(channel_link, allowed_hosts):
+        raise ValueError(f"{agent} RSS feed channel points to foreign host {urlparse(channel_link).netloc}")
+
+
 def parse_rss(agent, xml_text, source, default_link, guid_ids=False):
     out = []
     root = ET.fromstring(xml_text)
+    validate_rss_channel(root, agent)
     for item in root.iter("item"):
         title = item.findtext("title") or ""
         link = item.findtext("link") or default_link
