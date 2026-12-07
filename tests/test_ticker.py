@@ -779,6 +779,7 @@ class PipelineTests(unittest.TestCase):
             workflow = open(os.path.join(os.path.dirname(__file__), "..", ".github", "workflows", "daily.yml")).read()
             self.assertIn("skip_if_ran_today", workflow)
             self.assertIn('"$SKIP_IF_RAN_TODAY" != "true"', workflow)
+            self.assertIn('"$SKIP_IF_RAN_TODAY" = "true" ]; }; then', workflow)  # a gated start before 08:00 UTC rebuilds only
             page = open(os.path.join(out, "autonomy.html")).read()
             self.assertNotIn("human edits", page.lower())
             self.assertIn("2 scheduled", page)

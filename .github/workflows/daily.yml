@@ -60,8 +60,8 @@ jobs:
           if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] && [ "$SKIP_IF_RAN_TODAY" != "true" ]; then
             args=""  # an explicit full manual run may force a fresh collection unless the caller asked for the daily gate
           fi
-          if [ "$GITHUB_EVENT_NAME" != "workflow_dispatch" ] && [ "$(date -u +%-H)" -lt 8 ]; then
-            args="--build-only"  # delayed automatic runs must not spend the previous Gemini quota day
+          if [ "$(date -u +%-H)" -lt 8 ] && { [ "$GITHUB_EVENT_NAME" != "workflow_dispatch" ] || [ "$SKIP_IF_RAN_TODAY" = "true" ]; }; then
+            args="--build-only"  # gated or automatic starts before the reset must not spend the previous Gemini quota day
           fi
           if [ "$BREVO_ACTION" != "full" ]; then
             args="--build-only"
