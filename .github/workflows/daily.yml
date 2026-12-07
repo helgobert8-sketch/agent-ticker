@@ -19,6 +19,11 @@ on:
         default: full
         type: choice
         options: [full, send-only, verify-only, list-status]
+      skip_if_ran_today:
+        description: "Rebuild only when a post-reset collection already ran today"
+        required: false
+        default: false
+        type: boolean
   push:
     branches: [main]
     paths: ["ticker/**", "static/**", ".github/workflows/daily.yml", "data/legal.md"]
@@ -46,13 +51,14 @@ jobs:
           AI_BASE_URL: ${{ vars.AI_BASE_URL || 'https://generativelanguage.googleapis.com/v1beta/openai' }}
           AI_MODEL: ${{ vars.AI_MODEL || 'gemini-4-hydrogen' }}
           BREVO_ACTION: ${{ inputs.brevo_action || 'full' }}
+          SKIP_IF_RAN_TODAY: ${{ inputs.skip_if_ran_today }}
           BREVO_SIGNUP_URL: ${{ vars.BREVO_SIGNUP_URL }}
           SPONSOR_PRICE_LABEL: ${{ vars.SPONSOR_PRICE_LABEL }}
           SPONSOR_PAYMENT_URL: ${{ vars.SPONSOR_PAYMENT_URL }}
         run: |
           args="--skip-if-ran-today"
-          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
-            args=""  # an explicit full manual run may force a fresh collection
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] && [ "$SKIP_IF_RAN_TODAY" != "true" ]; then
+            args=""  # an explicit full manual run may force a fresh collection unless the caller asked for the daily gate
           fi
           if [ "$GITHUB_EVENT_NAME" != "workflow_dispatch" ] && [ "$(date -u +%-H)" -lt 8 ]; then
             args="--build-only"  # delayed automatic runs must not spend the previous Gemini quota day
