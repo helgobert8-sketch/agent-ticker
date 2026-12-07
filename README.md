@@ -6,7 +6,7 @@ Live: https://agent-ticker.one/
 
 ## How it runs itself
 
-A fence of off-peak GitHub Actions cron slots (`.github/workflows/daily.yml`, starting at 08:17 UTC, right after the Gemini daily quota resets) does the daily work with no human in the loop. GitHub can delay or drop individual scheduled events, so after the quota reset a push to `main` can also perform the first missing collection of the day. Later pushes and schedule slots rebuild without collecting and can retry the newsletter or deployment; before the reset, automatic triggers only rebuild so they never spend the wrong quota day:
+A morning Devin automation owned by the Chief of Staff starts the daily workflow after the 08:00 UTC Gemini quota reset with its once-per-day gate enabled. This independent trigger does not depend on GitHub's scheduler. A fence of off-peak GitHub Actions cron slots (`.github/workflows/daily.yml`, starting at 08:17 UTC) remains as the fallback, and after the quota reset a push to `main` can also perform the first missing collection of the day. Whichever trigger comes first collects; later pushes, manual gated starts and schedule slots rebuild without collecting and can retry the newsletter or deployment. Before the reset, automatic triggers only rebuild so they never spend the wrong quota day:
 
 1. **Collect** official sources only: release notes, RSS feeds, GitHub releases via the REST API and pricing pages (see `ticker/sources.py`). Every page fetch checks the site's robots.txt first.
 2. **Dedupe** against everything seen before (`data/entries.json`, `data/seen.json`).
@@ -35,7 +35,11 @@ Rule-based editing is the fallback whenever the AI is missing or fails.
 
 `data/legal.md` controls publication of `legal.html` and the legal links in the site and newsletter footers. The unapproved operator-review text is kept as `data/legal.draft.md`; copy it to `data/legal.md` only after Chris approves the imprint and privacy text.
 
-Manual newsletter runs use the `Daily ticker` workflow's `brevo_action` input: `send-only` rebuilds from stored data and sends today's brief without collection or Gemini calls, `verify-only` prints the campaign status and recipient count from the Brevo API, and `list-status` prints only the discovered list's subscriber counts (never contact addresses).
+Manual newsletter runs use the `Daily ticker` workflow's `brevo_action` input: `send-only` rebuilds from stored data and sends today's brief without collection or Gemini calls, `verify-only` prints the campaign status and recipient count from the Brevo API, and `list-status` prints only the discovered list's subscriber counts (never contact addresses). A manual full run normally may force a fresh collection; the independent morning trigger passes `skip_if_ran_today=true` so it collects only when no post-reset collection exists yet. Its one GitHub CLI call is:
+
+```
+gh workflow run daily.yml --repo helgobert8-sketch/agent-ticker --ref main -f brevo_action=full -f skip_if_ran_today=true
+```
 
 ## Local run
 
@@ -60,7 +64,8 @@ python -m http.server 8000 --directory public
 ```
 
 The chosen bold control-room design is used for local and published builds.
-The local build does not change stored data. Push-triggered builds publish the
-stored data without collecting sources, calling AI or sending the newsletter.
+The local build does not change stored data. Push-triggered runs use the same
+once-per-day gate: before the 08:00 UTC reset or after today's collection they
+only publish the stored data; the first post-reset push can collect and send.
 
 Not affiliated with Cognition, Anthropic, OpenAI, Anysphere, Google or xAI; every item links to its official source.

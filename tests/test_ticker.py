@@ -776,6 +776,10 @@ class PipelineTests(unittest.TestCase):
             json.dump(runs, open(os.path.join(data, "runs.json"), "w"))
             self.assertTrue(run.ran_after_reset(data, "2026-11-24"))
             self.assertFalse(run.ran_after_reset(data, "2026-11-25"))
+            workflow = open(os.path.join(os.path.dirname(__file__), "..", ".github", "workflows", "daily.yml")).read()
+            self.assertIn("skip_if_ran_today", workflow)
+            self.assertIn('"$SKIP_IF_RAN_TODAY" != "true"', workflow)
+            self.assertIn('"$SKIP_IF_RAN_TODAY" = "true" ]; }; then', workflow)  # a gated start before 08:00 UTC rebuilds only
             page = open(os.path.join(out, "autonomy.html")).read()
             self.assertNotIn("human edits", page.lower())
             self.assertIn("2 scheduled", page)
@@ -1016,7 +1020,9 @@ class PipelineTests(unittest.TestCase):
         self.assertIn("No day has been held for review since this check started.", autonomy)
         self.assertIn("Improvement shipped from the loop on 2 December 2026:", autonomy)
         self.assertIn("Improvement shipped from the loop on 3 December 2026:</b> the daily run needs fewer AI requests.", autonomy)
-        self.assertIn("Latest improvement shipped on 4 December 2026", autonomy)
+        self.assertIn("Latest improvement shipped on 7 December 2026", autonomy)
+        self.assertIn("Improvement shipped from the loop on 7 December 2026:</b> the daily collection now has a second, independent morning trigger", autonomy)
+        self.assertIn("skip_if_ran_today=true", autonomy)
         self.assertIn("If one source brings more than 20 new entries in a single collection, the newsletter is held for that day", autonomy)
 
     def test_first_run_backfill_is_not_held(self):
