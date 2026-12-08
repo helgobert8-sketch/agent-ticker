@@ -152,5 +152,18 @@
   ],
   "editor": "rules",
   "count": 1
+ },
+ "2026-12-08": {
+  "headline": "15 changes across Claude Code, Devin, Gemini, Grok",
+  "bullets": [
+   "Gemini: price or plan figures changed on the pricing page (new: 2x, 4x, 5 household seat; gone: $10, $100, $40, 30 tb).",
+   "Gemini: Antigravity CLI 1.5.26",
+   "Gemini: Antigravity App 2.39.0",
+   "Claude Code: Claude Code 2.1.339",
+   "Devin: Media files open directly in the embedded IDE"
+  ],
+  "editor": "rules",
+  "source_note": "Source coverage: the changelog source for Cursor was only partially read. This brief may be incomplete.",
+  "count": 15
  }
 }
