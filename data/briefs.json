@@ -165,5 +165,18 @@
   "editor": "rules",
   "source_note": "Source coverage: the changelog source for Cursor was only partially read. This brief may be incomplete.",
   "count": 15
+ },
+ "2026-12-09": {
+  "headline": "Gemini updates pricing page figures; Codex, Antigravity, and Claude Code ship CLI updates",
+  "bullets": [
+   "Gemini: Pricing page added $10, $40, $100, 30 TB, 4K image, and 4K video, and removed 2x, 4x, and 5 household seat.",
+   "Codex: CLI adds codex exec --cloud for scripting Cloud tasks with JSON streaming, full-worktree /diff, and plugin.json hooks.",
+   "Gemini: Antigravity CLI adds audio, video, and PDF prompts in agy acp, plus faster /plugin, /resume, and /diff rendering.",
+   "Claude Code: Adds lockedEffortLevel, Vertex AI Google login, Gateway controls, and fixes x64 Linux container crashes on Apple silicon.",
+   "Grok: Adds Trusted CA settings for the Bot's computer and connectors, Outlook .eml saving, and an in-chat shopping cart."
+  ],
+  "editor": "ai",
+  "source_note": "Source coverage: the changelog source for Cursor was only partially read. This brief may be incomplete.",
+  "count": 6
  }
 }

@@ -1,8 +1,8 @@
 {
  "sources": {
   "https://claude.com/pricing": {
-   "hash": "67ddf4d6553e14e9102c0601d101a374ec79825a190e3387d2cd76cd3718210e",
-   "checked": "2026-12-08",
+   "hash": "2ed5db0eedf186abbe8440df2cfc572772ff9c0840ce85c424f7b218450d1a52",
+   "checked": "2026-12-09",
    "version": 4,
    "line_hashes": [
     "dfe95783edfef791",
@@ -244,7 +244,7 @@
     "85a39ab345d672ff",
     "85a39ab345d672ff",
     "5c70e6e8ea624452",
-    "975af1f5a506f51a",
+    "44ee94035ba1c94b",
     "14bb7053c9f468ef",
     "1ea442a134b2a184",
     "85a39ab345d672ff",
@@ -535,7 +535,7 @@
     "ce6486cfa776ceb2",
     "64dfde7cee30fec4",
     "9d0b5a256aecedf8",
-    "afbe68f2bb91c26b",
+    "faed8370e6ba2855",
     "85a39ab345d672ff",
     "85a39ab345d672ff",
     "adc96e398532548b",
@@ -551,7 +551,7 @@
     "85a39ab345d672ff",
     "85a39ab345d672ff",
     "5c70e6e8ea624452",
-    "0291d37414e24dd9",
+    "d667ea8b6c37461f",
     "14bb7053c9f468ef",
     "aec58eceb3056349",
     "04022ed30915702c",
@@ -927,18 +927,16 @@
     "b676f91b33452721",
     "36338cb45fecbdd3"
    ],
-   "changed": "2026-12-01",
+   "changed": "2026-12-09",
    "changed_lines": [
-    "Yes",
-    "Yes",
-    "Yes",
-    "Yes",
-    "No"
+    "Up to 1M varies by modelUp to 1M varies by modelUp to 1M varies by modelUp to 1M varies by model",
+    "50% of weekly limits* on premium seats",
+    "Up to 1M varies by modelUp to 1M varies by modelUp to 1M varies by model"
    ]
   },
   "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers": {
    "hash": "a326a65e5c9b0a3301a285220f547e5f68077be1b79802068925a98c2352e3b7",
-   "checked": "2026-12-08",
+   "checked": "2026-12-09",
    "version": 4,
    "changed": "2026-12-04",
    "line_hashes": [
@@ -1017,7 +1015,7 @@
   },
   "https://docs.x.ai/x-subscription/pricing": {
    "hash": "81e54e4972700fc84bdeafc38cb68e3229ec00c43e52e2c2f1c9b0fdae8d9bc7",
-   "checked": "2026-12-08",
+   "checked": "2026-12-09",
    "version": 4,
    "line_hashes": [
     "7e3c5bb9d1e10f09",
@@ -1056,8 +1054,8 @@
    ]
   },
   "https://devin.ai/pricing": {
-   "hash": "21e97aaf9f2e9553146157edfa69414990ea8c4ed4ef53c020c7faa2b48d3ebc",
-   "checked": "2026-12-08",
+   "hash": "de6c1914202da3793e40946662d87b28d3c7bb8f79721d6b9c68ed4ae489eaf4",
+   "checked": "2026-12-09",
    "version": 4,
    "line_hashes": [
     "df6a0fc58daab6df",
@@ -1256,33 +1254,13 @@
     "fa864862ad20ad7f",
     "0b69888c405dad89",
     "8ac79955795784ca",
-    "dbde0579c16886f3",
-    "4fdc96dcacf05708",
-    "6d248c27d4373599",
-    "6b9a7dd898a582f6",
-    "cf70f4a04f5dae83",
-    "4a2fd846423fc8fc",
-    "a9253dc8529dd214",
-    "5df1c5393ea1fc18",
-    "f19c3a8127b5bed5",
-    "b4a1a71a01120696",
-    "74177f4f4200d254",
-    "aefd583cc6fbdd70",
-    "8048242104bc1aee",
-    "6482e0094bc15a0b"
+    "4fdc96dcacf05708"
    ],
-   "changed": "2026-12-03",
-   "changed_lines": [
-    "# Plans and pricing",
-    "TeamsRecommended",
-    "Shared on-demand credits for up to 100 members",
-    "Start with Teams",
-    "Access to Devin Bots"
-   ]
+   "changed": "2026-12-09"
   },
   "https://one.google.com/intl/de_de/about/google-ai-plans/": {
-   "hash": "983a595d1586677554e5f1fd39740ed69359a53e727d4f6c224f738fa6cbc767",
-   "checked": "2026-12-08",
+   "hash": "caba88fa89bb421a3f128de0d431a240fa37ba36649a21c8dc596d4385b7055f",
+   "checked": "2026-12-09",
    "version": 4,
    "line_hashes": [
     "75c2d03f0753f335",
@@ -1510,12 +1488,12 @@
     "89b4fd9d83c59216",
     "49e044e1006fd92a",
     "7ddef491eb202525",
-    "106c9b152aad4f12",
-    "dda8e551784c97ab",
-    "106c9b152aad4f12",
-    "111a8078d9609cae",
-    "ba44e4160f8e215e",
-    "9258be18af3eb3d2",
+    "da36e991d19e1bcd",
+    "b16426dd24a3c6fd",
+    "da36e991d19e1bcd",
+    "c913b404f5ec730e",
+    "ca9a09495ea017d8",
+    "3ad7440859dbfd8c",
     "b146fa48b95e6103",
     "f3a2346091580fe4",
     "b146fa48b95e6103",
@@ -1619,7 +1597,7 @@
     "483f9ac2f582681e",
     "97fac4a6c645a909",
     "b126656e15d87706",
-    "20407bf592388b92",
+    "fdabc61705173a2a",
     "3e7f33be3e5c77c0",
     "770aac87577e70fd",
     "80dc77bcf4ca38b6",
@@ -1706,7 +1684,7 @@
     "25e56ee28c614c5d",
     "98bfa9560cc81ccb",
     "688319ef744de940",
-    "affdfa19d26d4860",
+    "fdabc61705173a2a",
     "ea01f2eeb1275939",
     "25e56ee28c614c5d",
     "98bfa9560cc81ccb",
@@ -1794,7 +1772,7 @@
     "3973e022e93220f9",
     "6dcd46e4b5918ce6",
     "3973e022e93220f9",
-    "8f868539a962fc4a",
+    "dc2b7aba1347c70f",
     "3973e022e93220f9",
     "4ea0cb1ac937970b",
     "3973e022e93220f9",
@@ -1825,7 +1803,7 @@
     "3973e022e93220f9",
     "dddc343d7b220503",
     "3973e022e93220f9",
-    "5544139f8ef36c4b",
+    "e7fcbe09f0c6989d",
     "3973e022e93220f9",
     "eac3d805ce2442c3",
     "3973e022e93220f9",
@@ -1877,18 +1855,18 @@
     "40045270b7a97434",
     "fc1dec4c9f81120a"
    ],
-   "changed": "2026-12-03",
+   "changed": "2026-12-09",
    "changed_lines": [
-    "Weitere Informationen",
-    "Playground",
-    "In nur wenigen Minuten eigene Spiele erstellen",
-    "Mehr",
-    "Erweitert"
+    "Nano Banana 3",
+    "Erstelle Bilder in jedem Stil",
+    "Nano Banana 3",
+    "Bilder auf eine neue Art erstellen, teilen und bearbeiten",
+    "Mit Nano Banana 3 kannst du deiner Kreativität freien Lauf lassen. Lass dich von Top-Creatorn inspirieren, speichere Stile für einen einheitlichen Look und…"
    ]
   },
   "https://cursor.com/docs/account/pricing/legacy-cursor-plans": {
    "hash": "f8ce65a4868beb4ff20c059c77930d76d80fa67cbae8866a99fe1b1b6e15f418",
-   "checked": "2026-12-08",
+   "checked": "2026-12-09",
    "version": 4,
    "line_hashes": [
     "ffe2de38cc89d1f3",
@@ -1964,7 +1942,7 @@
   },
   "https://help.openai.com/en/articles/12642688-using-credits-for-flexible-usage-in-chatgpt-personal-plans": {
    "hash": "04c662d73e760c6437065d9436dab223e812129b72f5553c5957b2bb2304dcc3",
-   "checked": "2026-12-08",
+   "checked": "2026-12-09",
    "version": 4,
    "line_hashes": [
     "cf27b7f3ea32dc04",
@@ -2051,8 +2029,8 @@
    ]
   },
   "https://docs.devin.ai/admin/billing/self-serve": {
-   "hash": "c3dc786c5f0a7fc7dc6c751cb1acdf5a54723cedc05a8b7a32dbc8fe819dd20c",
-   "checked": "2026-12-08",
+   "hash": "208b8e0a53d6b5564f27d8c6892a58a24647946e20d767e66f58f876e1af98fb",
+   "checked": "2026-12-09",
    "version": 4,
    "line_hashes": [
     "3ac8bbca9a74cfbd",
@@ -2067,6 +2045,7 @@
     "638d4848716f590d",
     "455f51c103007679",
     "98594d9bf5ad8418",
+    "fb8ba4538521f9b5",
     "d7129202cedaad6a",
     "1900a6097bba94e1",
     "f411a1fb62758b4c",
@@ -2130,18 +2109,14 @@
     "27b3a36854d56fea",
     "e6e19a0c934cd941"
    ],
-   "changed": "2026-12-05",
+   "changed": "2026-12-09",
    "changed_lines": [
-    "Devin self-serve plans",
-    "Compare Devin’s Free, Pro, Max, and Teams plans, including usage quotas, on-demand credits, and billing for upgrades and downgrades.",
-    "This limit is for concurrent cloud sessions. It is separate from free model pricing in Devin Desktop and CLI.",
-    "Upgrading from Pro to Max or Pro to Teams takes effect once payment succeeds. Devin invoices the prorated price difference for the time left in your current…",
-    "Switching from Teams to Pro or Max, from Max to Pro, or from an active paid plan to Free takes effect at the end of your current billing cycle. You keep your…"
+    "Devin Pro, Max, and Teams are billed monthly only. Annual billing is not available on these plans."
    ]
   },
   "https://support.google.com/googleone/answer/16287445?hl=en": {
    "hash": "35cfac05dd9ab89998ab6d8986847c4eea2cf4b6445ab54c8041edd0f2fc2231",
-   "checked": "2026-12-08",
+   "checked": "2026-12-09",
    "version": 4,
    "line_hashes": [
     "824aae271d70ca2a",
@@ -2207,7 +2182,7 @@
   },
   "https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans": {
    "hash": "68528bd56c987b5cd64090cf7fc16cddea70d115d53967bfc628b5c6b5b976a0",
-   "checked": "2026-12-08",
+   "checked": "2026-12-09",
    "version": 4,
    "line_hashes": [
     "f8805521f1c21e41",
@@ -2311,7 +2286,7 @@
   },
   "https://help.openai.com/en/articles/20001516-managing-usage-with-gpt-6-astra-in-work-and-codex": {
    "hash": "d031f62c292103481e4a2e4bd43adb565e9b4ff35c6b4810adace1ed6a874c4a",
-   "checked": "2026-12-08",
+   "checked": "2026-12-09",
    "version": 4,
    "line_hashes": [
     "a8dfb09aad5773cb",
@@ -2447,7 +2422,7 @@
   },
   "https://docs.x.ai/x-subscription/usage-limits": {
    "hash": "47fa0c15494475d94dbcd8982ed5b145fc9e08164aae0da250e17f496af092e6",
-   "checked": "2026-12-08",
+   "checked": "2026-12-09",
    "version": 4,
    "line_hashes": [
     "7e3c5bb9d1e10f09",
@@ -2486,7 +2461,7 @@
   },
   "https://support.google.com/gemini/answer/16275805?hl=en-GB": {
    "hash": "f852e9316276d47633392604372d16a91fb418106d30ea1f157d8dff41f5586a",
-   "checked": "2026-12-08",
+   "checked": "2026-12-09",
    "version": 4,
    "line_hashes": [
     "2d899d9fb26859b1",
@@ -2942,7 +2917,7 @@
   },
   "https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan": {
    "hash": "049410a92bf05975624971ec94c4ef7a02c1910a638a3c0f89ffa2a21e29cb68",
-   "checked": "2026-12-08",
+   "checked": "2026-12-09",
    "version": 4,
    "line_hashes": [
     "dbe26e15d27aeab9",
@@ -3001,7 +2976,7 @@
   },
   "https://help.openai.com/en/articles/20001354-gpt-6-and-other-models-in-chatgpt": {
    "hash": "e279f1c2ed3b0364781011ca5ed7e7f4735fe1a41536c33264578a5538169b1a",
-   "checked": "2026-12-08",
+   "checked": "2026-12-09",
    "version": 4,
    "line_hashes": [
     "1747615f1b64f07b",
@@ -3122,7 +3097,7 @@
   },
   "https://cursor.com/docs/models-and-pricing": {
    "hash": "c627ef51010eeb96f1d610b535b1f0d7762700b34c2d0949b6bfc5c4bad38af9",
-   "checked": "2026-12-08",
+   "checked": "2026-12-09",
    "version": 4,
    "line_hashes": [
     "d17d2d78d76e6a6c",
@@ -3628,8 +3603,8 @@
    ]
   },
   "https://docs.devin.ai/desktop/models": {
-   "hash": "8c2f4b2a2a269c7b6a7b1c000d33daa80efe99834a0f6f3f5873a9736e67210f",
-   "checked": "2026-12-08",
+   "hash": "f8d243bccccc06de1c55d629f2ad8cfba467c61240cced35f3f74b3296ccf825",
+   "checked": "2026-12-09",
    "version": 4,
    "line_hashes": [
     "936a161c39314b05",
@@ -3648,7 +3623,7 @@
     "3973e022e93220f9",
     "435c0417cb395a63",
     "67d633ef858e33a7",
-    "a23bd4e56c31fe88",
+    "89bcbf15d1f7f127",
     "af5b6069d187b8df",
     "a563a822948d37bd",
     "542d3bc153da9621",
@@ -3658,7 +3633,7 @@
     "fb10c19a1f19fa54",
     "9c3a74dde44cff8d",
     "a8c183824915fa7e",
-    "b160b901d78864b9",
+    "691918ee75bbc6f2",
     "9265c9ee1b448662",
     "4c7817b8ee9084e2",
     "ebe5a5e6cd7c83a7",
@@ -3675,14 +3650,15 @@
     "27b3a36854d56fea",
     "e6e19a0c934cd941"
    ],
-   "changed": "2026-12-02",
+   "changed": "2026-12-09",
    "changed_lines": [
-    "SWE-2.1 is available in Devin Desktop and Devin CLI with Low, Medium, High, XHigh, and Max reasoning levels; Medium is the default. SWE-2.1 Ultrafast runs the…"
+    "SWE-2 Flash is free with no end date in Devin Desktop and Devin CLI on Pro, Max, and Teams plans (it is not available in Devin cloud). On Free (Medium only)…",
+    "On both token-based plans, GPT-5.6 Sol’s standard-context rates changed on November 21, 2026 at 07:00 UTC from $4 to $5 per million input tokens and from $20…"
    ]
   },
   "https://support.google.com/gemini/answer/18648722?co=GENIE.Platform%3DDesktop&hl=en": {
    "hash": "6334310aee77335fb814f6c4ff60e4e5bbaecd58fd7be82c0d8ad0f40379dd21",
-   "checked": "2026-12-08",
+   "checked": "2026-12-09",
    "version": 4,
    "line_hashes": [
     "62d0c339989924ec",
@@ -3760,7 +3736,7 @@
   },
   "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan": {
    "hash": "04d82a282141c44a00237e20d45f60ad2735c35c834b3d99e527df4391c08a30",
-   "checked": "2026-12-08",
+   "checked": "2026-12-09",
    "version": 4,
    "line_hashes": [
     "2bff8ab62faa55a2",
@@ -3976,7 +3952,7 @@
   },
   "https://x.ai/pricing": {
    "hash": "f2452aeba79b37be3b9df8bb585f24da0194103d86bb072f85ca0162a6e5c43d",
-   "checked": "2026-12-08",
+   "checked": "2026-12-09",
    "version": 4,
    "line_hashes": [
     "f411a1fb62758b4c",
@@ -4061,7 +4037,7 @@
   },
   "https://antigravity.google/docs/plans/": {
    "hash": "eb703b5e5ef6f095636207a85c5719782bac1ba3bff2b5e0990198abbf3c7111",
-   "checked": "2026-12-08",
+   "checked": "2026-12-09",
    "version": 4,
    "line_hashes": [
     "91fe948be44737d1",
@@ -4138,7 +4114,7 @@
   },
   "https://cursor.com/docs/agent/overview": {
    "hash": "9139250a673a2ab2bfd096ec503ad80a3d1bf8572246c8810f05858db3fa30b9",
-   "checked": "2026-12-08",
+   "checked": "2026-12-09",
    "version": 4,
    "line_hashes": [
     "11b39c93777e8f1f",
@@ -4230,7 +4206,7 @@
   },
   "https://code.claude.com/docs/en/routines": {
    "hash": "9299744bf1b95fab963b1bfcd258643005719b1ba20844b617337b419a057d3e",
-   "checked": "2026-12-08",
+   "checked": "2026-12-09",
    "version": 4,
    "line_hashes": [
     "e3f6be2ff6e49490",
@@ -4558,7 +4534,7 @@
   },
   "https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt": {
    "hash": "a3702694310f07f32337e1c3086ba09c403dbdb274f6262af8a1422d4b08332c",
-   "checked": "2026-12-08",
+   "checked": "2026-12-09",
    "version": 4,
    "line_hashes": [
     "3b9fd8c5b1962bba",
@@ -4701,7 +4677,7 @@
   },
   "https://docs.x.ai/grok-bot/skills-routines-and-automations": {
    "hash": "d34d895e3bcd15a66b10d1b0cd0d039c7987c04931df2595ea10a148f3178fc6",
-   "checked": "2026-12-08",
+   "checked": "2026-12-09",
    "version": 4,
    "line_hashes": [
     "0c9da8b3540c04c7",
@@ -4914,7 +4890,7 @@
   },
   "https://docs.devin.ai/product-guides/automations": {
    "hash": "53514313d6a7c12619d125d380c8161e141c7c99ecd44c41628b02081dbed1c6",
-   "checked": "2026-12-08",
+   "checked": "2026-12-09",
    "version": 4,
    "line_hashes": [
     "8b8f7ee4b9eedb0f",
@@ -5217,7 +5193,7 @@
   },
   "https://support.google.com/gemini/answer/16316416": {
    "hash": "d580591ebf30644e66f74005b220f1e149c0bd05bee5974373089ed9e05e1fb3",
-   "checked": "2026-12-08",
+   "checked": "2026-12-09",
    "version": 4,
    "line_hashes": [
     "cfae59ac03e0dc2a",
@@ -5291,7 +5267,7 @@
   },
   "https://cursor.com/docs/cloud-agent/automations": {
    "hash": "e3681209af9cbf5dd93f120195f1817cebb7bd1232a28f3477bd53cfdaa804e8",
-   "checked": "2026-12-08",
+   "checked": "2026-12-09",
    "version": 4,
    "line_hashes": [
     "b993ad31365e3827",
@@ -5498,7 +5474,7 @@
   },
   "https://code.claude.com/docs/en/claude-code-on-the-web": {
    "hash": "be6eb0343a5dc205f38a0423bf91b9d9d06bee3faf95d8c4eb700f70d1f86fe6",
-   "checked": "2026-12-08",
+   "checked": "2026-12-09",
    "version": 4,
    "line_hashes": [
     "e3f6be2ff6e49490",
@@ -5791,8 +5767,8 @@
    ]
   },
   "https://cursor.com/docs/cloud-agent": {
-   "hash": "83eb6a381671436ad9980125a158dda5f77c69723d1b75bb0d3f63346e58b32f",
-   "checked": "2026-12-08",
+   "hash": "1ac9956d97d9f1b1d49d5b275481915535e82068cfa26a51fadfe7bb16aee229",
+   "checked": "2026-12-09",
    "version": 4,
    "line_hashes": [
     "b993ad31365e3827",
@@ -5810,9 +5786,9 @@
     "001e34bdd42ec1aa",
     "4f82ae21ba88211f",
     "5bb9ad0f2326babe",
-    "f0b262b896ad12d3",
-    "53609aa778156bef",
-    "5bdc556f69dedee0",
+    "c5e49845e72eb8d7",
+    "456fac4dc33a4096",
+    "957cc0d5ba89e13c",
     "85164cf33125c106",
     "52afbfcfa47422c3",
     "d3a5f810fb7309e9",
@@ -5889,20 +5865,19 @@
     "a37abc03241ab853",
     "5d0bfaa0fc063f10",
     "5d67f95d53e9e2ec",
-    "22c04fd4f59c83de"
+    "e5e6b927936a3069"
    ],
-   "changed": "2026-12-01",
+   "changed": "2026-12-09",
    "changed_lines": [
-    "Copy for LLMView as Markdown",
-    "Before anyone can start a cloud agent from a repository, a Grok Build account admin needs to connect source control for the account. Set up GitHub (Cloud and…",
-    "Grok Build for iOS: Start and manage agents from the Grok Build iOS app",
-    "the Grok Build web app: Start and manage agents from cursor.com/agents on any device",
-    "Grok Build Desktop: Select Cloud in the dropdown under the agent input"
+    "Slack: Use the @Build command to kick off an agent",
+    "GitHub or Bitbucket: Comment @cursor on a GitHub PR or issue, or @build on a Bitbucket PR, to kick off an agent",
+    "Linear: Use the @Build command to kick off an agent",
+    "Last updated: December 7, 2026"
    ]
   },
   "https://docs.devin.ai/desktop/devin": {
    "hash": "cded4fbb2a473f31366b855967060c330315ff700de2b0d7a717f15a4c9373a9",
-   "checked": "2026-12-08",
+   "checked": "2026-12-09",
    "version": 4,
    "line_hashes": [
     "18ce63f692e1a73f",
@@ -5938,7 +5913,7 @@
   },
   "https://antigravity.google/docs/remote-agents/": {
    "hash": "73ce6ce2af9a14c7f93c6284a4771b953a5e45b8ff959a42ad9285a7026f08ba",
-   "checked": "2026-12-08",
+   "checked": "2026-12-09",
    "version": 4,
    "line_hashes": [
     "620d413a4c63b17c",
@@ -6326,7 +6301,7 @@
   },
   "https://support.google.com/gemini/answer/17094710?co=GENIE.Platform%3DDesktop&hl=en": {
    "hash": "27f35097fab848de2f77ed35b450d1aec9e3a65dff34325acc87d3f27c08574f",
-   "checked": "2026-12-08",
+   "checked": "2026-12-09",
    "version": 4,
    "line_hashes": [
     "2ed30acb98bb6fe6",
@@ -6468,7 +6443,7 @@
   },
   "https://code.claude.com/docs/en/claude-projects": {
    "hash": "f18cc85ea9bde18369cab146fafdc65b8cd52dc4eeb905ff81d4b11d731a4047",
-   "checked": "2026-12-08",
+   "checked": "2026-12-09",
    "version": 4,
    "line_hashes": [
     "f3a5180a7af6a43e",
@@ -6872,7 +6847,7 @@
   },
   "https://help.openai.com/en/articles/20001530-getting-started-with-your-dot": {
    "hash": "c88fd42dffb3ecff87f89f2c1df4f45d8841a7ebf495a45390488c5554fe814b",
-   "checked": "2026-12-08",
+   "checked": "2026-12-09",
    "version": 4,
    "line_hashes": [
     "d1855bd201e6e3eb",
@@ -7056,7 +7031,7 @@
   },
   "https://docs.x.ai/grok-bot/faq": {
    "hash": "aeff25cdb662a2173286f0a15eb29370e52cb444157bbb8b2221054ef0dd078e",
-   "checked": "2026-12-08",
+   "checked": "2026-12-09",
    "version": 4,
    "line_hashes": [
     "71bf90935fc231d2",
@@ -7369,8 +7344,8 @@
    ]
   },
   "https://cursor.com/docs/agent/projects": {
-   "hash": "c90f235d14b05b7b193231be9f2a9003c704bf1199bd4de8367aa50b4bea01e2",
-   "checked": "2026-12-08",
+   "hash": "9a46f88d3def12b7fd4a46a96b9a812aac78c31bf33d5dac8471d636a7d0badc",
+   "checked": "2026-12-09",
    "version": 4,
    "line_hashes": [
     "11b39c93777e8f1f",
@@ -7391,7 +7366,7 @@
     "f1f388bd5415833f",
     "4dad7722e0a4eb68",
     "1731a0bfaabbd963",
-    "249af6f0b12786f4",
+    "72abe77df401f0e2",
     "fe2adc497816944c",
     "f2f1ad4a5a9eaae1",
     "3aba9cef0ebbe600",
@@ -7437,20 +7412,17 @@
     "3b3f0ec49b339a27",
     "1e4abaf68d723536",
     "ef4af82aa080bd78",
-    "357b3fa062c0e534"
+    "1e38cd5f2d3cf57f"
    ],
-   "changed": "2026-12-01",
+   "changed": "2026-12-09",
    "changed_lines": [
-    "Copy for LLMView as Markdown",
-    "How a project works",
-    "Create a project",
-    "Drag an eligible top-level Cloud Agent chat from the sidebar onto a Project row to add it. You can also open the chat's sidebar menu and choose Add to…",
-    "Multiplayer projects"
+    "To create and manage Projects from code, use the Projects endpoints of the Cloud Agents API. To let your team's automation work in a Project, open its invite…",
+    "Last updated: December 6, 2026"
    ]
   },
   "https://developers.openai.com/codex/multi-agent/": {
    "hash": "6696eea6d9f466132bf995b9e3bf9fdb09a8c288ae8d684fde2aaad95343850b",
-   "checked": "2026-12-08",
+   "checked": "2026-12-09",
    "version": 4,
    "line_hashes": [
     "69a89f0d66373211",
@@ -7835,7 +7807,7 @@
   },
   "https://docs.devin.ai/work-with-devin/bots": {
    "hash": "9fb84086d68847edcb643d9a4d466f2b42c46791179225bb2dc277fc20801ae4",
-   "checked": "2026-12-08",
+   "checked": "2026-12-09",
    "version": 4,
    "line_hashes": [
     "518d69eda6e198c7",
@@ -7928,7 +7900,7 @@
   },
   "https://antigravity.google/docs/features/": {
    "hash": "d61bfe747b374c8306be557892ce4db6fe1c90b6ef293e2b6ac37cf2e8e664a1",
-   "checked": "2026-12-08",
+   "checked": "2026-12-09",
    "version": 4,
    "line_hashes": [
     "a44050a8a04dc99d",
@@ -8256,9 +8228,9 @@
   },
   "usage_limits": {
    "gemini": {
-    "date": "2026-12-08",
-    "id": "06bec5231d30",
-    "published": "2026-12-08",
+    "date": "2026-12-09",
+    "id": "c23ab9e3db7f",
+    "published": "2026-12-09",
     "title": "Gemini pricing page: price or plan figures changed"
    },
    "grok": {
@@ -8268,16 +8240,16 @@
     "title": "Hotel search and rooms to compare (Android 1.25.0)"
    },
    "devin": {
-    "date": "2026-12-03",
-    "id": "a161fabe8f63",
-    "published": "2026-12-03",
+    "date": "2026-12-09",
+    "id": "f97add585e15",
+    "published": "2026-12-09",
     "title": "Devin pricing page text changed"
    },
    "chatgpt": {
-    "date": "2026-12-04",
-    "id": "1a3331cedb4d",
-    "published": "2026-12-04",
-    "title": "Codex CLI 0.174.0"
+    "date": "2026-12-09",
+    "id": "6d62077598dc",
+    "published": "2026-12-09",
+    "title": "Codex CLI 0.175.0"
    }
   },
   "coding_agent": {
@@ -8324,6 +8296,12 @@
     "id": "43f9d02159e8",
     "published": "2026-11-09",
     "title": "Grok Build 1.0.80"
+   },
+   "devin": {
+    "date": "2026-12-09",
+    "id": "f97add585e15",
+    "published": "2026-12-09",
+    "title": "Devin pricing page text changed"
    }
   },
   "always_on_agent": {
@@ -8348,15 +8326,15 @@
     "title": "Claude Code 2.1.334"
    },
    "gemini": {
-    "date": "2026-12-08",
-    "id": "06bec5231d30",
-    "published": "2026-12-08",
+    "date": "2026-12-09",
+    "id": "c23ab9e3db7f",
+    "published": "2026-12-09",
     "title": "Gemini pricing page: price or plan figures changed"
    },
    "devin": {
-    "date": "2026-12-03",
-    "id": "a161fabe8f63",
-    "published": "2026-12-03",
+    "date": "2026-12-09",
+    "id": "f97add585e15",
+    "published": "2026-12-09",
     "title": "Devin pricing page text changed"
    },
    "chatgpt": {

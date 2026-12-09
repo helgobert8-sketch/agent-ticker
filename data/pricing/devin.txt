@@ -194,17 +194,4 @@ Deploy in your virtual private cloud (VPC)
 Teams is self-serve at a flat $80/month.
 Start with TeamsGet a demo
 ## Frequently Asked Questions
-How does usage work?
 Pro and Max include a usage allowance that refreshes automatically: daily and weekly on Pro, weekly on Max. Teams has no per-member allowance: every member's usage draws from the team's shared on-demand credits. Cost per message varies based on the model used, the task size and complexity, and the reasoning required.
-What happens when I reach my usage limit?
-On Pro and Max, once you use up your allowance you can keep working with on-demand credits, consumed at API pricing. On Teams, admins can top up the team's shared on-demand credits or turn on auto-reload at any time, and can cap each member's usage with up to 3 usage tiers.
-How can I make my usage limits last longer?
-Control the size of your prompts. Be precise with your instructions, but remove unnecessary context.\
-\
-Switch to smaller models for routine tasks. Using mini models like Haiku, GPT 5.2 Mini, and open source models like Kimi K2.5 will extend your usage.
-What is the Max plan?
-The Max plan is for power users who need significantly higher usage quotas. It includes everything in Pro, plus significantly higher quotas.
-How does Teams pricing work?
-Teams is a flat $80/month for up to 100 members, with no per-seat price. The subscription is added to your team's shared on-demand credits each month, and any usage beyond that draws from on-demand credits that admins top up as needed.
-What is included in the Free plan?
-The Free plan includes a light quota to code with agents, limited model availability, unlimited inline edits, and unlimited Tab completions.

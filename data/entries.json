@@ -1,10 +1,154 @@
 [
  {
+  "id": "c23ab9e3db7f",
+  "agent": "gemini",
+  "title": "Gemini pricing page: price or plan figures changed",
+  "headline": "Gemini adds $99.99 and $199.99/month tiers, 30 TB, and 4K features",
+  "takeaway": "New plans add 5x Pro usage, YouTube Premium Lite, 30 TB, and 4K image/video, while 2x/4x Free tiers, 5 household seats, and 200 Flow Credits were removed.",
+  "body": "Lines added since the previous scan: $0 per month with a Google Account; $4.99 per month; $19.99 per month; Expanded rate limits in Google Antigravity; YouTube Premium Lite individual plan included; $99.99 per month\nLines removed since the previous scan: $0/ month with a Google Account; $4.99/ month; Get 2x higher usage access than Free; Get double the usage limits than Free and access to more features like video generation and Daily Brief.; Get 200 Google Flow Credits to use across our AI creative studio to create cinematic scenes and stories with access to Gemini Omni Flash and custom tool creation.; $19.99/ month",
+  "url": "https://gemini.google/subscriptions/",
+  "published": "2026-12-09",
+  "first_seen": "2026-12-09",
+  "date_precision": "day",
+  "category": "pricing",
+  "source": "https://gemini.google/subscriptions/",
+  "editor": "ai",
+  "pricing": {
+   "agent": "gemini",
+   "added": [
+    "$0 per month with a Google Account",
+    "$4.99 per month",
+    "$19.99 per month",
+    "Expanded rate limits in Google Antigravity",
+    "YouTube Premium Lite individual plan included",
+    "$99.99 per month",
+    "$199.99 per month",
+    "5x higher usage limits in Gemini than Pro plan"
+   ],
+   "removed": [
+    "$0/ month with a Google Account",
+    "$4.99/ month",
+    "Get 2x higher usage access than Free",
+    "Get double the usage limits than Free and access to more features like video generation and Daily Brief.",
+    "Get 200 Google Flow Credits to use across our AI creative studio to create cinematic scenes and stories with access to Gemini Omni Flash and custom tool creation.",
+    "$19.99/ month",
+    "Get 4x higher usage access than Free",
+    "Everything in Free and:"
+   ],
+   "kind": "price",
+   "figures_added": [
+    "$10",
+    "$100",
+    "$40",
+    "30 tb",
+    "4k image",
+    "4k video"
+   ],
+   "figures_removed": [
+    "2x",
+    "4x",
+    "5 household seat"
+   ]
+  }
+ },
+ {
+  "id": "f97add585e15",
+  "agent": "devin",
+  "title": "Devin pricing page text changed",
+  "headline": "Devin removes FAQ text on usage limits and plans from its pricing page",
+  "takeaway": "Explanatory text on usage limits, on-demand credits, and plan details was removed from the pricing page, making those details harder to reference.",
+  "body": "Lines removed since the previous scan: What happens when I reach my usage limit?; On Pro and Max, once you use up your allowance you can keep working with on-demand credits, consumed at API pricing. On Teams, admins can top up the team's shared on-demand credits or turn on auto-reload at any time, and can cap each member's usage with up to 3 usage tiers.; How can I make my usage limits last longer?; What is the Max plan?; The Max plan is for power users who need significantly higher usage quotas. It includes everything in Pro, plus significantly higher quotas.; Teams is a flat $80/month for up to 100 members, with no per-seat price. The subscription is added to your team's shared on-demand credits each month, and any usage beyond that draws from on-demand credits that admins top up as needed.",
+  "url": "https://devin.ai/pricing",
+  "published": "2026-12-09",
+  "first_seen": "2026-12-09",
+  "date_precision": "day",
+  "category": "pricing",
+  "source": "https://devin.ai/pricing",
+  "editor": "ai",
+  "pricing": {
+   "agent": "devin",
+   "added": [],
+   "removed": [
+    "What happens when I reach my usage limit?",
+    "On Pro and Max, once you use up your allowance you can keep working with on-demand credits, consumed at API pricing. On Teams, admins can top up the team's shared on-demand credits or turn on auto-reload at any time, and can cap each member's usage with up to 3 usage tiers.",
+    "How can I make my usage limits last longer?",
+    "What is the Max plan?",
+    "The Max plan is for power users who need significantly higher usage quotas. It includes everything in Pro, plus significantly higher quotas.",
+    "Teams is a flat $80/month for up to 100 members, with no per-seat price. The subscription is added to your team's shared on-demand credits each month, and any usage beyond that draws from on-demand credits that admins top up as needed.",
+    "What is included in the Free plan?",
+    "The Free plan includes a light quota to code with agents, limited model availability, unlimited inline edits, and unlimited Tab completions."
+   ],
+   "kind": "text",
+   "figures_added": [],
+   "figures_removed": []
+  }
+ },
+ {
+  "id": "6d62077598dc",
+  "agent": "codex",
+  "title": "Codex CLI 0.175.0",
+  "body": "New Features:\n• Run Cloud tasks from scripts with codex exec --cloud, resume existing Cloud threads, and stream results as JSON. (#65586)\n• /diff now shows staged, unstaged, and untracked changes across the entire worktree, even from a subdirectory. (#65094, #65211)\n• Set tui.max_conversation_width in config.toml to limit the width of conversations and the prompt box on wide terminals. (#65216)\n• Configure Unicode keyboard shortcuts and explore modifier combinations and action labels in the shortcut guide. (#65112, #65176)\n• View rate limits reported by custom model providers in /status. (#65091)\n• Agent Plugins can now declare hooks in plugin.json using the existing hook approval flow. (#65316)\nBug Fixes:\n• Keep the TUI responsive while loading image previews or pasting images from the Windows clipboard in WSL. (#65079, #65083, #65362)\n• Restore Ctrl+C and Ctrl+D on non-ASCII keyboard layouts in supported terminals. (#65162)\n• Preserve directories supplied with --add-dir when starting local conversations and respect workspace changes made by other clients. (#65084, #65087)\n• Keep --approve-for-me from carrying over to later conversations opened with /new or /resume. (#65563)\n• Allow local codex exec runs on Unix to be interrupted even when an output pipe is blocked. (#65099)\n• Refresh terminal colors when switching themes, regaining focus, or returning from an external editor. (#65221, #65238)\nDocumentation:\n• Document streaming assistant text and reading provider-specific…",
+  "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0",
+  "published": "2026-12-09",
+  "date_precision": "day",
+  "source": "https://api.github.com/repos/openai/codex/releases/474571381",
+  "first_seen": "2026-12-09",
+  "category": "feature",
+  "headline": "Codex CLI adds codex exec --cloud, full-worktree /diff, and plugin hooks",
+  "takeaway": "You can now script Cloud tasks with codex exec --cloud, stream JSON results, declare hooks in plugin.json, and inspect full-worktree changes via /diff.",
+  "editor": "ai"
+ },
+ {
+  "id": "1e175995cce8",
+  "agent": "gemini",
+  "title": "Antigravity CLI 1.5.27",
+  "body": "• Added multimodal audio, video, and PDF prompt support in agy acp, advertising promptCapabilities.audio in initialize, accepting inline audio content blocks and embedded audio/, video/, and application/pdf resources in session/prompt, and rejecting malformed or oversized media up front with JSON-RPC -32602.\n• Improved /plugin open, search, and scroll responsiveness by reusing the cached marketplace catalog within its TTL, showing locally installed plugins immediately before marketplace fetches finish, scanning installed plugins in parallel, and caching Discover search results.\n• Improved conversation switching responsiveness in /resume (for both local and --remote-agent sessions) by loading conversation details once per switch instead of repeating the lookup multiple times.\n• Improved scrolling and cursor responsiveness in /diff on large diffs and files with inline comments by caching line layout offsets instead of re-measuring and re-rendering every line on each keypress.\n• Improved opening the Diff tab for heavily rewritten or reformatted files in the Remote Control browser view by filtering one-sided lines before computing the diff.\n• Improved responsiveness and memory use in the Remote Control browser view by capping multi-megabyte inline tool outputs at 64 KiB for display while keeping persisted conversation history and full terminal output intact.\n• Improved local security by preventing shell commands and plugin sidecars from invoking account sign-in, plan or project…",
+  "url": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.27",
+  "published": "2026-12-09",
+  "date_precision": "day",
+  "source": "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/474497332",
+  "first_seen": "2026-12-09",
+  "category": "feature",
+  "headline": "Antigravity CLI adds audio, video, and PDF prompts in agy acp",
+  "takeaway": "agy acp now accepts inline audio and embedded audio, video, and PDF resources, while /plugin, /resume, and /diff get faster caching and rendering.",
+  "editor": "ai"
+ },
+ {
+  "id": "7b23d8c0f7f6",
+  "agent": "claude-code",
+  "title": "Claude Code 2.1.340",
+  "body": "What's changed:\n• Added lockedEffortLevel to managed settings, so admins can lock the effort level for their organization\n• Added Google sign-in in /login for organizations that use Vertex AI and are managed in Anthropic's Enterprise Admin Console; it's used instead of your own gcloud credentials\n• Added warnings when a plugin that your organization set up can't be installed, and when claude -p can't save its transcript\n• Gateway: Added managed.require_loaded_settings, which refuses requests from people whose Claude Code hasn't loaded your organization's settings\n• Gateway: Added sign-ins, and each request's IP address and user agent, to the audit events\n• Gateway: Added startup warnings for four settings that Claude Desktop stops accepting on December 17, 2026, such as chatTabEnabled\n• Fixed Claude Code crashing in Intel (x64) Linux containers on Macs with Apple silicon\n• Fixed messages sometimes missing from a resumed conversation after Claude Code was killed in the middle of a response\n• Fixed Claude Code hanging when git doesn't respond, such as when you quit, resume a session or use a worktree\n• Fixed pasted text being lost when you paste twice in quick succession, and some garbled non-English characters\n• Fixed a message you type at startup being taken as your answer to the question about Remote Control\n• Fixed computer use not being available after you sign in until you restart Claude Code\n• Fixed Code Mode sometimes closing questions and permission prompts before…",
+  "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.340",
+  "published": "2026-12-08",
+  "date_precision": "day",
+  "source": "https://api.github.com/repos/anthropics/claude-code/releases/474271659",
+  "first_seen": "2026-12-09",
+  "category": "feature",
+  "headline": "Claude Code adds lockedEffortLevel, Vertex AI Google login, and Gateway controls",
+  "takeaway": "Enterprise admins can lock effort levels, enforce Gateway settings, and use Google sign-in for Vertex AI, plus x64 Linux container crashes on Apple silicon are fixed.",
+  "editor": "ai"
+ },
+ {
+  "id": "3fae579308a3",
+  "agent": "grok",
+  "title": "In-chat cart, flight details, and Connect apps (1.9.0)",
+  "body": "Also includes 1.8.0\nNew\n- A product offers Add to cart. Once the cart holds something, a Cart button with the item count shows in the chat's header. Cart lists your items by store, Checkout asks the Bot to check out, and Clear cart, Remove and Cancel checkout are in its menus.\n- The account menu adds Changelog.\n- With Outlook connected, the Bot can save a whole message as an .eml file.\n- In Settings under Computer, Trusted CA certificates lets you add and remove the certificate authorities that the Bot's computer and your connectors trust.\nImproved\n- A flight's details spell out its bag and change rules, such as No change fee, where they used to say the rules were not given. A search can also list the fare that includes a bag or a change you asked for, and More flights opens without the chat jumping.\n- When no airline site is on record for a fare, the Bot looks up who sells those flights by flight number and asks you before it books there.\n- A voice call opens out of the Bot's name pill in the chat header into one bar with the Bot's picture and the call controls, and folds back into the pill when you hang up.\n- In Connect apps, View all on Recommended for you filters the list in place, every row under Installed shows its state, such as Connected or Blocked by team admin, and a row reads Connecting… while its sign-in is open in your browser.\n- In Connect apps, a connected app shows a gray Connected badge with a check, a connector's page no longer shows Share, and an app that…",
+  "url": "https://grok.com/product/bot/changelog#v1.9.0",
+  "published": "2026-12-08",
+  "date_precision": "day",
+  "source": "https://x.ai/changelog/bot/rss.xml",
+  "first_seen": "2026-12-09",
+  "category": "feature",
+  "headline": "Grok adds in-chat shopping cart, Outlook .eml saving, and Trusted CA settings",
+  "takeaway": "You can manage Trusted CA certificates for the Bot's computer and connectors, save Outlook messages as .eml files, and use the new in-chat cart.",
+  "editor": "ai"
+ },
+ {
   "id": "06bec5231d30",
   "agent": "gemini",
   "title": "Gemini pricing page: price or plan figures changed",
-  "headline": "Gemini pricing page: price or plan figures changed",
-  "takeaway": "Price or plan figures changed: new: 2x, 4x, 5 household seat; gone: $10, $100, $40, 30 tb. Lines added: $0/ month with a Google Account; $4.99/ month; Get 2x higher usage access than Free; Get double the usage limits…",
+  "headline": "Gemini adds 2x and 4x usage tiers, removes $99.99 and $199.99 plans",
+  "takeaway": "Paid tiers now list 2x and 4x usage over Free and 5 household seats, while $99.99, $199.99, $10, $40, $100, 30 tb, 4k image/video, and YouTube Premium Lite are gone.",
   "body": "Lines added since the previous scan: $0/ month with a Google Account; $4.99/ month; Get 2x higher usage access than Free; Get double the usage limits than Free and access to more features like video generation and Daily Brief.; Get 200 Google Flow Credits to use across our AI creative studio to create cinematic scenes and stories with access to Gemini Omni Flash and custom tool creation.; $19.99/ month\nLines removed since the previous scan: $0 per month with a Google Account; $4.99 per month; $19.99 per month; Expanded rate limits in Google Antigravity; YouTube Premium Lite individual plan included; $99.99 per month",
   "url": "https://gemini.google/subscriptions/",
   "published": "2026-12-08",
@@ -12,7 +156,7 @@
   "date_precision": "day",
   "category": "pricing",
   "source": "https://gemini.google/subscriptions/",
-  "editor": "pricing-watch",
+  "editor": "ai",
   "pricing": {
    "agent": "gemini",
    "added": [
@@ -62,9 +206,9 @@
   "source": "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/473212258",
   "first_seen": "2026-12-08",
   "category": "feature",
-  "headline": "Antigravity CLI 1.5.26",
-  "takeaway": "Added HTTP MCP server support (mcpCapabilities.http) in agy acp's default single-process mode (previously available only with --process-per-session), isolating same-named servers with different URLs…",
-  "editor": "rules"
+  "headline": "Antigravity CLI adds HTTP MCP support and /credentials",
+  "takeaway": "Single-process agy acp now supports HTTP MCP servers with isolated headers, plus a /credentials command to manage cloud secrets without saving them to history.",
+  "editor": "ai"
  },
  {
   "id": "715380541897",
@@ -77,9 +221,9 @@
   "source": "https://antigravity.google/docs/changelog.md",
   "first_seen": "2026-12-08",
   "category": "feature",
-  "headline": "Antigravity App 2.39.0",
-  "takeaway": "Conversation forking, personal Gemini API keys, redesigned sidebar, and consolidated permissions",
-  "editor": "rules"
+  "headline": "Antigravity App 2.39.0 adds conversation forking and API keys",
+  "takeaway": "Fork local desktop conversations in the current folder or a new Git worktree, use personal Gemini API keys, and navigate a redesigned sidebar.",
+  "editor": "ai"
  },
  {
   "id": "3963cdc30da1",
@@ -91,10 +235,10 @@
   "date_precision": "day",
   "source": "https://api.github.com/repos/anthropics/claude-code/releases/472796646",
   "first_seen": "2026-12-08",
-  "category": "feature",
-  "headline": "Claude Code 2.1.339",
-  "takeaway": "Added Haiku 5.5 to /model on Bedrock, Vertex and Foundry",
-  "editor": "rules"
+  "category": "model",
+  "headline": "Claude Code adds Haiku 5.5 on Bedrock, Vertex, and Foundry",
+  "takeaway": "Haiku 5.5 is now in /model for cloud providers, alongside Remote Control, /background, and /fork in Code Mode, plus CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1.",
+  "editor": "ai"
  },
  {
   "id": "c75edfe449db",
@@ -108,9 +252,9 @@
   "section": "Sessions & Workspace",
   "first_seen": "2026-12-08",
   "category": "feature",
-  "headline": "Media files open directly in the embedded IDE",
-  "takeaway": "Images, SVGs, PDFs, video, and audio files now render directly in session workspace IDE tabs instead of appearing as unreadable binary files. Other binary files offer a download action and can still…",
-  "editor": "rules"
+  "headline": "Devin embedded IDE renders images, PDFs, video, and audio",
+  "takeaway": "Media files now open directly in workspace IDE tabs instead of showing as unreadable binary, while other binary files offer a download action.",
+  "editor": "ai"
  },
  {
   "id": "8a5bb4c3d932",
@@ -124,9 +268,9 @@
   "section": "Sessions & Workspace",
   "first_seen": "2026-12-08",
   "category": "feature",
-  "headline": "Play audio attachments in the attachment viewer",
-  "takeaway": "Audio files attached in a session transcript can open in the attachment viewer with an inline audio player instead of requiring a download. Playback keeps its position when expiring attachment URLs…",
-  "editor": "rules"
+  "headline": "Devin attachment viewer adds inline audio playback",
+  "takeaway": "Play audio attachments directly in session transcripts without downloading, and keep playback position when expiring attachment URLs refresh.",
+  "editor": "ai"
  },
  {
   "id": "718655b9b19d",
@@ -140,9 +284,9 @@
   "section": "Devin Review",
   "first_seen": "2026-12-08",
   "category": "feature",
-  "headline": "Custom reviewers can read plugin reference files",
-  "takeaway": "Custom reviewers that follow a plugin skill can now read the plugin's other text files while reviewing. Devin Review mirrors those files with the reviewer's pinned instructions and makes them…",
-  "editor": "rules"
+  "headline": "Devin custom reviewers can read plugin reference files",
+  "takeaway": "Reviewers following a plugin skill can now read the plugin's other text files as reference material without executing them as skills, rules, hooks, or MCP servers.",
+  "editor": "ai"
  },
  {
   "id": "2a1d915cfbbf",
@@ -156,9 +300,9 @@
   "section": "Devin Review",
   "first_seen": "2026-12-08",
   "category": "feature",
-  "headline": "Devin Review settings are centralized in Enterprise settings",
-  "takeaway": "Organization-scoped Review settings now point directly to the enterprise Devin Review settings instead of showing a locked partial page. Organization Review managers can open the enterprise page to…",
-  "editor": "rules"
+  "headline": "Devin Review settings centralized in Enterprise settings",
+  "takeaway": "Organization-scoped Review settings now link directly to the enterprise Devin Review page instead of showing a locked partial view.",
+  "editor": "ai"
  },
  {
   "id": "bdaaec52480a",
@@ -171,10 +315,10 @@
   "source": "https://docs.devin.ai/release-notes/overview.md",
   "section": "Security",
   "first_seen": "2026-12-08",
-  "category": "feature",
-  "headline": "Daily is now the shortest scan schedule",
-  "takeaway": "New Security scan schedules no longer offer an hourly frequency; daily is now the shortest cadence shown.",
-  "editor": "rules"
+  "category": "deprecation",
+  "headline": "Devin removes hourly Security scan schedules",
+  "takeaway": "New Security scan schedules no longer offer an hourly frequency; daily is now the shortest cadence available.",
+  "editor": "ai"
  },
  {
   "id": "14953ee713c9",
@@ -188,9 +332,9 @@
   "section": "Security",
   "first_seen": "2026-12-08",
   "category": "feature",
-  "headline": "Threat details show public references",
-  "takeaway": "Security threat detail sheets now include public reference links when they are available. Teams can use those links to open the underlying advisories and supporting material while triaging a threat.",
-  "editor": "rules"
+  "headline": "Devin threat details include public reference links",
+  "takeaway": "Security threat detail sheets now show public reference links when available so teams can open underlying advisories while triaging.",
+  "editor": "ai"
  },
  {
   "id": "3501a152e45f",
@@ -204,9 +348,9 @@
   "section": "Enterprise & Settings",
   "first_seen": "2026-12-08",
   "category": "feature",
-  "headline": "Celebration effects can be turned off",
-  "takeaway": "Personal Preferences now include a Celebration effects setting that turns off confetti and other celebration animations. Turning it off also disables the merge-wave animation preference.",
-  "editor": "rules"
+  "headline": "Devin adds toggle to disable celebration effects",
+  "takeaway": "Personal Preferences now include a Celebration effects setting that turns off confetti and other animations, including the merge-wave animation.",
+  "editor": "ai"
  },
  {
   "id": "ead35f4d1884",
@@ -220,9 +364,9 @@
   "section": "Enterprise & Settings",
   "first_seen": "2026-12-08",
   "category": "feature",
-  "headline": "Environment build logs stream as commands run",
-  "takeaway": "Environment setup builds now write command output to the build log as it is produced instead of waiting for each command to finish. Very noisy commands keep a bounded diagnostic tail so failure…",
-  "editor": "rules"
+  "headline": "Devin environment build logs stream live",
+  "takeaway": "Environment setup builds now write command output to the build log as it runs, keeping a bounded diagnostic tail for noisy commands.",
+  "editor": "ai"
  },
  {
   "id": "d066115bcd6c",
@@ -236,9 +380,9 @@
   "section": "Enterprise & Settings",
   "first_seen": "2026-12-08",
   "category": "feature",
-  "headline": "External content controls cover embedded media consistently",
-  "takeaway": "When a security profile requires approval before loading external content, off-site images and videos in transcripts, Inbox items, artifacts, and link previews now wait for a click instead of…",
-  "editor": "rules"
+  "headline": "Devin external content controls cover all embedded media",
+  "takeaway": "When approval is required, off-site images and videos in transcripts, Inbox, artifacts, and link previews wait for a click instead of loading automatically.",
+  "editor": "ai"
  },
  {
   "id": "0f778f76ae6c",
@@ -252,9 +396,9 @@
   "section": "Slack & Microsoft Teams",
   "first_seen": "2026-12-08",
   "category": "feature",
-  "headline": "Cleaner ask answers in Slack and Teams",
-  "takeaway": "!ask in Slack and ask in Microsoft Teams now stream only the answer rather than model reasoning, and stopped streams finish correctly. Slack users who have not linked their Devin account are asked…",
-  "editor": "rules"
+  "headline": "Devin !ask in Slack and Teams streams only the answer",
+  "takeaway": "Slack and Teams ask queries now hide model reasoning, finish stopped streams cleanly, and prompt unlinked Slack users to link their Devin account.",
+  "editor": "ai"
  },
  {
   "id": "587c965491e9",
@@ -267,9 +411,9 @@
   "source": "https://cursor.com/changelog/rss.xml",
   "first_seen": "2026-12-07",
   "category": "feature",
-  "headline": "Multiplayer Agents Everywhere you Work",
-  "takeaway": "Cloud Agents are now built for multiplayer teamwork and steering by default. Mention `@Build` in any channel, thread, epic, or PR, and teammates can jump in, add context, or steer the agent as it…",
-  "editor": "rules"
+  "headline": "Cursor Cloud Agents add multiplayer steering via @Build",
+  "takeaway": "Mention @Build in Slack, Teams, Linear, GitHub, or Jira so teammates can steer running agents together using team service accounts without exposing personal credentials.",
+  "editor": "ai"
  },
  {
   "id": "fa243fa39b75",
@@ -310,9 +454,9 @@
   "source": "https://x.ai/changelog/build/rss.xml",
   "first_seen": "2026-12-08",
   "category": "feature",
-  "headline": "Grok Build 2.0.13",
-  "takeaway": "Tables copied from Grok paste as formatted tables into Outlook, Teams, and other apps that accept HTML",
-  "editor": "rules"
+  "headline": "Grok Build 2.0.13 updates rule loading and /context",
+  "takeaway": "Loads .cursor/rules/*.mdc by frontmatter, updates /context with loaded AGENTS.md and rules, and lets grok mcp doctor quote a working --trust command.",
+  "editor": "ai"
  },
  {
   "id": "62f4a67db580",
@@ -894,9 +1038,9 @@
   "source": "https://x.ai/changelog/build/rss.xml",
   "first_seen": "2026-12-04",
   "category": "feature",
-  "headline": "Grok Build 2.0.9",
-  "takeaway": "grok about shows version, account, and system details in text or JSON",
-  "editor": "rules"
+  "headline": "Grok Build 2.0.9 adds grok about, generate-rule, and --resume=-N",
+  "takeaway": "Adds grok about, interactive grok generate-rule, --resume=-N for recent sessions, and --api-key and --auth-token flags matching env vars.",
+  "editor": "ai"
  },
  {
   "id": "907ee7bd1b7b",

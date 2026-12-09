@@ -338,7 +338,7 @@ Yes
 Yes
 Yes
 Context windowMore information
-Up to 1Mvaries by modelUp to 1Mvaries by modelUp to 1Mvaries by modelUp to 1Mvaries by model
+Up to 1M varies by modelUp to 1M varies by modelUp to 1M varies by modelUp to 1M varies by model
 Usage creditsMore information
 No
 Yes
@@ -629,7 +629,7 @@ Yes
 Models and usage
 FeaturesTeamEnterprise (self-serve)Enterprise (sales-assisted)
 FableMore information
-50% of weekly limits*on premium seats
+50% of weekly limits* on premium seats
 Yes
 Yes
 Opus
@@ -645,7 +645,7 @@ Yes
 Yes
 Yes
 Context windowMore information
-Up to 1Mvaries by modelUp to 1Mvaries by modelUp to 1Mvaries by model
+Up to 1M varies by modelUp to 1M varies by modelUp to 1M varies by model
 Usage creditsMore information
 Yesn/an/a
 New Monthly API credits†
