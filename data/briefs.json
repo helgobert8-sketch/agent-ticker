@@ -178,5 +178,18 @@
   "editor": "ai",
   "source_note": "Source coverage: the changelog source for Cursor was only partially read. This brief may be incomplete.",
   "count": 6
+ },
+ "2026-12-10": {
+  "headline": "20 changes across Claude Code, Devin, Gemini, Grok",
+  "bullets": [
+   "Gemini: price or plan figures changed on the pricing page (new: $125, $20, $25, $35; gone: $14, 300 seat, 365 seat).",
+   "Devin: Devin Review retires flag-level findings and posting overrides",
+   "Gemini: Antigravity CLI adds agy login/logout and usageIndicators",
+   "Claude Code: Claude Code adds customHeadersHelper for model requests",
+   "Grok: Grok 1.10.0 adds Hidden Bots, ownership transfer, and Private Inference lock"
+  ],
+  "editor": "rules",
+  "source_note": "Source coverage: the changelog source for Cursor was only partially read. This brief may be incomplete.",
+  "count": 20
  }
 }

@@ -39,6 +39,7 @@ Choose a plan that is right for you.
 Individual
 Team & organization
 United States
+United States
 Free
 Try Gemini for everyday questions, writing, and ideas.
 $0 per month with a Google Account
@@ -214,6 +215,9 @@ Highest
 Access to Gemini 4 Carbon
 Access to Gemini 4 Neon
 Access to Gemini 4 Hydrogen
+Third-Party Agents (pilot)
+Use Gemini 4 models in third-party agents without an API key
+Highest
 Google AI Studio
 Access to Gemini 4 Carbon
 Access to Gemini 4 Neon
@@ -426,51 +430,56 @@ Gemini in Gmail, Docs, Slides, Sheets, and Meet: Capabilities can be used direct
 -
 Gemini Notebook: Access it at notebook.google.
 United States
-For small businesses
-Gemini with Google Workspace
-Get Gemini together with Workspace productivity suite with business-grade security.
-Starting at:
-$14 USD per seat per month
-- Start a trial
-Chat with Gemini
-Brainstorm, create content, analyze information, and generate insights with your secure everyday AI assistant at work
-Get instant insights with Gemini Notebook
+Team
+For teams and small businesses
+Starting at
+$20
+Standard
+USD per seat per month, billed annually.
+$25 if billed monthly.
+Starting at
+$100
+Premium
+5x more usage
+USD per seat per month, billed annually.
+$125 if billed monthly. Coming soon.
+- Start Team Standard trial
+Delegate work to Gemini
+One universal AI agent works across your email, documents, data, and business apps, so you can hand off the work instead of supervising it*
+Multi-model choices
+Select the models that fit your needs, including both Gemini and Claude models*
+Unified business context
+Work seamlessly with Microsoft 365 and inline Google Workspace. Securely connect to your tools such as Slack, GitHub, Hubspot, Jira, and more
+Build apps with Google Antigravity (coming soon)
+Code and ship custom apps and websites with AI agents*
+Gemini Notebook for business
 Turn your trusted business files into audio overviews and visual aids with your secure AI research partner
-Premium built-in AI
-Boost productivity with built-in AI writing, editing, analysis, and visualization tools right inside Gmail, Docs, Sheets, Slides, and more
-Better video meetings
-AI notetaking, translated captions, noise cancellation, and recordings
-Core business tools
-Get professional email (you@your-company.com), appointment booking pages, and eSignature with Docs and PDFs
+One continuous conversation
+Your context goes where you go. Pick up exactly where you left off, seamlessly switching between web and mobile
+Create, share, and manage skills
+Turn repeatable workflows into reusable skills so your whole team works from proven procedures
+Admin and cost control
+Easy management for access, billing, spending, and more
 Data confidentiality
-Your company data is not used for AI model training or ads
-2 TB pooled storage per user
-across Drive, Gmail, and Photos
-Up to 300 seats
-For Microsoft 365 users and large organizations
-Gemini Enterprise
-Add Gemini to your existing productivity suite such as Microsoft 365 with enterprise-grade IT controls.
-Starting at:
-$30 USD per seat per month
+By default, your company data is not used for AI model training or ads with built-in security and governance
+Up to 200 seats
+Enterprise
+For large organizations that need more rigorous enterprise control
+Starting at
+$30
+Enterprise
+USD per seat per month, billed annually.
+$35 if billed monthly.
 - Contact sales
-- Start a trial
-Higher usage limits for Gemini
-Gemini Notebook for enterprise
-with access to enterprise compliance features
-Securely connect to productivity tools
-such as Microsoft 365, HubSpot, Jira, and more
-Break organizational data silos
-using a library of data source connectors
-Automate workflows
-with prebuilt Google-made agents
-Build custom agents
-with our no-code Workflow Builder, or bring in your own agents built with Google’s Agent Development Kit (ADK) or 3rd-party platforms
-Access, create, and manage all your agents
-through a single, centralized workspace view
-Data confidentiality
-Your company data is not used for AI model training or ads with built-in security, VPC-SC, Customer-Managed Encryption Keys (CMEK), and sovereign data boundaries for residency needs
-Up to 75 GiB pooled storage and data indexing per seat
+Everything in Team, and:
+Pooled quota across users for coding and agentic tasks
+Enterprise control and governance
+Advanced security and governance with cloud compliance and data residency
+Advanced usage and spend controls
+Manage your AI cost with more granular visibility and controls over usage and spend.
 Unlimited seats
+Already a Google Workspace customer? The Gemini agent is included in your Workspace plan, giving you personalized AI built into the apps you use every day. Learn more
+*Certain features such as Gemini agent, Antigravity, and third-party models are only available through online purchase of Team Standard and Premium plans.
 Leading businesses use Gemini
 -
 -
@@ -536,16 +545,19 @@ Chrome auto browse is available in the US and India. Learn more.
 Deep Search in Google Finance is only available in the US.
 -
 12.
+Available to Google AI Ultra plan managers only. This is a pilot program; features, models, and limits are subject to change. Use official sign-ins in eligible third-party apps only.
+-
+13.
 The Gemini API Additional Terms of Service and the Google Privacy Policy apply to your use of Google AI Studio. Learn more about data use.
 AI Studio is available in more than 140 countries - see full list of countries. AI Studio is only available for age 18+.
 -
-13.
+14.
 Google Colab is available in select countries — see full list of countries.
 -
-14.
+15.
 Veo 3.1 is available in more than 140 countries and territories — see full list of countries.
 -
-15.
+16.
 Playground is available in the US and India. Learn more.
 What Gemini Can Do
 -

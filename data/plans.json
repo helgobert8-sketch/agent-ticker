@@ -27,7 +27,7 @@
     "note": "Built to scale across organization, SCIM/RBAC, dedicated deployment, Devin Bots"
    }
   ],
-  "checked": "2026-12-09",
+  "checked": "2026-12-10",
   "url": "https://devin.ai/pricing"
  },
  "codex": {
@@ -63,7 +63,7 @@
     "note": "Priority processing, SCIM, EKM, RBAC, audit logs, data residency controls."
    }
   ],
-  "checked": "2026-12-09",
+  "checked": "2026-12-10",
   "url": "https://developers.openai.com/codex/pricing.md"
  },
  "cursor": {
@@ -99,7 +99,7 @@
     "note": "Custom rate limits, dedicated support, SSO & SCIM, data residency, volume pricing"
    }
   ],
-  "checked": "2026-12-09",
+  "checked": "2026-12-10",
   "url": "https://cursor.com/pricing"
  },
  "grok": {
@@ -130,8 +130,9 @@
     "note": "$4.80 / hr; $0.004 / text input"
    }
   ],
-  "checked": "2026-12-09",
-  "url": "https://docs.x.ai/docs/models.md"
+  "checked": "2026-12-10",
+  "url": "https://docs.x.ai/docs/models.md",
+  "stale": true
  },
  "claude-code": {
   "plans": [
@@ -156,7 +157,7 @@
     "note": "No 5-hour limit, 10x Pro usage, $200/mo API credits"
    }
   ],
-  "checked": "2026-12-09",
+  "checked": "2026-12-10",
   "url": "https://claude.com/pricing"
  },
  "gemini": {
@@ -187,7 +188,8 @@
     "note": "20x Pro usage, Gemini 4 Carbon, YouTube Premium family, 30 TB storage"
    }
   ],
-  "checked": "2026-12-09",
-  "url": "https://gemini.google/subscriptions/"
+  "checked": "2026-12-10",
+  "url": "https://gemini.google/subscriptions/",
+  "stale": true
  }
 }
