@@ -191,5 +191,18 @@
   "editor": "rules",
   "source_note": "Source coverage: the changelog source for Cursor was only partially read. This brief may be incomplete.",
   "count": 20
+ },
+ "2026-12-11": {
+  "headline": "32 changes across Claude Code, Codex, Devin, Gemini, Grok",
+  "bullets": [
+   "Devin: Settings > Usage policies opens directly on Budgets",
+   "Codex: Codex CLI 0.177.1 released",
+   "Codex: Codex CLI 0.176.1 released",
+   "Codex: Search Cloud plugins with /plugins and preserve state across chats",
+   "Gemini: Filter /diff search by file path with f: and -f:"
+  ],
+  "editor": "rules",
+  "source_note": "Source coverage: the changelog source for Cursor was only partially read. This brief may be incomplete.",
+  "count": 32
  }
 }

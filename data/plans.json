@@ -27,7 +27,7 @@
     "note": "Built to scale across organization, SCIM/RBAC, dedicated deployment, Devin Bots"
    }
   ],
-  "checked": "2026-12-10",
+  "checked": "2026-12-11",
   "url": "https://devin.ai/pricing"
  },
  "codex": {
@@ -63,7 +63,7 @@
     "note": "Priority processing, SCIM, EKM, RBAC, audit logs, data residency controls."
    }
   ],
-  "checked": "2026-12-10",
+  "checked": "2026-12-11",
   "url": "https://developers.openai.com/codex/pricing.md"
  },
  "cursor": {
@@ -99,65 +99,64 @@
     "note": "Custom rate limits, dedicated support, SSO & SCIM, data residency, volume pricing"
    }
   ],
-  "checked": "2026-12-10",
+  "checked": "2026-12-11",
   "url": "https://cursor.com/pricing"
  },
  "grok": {
   "plans": [
    {
     "plan": "grok-4.7 (< 200k prompt tokens)",
-    "price": "$2.00 / 1M input tokens",
-    "note": "500k context; $0.50/1M cached input; $6.00/1M output"
+    "price": "$2.00 / 1M input, $6.00 / 1M output",
+    "note": "500k context, $0.50 / 1M cached input tokens"
    },
    {
     "plan": "grok-4.7 (≥ 200k prompt tokens)",
-    "price": "$4.00 / 1M input tokens",
-    "note": "500k context; $1.00/1M cached input; $12.00/1M output"
+    "price": "$4.00 / 1M input, $12.00 / 1M output",
+    "note": "500k context, $1.00 / 1M cached input tokens"
    },
    {
     "plan": "grok-imagine-image-2.0",
     "price": "$0.04 / image",
-    "note": "Flagship image model"
+    "note": "Flagship image generation model"
    },
    {
     "plan": "grok-imagine-video-1.5",
     "price": "$0.080 / sec",
-    "note": "Flagship video model"
+    "note": "Flagship video generation model"
    },
    {
     "plan": "Speech to Speech (grok-voice-3.0)",
-    "price": "$0.08 / min",
-    "note": "$4.80 / hr; $0.004 / text input"
+    "price": "$0.08 / min ($4.80 / hr)",
+    "note": "Plus $0.004 / text input"
    }
   ],
-  "checked": "2026-12-10",
-  "url": "https://docs.x.ai/docs/models.md",
-  "stale": true
+  "checked": "2026-12-11",
+  "url": "https://docs.x.ai/docs/models.md"
  },
  "claude-code": {
   "plans": [
    {
     "plan": "Free",
     "price": "$0",
-    "note": "Limited usage every 5h/week; chat, web search, artifacts, memory, and connectors"
+    "note": "Limited usage every 5 hours and weekly; web, desktop, and mobile"
    },
    {
     "plan": "Pro",
-    "price": "$17/month (annual) or $20/month",
-    "note": "More usage, Claude Code, Claude Science, Projects, more models, Fable w/ credits"
+    "price": "$17 Per month",
+    "note": "Annual subscription ($200 up front) or $20/mo; includes Claude Code"
    },
    {
     "plan": "Max",
-    "price": "$100/month",
-    "note": "5x Pro usage, Fable included, $100/mo API credits, priority & early access"
+    "price": "$100 Per month",
+    "note": "5x Pro usage, Fable included, $100/mo API credits, priority access"
    },
    {
     "plan": "Ultra",
-    "price": "$200/month",
-    "note": "No 5-hour limit, 10x Pro usage, $200/mo API credits"
+    "price": "$200 Per month",
+    "note": "No 5-hour limit, 10x Pro weekly usage, $200/mo API credits"
    }
   ],
-  "checked": "2026-12-10",
+  "checked": "2026-12-11",
   "url": "https://claude.com/pricing"
  },
  "gemini": {
@@ -165,17 +164,17 @@
    {
     "plan": "Free",
     "price": "$0 per month",
-    "note": "Access to Gemini, 15 GB of cloud storage"
+    "note": "Access to Gemini and 15 GB of cloud storage"
    },
    {
     "plan": "Google AI Plus",
     "price": "$4.99 per month",
-    "note": "More Gemini access, Gemini 4 Hydrogen, Gemini in Gmail, 400 GB storage"
+    "note": "More Gemini access, Gemini 4 Hydrogen, 400 GB cloud storage"
    },
    {
     "plan": "Google AI Pro",
     "price": "$19.99 per month",
-    "note": "Expanded Gemini, Gemini 4 Neon, Docs/Sheets/Drive, YouTube Premium Lite, 5 TB"
+    "note": "Gemini 4 Neon, YouTube Premium Lite individual, 5 TB cloud storage"
    },
    {
     "plan": "Google AI Ultra 5x",
@@ -188,8 +187,7 @@
     "note": "20x Pro usage, Gemini 4 Carbon, YouTube Premium family, 30 TB storage"
    }
   ],
-  "checked": "2026-12-10",
-  "url": "https://gemini.google/subscriptions/",
-  "stale": true
+  "checked": "2026-12-11",
+  "url": "https://gemini.google/subscriptions/"
  }
 }

@@ -125,6 +125,7 @@ Everything in Free, plus:
 - Hand off and schedule tasks
 - Claude Data, plus Sheets and Whiteboards (beta)
 - Claude Code
+- Claude Duet§
 - Claude Science
 - Projects
 - More Claude models
@@ -151,6 +152,7 @@ Everything in Max, plus:
 - $200 a month in API credits, up from $100 on Max† New
 *Usage limits apply. How fast you reach a limit depends on the model you use, how long your chats are, and how large your files are.
 ‡No 5-hour limit for verified accounts.
+§Claude Duet availability depends on your billing country.
 Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 Price and plans are subject to change at Anthropic's discretion.
 Compare features across plans
@@ -216,6 +218,11 @@ Yes
 Yes
 Yes
 Claude Code
+No
+Yes
+Yes
+Yes
+New Claude DuetMore information
 No
 Yes
 Yes
@@ -454,7 +461,7 @@ Premium seat
 5x more usage than standard seats*
 $100
 Per seat / month if billed annually. $125 if billed monthly.
-- Claude Code and Claude Cowork
+- Claude Code and Claude Duet§
 - Claude Design, Slides, and Docs
 - Claude Data, plus Motion, Sheets, and Whiteboards (beta)
 - Claude Science
@@ -483,6 +490,8 @@ All Team plan features, plus:
 - IP allowlisting
 - HIPAA-ready offering available
 - Claude Security (beta)
+- Claude Duet (private beta, on request)§
+§Claude Duet availability depends on your billing country.
 Usage limits apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 Usage limits apply. Price and plans are subject to change at Anthropic's discretion.
 Education plan
@@ -547,6 +556,8 @@ Claude Code
 Yes
 Yes
 Yes
+New Claude DuetMore information
+YesPrivate betaPrivate beta
 Claude for Google Workspace (beta)
 Yes
 Yes
@@ -991,6 +1002,8 @@ How are Max and Ultra different from Pro?
 What are the usage limits on each plan, and what happens when I hit them?
 Is Claude Code included in my plan?
 Claude Code is included in all paid plans. It shares the same usage limits as the rest of your plan, so your work in the terminal and your chats draw from one pool. For heavy coding sessions, you can also switch to pay-as-you-go API credits through a Console account.
+Is Claude Duet included in my plan?
+Claude Duet is included with Pro, Max, Ultra and Team plans. It shares your plan's usage limits with the rest of Claude. Enterprises can request the private beta through our sales team.
 How much does the Claude Enterprise plan cost?
 Billing and payments
 Can I pay annually? Does it cost less than if I pay monthly?

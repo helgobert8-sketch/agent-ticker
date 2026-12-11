@@ -437,13 +437,14 @@ $20
 Standard
 USD per seat per month, billed annually.
 $25 if billed monthly.
+- Start Team Standard trial
 Starting at
 $100
 Premium
 5x more usage
 USD per seat per month, billed annually.
-$125 if billed monthly. Coming soon.
-- Start Team Standard trial
+$125 if billed monthly.
+- Buy Team Premium
 Delegate work to Gemini
 One universal AI agent works across your email, documents, data, and business apps, so you can hand off the work instead of supervising it*
 Multi-model choices
@@ -476,7 +477,7 @@ Pooled quota across users for coding and agentic tasks
 Enterprise control and governance
 Advanced security and governance with cloud compliance and data residency
 Advanced usage and spend controls
-Manage your AI cost with more granular visibility and controls over usage and spend.
+Manage your AI cost with more granular visibility and controls over usage and spend
 Unlimited seats
 Already a Google Workspace customer? The Gemini agent is included in your Workspace plan, giving you personalized AI built into the apps you use every day. Learn more
 *Certain features such as Gemini agent, Antigravity, and third-party models are only available through online purchase of Team Standard and Premium plans.
