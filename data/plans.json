@@ -27,7 +27,7 @@
     "note": "Built to scale across organization, SCIM/RBAC, dedicated deployment, Devin Bots"
    }
   ],
-  "checked": "2026-12-11",
+  "checked": "2026-12-12",
   "url": "https://devin.ai/pricing"
  },
  "codex": {
@@ -35,35 +35,35 @@
    {
     "plan": "Free",
     "price": "$0/month",
-    "note": "GPT-6 Luna at Standard speed in the desktop app, subject to rollout."
+    "note": "GPT-6 Luna at Standard speed in the desktop app, subject to rollout"
    },
    {
     "plan": "Go",
     "price": "$8/month",
-    "note": "GPT-6 Luna at Standard speed in the desktop app, subject to rollout."
+    "note": "GPT-6 Luna at Standard speed in the desktop app, subject to rollout"
    },
    {
     "plan": "Plus",
     "price": "$20/month",
-    "note": "Codex on web, CLI, IDE, iOS; GPT-6.1 Sol and GPT-6 Luna; ChatGPT credits."
+    "note": "Web, CLI, IDE, iOS; cloud integrations; GPT-6.3 Astra, 6.2 Sol, 6 Luna"
    },
    {
     "plan": "Pro",
     "price": "From $100/month",
-    "note": "Plans at $100, $200, or $500/month; Ultrafast on eligible tiers."
+    "note": "Plans at $100, $200, or $500 USD/month; Ultrafast on eligible tiers"
    },
    {
     "plan": "Business",
     "price": "$20/ user / month",
-    "note": "2+ users billed annually ($25/user/mo monthly); SAML SSO, MFA, admin controls."
+    "note": "2+ users billed annually ($25 monthly); dedicated workspace, SSO, MFA"
    },
    {
     "plan": "Enterprise & Edu",
     "price": "Contact sales",
-    "note": "Priority processing, SCIM, EKM, RBAC, audit logs, data residency controls."
+    "note": "Priority processing, SCIM, EKM, audit logs, data residency controls"
    }
   ],
-  "checked": "2026-12-11",
+  "checked": "2026-12-12",
   "url": "https://developers.openai.com/codex/pricing.md"
  },
  "cursor": {
@@ -99,7 +99,7 @@
     "note": "Custom rate limits, dedicated support, SSO & SCIM, data residency, volume pricing"
    }
   ],
-  "checked": "2026-12-11",
+  "checked": "2026-12-12",
   "url": "https://cursor.com/pricing"
  },
  "grok": {
@@ -130,7 +130,7 @@
     "note": "Plus $0.004 / text input"
    }
   ],
-  "checked": "2026-12-11",
+  "checked": "2026-12-12",
   "url": "https://docs.x.ai/docs/models.md"
  },
  "claude-code": {
@@ -156,7 +156,7 @@
     "note": "No 5-hour limit, 10x Pro weekly usage, $200/mo API credits"
    }
   ],
-  "checked": "2026-12-11",
+  "checked": "2026-12-12",
   "url": "https://claude.com/pricing"
  },
  "gemini": {
@@ -187,7 +187,7 @@
     "note": "20x Pro usage, Gemini 4 Carbon, YouTube Premium family, 30 TB storage"
    }
   ],
-  "checked": "2026-12-11",
+  "checked": "2026-12-12",
   "url": "https://gemini.google/subscriptions/"
  }
 }

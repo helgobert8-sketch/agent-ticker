@@ -1,5 +1,121 @@
 [
  {
+  "id": "18365816fd1a",
+  "agent": "codex",
+  "title": "Codex pricing page: price or plan figures changed",
+  "headline": "Codex adds GPT-6.3 Astra token rules (20/sec audio) and credit amounts",
+  "takeaway": "GPT-6.3 Astra bills audio at 20 input tokens/sec and video as image input; 10, 200, and 1,000 credits appear while GPT-6.2 Sol rates are removed.",
+  "body": "Lines added since the previous scan: usage limits as Plus for most features. GPT-6.3 Astra usage limits; differ on these plans.; With GPT-6.3 Astra, audio and video use input tokens. For video, sampled frames; count as image input. Any audio processed counts as 20 input tokens per second.; 200 credits; 10 credits\nLines removed since the previous scan: usage limits as Plus for most features.; For USD usage-based billing, GPT-6.2 Astra at Standard speed costs $8; per million input tokens, $0.40 per million cached input tokens, and; $40 per million output tokens. GPT-6.2 Sol costs $2, $0.10, and $10; per million input, cached input, and output tokens, respectively. See; href: \"/codex/models#gpt-61-sol\",",
+  "url": "https://developers.openai.com/codex/pricing.md",
+  "published": "2026-12-12",
+  "first_seen": "2026-12-12",
+  "date_precision": "day",
+  "category": "pricing",
+  "source": "https://developers.openai.com/codex/pricing.md",
+  "editor": "ai",
+  "pricing": {
+   "agent": "codex",
+   "added": [
+    "usage limits as Plus for most features. GPT-6.3 Astra usage limits",
+    "differ on these plans.",
+    "With GPT-6.3 Astra, audio and video use input tokens. For video, sampled frames",
+    "count as image input. Any audio processed counts as 20 input tokens per second.",
+    "200 credits",
+    "10 credits",
+    "1,000 credits",
+    "GPT-6.2 Astra each cost $8 per million input tokens, $0.40 per million"
+   ],
+   "removed": [
+    "usage limits as Plus for most features.",
+    "For USD usage-based billing, GPT-6.2 Astra at Standard speed costs $8",
+    "per million input tokens, $0.40 per million cached input tokens, and",
+    "$40 per million output tokens. GPT-6.2 Sol costs $2, $0.10, and $10",
+    "per million input, cached input, and output tokens, respectively. See",
+    "href: \"/codex/models#gpt-61-sol\","
+   ],
+   "kind": "price",
+   "figures_added": [
+    "20 input token"
+   ],
+   "figures_removed": []
+  }
+ },
+ {
+  "id": "7940fd5c14e8",
+  "agent": "gemini",
+  "title": "Antigravity CLI 1.5.30",
+  "body": "• Added automatic fallback to the CLI's bundled Python runtime on Linux, macOS, and Windows for local MCP servers in official first-party Marketplace plugins and organization-managed plugins when no usable python3 or python interpreter is on PATH (skipping uninstalled Windows Store aliases and unconfigured macOS Command Line Tools shims without opening OS install prompts, while still preferring an installed Python on PATH).\n• Changed the opt-in Context window prompt divider (Usage Indicators in /config) from raw token counts to a rounded percentage (such as ctx 42%), and aligned /context and context_window.used_percentage/remaining_percentage in custom statusLine JSON payloads with the active auto-compaction ceiling (resolving the model's server-default ceiling before the first turn and across /model switches, honoring AGY_CLI_AUTO_COMPACT_OVERRIDE, and keeping context_window.context_window_size at the model's raw capacity).\n• Changed Google Cloud pay-as-you-go and Application Default Credentials (AGY_ADC_AUTH) sessions to fetch their live model catalog and feature configuration from the Google Cloud default-config endpoint by default (previously AGY_ADC_AUTH sessions used a static built-in model list and embedded feature snapshot unless explicitly opted in), with AGY_ADC_AUTH sessions automatically falling back to the built-in catalog and snapshot per project when the service is disabled.\n• Changed the default HTTP User-Agent header on outbound Streamable HTTP MCP and MCP…",
+  "url": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.30",
+  "published": "2026-12-12",
+  "date_precision": "day",
+  "source": "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/479273575",
+  "first_seen": "2026-12-12",
+  "category": "feature",
+  "headline": "Antigravity CLI adds bundled Python fallback for local MCP servers",
+  "takeaway": "Local MCP servers in Marketplace plugins now fall back to a bundled Python runtime if none is on PATH, and context usage shows as a percentage.",
+  "editor": "ai"
+ },
+ {
+  "id": "b1af13a1c7f3",
+  "agent": "claude-code",
+  "title": "Claude Code 2.1.346",
+  "body": "What's changed:\n• Added sandbox.allowNewRepositories for macOS: with it on, sandboxed commands can clone or create git repositories inside your project\n• Added a warning to claude plugin uninstall and /plugin when a plugin's saved options or secrets may not have been deleted, with what to do next\n• Added OTEL_LOG_SYSTEM_PROMPTS, which puts custom and appended system prompts on OpenTelemetry trace spans in terminal and SDK sessions; off by default\n• Added error.type, request settings and tool names to OpenTelemetry spans. Failed turns now have the status error, so check dashboards and alerts that count it\n• Added cc_entrypoint, the name of the Claude Code app in use, to metadata.user_id in requests through an LLM gateway; CLAUDE_CODE_ATTRIBUTION_HEADER=0 leaves it out\n• Fixed Claude often ignoring your next message after you press Esc on /compact or a ! command, or /rewind to a command\n• Fixed \"Summarize from here\" in /rewind losing part of the conversation when you pick a message that comes before an earlier summary\n• Fixed long conversations failing with \"Prompt is too long\" after a large CLAUDE.md changes, and summaries being cut off at the end when the model reaches its output limit\n• Fixed deleting a background session in claude agents also deleting a worktree that another session uses, with its uncommitted changes\n• Fixed cloud and self-hosted sessions sometimes running an old message again after you press Stop, and Stop not ending a /loop that sets its own pace\n•…",
+  "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.346",
+  "published": "2026-12-11",
+  "date_precision": "day",
+  "source": "https://api.github.com/repos/anthropics/claude-code/releases/478525102",
+  "first_seen": "2026-12-12",
+  "category": "feature",
+  "headline": "Claude Code adds macOS git sandbox flag and OpenTelemetry trace controls",
+  "takeaway": "Enable sandbox.allowNewRepositories to let sandboxed commands clone repos, or use OTEL_LOG_SYSTEM_PROMPTS and error.type spans for deeper telemetry.",
+  "editor": "ai"
+ },
+ {
+  "id": "b5f235c4bce4",
+  "agent": "codex",
+  "title": "Codex CLI 0.177.3",
+  "body": "New Features:\n• GPT-6.3 Astra is now the default model in the bundled catalog and is available on Amazon Bedrock and Google Vertex AI. (#67276)\nBug Fixes:\n• Hide unsupported Persistent reasoning options on Bedrock and Vertex AI, and Fast mode on Vertex AI. (#67276)\nChangelog:\nFull Changelog: https://github.com/openai/codex/compare/rust-v0.177.1...rust-v0.177.3",
+  "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.3",
+  "published": "2026-12-11",
+  "date_precision": "day",
+  "source": "https://api.github.com/repos/openai/codex/releases/478976751",
+  "first_seen": "2026-12-12",
+  "category": "model",
+  "headline": "Codex CLI sets GPT-6.3 Astra as default model across Bedrock and Vertex AI",
+  "takeaway": "GPT-6.3 Astra becomes the default bundled model and is now supported on Amazon Bedrock and Google Vertex AI, with unsupported options hidden.",
+  "editor": "ai"
+ },
+ {
+  "id": "cd29e3e8382d",
+  "agent": "gemini",
+  "title": "Antigravity App 2.40.0",
+  "body": "Built-in browser tab mute toggle, scroll to top, and new partner plugins\nThis release adds a mute toggle for built-in browser tabs, a scroll to top button for long conversations, and seven new partner plugins in the Marketplace. It also adds expanded enterprise admin controls and automatic remote SSH server upgrades, and includes 10 improvements and 24 fixes.\nImprovements:\nAdded a mute toggle button in the built-in browser tab strip and a right-click Mute Tab option to mute or unmute audio.\nAdded a floating scroll to top button in long conversations once you scroll up, letting you jump straight back to the opening prompt.\nUpdated plugin entries in the sidebar to appear inline under the Plugins item with a hover collapse toggle beside its options menu.\nCapped the height of large square and portrait images embedded in chat responses so they fit cleanly inside the conversation view.\nImproved diff tab loading so heavily rewritten files open significantly faster.\nUpdated Marketplace plugin upgrades to keep installed plugins enabled automatically when their hooks, MCP variables, and sidecar permissions have not changed, and only pause for review when new permissions are declared.\nEnforced enterprise organization policies and MDM settings that disable browser access so they immediately disable the built-in browser and browser agent.\nEnforced organization admin policies for Remote Control, remote agents, remote permission presets, and allowed models in Antigravity.\nAdded automatic…",
+  "url": "https://antigravity.google/releases?tab=hub&version=2.40.0",
+  "published": "2026-12-11",
+  "date_precision": "day",
+  "source": "https://antigravity.google/docs/changelog.md",
+  "first_seen": "2026-12-12",
+  "category": "feature",
+  "headline": "Antigravity App adds browser tab mute, scroll-to-top, and 7 plugins",
+  "takeaway": "Mute built-in browser tabs, jump to the top of long chats, and use seven new partner plugins alongside automatic remote SSH server upgrades.",
+  "editor": "ai"
+ },
+ {
+  "id": "49cd572f3c9a",
+  "agent": "grok",
+  "title": "Point and Chat, Pages maps, and auto-approve (1.11.1)",
+  "body": "Also includes 1.11.0\nNew\n- On macOS, Point and Chat opens from the menu bar or its keyboard shortcut so you can point a Bot at anything on your screen and ask or start work in context.\n- Pages can include interactive street maps for places, spots, and routes.\n- You can ask a Bot in chat to turn purchase auto-approve on or off, or say \"pay now, auto approve\" to approve a single-item or multi-item order on the spot.\n- A Bot can edit a named Google Slides deck in place, duplicate slides, skip the outline for one- or two-slide edits, and style a new deck from a PDF, image, HTML, or Google Slides reference.\n- When a security key has more than one account for a site, you can choose which account to sign in with.\n- The team audit log records when a guardrail or hook blocks or pauses an agent's action.\nImproved\n- Dictation in chat and New chat stays one continuous gesture as the mic button grows into a stop, timer, and waveform pill, and dictated words fade in as you speak.\n- Calls to your own verified number dial immediately without an approval card once phone call terms are accepted, a Bot says when a call cannot leave a voicemail, and voicemails play without pausing after the introduction.\n- Pay on a single order stays available for 24 hours before asking to check the price again, and items stay in your shopping cart for 14 days.\n- Finance transaction and spending cards can filter by up to five categories at once.\n- On the dashboard, a Bot's Billing and Monthly spend limit…",
+  "url": "https://grok.com/product/bot/changelog#v1.11.1",
+  "published": "2026-12-11",
+  "date_precision": "day",
+  "source": "https://x.ai/changelog/bot/rss.xml",
+  "first_seen": "2026-12-12",
+  "category": "feature",
+  "headline": "Grok adds macOS Point and Chat, Pages maps, and purchase auto-approve",
+  "takeaway": "Point a Bot at anything on your macOS screen to start work, embed street maps in Pages, and edit Google Slides decks in place.",
+  "editor": "ai"
+ },
+ {
   "id": "be1110ad99cb",
   "agent": "claude-code",
   "title": "Claude Code pricing page text changed",
@@ -110,6 +226,81 @@
   "category": "feature",
   "headline": "Filter /diff search by file path with f: and -f:",
   "takeaway": "You can filter /diff results by file path, copy prompts with c in transcript mode, and view static <agent-embed> reports inline in the terminal.",
+  "editor": "ai"
+ },
+ {
+  "id": "74c14ed855be",
+  "agent": "codex",
+  "title": "Codex app",
+  "body": "Codex app:\nNew features:\n• Choose Collapse all projects from the Projects menu in the sidebar\nto hide the chats under each project and keep the project names visible.\n• In Code Review, open Sidebar display options and turn on\nRecents to revisit pull requests you’ve opened.\n• To see test file changes without expanding each diff, turn off Collapse\ntest files by default in the pull request’s diff options or in\nSettings > Code Review.\n• In a ChatGPT draft, select text and paste a URL to turn the selection into\na link.\nPerformance improvements and bug fixes:\n• If you leave a new comment unfinished under Summary > Activity, your\ndraft reappears when you return to that pull request with the same account.\n• When you browse a site in the app and the site reports unsaved changes,\nthe browser asks whether you want to leave the page.\n• Fixed copy and paste shortcuts in the integrated terminal on Windows\nand Linux with Cyrillic keyboard layouts.\n• If a steering message fails to send or stalls, it reappears in the message\nqueue.\n• Codex warns you if a worktree checkout may be incomplete and keeps the\nlast good snapshot.\n• On Windows, the app waits for Codex to restart before reporting that\nsandbox setup is complete.",
+  "url": "https://developers.openai.com/codex/changelog/#codex-2026-12-10-app",
+  "published": "2026-12-10",
+  "date_precision": "day",
+  "source": "https://learn.chatgpt.com/docs/changelog/rss.xml",
+  "first_seen": "2026-12-12",
+  "category": "feature",
+  "headline": "Codex app adds project collapsing, PR recents, and test diff controls",
+  "takeaway": "You can now collapse all sidebar projects, view recent PRs in Code Review, and show test file diffs without expanding each one.",
+  "editor": "ai"
+ },
+ {
+  "id": "f6438f1e04be",
+  "agent": "codex",
+  "title": "ChatGPT for iOS",
+  "body": "ChatGPT for iOS:\nNew features:\n• Use Read Aloud on completed replies in Cloud tasks and on paired computers signed in with ChatGPT.\n• Share files directly from the file viewer.\n• Search for Cloud computers and saved environments in the environment picker.\nImprovements and bug fixes:\n• Saved chats open sooner, and Cloud transcripts recover missing messages in order after reconnecting.\n• Remote chats stay visible while the app reconnects to your computer.\n• Retrying a prompt that didn't send keeps your unsent draft.\n• Attach photos to Cloud tasks without a saved environment.\n• Change badges on paired hosts count staged, unstaged, and untracked changes in the selected worktree.",
+  "url": "https://developers.openai.com/codex/changelog/#codex-2026-12-10-mobile",
+  "published": "2026-12-10",
+  "date_precision": "day",
+  "source": "https://learn.chatgpt.com/docs/changelog/rss.xml",
+  "first_seen": "2026-12-12",
+  "category": "feature",
+  "headline": "ChatGPT for iOS adds Read Aloud for Cloud tasks and file sharing",
+  "takeaway": "Listen to completed replies on Cloud tasks and paired computers, share files directly from the viewer, and search saved environments.",
+  "editor": "ai"
+ },
+ {
+  "id": "f069f891741b",
+  "agent": "gemini",
+  "title": "Antigravity IDE extensions 1.2.1",
+  "body": "Dynamic toolbar theme contrast synchronization, improved navigation handling for web content\nIntroduces dynamic toolbar icon theme synchronization and resolves an issue where opening links in chat content could improperly navigate views.\nFixes:\nToolbar Theme Contrast: Fixed an issue where the chat toggle toolbar icon displayed low contrast in dark workbench themes.\nNavigation Handling: Fixed an issue where links in chat content or artifacts could navigate the view unexpectedly.",
+  "url": "https://antigravity.google/docs/ide/extensions/eclipse",
+  "published": "2026-12-10",
+  "date_precision": "day",
+  "source": "https://antigravity.google/docs/changelog.md",
+  "first_seen": "2026-12-12",
+  "category": "feature",
+  "headline": "Antigravity IDE extensions add dynamic toolbar theme sync",
+  "takeaway": "Toolbar icons now sync dynamically with dark workbench themes, and links in chat content no longer trigger unexpected view navigation.",
+  "editor": "ai"
+ },
+ {
+  "id": "b768bc7f0596",
+  "agent": "grok",
+  "title": "Reactions, a synced sidebar, and replies from the media viewer (Grok Build Desktop 3.34)",
+  "body": "New\n- Agents can react to your messages with an emoji, and you can react to theirs. Hover a reaction to see who left it, and the emoji picker has categories, Recents and :shortcode: search, with your favorites kept the same across devices.\n- Your sidebar follows you to your other computers: how chats are grouped and ordered, which details each row shows, and which built-in sections, such as Pinned and Projects, are folded or expanded. Folds for your repository, folder and Project group sections stay on each computer.\n- The full-screen viewer for images and videos has its own message box. Reply to a picture or video from there, or choose Edit to draw on an image and send the drawing.\n- Starting an agent in a new worktree on your current branch brings along your uncommitted changes, including new files you haven't committed yet.\n- Pasting a link into the message box turns it into a chip, and a pull request link shows its title and state. Press Cmd+Shift+V (Ctrl+Shift+V on Windows and Linux) to paste plain text instead.\n- Files you open show colored bars next to the lines you changed, and each file tab shows its Git status letter, such as M for modified or U for untracked.\n- Agents can change a chat's icon and color when you ask, the same way they can rename it. Icon pickers sort icons into categories, and their search finds icons by what they show and forgives small typos.\n- Computer Use previews float in a corner of the window. Drag one anywhere and it snaps to the nearest…",
+  "url": "https://grok.com/product/build/changelog#desktop-v3.34",
+  "published": "2026-12-10",
+  "date_precision": "day",
+  "source": "https://x.ai/changelog/build/rss.xml",
+  "first_seen": "2026-12-12",
+  "category": "feature",
+  "headline": "Grok Build Desktop adds emoji reactions, synced sidebar, and media replies",
+  "takeaway": "React to agent messages, sync sidebar layouts across computers, reply or draw in the media viewer, and carry uncommitted changes to new worktrees.",
+  "editor": "ai"
+ },
+ {
+  "id": "a3dbfbf160c4",
+  "agent": "grok",
+  "title": "Settings redesign, check-ins, and Team Bots (1.10.2)",
+  "body": "Also includes 1.10.1\nNew\n- Team Bots can be shared with another team in your organization or with the whole organization.\n- You can give a Bot standing instructions for the messages it starts on its own: what to raise, what to skip, how often to write, and the tone.\n- When a helper keeps working in the background, the Bot sends a short progress update instead of staying quiet.\n- Before signing in to a site for the first time, a Bot checks whether you already have an account there and asks whether to use it or sign up for a new one.\n- Videos a linked teammate shares in Slack are saved so a Bot can watch them.\n- A Team Bot's AWS plugin takes an access key, secret, session token, and region, and the Bot calls AWS with them.\nImproved\n- Settings opens in a larger window with fewer pages: Account and Bot have their own pages, updates moved into General, and computer controls moved into Permissions. Requires Grok Bot 1.9.0 or later.\n- Asked for a table for a party on a date, a Bot checks live availability nearby before recommending places, and it recognizes Chinese, Japanese, and Korean booking pages and confirmation screens.\n- When you ask a Bot to place a phone call in another language, it uses that language for the entire opening.\n- Shopping cards include an about paragraph and a few reasons drawn from the full product listing.\n- A Gmail routine you just turned on no longer acts on mail from before it started, and a one-off routine set for an exact minute runs within seconds of…",
+  "url": "https://grok.com/product/bot/changelog#v1.10.2",
+  "published": "2026-12-10",
+  "date_precision": "day",
+  "source": "https://x.ai/changelog/bot/rss.xml",
+  "first_seen": "2026-12-12",
+  "category": "feature",
+  "headline": "Grok adds org-wide Team Bots sharing and Bot check-in instructions",
+  "takeaway": "Share Team Bots across your organization, set standing instructions for Bot check-ins, and pass AWS credentials to a Team Bot's AWS plugin.",
   "editor": "ai"
  },
  {
@@ -370,8 +561,8 @@
   "id": "25acc3fe52ba",
   "agent": "gemini",
   "title": "Gemini pricing page: price or plan figures changed",
-  "headline": "Gemini pricing page: price or plan figures changed",
-  "takeaway": "Price or plan figures changed: new: $125, $20, $25, $35; gone: $14, 300 seat, 365 seat. Lines added: $20; USD per seat per month, billed annually.; $25 if billed monthly.; $100. Lines removed: $14 USD per seat per…",
+  "headline": "Gemini updates seat pricing: adds $20/$25 and $100/$125, removes $14",
+  "takeaway": "Annual seat pricing now shows $20, $30, and $100/mo ($25 or $125 monthly), while the $14/mo option, 2 TB and 75 GiB storage lines, and 300/365 seat figures were removed.",
   "body": "Lines added since the previous scan: $20; USD per seat per month, billed annually.; $25 if billed monthly.; $100; USD per seat per month, billed annually.; $125 if billed monthly. Coming soon.\nLines removed since the previous scan: $14 USD per seat per month; 2 TB pooled storage per user; $30 USD per seat per month; Higher usage limits for Gemini; Up to 75 GiB pooled storage and data indexing per seat",
   "url": "https://gemini.google/subscriptions/",
   "published": "2026-12-10",
@@ -379,7 +570,7 @@
   "date_precision": "day",
   "category": "pricing",
   "source": "https://gemini.google/subscriptions/",
-  "editor": "pricing-watch",
+  "editor": "ai",
   "pricing": {
    "agent": "gemini",
    "added": [
@@ -762,6 +953,21 @@
   "editor": "ai"
  },
  {
+  "id": "54de0b36e34e",
+  "agent": "codex",
+  "title": "Codex app",
+  "body": "Codex app:\nThis update shipped on December 8 for macOS and Linux. Windows followed in a\nseparate Microsoft Store rollout.\nNew features:\n• In pull request comments, see which lines a reviewer suggests replacing or\ndeleting. You can copy the suggested replacement.\n• For a file from an SSH project, choose Download a copy in the Open\nmenu to save it to your computer’s Downloads folder.\n• When automatic review ends a turn after repeated denials, Codex shows the\nlast blocked action and its reason when available, along with ways to continue.\n• Admins can block local Codex sessions\non a managed device. They can also disable desktop pets or just pet creation.\nPerformance improvements and bug fixes:\n• Using Find in a PDF preview keeps your chat search intact.\n• Pressing the close shortcut twice in quick succession no longer closes the\napp window after you close a browser tab.\n• If you switch checkouts while confirming Revert or Delete, the app\nasks you to cancel and try again in the new checkout.\n• When downloads from the same site start at once, the browser applies your\nsaved decision without asking again for each file.\n• On Windows, Save As defaults to the original file type when you\ndownload a document or image.",
+  "url": "https://developers.openai.com/codex/changelog/#codex-2026-12-08-app",
+  "published": "2026-12-08",
+  "date_precision": "day",
+  "source": "https://learn.chatgpt.com/docs/changelog/rss.xml",
+  "first_seen": "2026-12-12",
+  "category": "feature",
+  "headline": "Codex app adds PR replacement previews and SSH file downloads",
+  "takeaway": "Copy suggested PR line replacements, download files from SSH projects, and see the last blocked action when automatic review ends a turn.",
+  "editor": "ai"
+ },
+ {
   "id": "b8576298caa2",
   "agent": "devin",
   "title": "Numbered lists in the composer",
@@ -965,9 +1171,9 @@
   "section": "Integrations & MCPs",
   "first_seen": "2026-12-10",
   "category": "feature",
-  "headline": "Linear replies can resume private sessions",
-  "takeaway": "Replies in Linear to a comment from a private Devin session can now resume that session when the replier has write access.",
-  "editor": "rules"
+  "headline": "Linear replies can now resume private Devin sessions",
+  "takeaway": "Collaborators with write access can reply directly in Linear to restart a private Devin session without switching tools.",
+  "editor": "ai"
  },
  {
   "id": "ceff18957154",
@@ -981,9 +1187,9 @@
   "section": "Integrations & MCPs",
   "first_seen": "2026-12-10",
   "category": "feature",
-  "headline": "Xbox Development plugin",
-  "takeaway": "The official Xbox Development plugin is available in Customize > Plugins, with skills for setting up, building, testing, and troubleshooting Xbox and GDK projects.",
-  "editor": "rules"
+  "headline": "Devin adds official Xbox Development plugin",
+  "takeaway": "Adds skills in Customize > Plugins for setting up, building, testing, and troubleshooting Xbox and GDK projects.",
+  "editor": "ai"
  },
  {
   "id": "f79135872964",
@@ -997,9 +1203,9 @@
   "section": "Slack & Microsoft Teams",
   "first_seen": "2026-12-10",
   "category": "feature",
-  "headline": "Richer Microsoft Teams reads",
-  "takeaway": "Devin can now read up to 200 Microsoft Teams messages at once and see which users added each reaction in channel, thread, and chat history.",
-  "editor": "rules"
+  "headline": "Devin can read up to 200 Microsoft Teams messages at once",
+  "takeaway": "Devin gets broader Teams context and can see which users added each reaction across channels, threads, and chats.",
+  "editor": "ai"
  },
  {
   "id": "7b23d8c0f7f6",
@@ -1413,6 +1619,21 @@
   "category": "feature",
   "headline": "Kitty graphics in tmux, setup scripts, and autoReview metadata",
   "takeaway": "Set AGY_CLI_GRAPHICS=kitty for inline images in tmux, configure setup.sh for --remote-agent cloud projects, and inspect autoReview metadata in agy acp.",
+  "editor": "ai"
+ },
+ {
+  "id": "112d32951cc8",
+  "agent": "codex",
+  "title": "Codex app",
+  "body": "Codex app:\nNew features:\n• Turn Spell check on or off in Settings > Appearance > Advanced to\ncontrol whether the app underlines misspelled words in your drafts.\n• When approving a browser download, choose Allow for this site to allow\nfuture downloads from that site in all chats. If you choose to allow\ndownloads from all sites, the app asks you to confirm. Blocked sites stay\nblocked.\nPerformance improvements and bug fixes:\n• If a fork still uses an archived chat’s history, the app explains why you\ncan’t delete the original chat yet.\n• The integrated terminal keeps your place when you scroll back as new output\narrives.\n• When you restore a worktree, the app shows progress as Git checks out your\nfiles.\n• When you fork a chat into a new worktree, Codex no longer copies nested\nworktrees along with your changes.\n• When you compare a linked worktree with the default branch, Review\nuses the remote branch even if a local branch has the same name.\n• Fixed an issue that could prevent the Windows app from starting with a\nprofile created in Windows Subsystem for Linux (WSL).",
+  "url": "https://developers.openai.com/codex/changelog/#codex-2026-12-04-app",
+  "published": "2026-12-04",
+  "date_precision": "day",
+  "source": "https://learn.chatgpt.com/docs/changelog/rss.xml",
+  "first_seen": "2026-12-12",
+  "category": "feature",
+  "headline": "Codex app adds spell check toggle and per-site download permissions",
+  "takeaway": "Toggle spell check in drafts, allow browser downloads per site, and keep your scroll position in the integrated terminal during new output.",
   "editor": "ai"
  },
  {
@@ -1941,9 +2162,9 @@
   "source": "https://x.ai/changelog/bot/rss.xml",
   "first_seen": "2026-12-04",
   "category": "feature",
-  "headline": "Routine dialog, saved logins, and easier updates (1.7.0)",
-  "takeaway": "New",
-  "editor": "rules"
+  "headline": "Grok 1.7.0 adds saved logins for routines and non-blocking updates",
+  "takeaway": "Personal Bot routines can fill saved logins on matching sites without modifying them, and required updates no longer block the app window.",
+  "editor": "ai"
  },
  {
   "id": "a161fabe8f63",
@@ -2026,10 +2247,10 @@
   "date_precision": "day",
   "source": "https://learn.chatgpt.com/docs/changelog/rss.xml",
   "first_seen": "2026-12-04",
-  "category": "model",
-  "headline": "Retiring GPT-5.6 Sol and Terra in Codex",
-  "takeaway": "On December 2, 2026, Codex removed",
-  "editor": "rules"
+  "category": "deprecation",
+  "headline": "Codex retires GPT-5.6 Sol and GPT-5.6 Terra",
+  "takeaway": "Removed from the model picker on Dec 2; existing threads auto-switch to GPT-6.2 Sol and GPT-6.1 Terra starting Dec 23.",
+  "editor": "ai"
  },
  {
   "id": "5d22388ed067",
@@ -2043,9 +2264,9 @@
   "section": "Sessions & Workspace",
   "first_seen": "2026-12-04",
   "category": "feature",
-  "headline": "Copy file contents from a session's machine",
-  "takeaway": "The copy menu on a file opened from Devin's machine now offers \"Copy content\", which copies the editor buffer including unsaved edits, alongside the existing copy-path items.",
-  "editor": "rules"
+  "headline": "Copy unsaved file contents from Devin's machine",
+  "takeaway": "The copy menu on opened files now includes \"Copy content\" to grab the editor buffer, including unsaved edits.",
+  "editor": "ai"
  },
  {
   "id": "3eb05d872405",
@@ -2059,9 +2280,9 @@
   "section": "Sessions & Workspace",
   "first_seen": "2026-12-04",
   "category": "feature",
-  "headline": "Devin's thoughts in the Progress tab",
-  "takeaway": "The Progress tab now lists Devin's written thoughts alongside its tool calls, with a new Thoughts type filter and full thought text in the detail drawer.",
-  "editor": "rules"
+  "headline": "Devin's Progress tab now shows its written thoughts",
+  "takeaway": "Inspect Devin's reasoning alongside tool calls using the new Thoughts filter and full thought text in the detail drawer.",
+  "editor": "ai"
  },
  {
   "id": "dddd0b0b2e2c",
@@ -2075,9 +2296,9 @@
   "section": "Sessions & Workspace",
   "first_seen": "2026-12-04",
   "category": "feature",
-  "headline": "Clicking a sleeping session wakes it",
-  "takeaway": "Clicking or focusing anywhere inside a sleeping session now wakes it, and a file Devin linked opens the copy saved with the message while it wakes.",
-  "editor": "rules"
+  "headline": "Clicking a sleeping Devin session now wakes it",
+  "takeaway": "Focus anywhere in a sleeping session to wake it up, while linked files open their saved message copy immediately.",
+  "editor": "ai"
  },
  {
   "id": "eb0088bc86a1",
@@ -2091,9 +2312,9 @@
   "section": "Sessions & Workspace",
   "first_seen": "2026-12-04",
   "category": "feature",
-  "headline": "Marked-done banner above session composer",
-  "takeaway": "Sessions you have marked done now display a \"You marked this session done.\" banner above the message composer with a Mark not done button to return them to your sidebar.",
-  "editor": "rules"
+  "headline": "Devin shows a marked-done banner above the composer",
+  "takeaway": "Completed sessions display a \"You marked this session done.\" banner with a Mark not done button to restore them to your sidebar.",
+  "editor": "ai"
  },
  {
   "id": "aeefe871c432",
@@ -2106,10 +2327,10 @@
   "source": "https://docs.devin.ai/release-notes/overview.md",
   "section": "Sessions & Workspace",
   "first_seen": "2026-12-04",
-  "category": "feature",
-  "headline": "Windows computer-use pointer accuracy on scaled displays",
-  "takeaway": "Fixed pointer clicks, moves, and drags landing off target in cloud Windows sessions when display scaling is set to values other than 100%.",
-  "editor": "rules"
+  "category": "fix",
+  "headline": "Devin fixes Windows pointer accuracy on scaled displays",
+  "takeaway": "Pointer clicks, moves, and drags in cloud Windows sessions now land accurately when display scaling is not 100%.",
+  "editor": "ai"
  },
  {
   "id": "f112778dbeab",
@@ -2379,9 +2600,9 @@
   "section": "Slack & Microsoft Teams",
   "first_seen": "2026-12-04",
   "category": "feature",
-  "headline": "Slack link pills, tables, and Block Kit replies",
-  "takeaway": "Devin now preserves pasted Slack thread links, tables, unknown inline rich-text elements, and Block Kit-only content in Slack messages and thread replies.",
-  "editor": "rules"
+  "headline": "Devin preserves Slack link pills, tables, and Block Kit replies",
+  "takeaway": "Pasted Slack thread links, tables, inline rich text, and Block Kit-only content stay intact in messages and thread replies.",
+  "editor": "ai"
  },
  {
   "id": "d1cbeef7e7ea",
@@ -2395,9 +2616,9 @@
   "section": "Slack & Microsoft Teams",
   "first_seen": "2026-12-04",
   "category": "feature",
-  "headline": "Replies to a Slack thread now reach the session",
-  "takeaway": "Replies posted in a Slack thread that a session watches are now delivered to the session, with the Bot's access check applied to organization members.",
-  "editor": "rules"
+  "headline": "Slack thread replies now route to watching Devin sessions",
+  "takeaway": "Replies in a watched Slack thread are delivered to the session, with Bot access checks applied for organization members.",
+  "editor": "ai"
  },
  {
   "id": "7ad2fffa1ef9",
@@ -2474,6 +2695,36 @@
   "editor": "ai"
  },
  {
+  "id": "e637ab086da0",
+  "agent": "codex",
+  "title": "Codex app",
+  "body": "Codex app:\nNew features:\n• View a GitHub pull request’s labels in Code Review. If you have\npermission to edit them, you can search the repository’s labels and add\nor remove them without leaving the app.\n• In Settings > Keyboard shortcuts > Navigation, choose a group of\nnumbered shortcuts for tabs or chats. Select Customize to change\nindividual shortcuts.\n• On macOS and Windows, open Settings > General and turn on Update app\nwhen idle to let the app restart and install updates while your computer\nis idle. This option requires in-app updates.\n• With the December 2 updates, your dot’s Activity panel\ngroups tasks by the day of their latest update. You can filter by status\nand hide scheduled tasks.\nPerformance improvements and bug fixes:\n• Find matches in earlier messages while Codex is still writing its reply.\n• If a refresh fails in Review, the previous diff stays visible until you\nrefresh again.\n• Use the mouse wheel to scroll through attachments in the message box or\ntabs in the side panel.",
+  "url": "https://developers.openai.com/codex/changelog/#codex-2026-12-01-app",
+  "published": "2026-12-01",
+  "date_precision": "day",
+  "source": "https://learn.chatgpt.com/docs/changelog/rss.xml",
+  "first_seen": "2026-12-12",
+  "category": "feature",
+  "headline": "Codex app adds GitHub PR label editing and idle auto-updates",
+  "takeaway": "Search and edit GitHub PR labels in Code Review, customize numbered navigation shortcuts, and let the app update while idle.",
+  "editor": "ai"
+ },
+ {
+  "id": "b3e65ed6f3d1",
+  "agent": "codex",
+  "title": "ChatGPT for iOS",
+  "body": "ChatGPT for iOS:\nNew features:\n• Create and edit Codex Cloud environments on iOS where available. Choose a saved environment or select a starting folder on a registered Cloud computer.\n• Cloud side chats stay saved so you can reopen them from the original task.\n• Choose a model and project in the Ask Codex shortcut.\nImprovements and bug fixes:\n• Codex task links in replies open in the app rather than Safari.\n• The manual pairing screen opens with the keyboard ready and all eight code cells visible.\n• The file picker explains when an attachment is too large and returns you to your draft.\n• Fixed unpinned chats reappearing in Pinned after relaunch and the cursor moving while you type a follow-up.",
+  "url": "https://developers.openai.com/codex/changelog/#codex-2026-12-01-mobile",
+  "published": "2026-12-01",
+  "date_precision": "day",
+  "source": "https://learn.chatgpt.com/docs/changelog/rss.xml",
+  "first_seen": "2026-12-12",
+  "category": "feature",
+  "headline": "ChatGPT for iOS lets you create and edit Codex Cloud environments",
+  "takeaway": "Set up Codex Cloud environments from iOS, reopen saved Cloud side chats, and pick a model and project in the Ask Codex shortcut.",
+  "editor": "ai"
+ },
+ {
   "id": "32d9cdcb9f29",
   "agent": "gemini",
   "title": "Antigravity IDE extensions 1.0.261130.0",
@@ -2513,10 +2764,10 @@
   "date_precision": "day",
   "source": "https://antigravity.google/docs/changelog.md",
   "first_seen": "2026-12-04",
-  "category": "feature",
-  "headline": "Antigravity IDE Extensions 1.0.261130.0",
-  "takeaway": "Multiline chat pasting fixes, inline diff review updates, and keyboard navigation fixes.",
-  "editor": "rules"
+  "category": "model",
+  "headline": "Gemini 4 Neon launches as default model in Antigravity IDE",
+  "takeaway": "Available on Google AI Ultra, Pro, and Gemini Enterprise with four thinking levels and Orchestrator (Neon) pairing with Gemini 4 Hydrogen.",
+  "editor": "ai"
  },
  {
   "id": "cc455cb2e1b0",
@@ -2635,9 +2886,9 @@
   "source": "https://antigravity.google/docs/changelog.md",
   "first_seen": "2026-12-04",
   "category": "feature",
-  "headline": "Antigravity IDE Extensions 1.14.0",
-  "takeaway": "Introduces a Download Logs for Support command, adds automatic link detection and an optional Ctrl+Enter send shortcut in chat, groups subagent launches, and resolves scrolling, queued message,…",
-  "editor": "rules"
+  "headline": "Antigravity IDE 1.14.0 adds support logs and Ctrl+Enter send",
+  "takeaway": "Adds Antigravity: Download Logs for Support, auto-linked URLs in chat, optional Ctrl+Enter / Cmd+Enter send, and subagent grouping.",
+  "editor": "ai"
  },
  {
   "id": "723da2b3a6dc",
@@ -2650,9 +2901,9 @@
   "source": "https://x.ai/changelog/bot/rss.xml",
   "first_seen": "2026-12-04",
   "category": "feature",
-  "headline": "Voice calls, Try-on, and Vault purchases (Android 1.28.0)",
-  "takeaway": "New",
-  "editor": "rules"
+  "headline": "Grok Android 1.28.0 adds voice calls and Vault purchases",
+  "takeaway": "Call your Bot from the chat header, try on wearables via selfie, and track auto-approved Bot orders in Vault Payments.",
+  "editor": "ai"
  },
  {
   "id": "01de5349aa4e",
@@ -2868,9 +3119,9 @@
   "section": "Enterprise & Settings",
   "first_seen": "2026-12-01",
   "category": "feature",
-  "headline": "My Analytics reorganized into tabs",
-  "takeaway": "My Analytics is reorganized into tabs, adding a tab for Bots usage.",
-  "editor": "rules"
+  "headline": "Devin's My Analytics reorganized into tabs",
+  "takeaway": "My Analytics now uses tabs and adds a dedicated tab for tracking Bots usage.",
+  "editor": "ai"
  },
  {
   "id": "ca4a8fed743e",
@@ -3393,6 +3644,21 @@
   "category": "feature",
   "headline": "Devin's Slack \"not a member\" reply now links to settings",
   "takeaway": "If you hit a stale Slack connection, the \"not a member\" reply now gives you a direct link to Slack settings to re-authorize.",
+  "editor": "ai"
+ },
+ {
+  "id": "0f7c8e35b2d5",
+  "agent": "codex",
+  "title": "ChatGPT for iOS",
+  "body": "ChatGPT for iOS:\nNew features:\n• Choose whether Recents shows all Codex chats, only chats you sent from this device, or none.\n• Copy links directly from messages in a task.\nImprovements and bug fixes:\n• Pulling to refresh starts loading tasks from connected computers sooner. Pinned chats and custom sections keep their order as the list reloads.\n• Fixed duplicate prompts in Cloud tasks and inline images overlapping transcript text.\n• The open task stays in place when you rotate your device.\n• Fixed a crash when opening the Codex sidebar on early iOS 27.2 betas.",
+  "url": "https://developers.openai.com/codex/changelog/#codex-2026-11-25-mobile",
+  "published": "2026-11-25",
+  "date_precision": "day",
+  "source": "https://learn.chatgpt.com/docs/changelog/rss.xml",
+  "first_seen": "2026-12-12",
+  "category": "feature",
+  "headline": "ChatGPT for iOS adds Recents filter for Codex chats and message link copy",
+  "takeaway": "Filter Recents to show all, device-only, or no Codex chats, copy links from task messages, and keep open tasks in place on rotation.",
   "editor": "ai"
  },
  {

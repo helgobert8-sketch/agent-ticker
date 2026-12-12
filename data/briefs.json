@@ -204,5 +204,17 @@
   "editor": "rules",
   "source_note": "Source coverage: the changelog source for Cursor was only partially read. This brief may be incomplete.",
   "count": 32
+ },
+ "2026-12-12": {
+  "headline": "Codex defaults to GPT-6.3 Astra; Claude Code, Gemini, and Grok ship updates",
+  "bullets": [
+   "Codex CLI sets GPT-6.3 Astra as the default model across Bedrock and Vertex AI; pricing page adds 20 input tokens per second for audio.",
+   "Claude Code adds sandbox.allowNewRepositories for macOS git cloning in sandboxes, plus OTEL_LOG_SYSTEM_PROMPTS and error.type telemetry.",
+   "Gemini Antigravity CLI adds a bundled Python fallback for local MCP servers and percentage context usage; the App adds tab mute and 7 plugins.",
+   "Grok adds macOS Point and Chat, Pages street maps, and in-place Google Slides editing, plus emoji reactions and synced sidebars in Build Desktop."
+  ],
+  "editor": "ai",
+  "source_note": "Source coverage: the changelog source for Cursor was only partially read. This brief may be incomplete.",
+  "count": 11
  }
 }
