@@ -243,6 +243,19 @@
    "recipients": 2,
    "sentDate": "2026-12-12T09:19:05.000+01:00",
    "checked": "2026-12-12T08:21:07+00:00"
+  },
+  "2026-12-13": {
+   "id": 21,
+   "name": "Agent-Ticker daily brief 2026-12-13",
+   "status": "queued",
+   "created": "2026-12-13T23:55:27+00:00",
+   "listIds": [
+    3
+   ],
+   "sendRequested": "2026-12-13T23:55:27+00:00",
+   "recipients": 0,
+   "sentDate": null,
+   "checked": "2026-12-13T23:55:28+00:00"
   }
  },
  "list": {

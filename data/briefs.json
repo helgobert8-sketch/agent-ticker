@@ -216,5 +216,16 @@
   "editor": "ai",
   "source_note": "Source coverage: the changelog source for Cursor was only partially read. This brief may be incomplete.",
   "count": 11
+ },
+ "2026-12-13": {
+  "headline": "Codex CLI 0.177.4 released",
+  "bullets": [
+   "Codex CLI 0.177.4 has been released.",
+   "Codex CLI 0.177.4 follows the 0.177.3 release.",
+   "Codex users can check the full GitHub changelog for details on what changed."
+  ],
+  "editor": "ai",
+  "source_note": "Source coverage: the changelog source for Cursor was only partially read. This brief may be incomplete.",
+  "count": 1
  }
 }

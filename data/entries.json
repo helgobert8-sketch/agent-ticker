@@ -1,5 +1,20 @@
 [
  {
+  "id": "0f78ca5d58dd",
+  "agent": "codex",
+  "title": "Codex CLI 0.177.4",
+  "body": "Changelog:\nFull Changelog: https://github.com/openai/codex/compare/rust-v0.177.3...rust-v0.177.4",
+  "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.4",
+  "published": "2026-12-12",
+  "date_precision": "day",
+  "source": "https://api.github.com/repos/openai/codex/releases/479869332",
+  "first_seen": "2026-12-13",
+  "category": "feature",
+  "headline": "Codex CLI 0.177.4 released",
+  "takeaway": "Codex CLI 0.177.4 is out; check the full GitHub changelog for details on what changed from 0.177.3.",
+  "editor": "ai"
+ },
+ {
   "id": "18365816fd1a",
   "agent": "codex",
   "title": "Codex pricing page: price or plan figures changed",
@@ -609,8 +624,8 @@
   "id": "e50e1e2e3d56",
   "agent": "grok",
   "title": "Grok pricing page text changed",
-  "headline": "Grok pricing page text changed",
-  "takeaway": "Text change only: no price or plan figure was added to or removed from the page. Lines added: | grok-4.20-multi-agent-0309 (< 200k prompt tokens) | 1M | $1.25 | $0.20 | $2.50 |; | grok-4.20-multi-agent-0309 (≥ 200k…",
+  "headline": "Grok pricing page text changed for grok-4.20-multi-agent-0309",
+  "takeaway": "The pricing page text for grok-4.20-multi-agent-0309 was updated without changing any listed prices or token figures.",
   "body": "Lines added since the previous scan: | grok-4.20-multi-agent-0309 (< 200k prompt tokens) | 1M | $1.25 | $0.20 | $2.50 |; | grok-4.20-multi-agent-0309 (≥ 200k prompt tokens) | 1M | $2.50 | $0.40 | $5.00 |\nLines removed since the previous scan: | grok-4.20-multi-agent-0309 (< 200k prompt tokens) | 1M | $1.25 | $0.20 | $2.50 |; | grok-4.20-multi-agent-0309 (≥ 200k prompt tokens) | 1M | $2.50 | $0.40 | $5.00 |",
   "url": "https://docs.x.ai/docs/models.md",
   "published": "2026-12-10",
@@ -618,7 +633,7 @@
   "date_precision": "day",
   "category": "pricing",
   "source": "https://docs.x.ai/docs/models.md",
-  "editor": "pricing-watch",
+  "editor": "ai",
   "pricing": {
    "agent": "grok",
    "added": [
@@ -3134,10 +3149,10 @@
   "source": "https://docs.devin.ai/release-notes/overview.md",
   "section": "Enterprise & Settings",
   "first_seen": "2026-12-01",
-  "category": "feature",
-  "headline": "Analytics drilldowns break down by budget",
-  "takeaway": "Overview and Cloud drilldowns can be scoped to a budget, and tables gain a Budgets tab rendered as an expandable tree.",
-  "editor": "rules"
+  "category": "pricing",
+  "headline": "Devin adds budget breakdowns to Analytics drilldowns",
+  "takeaway": "You can scope Overview and Cloud drilldowns to a specific budget and view a new expandable Budgets tab in tables.",
+  "editor": "ai"
  },
  {
   "id": "7426bcbfaa61",
@@ -3151,9 +3166,9 @@
   "section": "Enterprise & Settings",
   "first_seen": "2026-12-01",
   "category": "feature",
-  "headline": "Auto machine size for organizations",
-  "takeaway": "Organizations without an enterprise now see \"Auto\" first in the machine-size dropdown as the default; picking a size remains an override.",
-  "editor": "rules"
+  "headline": "Devin defaults non-enterprise orgs to Auto machine size",
+  "takeaway": "Organizations without an enterprise plan now see Auto first in the machine-size dropdown, with manual sizes available as overrides.",
+  "editor": "ai"
  },
  {
   "id": "93b6c184f796",
@@ -3167,9 +3182,9 @@
   "section": "Enterprise & Settings",
   "first_seen": "2026-12-01",
   "category": "feature",
-  "headline": "Org control to disable the cloud IDE and terminal",
-  "takeaway": "Org and enterprise admins can disable the embedded cloud IDE and interactive cloud terminal end-to-end.",
-  "editor": "rules"
+  "headline": "Devin lets admins disable the cloud IDE and terminal",
+  "takeaway": "Org and enterprise admins can now turn off the embedded cloud IDE and interactive cloud terminal end-to-end.",
+  "editor": "ai"
  },
  {
   "id": "f4443b7318ed",
@@ -3183,9 +3198,9 @@
   "section": "Integrations & MCPs",
   "first_seen": "2026-12-01",
   "category": "feature",
-  "headline": "Reasoning replayed on OpenAI-compatible endpoints",
-  "takeaway": "Reasoning echoed back by callers (reasoning_details or encrypted_content) on the OpenAI-compatible AI gateway endpoints now reaches the model instead of being dropped.",
-  "editor": "rules"
+  "headline": "Devin passes replayed reasoning to OpenAI-compatible models",
+  "takeaway": "Echoed reasoning_details or encrypted_content on OpenAI-compatible AI gateway endpoints now reaches the model instead of being dropped.",
+  "editor": "ai"
  },
  {
   "id": "2251644f9410",
@@ -3199,9 +3214,9 @@
   "section": "Slack & Microsoft Teams",
   "first_seen": "2026-12-01",
   "category": "feature",
-  "headline": "Hidden-message counts in threads",
-  "takeaway": "Collapsed Slack and Teams threads show \"N more messages\"; expanding a thread names the author where it changes.",
-  "editor": "rules"
+  "headline": "Devin shows hidden-message counts in Slack and Teams threads",
+  "takeaway": "Collapsed threads now display 'N more messages,' and expanding a thread names the author whenever it changes.",
+  "editor": "ai"
  },
  {
   "id": "131e96f338b6",
@@ -3214,9 +3229,9 @@
   "source": "https://x.ai/changelog/bot/rss.xml",
   "first_seen": "2026-12-04",
   "category": "feature",
-  "headline": "Voice calls, Try on, and Vault purchases (iPhone 1.28.0)",
-  "takeaway": "New",
-  "editor": "rules"
+  "headline": "Grok iPhone 1.28.0 adds Bot voice calls and Passkey purchases",
+  "takeaway": "Call your Grok Bot directly in the app, approve Vault purchases with a passkey, and copy tables as Markdown from replies.",
+  "editor": "ai"
  },
  {
   "id": "c7418cece00f",
@@ -3229,9 +3244,9 @@
   "source": "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/462039106",
   "first_seen": "2026-11-29",
   "category": "feature",
-  "headline": "Antigravity CLI 1.5.20",
-  "takeaway": "Added agy conversations compact to shrink idle saved conversations by deduplicating repeated turn metadata while keeping the original files as backups, with --dry-run, --yes, --undo, and…",
-  "editor": "rules"
+  "headline": "Antigravity CLI 1.5.20 adds agy conversations compact",
+  "takeaway": "Shrink idle saved conversations with --dry-run, --undo, and --delete-backups, and use xhigh or max reasoning efforts on customModels.",
+  "editor": "ai"
  },
  {
   "id": "d4e0a3fdbb28",
@@ -3244,9 +3259,9 @@
   "source": "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/461398150",
   "first_seen": "2026-11-29",
   "category": "feature",
-  "headline": "Antigravity CLI 1.5.19",
-  "takeaway": "Added agy conversations list to show saved conversations and their disk usage, and agy conversations clean (with --dry-run, --older-than, --keep-recent, --min-size, or explicit conversation IDs) to…",
-  "editor": "rules"
+  "headline": "Antigravity CLI 1.5.19 adds transcript mode and rewind",
+  "takeaway": "Press Esc twice to browse, search, or rewind prompts without touching files, and manage disk usage with agy conversations list and clean.",
+  "editor": "ai"
  },
  {
   "id": "bed986ae8a49",
@@ -3259,9 +3274,9 @@
   "source": "https://antigravity.google/docs/changelog.md",
   "first_seen": "2026-11-29",
   "category": "feature",
-  "headline": "Antigravity App 2.36.0",
-  "takeaway": "Added a floating composer pill at the bottom of maximized side panels with a live status bar showing agent progress, unread replies, and saved drafts; expand it to send follow-ups or start dictation…",
-  "editor": "rules"
+  "headline": "Antigravity App 2.36.0 adds floating composer in side panels",
+  "takeaway": "Send follow-ups from maximized panels, let Auto mode approve safe cross-repo edits, and carry ended voice call context into local chats.",
+  "editor": "ai"
  },
  {
   "id": "fae041034f23",
@@ -3466,9 +3481,9 @@
   "source": "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/459013315",
   "first_seen": "2026-11-29",
   "category": "fix",
-  "headline": "Antigravity CLI 1.5.18",
-  "takeaway": "Fixed the agent attaching truncated or corrupt images to the conversation when viewing files; it now rejects them with an error, so a half-written image no longer makes later model requests fail and…",
-  "editor": "rules"
+  "headline": "Antigravity CLI 1.5.18 fixes corrupt images and file:/// permissions",
+  "takeaway": "Rejects half-written images before model requests fail, resolves file:/// URIs for permissions, and fixes Windows cross-drive plugin loading.",
+  "editor": "ai"
  },
  {
   "id": "f3de61f3d086",
@@ -3718,9 +3733,9 @@
   "source": "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/457773178",
   "first_seen": "2026-11-29",
   "category": "feature",
-  "headline": "Antigravity CLI 1.5.17",
-  "takeaway": "Added mouse cursor placement and text selection inside the prompt box in the full screen (altscreen) rendering mode: click to move the cursor, or drag and double-click (and double-click-drag by…",
-  "editor": "rules"
+  "headline": "Antigravity CLI 1.5.17 adds mouse selection in full-screen prompt",
+  "takeaway": "Click, drag, and copy/cut inside the altscreen prompt box, and use NotificationTimeoutSeconds on run_command for background shell wakeups.",
+  "editor": "ai"
  },
  {
   "id": "01a212aa2981",
@@ -3732,10 +3747,10 @@
   "date_precision": "day",
   "source": "https://antigravity.google/docs/changelog.md",
   "first_seen": "2026-11-29",
-  "category": "feature",
-  "headline": "Antigravity App 2.35.2",
-  "takeaway": "Switch models while a turn is running",
-  "editor": "rules"
+  "category": "fix",
+  "headline": "Antigravity App 2.35.2 unlocks model switching mid-turn",
+  "takeaway": "Fixes a locked model selector during active turns so you can switch models before sending a /btw side question or follow-up.",
+  "editor": "ai"
  },
  {
   "id": "f2c20e6f7ba8",
@@ -3923,9 +3938,9 @@
   "source": "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/456293630",
   "first_seen": "2026-11-29",
   "category": "feature",
-  "headline": "Antigravity CLI 1.5.16",
-  "takeaway": "Added -r and --resume command-line flag aliases for --conversation so you can resume a specific conversation by ID with agy -r <id> or agy --resume <id>.",
-  "editor": "rules"
+  "headline": "Antigravity CLI 1.5.16 adds -r/--resume and live step checklists",
+  "takeaway": "Resume sessions with agy -r <id>, view live update_steps checklists above the prompt, and load global skills from ~/.agents/skills.",
+  "editor": "ai"
  },
  {
   "id": "effb9bacb018",
@@ -3938,9 +3953,9 @@
   "source": "https://antigravity.google/docs/changelog.md",
   "first_seen": "2026-11-29",
   "category": "feature",
-  "headline": "Antigravity App 2.35.1",
-  "takeaway": "Added automatic resumption on startup for active conversations interrupted by an app restart or update.",
-  "editor": "rules"
+  "headline": "Antigravity App 2.35.1 auto-resumes chats after restart",
+  "takeaway": "Active conversations resume automatically after an app restart or update, and plugin panel links open directly in the side panel.",
+  "editor": "ai"
  },
  {
   "id": "b4de991fbb63",
@@ -4456,9 +4471,9 @@
   "source": "https://x.ai/changelog/build/rss.xml",
   "first_seen": "2026-12-08",
   "category": "feature",
-  "headline": "Agents Window 3.31",
-  "takeaway": "New Projects always start on a tracked task list, and the coordinator sorts tasks by a description of when each status applies, writing one itself when a status has none",
-  "editor": "rules"
+  "headline": "Grok Agents Window 3.31 adds team Project sharing",
+  "takeaway": "Invite teammates to share Project context with separate chats, move local chats to cloud Projects, and set a custom Worker Model.",
+  "editor": "ai"
  },
  {
   "id": "cbfcf7773ddb",
@@ -6017,9 +6032,9 @@
   "source": "https://x.ai/changelog/build/rss.xml",
   "first_seen": "2026-12-08",
   "category": "feature",
-  "headline": "Grok Build for iOS 1.19.0",
-  "takeaway": "A Project's chat shows a Tasks pill with the number of open tasks; tap it for the Project's tracked tasks grouped by status",
-  "editor": "rules"
+  "headline": "Grok Build for iOS 1.19.0 adds Tasks pill and Merge Method picker",
+  "takeaway": "Track open Project tasks and worker status in chat, restore unsent drafts on reopen, and pick squash, merge commit, or rebase on PRs.",
+  "editor": "ai"
  },
  {
   "id": "0b9607398e4a",
