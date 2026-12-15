@@ -227,5 +227,18 @@
   "editor": "ai",
   "source_note": "Source coverage: the changelog source for Cursor was only partially read. This brief may be incomplete.",
   "count": 1
+ },
+ "2026-12-15": {
+  "headline": "11 changes across Claude Code, Codex, Gemini, Grok",
+  "bullets": [
+   "Codex: price or plan figures changed on the pricing page (gone: 5x).",
+   "Gemini: Antigravity CLI 1.5.31",
+   "Gemini: Antigravity App 2.41.0",
+   "Claude Code: Claude Code 2.1.347",
+   "Codex: Chat and Work are now in one place"
+  ],
+  "editor": "rules",
+  "source_note": "Source coverage: the changelog source for Cursor was only partially read. This brief may be incomplete.",
+  "count": 11
  }
 }

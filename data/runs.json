@@ -2468,5 +2468,91 @@
   "ai_errors": [],
   "ai_model": "gemini-4-hydrogen",
   "seconds": 83.7
+ },
+ {
+  "date": "2026-12-15",
+  "started": "2026-12-15T10:10:31+00:00",
+  "trigger": "schedule",
+  "sources": {
+   "claude-code": {
+    "ok": true,
+    "items": 30
+   },
+   "codex": {
+    "ok": true,
+    "items": 219
+   },
+   "gemini": {
+    "ok": true,
+    "items": 326
+   },
+   "grok": {
+    "ok": true,
+    "items": 372
+   },
+   "cursor": {
+    "ok": true,
+    "items": 50,
+    "warning": "partial source failure: https://cursor.com/docs/release-notes/rss.xml: ValueError: cursor RSS feed channel points to foreign host grok.com"
+   },
+   "devin": {
+    "ok": true,
+    "items": 1339
+   }
+  },
+  "pricing": {
+   "claude-code": {
+    "ok": true,
+    "changed": false
+   },
+   "codex": {
+    "ok": true,
+    "changed": true,
+    "kind": "price"
+   },
+   "gemini": {
+    "ok": true,
+    "changed": true,
+    "kind": "text"
+   },
+   "grok": {
+    "ok": true,
+    "changed": false
+   },
+   "cursor": {
+    "ok": true,
+    "changed": false
+   },
+   "devin": {
+    "ok": true,
+    "changed": false
+   }
+  },
+  "new": 19,
+  "new_by_source": {
+   "claude-code": 1,
+   "codex": 2,
+   "devin": 10,
+   "gemini": 3,
+   "grok": 3
+  },
+  "subscription_map": {
+   "source_pages": 40,
+   "failed": 0,
+   "ticker_matches": 16
+  },
+  "pricing_changes": 1,
+  "pricing_text_changes": 1,
+  "ai_calls": 4,
+  "ai_attempts": 12,
+  "ai_error_count": 4,
+  "ai_errors": [
+   "HTTP 503: UNAVAILABLE: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+   "HTTP 503: UNAVAILABLE: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+   "HTTP 503: UNAVAILABLE: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+   "HTTP 503: UNAVAILABLE: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+  ],
+  "ai_model": "gemini-4-hydrogen",
+  "seconds": 287.5
  }
 ]
