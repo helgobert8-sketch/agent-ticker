@@ -240,5 +240,18 @@
   "editor": "rules",
   "source_note": "Source coverage: the changelog source for Cursor was only partially read. This brief may be incomplete.",
   "count": 11
+ },
+ "2026-12-16": {
+  "headline": "Codex defaults to GPT-6.3 Astra, Claude Code adds MCP events, Gemini pricing page updates",
+  "bullets": [
+   "Codex: New chats on eligible accounts default to GPT-6.3 Astra; adds /goal, /persistent, Tab steering, and /status monthly spend warnings.",
+   "Gemini: Pricing page removed figures $0, $4.99, $10, $19.99, $20, $25, $30, $35, $40, $100, $125, and $199.99; also adds MDM admin_settings.json and 2-minute WebRTC grace.",
+   "Claude Code: Adds MCP event subscriptions, Claude Platform plugin for API docs, web search model env var, and UserPromptSubmit hook attachments.",
+   "Devin: Red-team scans now cover LLM agents and webhook attacks; Slack/Teams !free starts Free-mode sessions, and org usage limits migrate to budgets.",
+   "Grok: Grok Bot adds an Apple Watch app, product suggestions, routine purchase approval cards, and message/card reactions."
+  ],
+  "editor": "ai",
+  "source_note": "Source coverage: the changelog source for Cursor was only partially read. This brief may be incomplete.",
+  "count": 28
  }
 }

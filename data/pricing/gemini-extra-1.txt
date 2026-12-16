@@ -1,6 +1,5 @@
 # Plans
-Google Antigravity is available to individual accounts under terms derived from Google’s Terms of Service, and to teams under Google Cloud terms in Gemini Enterprise. To learn more, refer to Antigravity in Gemini Enterprise.
-The plans on this page apply to personal Google Accounts. Google Workspace plans don’t include Antigravity plans or higher rate limits. If you use a Google Workspace account, refer to Google Workspace accounts for your options.
+The plans on this page apply to personal Google Accounts. Google Workspace subscriptions don’t include Antigravity usage or higher individual rate limits; Workspace organizations can subscribe to Gemini Team plans (Team Standard or Team Premium), enable pay-as-you-go with prepaid credits in the Gemini Admin Console, or deploy Gemini Enterprise. Refer to Google Workspace accounts for your options.
 Rate limits and model availability differ based on your Google AI plan. Refer to Models for a breakdown of model availability.
 ## Baseline quota
 All plans receive the following baseline features:
@@ -37,7 +36,7 @@ Antigravity App (desktop, v2.38.0+): Add your key in Settings > Models > API Key
 Antigravity CLI: Configure modelProvider: "gemini" and GEMINI_API_KEY. Refer to Using a Gemini API key.
 Personal Gemini API keys aren’t supported for Google Workspace, Gemini Enterprise, or managed enterprise accounts.
 ## Other
-There is currently no support for the following options:
-Bring-your-own-key (BYOK) for enterprise or Google Workspace accounts, third-party model providers, or cloud conversations
+Individual Google AI plans do not support the following options:
+Bring-your-own-key (BYOK) for enterprise or Google Workspace accounts, third-party model providers, or cloud conversations (to pay per token with an API key or Google Cloud project in the CLI or Python SDK, refer to Pay as you go and API keys)
 Bring-your-own-endpoint in the Antigravity App (custom Gemini-compatible endpoints are supported in Antigravity CLI only)
-Organizational tiers through a custom contract
+Organizational tiers through a custom contract (for business and enterprise options, refer to Antigravity for business and enterprise)
