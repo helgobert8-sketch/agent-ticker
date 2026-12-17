@@ -1,5 +1,89 @@
 [
  {
+  "id": "7c6388baa509",
+  "agent": "gemini",
+  "title": "Gemini pricing page: price or plan figures changed",
+  "headline": "Gemini pricing page: price or plan figures changed",
+  "takeaway": "Price or plan figures changed: new: $0, $10, $100, $125. Lines added: Choose a plan that is right for you.; Free; $0 per month with a Google Account; $4.99 per month. Lines removed: Possibilité de visionner la plupart…",
+  "body": "Lines added since the previous scan: Choose a plan that is right for you.; Free; $0 per month with a Google Account; $4.99 per month; Everything in Free and:; $19.99 per month\nLines removed since the previous scan: Possibilité de visionner la plupart des vidéos sans annonces, hors ligne et en arrière-plan; 139.99 $CA/mois; 139.99 $CA/mois : limites d’utilisation 5 fois plus élevées qu’avec AI Pro; 279.99 $CA /mois : limites d’utilisation 20 fois plus élevées qu’avec AI Pro; YouTube sans annonces, hors ligne et en arrière-plan pour vous et jusqu’à cinq membres de votre ménage.; Votre planificateur de budget",
+  "url": "https://gemini.google/subscriptions/",
+  "published": "2026-12-17",
+  "first_seen": "2026-12-17",
+  "date_precision": "day",
+  "category": "pricing",
+  "source": "https://gemini.google/subscriptions/",
+  "editor": "pricing-watch",
+  "pricing": {
+   "agent": "gemini",
+   "added": [
+    "Choose a plan that is right for you.",
+    "Free",
+    "$0 per month with a Google Account",
+    "$4.99 per month",
+    "Everything in Free and:",
+    "$19.99 per month",
+    "Expanded rate limits in Google Antigravity",
+    "YouTube Premium Lite individual plan included"
+   ],
+   "removed": [
+    "Possibilité de visionner la plupart des vidéos sans annonces, hors ligne et en arrière-plan",
+    "139.99 $CA/mois",
+    "139.99 $CA/mois : limites d’utilisation 5 fois plus élevées qu’avec AI Pro",
+    "279.99 $CA /mois : limites d’utilisation 20 fois plus élevées qu’avec AI Pro",
+    "YouTube sans annonces, hors ligne et en arrière-plan pour vous et jusqu’à cinq membres de votre ménage.",
+    "Votre planificateur de budget",
+    "Votre planificateur de budget",
+    "Téléversez jusqu'à 1 500 pages de documents (commentaires des clients, plans d'affaires, etc.) et bénéficiez de l'aide d'experts pour analyser vos données, trouver des informations clés et même créer des graphiques. Il est donc plus facile de recevoir une aide sur mesure directement en lien avec vos projets."
+   ],
+   "kind": "price",
+   "figures_added": [
+    "$0",
+    "$10",
+    "$100",
+    "$125",
+    "$19.99",
+    "$199.99",
+    "$20",
+    "$25",
+    "$30",
+    "$35",
+    "$4.99",
+    "$40"
+   ],
+   "figures_removed": []
+  }
+ },
+ {
+  "id": "78e8a61f065c",
+  "agent": "claude-code",
+  "title": "Claude Code 2.1.351",
+  "body": "What's changed:\n• Bug fixes and reliability improvements",
+  "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.351",
+  "published": "2026-12-16",
+  "date_precision": "day",
+  "source": "https://api.github.com/repos/anthropics/claude-code/releases/485550228",
+  "first_seen": "2026-12-17",
+  "category": "fix",
+  "headline": "Claude Code 2.1.351 brings bug fixes and reliability updates",
+  "takeaway": "General stability and reliability improvements for your Claude Code sessions.",
+  "editor": "ai"
+ },
+ {
+  "id": "601911cd4ed2",
+  "agent": "claude-code",
+  "title": "Claude Code 2.1.350",
+  "body": "What's changed:\n• Bug fixes and reliability improvements",
+  "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.350",
+  "published": "2026-12-16",
+  "date_precision": "day",
+  "source": "https://api.github.com/repos/anthropics/claude-code/releases/485282831",
+  "first_seen": "2026-12-17",
+  "category": "fix",
+  "headline": "Claude Code 2.1.350 brings bug fixes and reliability updates",
+  "takeaway": "General stability and reliability improvements for your Claude Code sessions.",
+  "editor": "ai"
+ },
+ {
   "id": "9a956ce2b64f",
   "agent": "gemini",
   "title": "Gemini pricing page: price or plan figures changed",
@@ -81,6 +165,21 @@
   "category": "feature",
   "headline": "MDM governance via admin_settings.json and 2-minute WebRTC grace window",
   "takeaway": "Enforce agent, browser, MCP, and feature controls via MDM admin_settings.json, and keep Remote Control WebRTC sessions alive across brief 2-minute drops.",
+  "editor": "ai"
+ },
+ {
+  "id": "548bf97f6b43",
+  "agent": "gemini",
+  "title": "Antigravity App 2.41.2",
+  "body": "Fixes an issue that could cause unexpected sign-outs\nAntigravity App 2.41.2 fixes an issue that could unexpectedly sign users out of active sessions.\nFixes:\nFixed an issue that could cause unexpected \"Authentication expired\" errors and sign-outs during active sessions.",
+  "url": "https://antigravity.google/releases?tab=hub&version=2.41.2",
+  "published": "2026-12-15",
+  "date_precision": "day",
+  "source": "https://antigravity.google/docs/changelog.md",
+  "first_seen": "2026-12-17",
+  "category": "fix",
+  "headline": "Antigravity App 2.41.2 fixes unexpected session sign-outs",
+  "takeaway": "Prevents unexpected \"Authentication expired\" errors and sign-outs during active sessions.",
   "editor": "ai"
  },
  {

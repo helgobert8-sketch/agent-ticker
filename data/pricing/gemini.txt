@@ -1,241 +1,352 @@
 Skip to main content
 -
-Pour entreprise
+For Students
 -
-Fonctionnalités
+For Business
 -
-Agent Gemini
+Features
+-
+Gemini agent
 -
 Gemini Live
 -
-Génération d'images
+Image Generation
 -
-Génération de vidéos
+Video Generation
 -
-Génération de musique
+Music Generation
 -
 Deep Research
 -
-Intelligence personnalisée
+Personal Intelligence
+-
+Daily Brief
 -
 Canvas
 -
-Productivité
+Gemini in Chrome
 -
-Abonnements
+Productivity
 -
-Nouveautés
+Subscriptions
 -
-Gemini pour ordinateur
+What's New
 -
-Dernières actualités
-- Essayer Gemini
-Profitez davantage de Gemini
-Choisissez un forfait qui vous convient.
+Gemini for desktop
+-
+Latest News
+- Try Gemini
+Get more out of Gemini
+Choose a plan that is right for you.
 Individual
 Team & organization
-Canada
-Annulable à tout moment. En vous abonnant, vous acceptez les conditions de Google One, de YouTube et des offres. Découvrez comment Google gère les données.
-Canada
-Gratuit
-Obtenez de l'aide au quotidien avec l'IA de Google pour accomplir des tâches au travail, à l'école ou à la maison.
-0 $CA par mois avec un compte Google
-- Commencer
-Appli Gemini
-Votre assistant d’IA personnel, proactif et puissant
--
-Sélection automatique du modèle
--
-Génération et retouche d'images
--
-Deep Research
--
-Gemini Live
--
-Canvas
--
-Skills
-Google Flow
-Accédez à notre studio de création IA pour donner vie à des scènes et à des histoires cinématiques, incluant un accès limité à Nano Banana Pro.
-Gemini Notebook
-Assistant de recherche et de rédaction
-Stockage
-15 Go d’espace de stockage infonuagique répartis entre Gmail, Disque et Photos
-Comprend Gemini 4 Hydrogen
+United States
+Cancel anytime. By subscribing, you agree to terms for Google One, YouTube, and offers. See how Google handles data.
+United States
+Free
+Try Gemini for everyday questions, writing, and ideas.
+$0 per month with a Google Account
+- Get started
+Includes:
+Access to Gemini
+15 GB of cloud storage
 Google AI Plus
-Profitez d'un accès étendu à de nouvelles fonctionnalités puissantes pour stimuler votre productivité et votre créativité.
-6.99 $CA par mois
-Obtenez un accès aux données d’utilisation deux fois plus élevé qu’avec la version gratuite
-- Commencer
-Tous les avantages du forfait sans frais, plus :
-Appli Gemini
--
-Accès à Gemini 4 Hydrogen
--
-Profitez de limites d'utilisation deux fois plus élevées qu'avec la version gratuite et accédez à davantage de fonctionnalités, comme la génération de vidéos.
-Google Flow
-Obtenez 200 crédits Google Flow à utiliser dans notre studio de création IA pour créer des scènes et des histoires cinématiques, avec un accès à Gemini Omni Flash et à la création d’outils personnalisés.
-Recherche Google
-Profitez d’un accès étendu à Nano Banana dans Recherche.
-Gemini Notebook
-Assistant de recherche et de rédaction avec plus d’aperçus audio, de blocs-notes et plus encore
-Gemini dans Gmail, Vids et plus encore
-Un accès à Gemini directement dans les applis Google
-Stockage
-400 Go d’espace de stockage infonuagique répartis entre Gmail, Disque et Photos
-Comprend Gemini 4 Neon
+Unlock essential tools to boost productivity and more access to Gemini.
+$4.99 per month
+- Get started
+Everything in Free and:
+More access to Gemini
+Gemini 4 Hydrogen for everyday help
+Gemini in Gmail
+400 GB of cloud storage
+- See more benefits
 Google AI Pro
-Obtenez un accès plus complet à de nouvelles fonctionnalités puissantes pour stimuler votre productivité et votre créativité.
-26.99 $CA par mois
-Obtenez un accès aux données d’utilisation quatre fois plus élevé qu’avec la version gratuite
-- Commencer
-Tous les avantages du forfait sans frais, plus :
-Appli Gemini
--
-Accès à Gemini 4 Neon
--
-Accès à Gemini 4 Hydrogen
--
-Profitez de limites d'utilisation quatre fois plus élevées qu'avec la version gratuite et accédez à davantage de fonctionnalités, comme la génération de vidéos.
-Google Flow
-Obtenez 1 000 crédits Google Flow à utiliser dans notre studio de création IA pour créer des scènes et des histoires cinématiques, avec un accès à Gemini Omni Flash et à la création d’outils personnalisés.
-Recherche Google
-Un accès à Gemini 4 Carbon et à Gemini 4 Neon, un accès plus complet à Nano Banana, aux capacités agentiques et plus encore.
-Google Antigravity
-Limites de taux de base pour le modèle d’agent dans Google Antigravity, notre plateforme de développement agentique
-Gemini Notebook
-Un assistant de recherche et de rédaction avec cinq fois plus d’aperçus audio, de bloc-notes et plus encore
-Gemini dans Gmail, Documents, Vids et plus
-Un accès à Gemini directement dans les applis Google
-Google Home Premium (forfait Standard)
-Historique des événements pendant 30 jours et fonctionnalités Gemini
-Forfait individuel YouTube Premium Lite
-Possibilité de visionner la plupart des vidéos sans annonces, hors ligne et en arrière-plan
-Stockage
-5 To d’espace de stockage infonuagique répartis entre Gmail, Disque et Photos
-Comprend Gemini 4 Carbon
+Get an all-in-one upgrade with expanded access to Gemini and bundled Google subscriptions.
+$19.99 per month
+- Get started
+Everything in Plus and:
+Expanded access to Gemini
+Gemini 4 Neon for deeper analysis
+Gemini in Docs, Sheets, Drive, Slides, and more
+Expanded rate limits in Google Antigravity
+YouTube Premium Lite individual plan included
+5 TB of cloud storage
+- See more benefits
 Google AI Ultra
-Débloquez l'accès le plus complet au meilleur de l'IA de Google et à des fonctionnalités exclusives.
-À partir de :
-139.99 $CA/mois
-139.99 $CA/mois : limites d’utilisation 5 fois plus élevées qu’avec AI Pro
-279.99 $CA /mois : limites d’utilisation 20 fois plus élevées qu’avec AI Pro
-- Commencer
-Tous les avantages de Google AI Pro, plus :
-Appli Gemini
--
-Accès le plus complet à Gemini 4 Carbon
--
-Accès le plus complet à Gemini 4 Neon
--
-Accès le plus complet à Gemini 4 Hydrogen
--
-Profitez de limites d'utilisation dans Gemini jusqu'à 20 fois plus élevées qu'avec le forfait Pro, ainsi que d'un accès prioritaire à des fonctionnalités avancées telles que Tâches dans Gemini (dans certains pays).
-Google Flow
-Obtenez 10 000 ou 25 000 crédits Google Flow à utiliser dans notre studio de création IA pour créer des scènes et des histoires cinématiques, avec un accès à Gemini Omni Flash et à la création d’outils personnalisés.
-Recherche Google
-Accès le plus complet à Gemini 4 Carbon, à Gemini 4 Neon, à Nano Banana, aux capacités agentiques et à plus encore.
-Google Antigravity
-Ultra 5x : Limites de taux plus élevées pour le modèle d’agent dans Google Antigravity, notre plateforme de développement agentique
-Ultra 20x : Limites de taux les plus élevées pour le modèle d’agent dans Google Antigravity, notre plateforme de développement agentique
+Get the highest level of access to the best of Google AI and exclusive features.
+$99.99 per month
+$199.99 per month
+5x20x
+- Get started
+Everything in Pro and:
+5x higher usage limits in Gemini than Pro plan
+20x higher usage limits in Gemini than Pro plan
+Gemini 4 Carbon for coding & complex work
+Higher rate limits in Google Antigravity
+Highest rate limits in Google Antigravity
+Connect to third-party agents (pilot)
+Early access to innovations like Project Genie
+YouTube Premium family plan included
+20 TB of cloud storage
+30 TB of cloud storage
+- See more benefits
+Google AI Plus, Pro, and Ultra plans are available in more than 150 countries and territories — see full list of countries. Age restrictions, language availability, system requirements and other restrictions may apply. Your Google Account gives you 15 GB of storage, which is included as part of the total storage offered in Google One plans.
+Find the right Google AI plan for you
+Features
+Free
+$0/mo
+Google AI
+Plus
+$4.99/mo
+Google AI
+Pro
+$19.99/mo
+Google AI
+Ultra 5x
+$99.99/mo
+Google AI
+Ultra 20x
+$199.99/mo
+ProductivityHideShow
+Gemini
+Higher Usage Limits
+Two times
+(non-AI plans)
+Four times
+(non-AI plans)
+5x
+(Pro plan)
+20x
+(Pro plan)
+Access to Gemini 4 Carbon
+Access to Gemini 4 Neon
+Access to Gemini 4 Hydrogen
+Custom AI experts
+Gemini Live
+Tasks in Gemini
+Limited
+More
+Expanded
+Higher
+Highest
+Daily Brief (US only)
+Image generation and editing with Nano Banana 3
+Deep Research
+File upload size
+Limited
+More
+Expanded
+Higher
+Highest
+Video generation model access
+Omni Flash
+Omni Flash
+Omni Flash
+Omni Flash
+Music generation model access
+Lyria 3.5
+Lyria 3.5
+Lyria 3.5
+Lyria 4
+Lyria 4
+Priority access to new features
+Expanded token context window
+1 million
+1 million
+1 million
+Gemini in Gmail, Docs, and more
+Ask your Gmail inbox and get an AI Overview (US only)
+Proofread in Gmail
+Help me generate video in Vids
+Take notes for me in Google Meet
+Gmail Live
+Docs Live
+Keep Live
+Google Pics
 Gemini Notebook
-Limites d’utilisation les plus élevées et meilleures capacités de modèle
-Gemini dans Gmail, Documents, Vids et plus
-Des limites encore plus élevées pour l’utilisation de Gemini directement dans les applis Google
-Google Home Premium (forfait Advanced)
-Historique vidéo 24 heures sur 24, 7 jours sur 7, descriptions des événements et plus encore
+Usage limits
+Limited
+More
+Expanded
+Higher
+Highest
+Notebook size
+Limited
+Large
+Larger
+Largest
+Largest
+Google Search
+Access to our advanced models
+Limited
+More
+Expanded
+Higher
+Highest
+Image generation and editing
+Limited
+More
+Expanded
+Higher
+Highest
+Agentic capabilities in AI Mode (US only)
+Limited
+More
+Expanded
+Higher
+Highest
+Google Chrome
+Complete tasks with Chrome auto browse
+More
+Expanded
+Higher
+Highest
+Google Finance
+Deep Search in Google Finance
+Limited
+More
+Expanded
+Higher
+Highest
+Developer & Coding ToolsHideShow
+Google Antigravity
+Agent requests
+Limited
+Limited
+Expanded
+Higher
+Highest
+Access to Gemini 4 Carbon
+Access to Gemini 4 Neon
+Access to Gemini 4 Hydrogen
+Third-Party Agents (pilot)
+Use Gemini 4 models in third-party agents without an API key
+Highest
+Google AI Studio
+Access to Gemini 4 Carbon
+Access to Gemini 4 Neon
+Access to Gemini 4 Hydrogen
+Access to our advanced models
+Limited
+Expanded
+Higher
+Highest
+Vibe Coding agent:
+Daily usage across Hydrogen and Pro models
+Limited
+Expanded
+Higher
+Highest
+Image generation and editing with Nano Banana 3
+Limited
+Expanded
+Higher
+Highest
+Priority access to new features
+Google Colab
+Compute units
+50/mo
+200/mo
+1,000/mo
+2,000/mo
+Access to powerful accelerators, longer runtimes, and Gemini usage limits
+More
+Expanded
+Higher
+Highest
+Android Studio
+Access limits to our advanced Gemini models for agentic AI-assistance
+Limited
+Limited
+Expanded
+Higher
+Highest
+Google Developer Program premium
+Google Cloud credits
+$10 monthly credits
+$40 monthly credits
+$100 monthly credits
+CreativityHideShow
+Google Flow
+Usage Limits
+Limited
+More
+Expanded
+Higher
+Highest
+Google Flow Credits
+100/mo + 50/day
+200/mo
+1,000/mo
+10,000/mo
+25,000/mo
+Gemini Omni Flash
+4K image upscaling
+4K video upscaling
+Vibe code custom Google Flow Tools
+Google Flow Music
+Usage Limits
+Limited
+More
+Expanded
+Higher
+Highest
+Google Flow Music Credits
+3,000/mo
+10,000/mo
+30,000/mo
+30,000/mo
+Google Photos
+Remix generations
+Limited
+More
+Expanded
+Higher
+Highest
+Photo-to-video generations
+Limited
+More
+Expanded
+Higher
+Highest
 Project Genie
-Créez et explorez des mondes interactifs en temps réel grâce à notre modèle de monde révolutionnaire Genie 3
-Forfait familial YouTube Premium
-YouTube sans annonces, hors ligne et en arrière-plan pour vous et jusqu’à cinq membres de votre ménage.
-Stockage
-À partir de 20 To d’espace de stockage infonuagique répartis entre Gmail, Disque et Photos
-Créer
-Apprendre
-Travailler
-Coder
-Libérez votre potentiel créatif grâce à nos capacités de pointe
-- Rehaussez votre créativité
-Écrivez la scène que vous voulez regarder
-Générez des vidéos de haute qualité avec nos modèles de génération de vidéos. Décrivez simplement ce que vous avez en tête et regardez vos idées prendre vie en mouvement, que vous créiez pour le plaisir, que vous partagiez avec des amis ou que vous ajoutiez un élément dynamique à vos projets. Décrivez-le et Gemini le créera.
-Votre générateur d'idées
-Créez plus efficacement
-Grâce à un accès étendu à notre modèle de pointe, 3.1 Pro, vous pouvez développer des stratégies de contenu plus percutantes, rationaliser vos flux de travail, concevoir de nouveaux formats créatifs et explorer de nouvelles façons de captiver votre public avec un partenaire collaboratif de nouvelle génération.
-Votre générateur d'idées
-Élargissez vos horizons
-Travaillez sur une toile plus grande que jamais avec jusqu'à 1 500 pages de téléversements de fichiers. Exploitez vos ressources existantes, vos études sectorielles, vos transcriptions vidéo et bien plus encore pour générer de nouvelles idées de contenu pour n'importe quelle plateforme, comme des billets de blogue détaillés, des légendes pour les médias sociaux et des pages de site Web.
-Votre générateur d'idées
-PreviousSuivant
-- 1
-- 2
-- 3
-Apprenez plus rapidement, approfondissez des sujets et préparez-vous plus efficacement pour garder une longueur d’avance.
-- Rehaussez votre apprentissage
-Préparez-vous pour les examens
-Assurez-vous d'être prêt pour votre prochain examen. Téléversez vos documents, des notes aux diapositives, et transformez-les en un guide d'étude ou même en une pratique d'examen.
-Votre partenaire d'étude
-Améliorez vos textes
-Dites adieu au syndrome de la page blanche. Propulsé par nos modèles d'IA les plus performants, Gemini peut vous aider à rédiger votre premier jet, à travailler sur vos arguments et à peaufiner vos idées.
-Votre partenaire d'étude
-Attaquez-vous à vos devoirs
-Téléversez une image ou un fichier en lien avec vos travaux, et Gemini vous expliquera clairement, étape par étape, comment trouver la réponse.
-Votre partenaire d'étude
-PreviousSuivant
-- 1
-- 2
-- 3
-Réalisez plus rapidement vos projets les plus complexes, de l’idéation à la création
-- Rehaussez votre productivité
-Trouvez la réponse à une question complexe
-Deep Research permet à Gemini d'analyser des centaines de sources en temps réel pour générer en quelques minutes des rapports de recherche complets, qu'il s'agisse d'analyses approfondies de la concurrence ou de vues d'ensemble d'un secteur. Vous passez ainsi moins de temps à faire des recherches et plus de temps à accomplir vos tâches.
-Votre planificateur de budget
-Améliorez vos compétences
-Rédigez des scripts, générez du contenu pour les réseaux sociaux, obtenez de l'aide pour identifier des marques partenaires et gagnez du temps que vous pourrez consacrer à développer votre créativité.
-Votre planificateur de budget
-Analysez de grandes quantités d’informations comme un pro
-Téléversez jusqu'à 1 500 pages de documents (commentaires des clients, plans d'affaires, etc.) et bénéficiez de l'aide d'experts pour analyser vos données, trouver des informations clés et même créer des graphiques. Il est donc plus facile de recevoir une aide sur mesure directement en lien avec vos projets.
-Votre planificateur de budget
-PreviousSuivant
-- 1
-- 2
-- 3
-Dynamisez votre productivité en matière de codage
-- Rehaussez votre développement
-Codez plus efficacement
-Développez des blocs de code entiers, générez des tests d'unité et automatisez les tâches de codage répétitives en toute simplicité grâce aux fonctionnalités de codage de nouvelle génération, ce qui vous permet de vous concentrer sur la conception et l'architecture de haut niveau.
-Votre générateur de code
-Résolvez des problèmes complexes touchant votre code
-Téléversez votre référentiel de code (jusqu'à 30 000 lignes), et laissez Gemini raisonner à partir d'exemples, suggérer des modifications utiles, déboguer des bases de code complexes, optimiser des changements de performance à grande échelle, et donner des explications sur le fonctionnement des différentes parties du code.
-Votre générateur de code
-Améliorez vos compétences en codage
-Brainstormez avec Gemini sur des solutions, discutez de concepts de design et obtenez des commentaires constructifs en temps réel sur votre code. Vous améliorerez ainsi vos compétences, tant pour vos projets personnels que pour le développement à long terme, le tout dans un environnement collaboratif d'IA.
-Votre générateur de code
-PreviousSuivant
-- 1
-- 2
-- 3
-Vous obtenez aussi l’accès à Gmail, à Documents et à d’autres avantages de Google One
-Google AI Pro
-Google AI Ultra
-Gemini dans Gmail, Documents et plus
-Simplifiez vos tâches quotidiennes et bénéficiez d'une aide à la rédaction, à l'organisation et à la visualisation directement dans vos applis Google préférées (fonctionnalité offerte dans certaines langues).
-- En savoir plus
-Espace de stockage Google One de 5 To
-Conservez vos souvenirs et vos fichiers grâce à un espace de stockage de 5 To à utiliser sur Google Disque, Gmail et Google Photos. De plus, bénéficiez d'avantages supplémentaires sur l'ensemble des produits Google.
-- En savoir plus
-Gemini Notebook
-Débloquez des limites d'utilisation plus élevées et des fonctionnalités premium avec Gemini Notebook pour vous aider à obtenir plus rapidement des informations essentielles à partir des données que vous fournissez.
-- En savoir plus
-Gemini dans Gmail, Documents et plus
-Simplifiez vos tâches quotidiennes et bénéficiez d'une aide à la rédaction, à l'organisation et à la visualisation directement dans vos applis Google préférées (fonctionnalité offerte dans certaines langues).
-- En savoir plus
-À partir de 20 To d’espace de stockage Google One
-Conservez vos souvenirs et vos fichiers grâce à un espace de stockage de 20 To à utiliser sur Google Disque, Gmail et Google Photos. De plus, bénéficiez d'avantages supplémentaires sur l'ensemble des produits Google.
-- En savoir plus
-Gemini Notebook
-Débloquez les limites d'utilisation les plus élevées et des fonctionnalités premium avec Gemini Notebook pour vous aider à obtenir plus rapidement des informations essentielles à partir des données que vous fournissez.
-- En savoir plus
-Foire aux questions
+Access to interactive world model
+Playground
+Access to game generations to build & play custom games
+Limited
+More
+Expanded
+Higher
+Highest
+Storage & Bundled SubscriptionsHideShow
+Cloud Storage
+Storage for Gmail, Google Drive, Google Photos
+15 GB
+400 GB or 2 TB
+5 TB
+20 TB
+30 TB
+Family sharing with up to 5 people
+Device backup
+Storage manager
+Bundled Subscriptions
+YouTube Premium
+YouTube Premium Lite individual plan included
+Availability varies by country
+YouTube Premium Family plan included
+Availability varies by country
+YouTube Premium Family plan included
+Availability varies by country
+Google Home Premium
+Standard
+Advanced
+Advanced
+Google Health Premium
+More benefits
+Premium video calling features in Google Meet
+Only with 2 TB plan
+Enhanced appointment scheduling in Google Calendar
+Frequently asked questions
 What is included in Google AI plans?
 There are three Google AI plans that users can subscribe to: Google AI Plus, Google AI Pro, and Google AI Ultra.
 Google AI Plus gives you more access to Google AI, including:
@@ -275,7 +386,7 @@ Google Colab: Get expanded access to powerful accelerators and longer runtimes w
 -
 More Remix generations and Veo 3 photo-to-video generations in Google Photos (US only)
 -
-Gemini dans Gmail, Documents, Vids et plus
+Gemini in Gmail, Docs, Vids, and more
 -
 Google Home Premium Standard: 30 days of event history and Gemini features. Included in all markets where Google Home Premium is available. Learn more
 -
@@ -304,7 +415,7 @@ Google Colab: Get higher access to powerful accelerators and longer runtimes wit
 -
 Highest Remix generations and Veo 3 photo-to-video generations in Google Photos (US only)
 -
-Gemini dans Gmail, Documents, Vids et plus
+Gemini in Gmail, Docs, Vids, and more
 -
 Google Home Premium Advanced: 24/7 video history, event descriptions, and more. Included in all markets where Google Home Premium is available. Learn more
 -
@@ -326,59 +437,59 @@ Generate AI videos in Google Flow and the Gemini app.
 Gemini in Gmail, Docs, Slides, Sheets, and Meet: Capabilities can be used directly within these Google products.
 -
 Gemini Notebook: Access it at notebook.google.
-Canada
+United States
 Team
-Pour les équipes et les petites entreprises
-À partir de
-20 $ US
+For teams and small businesses
+Starting at
+$20
 Standard
-par licence et par mois, avec facturation annuelle.
-25 $ US si la facturation est mensuelle.
-- Commencer l'essai de Team Standard
-À partir de
-100 $ US
+USD per seat per month, billed annually.
+$25 if billed monthly.
+- Start Team Standard trial
+Starting at
+$100
 Premium
-Limite d’utilisation cinq fois plus élevée
-par licence par mois, facturé annuellement.
-125 $ US si facturé mensuellement.
-- Acheter Team Premium
-Déléguer des tâches à Gemini
-Un agent IA universel s’intègre à vos courriels, vos documents, vos données et vos applis d’entreprise pour vous permettre de lui déléguer vos tâches plutôt que de devoir tout superviser*
-Choix de plusieurs modèles
-Sélectionnez les modèles qui répondent à vos besoins, y compris les modèles Gemini et Claude*
-Contexte d’entreprise unifié
-Travaillez en toute fluidité avec Microsoft 365 et directement dans Google Workspace. Connectez-vous en toute sécurité à vos outils tels que Slack, GitHub, HubSpot, Jira et plus encore
-Créez des applis avec Google Antigravity
-Codez et déployez des applis et des sites Web personnalisés avec des agents IA*
-Gemini Notebook pour les entreprises
-Transformez vos fichiers d’entreprise fiables en aperçus audio et en aides visuelles grâce à votre partenaire de recherche IA sécurisé
-Une seule conversation continue
-Votre contexte vous suit partout. Reprenez exactement là où vous vous étiez arrêté, en passant facilement du Web au mobile
-Créer, partager et gérer des compétences
-Transformez les flux de travail reproductibles en compétences réutilisables afin que toute votre équipe travaille à partir de procédures éprouvées
-Contrôle administratif et des coûts
-Gestion facile de l’accès, de la facturation, des dépenses et plus encore
-Confidentialité des données
-Les données de votre entreprise ne sont pas utilisées pour l’entraînement de modèles d’IA ni pour les annonces grâce à la sécurité et à la gouvernance intégrées.
-Jusqu’à 200 licences utilisateur
+5x more usage
+USD per seat per month, billed annually.
+$125 if billed monthly.
+- Buy Team Premium
+Delegate work to Gemini
+One universal AI agent works across your email, documents, data, and business apps, so you can hand off the work instead of supervising it*
+Multi-model choices
+Select the models that fit your needs, including both Gemini and Claude models*
+Unified business context
+Work seamlessly with Microsoft 365 and inline Google Workspace. Securely connect to your tools such as Slack, GitHub, Hubspot, Jira, and more
+Build apps with Google Antigravity
+Code and ship custom apps and websites with AI agents*
+Gemini Notebook for business
+Turn your trusted business files into audio overviews and visual aids with your secure AI research partner
+One continuous conversation
+Your context goes where you go. Pick up exactly where you left off, seamlessly switching between web and mobile
+Create, share, and manage skills
+Turn repeatable workflows into reusable skills so your whole team works from proven procedures
+Admin and cost control
+Easy management for access, billing, spending, and more
+Data confidentiality
+By default, your company data is not used for AI model training or ads with built-in security and governance
+Up to 200 seats
 Enterprise
-Pour les grandes organisations qui ont besoin d'un contrôle d'entreprise plus rigoureux
-À partir de
-30 $ US
+For large organizations that need more rigorous enterprise control
+Starting at
+$30
 Enterprise
-par licence et par mois avec facturation annuelle.
-35 $ US si facturé mensuellement.
-- Communiquer avec l'équipe de vente
-Tout ce qui est offert dans le forfait Team et ce qui suit :
-Quota partagé entre les utilisateurs pour les tâches agentiques et de codage
-Contrôle et gouvernance d’entreprise
-Sécurité et gouvernance avancées avec conformité infonuagique et résidence des données
-Contrôles avancés de l’utilisation et des dépenses
-Gérez vos coûts d’IA grâce à une visibilité et à des contrôles plus précis de l’utilisation et des dépenses
-Licences utilisateur illimitées
-Vous êtes déjà client de Google Workspace? L'agent Gemini est inclus dans votre forfait Workspace, ce qui vous permet de bénéficier d'une IA personnalisée intégrée aux applis que vous utilisez tous les jours. En savoir plus
-* Certaines fonctionnalités, comme l'agent Gemini, Antigravity et les modèles tiers, sont uniquement offertes par l'achat en ligne des forfaits Team Standard et Premium.
-Les plus grandes entreprises utilisent Gemini
+USD per seat per month, billed annually.
+$35 if billed monthly.
+- Contact sales
+Everything in Team, and:
+Pooled quota across users for coding and agentic tasks
+Enterprise control and governance
+Advanced security and governance with cloud compliance and data residency
+Advanced usage and spend controls
+Manage your AI cost with more granular visibility and controls over usage and spend
+Unlimited seats
+Already a Google Workspace customer? The Gemini agent is included in your Workspace plan, giving you personalized AI built into the apps you use every day. Learn more
+*Certain features such as Gemini agent, Antigravity, and third-party models are only available through online purchase of Team Standard and Premium plans.
+Leading businesses use Gemini
 -
 -
 -
@@ -389,108 +500,120 @@ Les plus grandes entreprises utilisent Gemini
 -
 -
 -
-Foire aux questions
-Qu'est-ce que Gemini Enterprise et que permet-il de faire?
-Gemini Enterprise fait référence aux éditions de Gemini conçues pour une utilisation professionnelle. Ces éditions fonctionnent avec vos applis, vos courriels, vos documents, votre code et vos données d'entreprise pour générer du contenu, produire des informations exploitables et automatiser les flux de travail en fonction du contexte de votre entreprise.
-Quelles sont les différences entre les éditions de Gemini Enterprise?
-Gemini Enterprise propose plusieurs éditions pour répondre aux besoins spécifiques de votre organisation.
-Édition Business : idéale pour les petites entreprises et les équipes de jusqu'à 300 personnes — aucune configuration informatique n'est requise.
-Éditions Standard et Plus : conçues pour les organisations ayant des exigences de sécurité et de conformité plus strictes. Incluent des quotas plus élevés, des licences utilisateur illimitées et l'accès à des agents tiers.
-À qui appartiennent les données et est-ce que Google utilise mes données pour entraîner ses modèles?
-Les éditions Business, Standard et Plus de Gemini Enterprise reposent sur l'infrastructure à conception sécurisée de Google, vous offrant ainsi la tranquillité d'esprit nécessaire pour déployer des agents IA à l'échelle de votre organisation en toute confiance.
+Frequently asked questions
+What is Gemini Enterprise and what does it do?
+Gemini Enterprise refers to the editions of Gemini that are built for business use. These editions work across your business apps, email, docs, code, and data to generate content, produce insights, and automate workflows grounded in your business context.
+What are the differences between Gemini Enterprise editions?
+Gemini Enterprise offers multiple editions to fit the unique needs of your organization.
+Business edition: Great for small businesses and teams up to 300—no IT setup needed.
+Standard and Plus editions: Designed for organizations that need stricter security and compliance requirements. Includes higher quota, unlimited seats, and access to third-party agents.
+Who owns the data and does Google use my data for training models?
+Gemini Enterprise Business, Standard and Plus editions are built on Google’s secure-by-design infrastructure, giving you the peace of mind to deploy AI agents across your organization confidently.
 -
-Vous êtes propriétaire de vos données, pas Google
+You own your data, not Google
 -
-Vos données (y compris les requêtes, les sorties et l'entraînement) ne sont pas utilisées pour entraîner les modèles de Google ni ceux d'autres clients
+Your data—including prompts, outputs, and training—isn’t used to train Google models or models for any other customer
 -
-Google ne vend jamais les données des clients à des tiers
+Google never sells customer data to third parties
 -
-Google n'utilise pas les données des clients à des fins publicitaires
+Google doesn’t use customer data for advertising
+Cancel anytime. No refunds for partial billing periods, except as required by applicable law. By subscribing, you agree to terms for Google One, Google, and offers. See how Google handles data. Google AI plans and Gemini for Gmail, Docs, and more are only available for ages 18+. Gemini for Gmail, Docs and more is available in select languages. Rate limits may apply.
 -
 1.
+Usage access limits in the Gemini app: For the Gemini app, compute-based usage limits factor in the complexity of your prompt, the features you use, and the length of your chat. Your limit refreshes every 5 hours until you reach your weekly limit. You can extend your limits by purchasing AI credits. To learn more about usage access and how to use AI credits, please visit our Help Center.
 -
 2.
-Les fonctionnalités de Google Flow peuvent varier selon l'abonnement à un Google AI, la plateforme (Web ou mobile) et la région. 18 ans et plus. Consultez le centre d'aide Google Flow pour en savoir plus.
+YouTube Premium Lite individual plan is available for Google AI Pro subscribers in select countries – see full list of countries. Age restrictions, language availability, system requirements and other restrictions may apply.
+The YouTube Premium Lite individual plan included in this bundle won’t activate if you already have an equivalent or YouTube Premium subscription. Learn more. Already have a YouTube membership? Learn more about managing memberships.
 -
 3.
-Le modèle Gemini 4 Carbon et Nano Banana Pro en mode IA sont offerts dans certains pays. Consultez la liste complète des pays où Gemini 4 Carbon en mode IA est offert ainsi que la liste complète des pays où Nano Banana Pro en mode IA est offert.
+Available to Google AI Ultra plan managers only. This is a pilot program; features, models, and limits are subject to change. Use official sign-ins in eligible third-party apps only.
 -
 4.
-L'appli Google Home ainsi que des connexions Internet et Wi-Fi sont requises. Les fonctionnalités peuvent faire l'objet de modifications. Elles sont offertes dans certains pays et dans certaines langues. Les fonctionnalités de Gemini fonctionnent indépendamment des applis Gemini. Vérifiez l'exactitude des réponses; les résultats peuvent varier.
+Project Genie is available in more than 140 countries — see full list of countries. Only available with a Google AI Ultra plan.
 -
 5.
-Le forfait individuel YouTube Premium Lite est offert aux abonnés à Google AI Pro dans certains pays. Consultez la liste complète des pays. Des restrictions liées à la limite d'âge, à la disponibilité des langues et à la configuration requise, ainsi que d'autres restrictions, peuvent s'appliquer.
-Le forfait individuel YouTube Premium Lite inclus dans cet ensemble ne s'activera pas si vous disposez déjà d'un abonnement équivalent ou d'un abonnement à YouTube Premium. Apprenez-en plus. Vous avez déjà un abonnement à YouTube? Apprenez-en plus sur la gestion des abonnements.
+YouTube Premium Family plan is included in Google AI Ultra in over 100 countries — see full list of countries. Google AI Ultra must be purchased by a family manager to enable YouTube Premium Family sharing, which can only be shared with family members in the same household.
 -
 6.
-Project Genie est offert dans plus de 140 pays. Consultez la liste complète des pays. Offert uniquement avec un forfait Google AI Ultra.
--
-7.
-Le forfait familial YouTube Premium est inclus avec Google AI Ultra dans plus de 100 pays. Consultez la liste complète des pays. Google AI Ultra doit être acheté par un responsable de la famille pour que le partage familial YouTube Premium soit activé. Cette fonctionnalité ne peut être offerte qu'aux membres d'une famille appartenant au même domicile.
--
-8.
 Google AI subscribers get more access to Tasks in Gemini. Availability varies by country – see availability details.
 -
-9.
+7.
 “Take notes for me” in Google Meet is available in select countries — see full list of countries.
 -
+8.
+Gmail Live and Docs Live is available to Google AI Pro and Ultra subscribers on iOS & Android in the US.
+-
+9.
+Keep Live is available to Google AI Pro and Ultra subscribers on IOS in the US.
+-
 10.
-Fonctionnalité proposée uniquement aux gestionnaires de forfait Google AI Ultra. Il s'agit d'un programme pilote; les fonctionnalités, les modèles et les limites sont susceptibles d'être modifiés. Utilisez les connexions officielles uniquement dans les applications tierces admissibles.
+Gemini 4 Carbon model and Nano Banana 3 in AI Mode are available in select countries — see full list of countries with Gemini 4 Carbon in AI Mode and full list of countries with Nano Banana 3 in AI Mode.
 -
 11.
+Chrome auto browse is available in the US and India. Learn more.
+-
+12.
+Deep Search in Google Finance is only available in the US.
+-
+13.
 The Gemini API Additional Terms of Service and the Google Privacy Policy apply to your use of Google AI Studio. Learn more about data use.
 AI Studio is available in more than 140 countries - see full list of countries. AI Studio is only available for age 18+.
 -
-12.
-Veo 3.1 est offert dans plus de 140 pays et territoires. Consultez la liste complète des pays.
--
-13.
+14.
 Google Colab is available in select countries — see full list of countries.
 -
-14.
-Playground is available in select countries. Learn more.
-Ce que Gemini peut faire
+15.
+Veo 3.1 is available in more than 140 countries and territories — see full list of countries.
+-
+16.
+Playground is available in the US and India. Learn more.
+What Gemini Can Do
 -
 Gemini Live
 -
-Génération d'images
+Image Generation
 -
-Génération de vidéos
+Video Generation
 -
-Génération de musique
+Music Generation
 -
 Deep Research
 -
-Intelligence personnalisée
+Personal Intelligence
+-
+Daily Brief
 -
 Canvas
 -
+Gemini in Chrome
+-
 Storybook
 -
-Applis
+Apps
 -
-Productivité
+Productivity
 -
-Contexte long
+Long Context
 -
-Étudiants
+Students
 -
-Importer des faits mémorisés
-À propos de Gemini
+Import your memory
+About Gemini
 -
-Aperçu
+Overview
 -
-Notre approche
+Our Approach
 -
-Politiques applicables
+Policy Guidelines
 -
-Dernières actualités
+Latest News
 -
-Abonnements
+Subscriptions
 -
-Notes de version
+Release Notes
 -
-Gemini pour ordinateur
+Gemini for desktop
 -
 YouTube
 Social Media
@@ -504,14 +627,14 @@ GitHub
 Discord
 -
 -
-Confidentialité
+Privacy
 -
-Centre de confidentialité des applis Gemini
+Gemini Apps Privacy Hub
 -
-Conditions d'utilisation
+Terms
 Close
-Modifier votre région et votre langue
-Amériques
+Change your region and language
+Americas
 United States
 English
 Antigua & Barbuda
@@ -584,7 +707,7 @@ British Virgin Islands
 English
 U.S. Virgin Islands
 English
-Asie-Pacifique
+Asia Pacific
 الإمارات العربية المتحدة
 العربية
 Armenia
@@ -699,7 +822,7 @@ Việt Nam
 Tiếng Việt
 اليمن
 العربية
-Europe et Afrique
+Europe & Africa
 Albania
 English
 Angola
@@ -864,7 +987,7 @@ Zambia
 English
 Zimbabwe
 English
-Canada
+United States
 # Plans
 The plans on this page apply to personal Google Accounts. Google Workspace subscriptions don’t include Antigravity usage or higher individual rate limits; Workspace organizations can subscribe to Gemini Team plans (Team Standard or Team Premium), enable pay-as-you-go with prepaid credits in the Gemini Admin Console, or deploy Gemini Enterprise. Refer to Google Workspace accounts for your options.
 Rate limits and model availability differ based on your Google AI plan. Refer to Models for a breakdown of model availability.

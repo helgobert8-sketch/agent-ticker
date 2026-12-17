@@ -253,5 +253,16 @@
   "editor": "ai",
   "source_note": "Source coverage: the changelog source for Cursor was only partially read. This brief may be incomplete.",
   "count": 28
+ },
+ "2026-12-17": {
+  "headline": "Gemini pricing page updates, Antigravity sign-out fix, and Claude Code updates",
+  "bullets": [
+   "Gemini: Pricing page diff adds figures $0, $4.99, $10, $19.99, $20, $25, $30, $35, $40, $100, $125, and $199.99.",
+   "Gemini: Antigravity App 2.41.2 fixes unexpected \"Authentication expired\" errors and session sign-outs.",
+   "Claude Code: Versions 2.1.350 and 2.1.351 bring bug fixes and reliability updates."
+  ],
+  "editor": "ai",
+  "source_note": "Source coverage: the changelog source for Cursor was only partially read. This brief may be incomplete.",
+  "count": 4
  }
 }

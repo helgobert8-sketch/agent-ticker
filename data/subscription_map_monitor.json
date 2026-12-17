@@ -2,7 +2,7 @@
  "sources": {
   "https://claude.com/pricing": {
    "hash": "5f9a2829664fd35e1538dfc8714b9b79d55a4f6d8cf97ce00fbd1143c80ad2d3",
-   "checked": "2026-12-16",
+   "checked": "2026-12-17",
    "version": 4,
    "line_hashes": [
     "dfe95783edfef791",
@@ -950,26 +950,26 @@
    ]
   },
   "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers": {
-   "hash": "641d3cd9cc8c2b9180338fbb03e822119d22c8451e5a70944c545bb962820464",
-   "checked": "2026-12-16",
+   "hash": "2b0bc1bec36a7b0822845412fc7dbc33d493de98c11bb6d552dcb1cb23164f25",
+   "checked": "2026-12-17",
    "version": 4,
-   "changed": "2026-12-16",
+   "changed": "2026-12-17",
    "line_hashes": [
     "090a27cb94c64a1b",
     "9f53dbedb51393b9",
     "d4b1ea5708dd5329",
     "d25d8f6b4fd93990",
     "9b12533a25c22256",
-    "45a480b35a33fb64",
+    "34fe60f78c58ade8",
     "a0aa7c1b6265e1cf",
     "ecaf9b21016f353d",
     "bc4f1085c6be9485",
     "bae0d914f07b9741",
     "bcc449ab6bfcafd5",
-    "673041041030dec5",
+    "4103a19502c8cebd",
     "51a53d34cdcc2e44",
     "9d40608bbb96e03d",
-    "d81488da595a6abd",
+    "be0b6da738c56d41",
     "3e8b9446328e9958",
     "44d8b1887f94dde0",
     "137c9067d72d5764",
@@ -993,7 +993,7 @@
     "ae66caed6c9b3e9e",
     "8b5e7a9f05be5544",
     "94b18dc55f3c29b9",
-    "976cce9b4ba398b5",
+    "a92d588f918b21bd",
     "0308dc0d12034c34",
     "38353522093669b0",
     "9d11636757646355",
@@ -1040,16 +1040,15 @@
     "5f66ec3614eecb12"
    ],
    "changed_lines": [
-    "Compare the prices, included usage, and features of ChatGPT Pro 100, Pro 200, and Pro 500.",
-    "Overview",
-    "ChatGPT Pro is a monthly subscription that gives you access to advanced models and tools in ChatGPT and Codex.",
-    "You can choose from three Pro tiers: Pro 100, Pro 200, and Pro 500. Each includes advanced models, deep research, image creation, memory, and file uploads.…",
-    "Chat and Work are now together on Pro. You can ask questions and use Work’s tools in the same conversation without switching tabs."
+    "Chat and Work are now together on Pro. You can ask questions and use agentic tools in the same conversation without switching tabs.",
+    "Pro 500$500Highest of the three tiersGPT-6.2 Sol Work and up to 3 additional models",
+    "Pro 200 and Pro 500 include Ultrafast for GPT-6.2 Sol Work in ChatGPT. In Codex, the same model is called GPT-6.2 Sol. Pro 500 also includes Ultrafast for…",
+    "Select the model name in the message box and choose medium reasoning or higher at any point in the conversation."
    ]
   },
   "https://docs.x.ai/x-subscription/pricing": {
    "hash": "1e7a8b0527365ac0c2dafd26bc2da23286f319f69fb50996a0692f814130652e",
-   "checked": "2026-12-16",
+   "checked": "2026-12-17",
    "version": 4,
    "line_hashes": [
     "7e3c5bb9d1e10f09",
@@ -1102,7 +1101,7 @@
   },
   "https://devin.ai/pricing": {
    "hash": "de6c1914202da3793e40946662d87b28d3c7bb8f79721d6b9c68ed4ae489eaf4",
-   "checked": "2026-12-16",
+   "checked": "2026-12-17",
    "version": 4,
    "line_hashes": [
     "df6a0fc58daab6df",
@@ -1307,7 +1306,7 @@
   },
   "https://one.google.com/intl/de_de/about/google-ai-plans/": {
    "hash": "6e6387241ea16c64acf640ae7296eebac96bc4079b93335a55ba20c58000d1ac",
-   "checked": "2026-12-16",
+   "checked": "2026-12-17",
    "version": 4,
    "line_hashes": [
     "b8b37499577fa99c",
@@ -1844,7 +1843,7 @@
   },
   "https://cursor.com/docs/account/pricing/legacy-cursor-plans": {
    "hash": "fa2e988a9b4eda20360ac3d13da7aea2df798d5fb392ec6712557a5a7f73cc5d",
-   "checked": "2026-12-16",
+   "checked": "2026-12-17",
    "version": 4,
    "line_hashes": [
     "ffe2de38cc89d1f3",
@@ -1922,14 +1921,14 @@
    ]
   },
   "https://help.openai.com/en/articles/12642688-using-credits-for-flexible-usage-in-chatgpt-personal-plans": {
-   "hash": "16c8bc4da50476f61fe38c3b2f4a771c2453618becad9c6e1bc5801e243cbd6c",
-   "checked": "2026-12-16",
+   "hash": "fac3704d78b0b081bdf95f377e09fb60ab4e7ad626b6237356722219d5f835ab",
+   "checked": "2026-12-17",
    "version": 4,
    "line_hashes": [
     "0195f67051fba8b5",
     "243cd254dd59b3ef",
     "d4b1ea5708dd5329",
-    "6c3c121e54dfeed6",
+    "6ca70cb3ec7d8bbc",
     "75698dea0672e90a",
     "ba306d766029286a",
     "d409c767b3bed1fd",
@@ -1939,7 +1938,7 @@
     "5bcb8a27855fcfcc",
     "2ebc20723e371ba3",
     "9b841c14b21ed81b",
-    "d6a3bd0bd11468c5",
+    "23270b7a85b68813",
     "882665b3202a8e26",
     "51090d8eb7e37d98",
     "85c6bcf65cd32d15",
@@ -1992,14 +1991,14 @@
     "7b694e358770db4d",
     "efffa630ca6e738f",
     "12c2cee69ebf47af",
-    "d01505b4d47e128d",
+    "be70b904ee949126",
     "ecc29ee0212c5794",
     "57873db22f3cee78",
-    "4d5d6ab4b6731513",
+    "c6269cf3b328045f",
     "594b59e76180563e",
     "f22a930909019f42",
-    "372909226e3a25d4",
-    "f03006174ff7b541",
+    "3c2499eb8e1110f8",
+    "1d031ddcd9f15e02",
     "ecc3fe030f02363a",
     "3e2449a684b02b67",
     "d767b1fba89c3990",
@@ -2032,7 +2031,7 @@
     "03126e243c95d839",
     "9af7a082d5d6db12",
     "62fc9269319667e2",
-    "4986f4eae67cbbbe",
+    "6681d8bc3e7c1f7f",
     "e3600ee9ae552751",
     "238cb8fd56e80a7a",
     "5809e26507238e56",
@@ -2043,7 +2042,7 @@
     "39cec4546599e913",
     "c694f679c2a33266",
     "a13890a32361a04e",
-    "2f2f76043106516f",
+    "421539f63ea311a4",
     "2c44d45ebbbbc623",
     "7b75a9423c346a84",
     "a56a4454fc2e4d55",
@@ -2053,7 +2052,7 @@
     "3c10f71138d3f85e",
     "3fa6310c78e4a706",
     "cae8aa12e954054e",
-    "cd58b001413a3dac",
+    "954667989fccb867",
     "e310ed54ffccbffe",
     "144fb00cb1112e3f",
     "667a6462c930b75c",
@@ -2081,18 +2080,18 @@
     "ee1950a8b16db884",
     "b2a2195f02bc3dcd"
    ],
-   "changed": "2026-12-16",
+   "changed": "2026-12-17",
    "changed_lines": [
-    "ChatGPT rate card for Plus, Pro, and Business",
-    "Once shared usage reaches your account, ChatGPT and Codex draw from one allowance on Plus and Pro and on Business Standard and Premium seats. If you reach a…",
-    "On Plus and Pro, those credits come from your personal balance. On Business, they come from your workspace’s credit pool, subject to your spending limit.",
-    "Start with your plan or seat below to see which limits apply. Then use the rates for your model and speed to estimate how many credits a task could use.",
-    "For Enterprise and Edu credit plans, use the Enterprise and Edu credit rate card. If your Enterprise agreement bills in US dollars, use the Enterprise token…"
+    "ChatGPT and Codex share one included allowance on Pro and on Standard and Premium seats in eligible self-serve Business workspaces. Shared usage is rolling…",
+    "The table shows which limits apply when ChatGPT and Codex share an allowance. If you’re on Plus and have separate limits, check the reset time in your limit…",
+    "Where available, Word, Excel and Sheets, PowerPoint, and Workspace Agents you run in ChatGPT share included usage and workspace credits. Billable…",
+    "Creating or editing a ChatGPT Site counts toward Codex usage. On plans with shared usage, that’s the same allowance you use for ChatGPT. Hosting and storage…",
+    "To use Fast or Ultrafast with GPT-6.2 Sol in ChatGPT on web or desktop, select the model name above the slider, open Older models, and choose GPT-6.2 Sol Work…"
    ]
   },
   "https://docs.devin.ai/admin/billing/self-serve": {
    "hash": "6f8291ff4ec1e1bfcde5d86c6ef2c3d715fb76a36c40a4221def3ab16e9602c1",
-   "checked": "2026-12-16",
+   "checked": "2026-12-17",
    "version": 4,
    "line_hashes": [
     "3ac8bbca9a74cfbd",
@@ -2180,7 +2179,7 @@
   },
   "https://support.google.com/googleone/answer/16287445?hl=en": {
    "hash": "35cfac05dd9ab89998ab6d8986847c4eea2cf4b6445ab54c8041edd0f2fc2231",
-   "checked": "2026-12-16",
+   "checked": "2026-12-17",
    "version": 4,
    "line_hashes": [
     "824aae271d70ca2a",
@@ -2246,7 +2245,7 @@
   },
   "https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans": {
    "hash": "68528bd56c987b5cd64090cf7fc16cddea70d115d53967bfc628b5c6b5b976a0",
-   "checked": "2026-12-16",
+   "checked": "2026-12-17",
    "version": 4,
    "line_hashes": [
     "f8805521f1c21e41",
@@ -2349,28 +2348,28 @@
    ]
   },
   "https://help.openai.com/en/articles/20001516-managing-usage-with-gpt-6-astra-in-work-and-codex": {
-   "hash": "09a5008d9a07fbfbeb258b9678c79ec4038bccd44b69622cafcfdb73e655095c",
-   "checked": "2026-12-16",
+   "hash": "57a03c4dc96dfcaac2016e89164615da3e3df1e710bc6095914980c2e4934386",
+   "checked": "2026-12-17",
    "version": 4,
    "line_hashes": [
     "33fe50803c558a57",
-    "f1c0e2024694ed2c",
+    "55526350078f88da",
     "06eaec10fab82e04",
     "7a31c983515be1ed",
     "952b27c80da07662",
     "53b868c3e82a8d10",
     "f84fda44bbd83d9a",
     "d4b1ea5708dd5329",
-    "e3d416826341dfc7",
+    "92c5c3003629f674",
     "eca15dd13b86d5ad",
     "7e726cffe01d40c3",
     "7925471bb52cc44b",
     "3af3030a12598fc9",
-    "edb74ee5bbd5813f",
-    "8a7f627a7a403ad0",
+    "6becba47810175f8",
+    "54cec165b6ea799d",
     "cfe8fc3b45d08b0f",
     "3973e022e93220f9",
-    "6bb0329b29e0eea1",
+    "316d075512140849",
     "3973e022e93220f9",
     "d1bad3deeb9496b6",
     "41a1d1355244fa10",
@@ -2382,8 +2381,9 @@
     "688cdcda2214b21b",
     "f1195232f184e7e7",
     "99c95c856b70488d",
-    "f745bb4330fa8d11",
-    "296fc546944e9ba3",
+    "a9128e561106f767",
+    "902bb85b769cf230",
+    "21f9d6688cee2192",
     "74b6a71641936a54",
     "5de16e82df02e78a",
     "c0584e8b300ee145",
@@ -2397,7 +2397,7 @@
     "05bed1d6187bc196",
     "3973e022e93220f9",
     "728196c6151ff542",
-    "926f8d36e9f45f68",
+    "a17a0f5111aa5634",
     "e726e208539f0c19",
     "31319b8d21566aad",
     "36ff31af05c62131",
@@ -2407,7 +2407,7 @@
     "a31c6909cbb60015",
     "3973e022e93220f9",
     "51c5599cdd5adf5c",
-    "c7637c21440185fa",
+    "29570aed71612694",
     "fe406fdb4a081e64",
     "1d12146cf31dea28",
     "abbb73340aa462b2",
@@ -2416,8 +2416,7 @@
     "c8896beb440cd3af",
     "3973e022e93220f9",
     "3320476161e6c477",
-    "200d3eda9edc012c",
-    "ef44467b62287830",
+    "ad3d85d01cbf625e",
     "60a0e77fac1ffb32",
     "3973e022e93220f9",
     "61fab71dc2a3a4f6",
@@ -2426,26 +2425,17 @@
     "3973e022e93220f9",
     "ffbe7797099bd931",
     "138f2144a353e034",
-    "ddeaceb0a90b2b7d",
+    "a2a28b681a2d747f",
     "16a021b2c44915e4",
     "2b88561af4ac7241",
     "17d88b4dac33b5d7",
     "69532eff1b938d85",
-    "f20843e11ae48cb4",
-    "3973e022e93220f9",
-    "c4afedba84bcc378",
-    "3973e022e93220f9",
-    "3bf7dce6ffd2e169",
-    "3973e022e93220f9",
-    "9a0c9cb57c0b4a29",
-    "83e9c92f916e92e5",
-    "31a7cc1d6e3efc90",
     "5898dcd871e66dd4",
     "b1d0ce26029b273e",
     "e956a9404b467e6b",
     "9665cc987858355d",
     "ef43743771b9668b",
-    "af3c0a9848c8b348",
+    "98332594d6c306e0",
     "9dae0818c5647945",
     "fabe32358a64a276",
     "63df5aa59b400815",
@@ -2477,25 +2467,22 @@
     "58b51382d82d2557",
     "ae70ba96e0427261",
     "98c7a60f9e004621",
-    "3973e022e93220f9",
-    "5edd80c2dce3df76",
-    "3973e022e93220f9",
-    "26925c6ebc341c95",
+    "1cfba77d718a5bc2",
     "245e0c12e15bdd83",
     "e0ace31d4496d2b8"
    ],
-   "changed": "2026-12-16",
+   "changed": "2026-12-17",
    "changed_lines": [
-    "Chat and Work availability",
-    "Chat and Work are now together on ChatGPT Pro and in eligible self-serve ChatGPT Business workspaces.",
-    "We’re rolling out this change to ChatGPT Plus on web, mobile, and desktop. If you’re on Plus, you may not see it yet.",
-    "Owners of eligible Enterprise workspaces can opt in to the beta and choose which roles have access.",
-    "Learn how to use Chat and Work in one conversation."
+    "Understand model choices, usage allowances, and Ultrafast in ChatGPT and Codex.",
+    "When Chat and Work are together, you can ask questions and start tasks in the same chat. Codex stays separate in the desktop app. See how to use tools in a…",
+    "With shared usage, Codex tasks, higher reasoning, Voice, and image generation count toward the same allowance. A text reply on Instant doesn’t count. If…",
+    "ChatGPT and Codex share one included allowance on Pro and on Standard and Premium seats in Business workspaces. We’re rolling out shared usage to Plus. Check…",
+    "On Plus and Business Standard, you need usage left in both the five-hour and weekly periods. Your first request that uses the five-hour allowance after a…"
    ]
   },
   "https://docs.x.ai/x-subscription/usage-limits": {
    "hash": "ded631574a38e82ac9c309892b606173081c49fabc1f5b8722019183827ea186",
-   "checked": "2026-12-16",
+   "checked": "2026-12-17",
    "version": 4,
    "line_hashes": [
     "7e3c5bb9d1e10f09",
@@ -2548,7 +2535,7 @@
   },
   "https://support.google.com/gemini/answer/16275805?hl=en-GB": {
    "hash": "2a7888974e34d998a648790f51d85c4205e56056490d494b029c04182e74b101",
-   "checked": "2026-12-16",
+   "checked": "2026-12-17",
    "version": 4,
    "line_hashes": [
     "2d899d9fb26859b1",
@@ -2999,7 +2986,7 @@
   },
   "https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan": {
    "hash": "049410a92bf05975624971ec94c4ef7a02c1910a638a3c0f89ffa2a21e29cb68",
-   "checked": "2026-12-16",
+   "checked": "2026-12-17",
    "version": 4,
    "line_hashes": [
     "dbe26e15d27aeab9",
@@ -3057,8 +3044,8 @@
    ]
   },
   "https://help.openai.com/en/articles/20001354-gpt-6-and-other-models-in-chatgpt": {
-   "hash": "9cc93ee6950fb335a090f5a16c91f7455f3d7d435ab46efcb174ea4ab80b7f8d",
-   "checked": "2026-12-16",
+   "hash": "010a180afe31c724991b4a81a1f93b30f8822fdd0b08ae2f570c64ef8d2b7d6e",
+   "checked": "2026-12-17",
    "version": 4,
    "line_hashes": [
     "a944301223d75752",
@@ -3098,7 +3085,7 @@
     "5f6688ce5729fd55",
     "c777ff2fa8159000",
     "fef38e06d189119d",
-    "5fb90add1ea416d6",
+    "d159a614c249a5b2",
     "05bb600ea6cf6c49",
     "7e7017de24078aa0",
     "cbeeabb71cb3ea44",
@@ -3106,7 +3093,7 @@
     "d671955bec47eb31",
     "8552871ed3167efb",
     "0b5052557bd8e2c3",
-    "731a95e0b46358de",
+    "7bb0799468e2c05a",
     "71f072b5de145ad5",
     "bc2377641df037a6",
     "6077fda43cd094ee",
@@ -3115,7 +3102,7 @@
     "cb0a573d87548027",
     "c8e00ef99a756e1d",
     "d7a3d2c2705088d9",
-    "8851860e28aff3c8",
+    "30204dbb82cb0974",
     "830ccf80eeb12e86",
     "77ee7b94a479640b",
     "fca45cbad18ffa0a",
@@ -3138,17 +3125,17 @@
     "158458655395b87d",
     "67ebcd22e34c525e",
     "8844cfa38bfd0d2d",
-    "b5afa47f32358738",
-    "b2afa82833d6a0e2",
-    "bda7d70635447892",
-    "674a9de98358df3d",
+    "7d0eb7b1bff173d0",
+    "c3596fe722def8f6",
+    "f42b505905ba2090",
+    "55272250d73d2a40",
     "001826e9747df8ef",
     "c1797e1861934298",
     "c53a9a0dd5dddc96",
     "62c09952d906af56",
-    "e4170f43dd7d0376",
+    "12846b9724135d74",
     "888f08bce9db5803",
-    "456cf7066f4f360e",
+    "7844ed80fc5883f8",
     "9edcdfc8beefdff5",
     "2c41e496e4f87848",
     "ad229ff76eefcaac",
@@ -3158,7 +3145,7 @@
     "f49be585bcfe9d42",
     "6ab35af8add8fd72",
     "fd1a311a8c242197",
-    "8012b216cdadb15b",
+    "d34a1e9726a3c3a1",
     "1f4ea97a51b77e4b",
     "2ea615204fa87db0",
     "af267c45227b0697",
@@ -3202,18 +3189,18 @@
     "00c82e1716c62ec2",
     "ecab2b93de9fbdee"
    ],
-   "changed": "2026-12-16",
+   "changed": "2026-12-17",
    "changed_lines": [
-    "Chat and Work availability",
-    "Chat and Work are now together on ChatGPT Pro and in eligible self-serve ChatGPT Business workspaces.",
-    "We’re rolling out this change to ChatGPT Plus on web, mobile, and desktop. If you’re on Plus, you may not see it yet.",
-    "Owners of eligible Enterprise workspaces can opt in to the beta and choose which roles have access.",
-    "Learn how to use Chat and Work in one conversation."
+    "GPT-6.2GPT-6.2 SolPlus and eligible Enterprise accounts with separate tabsThis version of GPT-6.2 Sol is designed for conversation. Try it for detailed…",
+    "Thinking levels by plan",
+    "Use the Chat picker if you see separate tabs",
+    "Reasoning levels in ChatGPT and Codex",
+    "Your plan determines which models you can use. Each model supports its own set of levels. In ChatGPT, Default shows a selection of model and level…"
    ]
   },
   "https://cursor.com/docs/models-and-pricing": {
    "hash": "2e275722b937f3dabcbd0b0350515fa43a3a45c9db9f49fa6f994748998d4dba",
-   "checked": "2026-12-16",
+   "checked": "2026-12-17",
    "version": 4,
    "line_hashes": [
     "d17d2d78d76e6a6c",
@@ -3649,7 +3636,7 @@
   },
   "https://docs.devin.ai/desktop/models": {
    "hash": "f8d243bccccc06de1c55d629f2ad8cfba467c61240cced35f3f74b3296ccf825",
-   "checked": "2026-12-16",
+   "checked": "2026-12-17",
    "version": 4,
    "line_hashes": [
     "936a161c39314b05",
@@ -3703,7 +3690,7 @@
   },
   "https://support.google.com/gemini/answer/18648722?co=GENIE.Platform%3DDesktop&hl=en": {
    "hash": "170ef26f1a164cd6104c050cc9f647e9743978a46c2d0726aa8eb7b670ffb00c",
-   "checked": "2026-12-16",
+   "checked": "2026-12-17",
    "version": 4,
    "line_hashes": [
     "62d0c339989924ec",
@@ -3787,8 +3774,8 @@
    ]
   },
   "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan": {
-   "hash": "945305d1e07ff54b464cb763a19521efa7fd7ee0ac2e57955dcff4a014edf5fc",
-   "checked": "2026-12-16",
+   "hash": "89c859a061e26c775d86e0613471fe7048e634c0f5415962becbeae4983574ef",
+   "checked": "2026-12-17",
    "version": 4,
    "line_hashes": [
     "2bff8ab62faa55a2",
@@ -3895,7 +3882,8 @@
     "d338270e21645359",
     "bb784997fe77917d",
     "2d7741defe8d4d85",
-    "e9eb8636bcb79028",
+    "fb88249e2650cfa8",
+    "cae446a66eb5af33",
     "9f487fd21b22b2fe",
     "05c7efd0a4c9879c",
     "cb277a77bf408578",
@@ -3968,8 +3956,8 @@
     "4cd4bebfdf8d446b",
     "3b9b62e9553f9f7d",
     "19f8867d78b7f8f3",
-    "b7c180608be8057d",
-    "81db24ec0cb07bb7",
+    "2fe6c02054787f90",
+    "545278e827d615e9",
     "ad5804919c9f59bb",
     "bc42fb8d396dd0e6",
     "59b2f5ee812e7f0a",
@@ -3995,7 +3983,7 @@
     "5f3c553c7ea2b2a4",
     "4acdb6744a105271",
     "88adc9aea4035bfa",
-    "dd3ec4988f96c3a9",
+    "d4560ec59caeef5a",
     "532a2e4b0ff31c30",
     "554cc8dd6eb174a6",
     "eb2da161fe25023b",
@@ -4007,18 +3995,18 @@
     "b71743ca2eb1ffba",
     "69c7bd35d5c9b64e"
    ],
-   "changed": "2026-12-16",
+   "changed": "2026-12-17",
    "changed_lines": [
-    "Chat and Work availability",
-    "Chat and Work are now together on ChatGPT Pro and in eligible self-serve ChatGPT Business workspaces.",
-    "We’re rolling out this change to ChatGPT Plus on web, mobile, and desktop. If you’re on Plus, you may not see it yet.",
-    "Owners of eligible Enterprise workspaces can opt in to the beta and choose which roles have access.",
-    "Learn how to use Chat and Work in one conversation."
+    "ChatGPT and Codex share one included allowance on Pro, on Standard and Premium seats in eligible self-serve Business workspaces, and on Plus accounts with…",
+    "With shared usage on Plus, Pro, or Business, a text reply on Instant doesn’t use your allowance. If ChatGPT switches to higher reasoning or generates an…",
+    "A full banked reset restores each covered allowance that’s below 100%. If you have shared usage, the reset applies to ChatGPT and Codex. Your weekly reset…",
+    "Referral rewards vary by offer and plan. For current reward, limit, and eligibility details, see: Invite friends and coworkers and ChatGPT Desktop Referral…",
+    "The November 24, 2026, ChatGPT Business banked reset expired seven days after it was added to each eligible account. See How resets work in Codex to check…"
    ]
   },
   "https://x.ai/pricing": {
    "hash": "f2452aeba79b37be3b9df8bb585f24da0194103d86bb072f85ca0162a6e5c43d",
-   "checked": "2026-12-16",
+   "checked": "2026-12-17",
    "version": 4,
    "line_hashes": [
     "f411a1fb62758b4c",
@@ -4103,7 +4091,7 @@
   },
   "https://antigravity.google/docs/plans/": {
    "hash": "ff5b8ba92cc1f5b2200f853242b7e555fc29ccdba83e96486ed15f297941ccfd",
-   "checked": "2026-12-16",
+   "checked": "2026-12-17",
    "version": 4,
    "line_hashes": [
     "91fe948be44737d1",
@@ -4189,7 +4177,7 @@
   },
   "https://cursor.com/docs/agent/overview": {
    "hash": "86c6d8a9deff4aa42df7ddb99ac85f56b4287a62a6c9749c4b11b0e738ce6af8",
-   "checked": "2026-12-16",
+   "checked": "2026-12-17",
    "version": 4,
    "line_hashes": [
     "11b39c93777e8f1f",
@@ -4321,7 +4309,7 @@
   },
   "https://code.claude.com/docs/en/routines": {
    "hash": "0340b87c07c6be330836b63191348d38cbf23ea16c9d4caac8a97f43b52171cc",
-   "checked": "2026-12-16",
+   "checked": "2026-12-17",
    "version": 4,
    "line_hashes": [
     "e3f6be2ff6e49490",
@@ -4648,7 +4636,7 @@
   },
   "https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt": {
    "hash": "3a726374a3d3e152f6b1b7d77a264cde11918947500b941e45c2fef0113ced9f",
-   "checked": "2026-12-16",
+   "checked": "2026-12-17",
    "version": 4,
    "line_hashes": [
     "3b9fd8c5b1962bba",
@@ -4794,7 +4782,7 @@
   },
   "https://docs.x.ai/grok-bot/skills-routines-and-automations": {
    "hash": "439113937a9cd8b5a3ae799e001d6477987187e23e9b7a5c880d6e7f20e3f108",
-   "checked": "2026-12-16",
+   "checked": "2026-12-17",
    "version": 4,
    "line_hashes": [
     "0c9da8b3540c04c7",
@@ -5010,7 +4998,7 @@
   },
   "https://docs.devin.ai/product-guides/automations": {
    "hash": "c0eb4b76fe930836ff860cf75bf17704c213b92268184fc0f50fa0bc26dfb418",
-   "checked": "2026-12-16",
+   "checked": "2026-12-17",
    "version": 4,
    "line_hashes": [
     "8b8f7ee4b9eedb0f",
@@ -5322,7 +5310,7 @@
   },
   "https://support.google.com/gemini/answer/16316416": {
    "hash": "d580591ebf30644e66f74005b220f1e149c0bd05bee5974373089ed9e05e1fb3",
-   "checked": "2026-12-16",
+   "checked": "2026-12-17",
    "version": 4,
    "line_hashes": [
     "cfae59ac03e0dc2a",
@@ -5396,7 +5384,7 @@
   },
   "https://cursor.com/docs/cloud-agent/automations": {
    "hash": "6d89bbe60802b16b5583c084dfa276d77507af435ce6170f5a55d50d16ec7d6a",
-   "checked": "2026-12-16",
+   "checked": "2026-12-17",
    "version": 4,
    "line_hashes": [
     "b993ad31365e3827",
@@ -5605,8 +5593,8 @@
    ]
   },
   "https://code.claude.com/docs/en/claude-code-on-the-web": {
-   "hash": "ec68f9873f0c38f660abb958c043ae62982cc8ea3ae3175472de854f26534a2f",
-   "checked": "2026-12-16",
+   "hash": "a68ce635002bc1401636809eeea7ffeceb2770fbf799f2be286dd5c98a8c958d",
+   "checked": "2026-12-17",
    "version": 4,
    "line_hashes": [
     "e3f6be2ff6e49490",
@@ -5735,20 +5723,22 @@
     "33c7c3421dd81d60",
     "ba77bfe9c72b1e8f",
     "6ada23cc22dfb457",
-    "7516b7b5b048b39c",
+    "e07e58d2794f9401",
     "572bc9ffc0330cd5",
     "1cd343ea5d8d8077",
-    "51fc9e8eb0940e46",
-    "3eba2cadfeca8174",
+    "941d045373cce679",
+    "8f1ea1d0f4d7fd71",
     "51e3873f06c84fad",
     "fbdc71611f8573d5",
-    "f6ed7012396ee5b1",
-    "9c401a42fec7b39b",
+    "98fad78534c19c11",
+    "1cc306061b8c626f",
     "ab542b79d3eb0a9c",
+    "9e5c98cbe5213cc6",
     "2ab80c7a857fba6f",
     "862737da5a94f595",
     "44fe7b350716c9fd",
-    "12b8bf4f75f5560a",
+    "59fcf5562665acbf",
+    "085d4b209e9a5922",
     "6e870dc60ba64940",
     "f8a82e800b45b2ef",
     "6a47708f4e14c122",
@@ -5864,6 +5854,7 @@
     "8b2ed0c17f44e471",
     "a6be6d08f5692f2b",
     "42796dc750111924",
+    "4e5e504a0e9f1873",
     "0f454d8201c7ceaa",
     "b2420b0d16df0897",
     "a983c372087d6cd3",
@@ -5896,18 +5887,18 @@
     "82cb07385bee7af7",
     "facdbdba08ac9a88"
    ],
-   "changed": "2026-12-16",
+   "changed": "2026-12-17",
    "changed_lines": [
-    "To run the session itself on your computer and access it from other devices, see Remote Control.You can connect a computer on Pro, Max, Ultra, and Team plans,…",
-    "Pro, Max, and Ultra: Claude Desktop v5.11492.5 or later",
-    "Team: Claude Desktop v19.28495.0 or later. An Owner also needs to turn on both the Remote Control and Remote tool calling toggles at Organization settings >…",
-    "Sharing and sign-in: you can’t share the session, and it opens only on trusted devices, so a browser or Desktop app that isn’t trusted yet can ask you to sign…",
-    "To show the panel when it’s hidden, click Activity panel or Show session rail in the session’s title bar."
+    "Connect your computer to a cloud session so Claude can use tools and files that are only on that computer. For example, Claude can run an Xcode build on your…",
+    "Pro, Max, and Ultra: Claude Desktop v5.11492.5 or later on macOS or Linux, or v19.28495.0 or later on x64 Windows. Connecting a Windows computer is rolling…",
+    "Team: Claude Desktop v19.28495.0 or later on macOS or Linux. An Owner also needs to turn on both the Remote Control and Remote tool calling toggles at…",
+    "Set the Use Remote Control from your phone and other devices dropdown to Continue and start new sessions or Only start new sessions.",
+    "Under Cloud sessions on this computer, turn on the Let cloud sessions use this computer toggle, then select the Allow button."
    ]
   },
   "https://cursor.com/docs/cloud-agent": {
    "hash": "1c9f438a194abb9fd23c58db9554e691482d94589f6865a2dc5f8fd64bc3825c",
-   "checked": "2026-12-16",
+   "checked": "2026-12-17",
    "version": 4,
    "line_hashes": [
     "b993ad31365e3827",
@@ -6045,7 +6036,7 @@
   },
   "https://docs.devin.ai/desktop/devin": {
    "hash": "cded4fbb2a473f31366b855967060c330315ff700de2b0d7a717f15a4c9373a9",
-   "checked": "2026-12-16",
+   "checked": "2026-12-17",
    "version": 4,
    "line_hashes": [
     "18ce63f692e1a73f",
@@ -6081,7 +6072,7 @@
   },
   "https://antigravity.google/docs/remote-agents/": {
    "hash": "73d3f363356efcd238324bc31cf9e3fc0ed18c1057e4b6445364758075e84136",
-   "checked": "2026-12-16",
+   "checked": "2026-12-17",
    "version": 4,
    "line_hashes": [
     "620d413a4c63b17c",
@@ -6532,7 +6523,7 @@
   },
   "https://support.google.com/gemini/answer/17094710?co=GENIE.Platform%3DDesktop&hl=en": {
    "hash": "c265b7a902c3ed8a44bb4a81bd16fabe663273925b7f598dc8117a23600b8f8c",
-   "checked": "2026-12-16",
+   "checked": "2026-12-17",
    "version": 4,
    "line_hashes": [
     "2ed30acb98bb6fe6",
@@ -6680,8 +6671,8 @@
    ]
   },
   "https://code.claude.com/docs/en/claude-projects": {
-   "hash": "fe21695955851c64b9c472802b41d29bb12f806e5e7506a5dbcb7b349dd53669",
-   "checked": "2026-12-16",
+   "hash": "da7d489cd4e82d95d48b9a22775ab3955a0b20f77218dde0d3c875bc9fa0d6a3",
+   "checked": "2026-12-17",
    "version": 4,
    "line_hashes": [
     "f3a5180a7af6a43e",
@@ -6864,7 +6855,7 @@
     "6b86b273ff34fce1",
     "e3b8d82a82d5855e",
     "a1967ca264deca8c",
-    "3a5272dcb43fcb2b",
+    "211cdd48146a64b0",
     "7b42ea66953bb33c",
     "d4735e3a265e16ee",
     "a33617ee4e084a77",
@@ -6875,12 +6866,14 @@
     "1258b95842373d3e",
     "e07d2afc4ad6ece9",
     "c17ca07cd5a7845e",
-    "ef15ddbf9ecc115c",
+    "9a92d0214c8813ca",
     "59d882f8587b06d0",
     "d24e29f570a6b2bc",
     "6dee77e9971f7614",
     "ebe55df0afa971d4",
     "564474c5aab2f944",
+    "82b14549113ec8ae",
+    "4b12a37b2bb02b50",
     "22ba9644b55873f1",
     "b24654fd6a12add9",
     "0d000399d5f2835b",
@@ -7059,7 +7052,7 @@
     "2ce227023fc7ee45",
     "9b623e58db886b8e",
     "bcc0fc4518e53477",
-    "6bb68ec54dfa3970",
+    "e42b1ae3422e5c21",
     "b994af9dd0a82316",
     "91c1915a66fde8e1",
     "8fa967d439327bfd",
@@ -7079,17 +7072,18 @@
     "b0a212b1c39cc476",
     "3a903d2baddab0f4"
    ],
-   "changed": "2026-12-16",
+   "changed": "2026-12-17",
    "changed_lines": [
-    "You create and use projects at claude.ai/code, in the Code tab of the desktop app, or in the Claude mobile app for iOS and Android. In the browser and the…",
-    "Check the prerequisites first.",
-    "When a thread needs your approval, the prompt is inside that thread and the thread waits until you answer it. If you tell Claude in the project conversation…",
-    "Threads run in auto mode when it’s available, so most tool calls run without asking you. Cloud threads don’t read permission rules from a repository’s…"
+    "In the Claude desktop app: set the Remote Control dropdown to Continue and start new sessions or Only start new sessions. Add the folder to the Folders list…",
+    "To keep the computer from sleeping on its own: in the desktop app, set the Keep computer awake for Claude Code dropdown to While Remote Control is on in…",
+    "Project memory is separate from the auto memory of your local sessions. Its files appear under Auto memory in Project settings > Memory.",
+    "Each cloud thread also reads the CLAUDE.md files in the project’s repositories when it starts. Put instructions about a repository in its CLAUDE.md, and notes…",
+    "Desktop app: reopen the app and confirm the Remote Control dropdown is still set to Continue and start new sessions or Only start new sessions"
    ]
   },
   "https://help.openai.com/en/articles/20001530-getting-started-with-your-dot": {
    "hash": "7e445a896336ecb2f939f1ab71dbba7d16ff8857dc697d095fdded13bf15eed4",
-   "checked": "2026-12-16",
+   "checked": "2026-12-17",
    "version": 4,
    "line_hashes": [
     "d1855bd201e6e3eb",
@@ -7284,7 +7278,7 @@
   },
   "https://docs.x.ai/grok-bot/faq": {
    "hash": "b59e26d39411f9fcbf51a68982eee71f9378ca80310cc5b86d38135737bd0834",
-   "checked": "2026-12-16",
+   "checked": "2026-12-17",
    "version": 4,
    "line_hashes": [
     "71bf90935fc231d2",
@@ -7597,7 +7591,7 @@
   },
   "https://cursor.com/docs/agent/projects": {
    "hash": "0bd61122cb08198ea11285bddbab78af53c445a3d656ee6a3f08f2df257a44d7",
-   "checked": "2026-12-16",
+   "checked": "2026-12-17",
    "version": 4,
    "line_hashes": [
     "11b39c93777e8f1f",
@@ -7680,7 +7674,7 @@
   },
   "https://developers.openai.com/codex/multi-agent/": {
    "hash": "b0b3b16afff6031de87b2dcec2e89b347f6bf34c84ae13088ac2334d38573307",
-   "checked": "2026-12-16",
+   "checked": "2026-12-17",
    "version": 4,
    "line_hashes": [
     "25c2a1be09b4e92c",
@@ -8057,7 +8051,7 @@
   },
   "https://docs.devin.ai/work-with-devin/bots": {
    "hash": "f05cfa978956e57ee1a957a208dfe965714b605d91348f034aeb75bd04271ca1",
-   "checked": "2026-12-16",
+   "checked": "2026-12-17",
    "version": 4,
    "line_hashes": [
     "518d69eda6e198c7",
@@ -8156,7 +8150,7 @@
   },
   "https://antigravity.google/docs/features/": {
    "hash": "c750ef89fe56b3382e2b15ed47c5fe0102d0c4ed708a02637e41f55d382e5386",
-   "checked": "2026-12-16",
+   "checked": "2026-12-17",
    "version": 4,
    "line_hashes": [
     "a44050a8a04dc99d",
@@ -8617,9 +8611,9 @@
     "title": "Claude Code pricing page text changed"
    },
    "gemini": {
-    "date": "2026-12-16",
-    "id": "9a956ce2b64f",
-    "published": "2026-12-16",
+    "date": "2026-12-17",
+    "id": "7c6388baa509",
+    "published": "2026-12-17",
     "title": "Gemini pricing page: price or plan figures changed"
    },
    "devin": {
