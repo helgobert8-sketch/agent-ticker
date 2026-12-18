@@ -264,5 +264,18 @@
   "editor": "ai",
   "source_note": "Source coverage: the changelog source for Cursor was only partially read. This brief may be incomplete.",
   "count": 4
+ },
+ "2026-12-18": {
+  "headline": "Gemini pricing page updates, Devin model shortcuts, and stacked PR reviews",
+  "bullets": [
+   "Gemini: Pricing page added 2x, 4x, and 5 household seat figures while removing $10, $40, 2 tb, 30 tb, 4k image, and 4k video.",
+   "Devin: In Slack and Teams, !astra now selects GPT-6.3 Astra and !swe / !swe2 select SWE-2.1 Medium.",
+   "Claude Code: 2.1.352 adds /code-review --stack to review stacked branches in one run and post findings to each branch's PR with --comment.",
+   "Codex: CLI 0.179.0 adds Ctrl+X then o to hide both sidebars and focus on the conversation without losing your draft.",
+   "Gemini: Antigravity CLI 1.6.0 adds Agent View (agy agentview or Alt+[) with list-only, split, and conversation-only layouts."
+  ],
+  "editor": "ai",
+  "source_note": "Source coverage: the changelog source for Cursor was only partially read. This brief may be incomplete.",
+  "count": 25
  }
 }

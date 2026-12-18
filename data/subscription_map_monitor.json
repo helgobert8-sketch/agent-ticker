@@ -1,8 +1,8 @@
 {
  "sources": {
   "https://claude.com/pricing": {
-   "hash": "5f9a2829664fd35e1538dfc8714b9b79d55a4f6d8cf97ce00fbd1143c80ad2d3",
-   "checked": "2026-12-17",
+   "hash": "f8bbbbe9093771677341550821062abcdb6a47b686c47c44fba02606d3bcbb35",
+   "checked": "2026-12-18",
    "version": 4,
    "line_hashes": [
     "dfe95783edfef791",
@@ -18,7 +18,7 @@
     "3cb1416f60792d24",
     "c79b49d73f428c8c",
     "cea64fb6b3ffae14",
-    "0a70d2f9ed6cb9c5",
+    "fa771ccf374044d1",
     "957b0b874524d09a",
     "80e1932c1bb9b233",
     "f1f44648bb7e7054",
@@ -28,7 +28,7 @@
     "38c9303b77cf3790",
     "e135c7c0d437a56a",
     "1e621e5cac627d1c",
-    "bf43f8ef2788fb2e",
+    "0470913fe701e3b3",
     "9f01fd12ae0acc2d",
     "ee49254eb1a3b018",
     "d911fd061921f110",
@@ -102,13 +102,13 @@
     "85a39ab345d672ff",
     "85a39ab345d672ff",
     "85a39ab345d672ff",
-    "560fe385e6f11566",
+    "7f84b1a38110aa5a",
     "1ea442a134b2a184",
     "1ea442a134b2a184",
     "1ea442a134b2a184",
     "1ea442a134b2a184",
-    "075100f323779122",
-    "1ea442a134b2a184",
+    "5b138111a98e38f9",
+    "85a39ab345d672ff",
     "85a39ab345d672ff",
     "85a39ab345d672ff",
     "85a39ab345d672ff",
@@ -117,8 +117,8 @@
     "85a39ab345d672ff",
     "85a39ab345d672ff",
     "85a39ab345d672ff",
-    "a9f8ad87721c24d4",
-    "1ea442a134b2a184",
+    "19c3bf27615efbd0",
+    "85a39ab345d672ff",
     "85a39ab345d672ff",
     "85a39ab345d672ff",
     "85a39ab345d672ff",
@@ -367,8 +367,7 @@
     "797c7d463af6ea7f",
     "1e9e57c8cc12002e",
     "19d9ee9ad0ffee6e",
-    "201d8efcd538917e",
-    "fdcc38e5e4dfb196",
+    "35f224c3e51bd7e3",
     "d911fd061921f110",
     "c28d943c811fd4bb",
     "bbf23a3f6688603e",
@@ -441,11 +440,11 @@
     "85a39ab345d672ff",
     "85a39ab345d672ff",
     "85a39ab345d672ff",
-    "560fe385e6f11566",
+    "7f84b1a38110aa5a",
     "85a39ab345d672ff",
     "85a39ab345d672ff",
     "85a39ab345d672ff",
-    "3a3189367cb5d425",
+    "5cd3a93062780bf3",
     "85a39ab345d672ff",
     "85a39ab345d672ff",
     "85a39ab345d672ff",
@@ -453,7 +452,7 @@
     "85a39ab345d672ff",
     "85a39ab345d672ff",
     "85a39ab345d672ff",
-    "935c6c4758e5f4a4",
+    "3bac0954fee2a6d7",
     "85a39ab345d672ff",
     "85a39ab345d672ff",
     "85a39ab345d672ff",
@@ -940,20 +939,20 @@
     "b676f91b33452721",
     "36338cb45fecbdd3"
    ],
-   "changed": "2026-12-11",
+   "changed": "2026-12-18",
    "changed_lines": [
-    "Claude Duet§",
-    "§Claude Duet availability depends on your billing country.",
+    "Claude Design, Slides, Docs, Sheets and Whiteboards",
+    "Claude Data",
     "Yes",
     "Yes",
-    "Yes"
+    "Claude MotionMore information"
    ]
   },
   "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers": {
-   "hash": "2b0bc1bec36a7b0822845412fc7dbc33d493de98c11bb6d552dcb1cb23164f25",
-   "checked": "2026-12-17",
+   "hash": "2e5ba27b0a5f523adb986d6ba42157cbcb89186e255eabd7e3c6abb24a7425ea",
+   "checked": "2026-12-18",
    "version": 4,
-   "changed": "2026-12-17",
+   "changed": "2026-12-18",
    "line_hashes": [
     "090a27cb94c64a1b",
     "9f53dbedb51393b9",
@@ -1033,22 +1032,19 @@
     "b48b823f7382f21c",
     "5c1078879a7e56fd",
     "89a1eeb9c558b2aa",
-    "d66c3ee59ba30cb6",
+    "5d917ea3c6e4645a",
     "7c464610c65c3a22",
     "361374ab43a5f7b8",
     "4f7f0b070fe89031",
     "5f66ec3614eecb12"
    ],
    "changed_lines": [
-    "Chat and Work are now together on Pro. You can ask questions and use agentic tools in the same conversation without switching tabs.",
-    "Pro 500$500Highest of the three tiersGPT-6.2 Sol Work and up to 3 additional models",
-    "Pro 200 and Pro 500 include Ultrafast for GPT-6.2 Sol Work in ChatGPT. In Codex, the same model is called GPT-6.2 Sol. Pro 500 also includes Ultrafast for…",
-    "Select the model name in the message box and choose medium reasoning or higher at any point in the conversation."
+    "Yes. Joining Business or copying your history doesn’t change your Pro subscription. Renewals, scheduled cancellations, and downgrades still happen as planned.…"
    ]
   },
   "https://docs.x.ai/x-subscription/pricing": {
    "hash": "1e7a8b0527365ac0c2dafd26bc2da23286f319f69fb50996a0692f814130652e",
-   "checked": "2026-12-17",
+   "checked": "2026-12-18",
    "version": 4,
    "line_hashes": [
     "7e3c5bb9d1e10f09",
@@ -1101,7 +1097,7 @@
   },
   "https://devin.ai/pricing": {
    "hash": "de6c1914202da3793e40946662d87b28d3c7bb8f79721d6b9c68ed4ae489eaf4",
-   "checked": "2026-12-17",
+   "checked": "2026-12-18",
    "version": 4,
    "line_hashes": [
     "df6a0fc58daab6df",
@@ -1306,7 +1302,7 @@
   },
   "https://one.google.com/intl/de_de/about/google-ai-plans/": {
    "hash": "6e6387241ea16c64acf640ae7296eebac96bc4079b93335a55ba20c58000d1ac",
-   "checked": "2026-12-17",
+   "checked": "2026-12-18",
    "version": 4,
    "line_hashes": [
     "b8b37499577fa99c",
@@ -1843,7 +1839,7 @@
   },
   "https://cursor.com/docs/account/pricing/legacy-cursor-plans": {
    "hash": "fa2e988a9b4eda20360ac3d13da7aea2df798d5fb392ec6712557a5a7f73cc5d",
-   "checked": "2026-12-17",
+   "checked": "2026-12-18",
    "version": 4,
    "line_hashes": [
     "ffe2de38cc89d1f3",
@@ -1921,8 +1917,8 @@
    ]
   },
   "https://help.openai.com/en/articles/12642688-using-credits-for-flexible-usage-in-chatgpt-personal-plans": {
-   "hash": "fac3704d78b0b081bdf95f377e09fb60ab4e7ad626b6237356722219d5f835ab",
-   "checked": "2026-12-17",
+   "hash": "38d24c18a043b859d5b3f4daa6f5e456130824f952916b160db5c3ad720d03f3",
+   "checked": "2026-12-18",
    "version": 4,
    "line_hashes": [
     "0195f67051fba8b5",
@@ -2010,9 +2006,9 @@
     "f7c99ae750525a2d",
     "4d3d6abc52b12490",
     "088d15a8b68a49fb",
-    "b2ce08b10cb9ae0e",
-    "90dc81b6d38f1802",
-    "d6819ee553ad3968",
+    "fa45f90ccd08b295",
+    "dfa9f088628c829a",
+    "f786607677b47c00",
     "2dd6ede0aeb2e4ed",
     "a5bc88db4b5c89f7",
     "26339fdd0485e48a",
@@ -2080,18 +2076,16 @@
     "ee1950a8b16db884",
     "b2a2195f02bc3dcd"
    ],
-   "changed": "2026-12-17",
+   "changed": "2026-12-18",
    "changed_lines": [
-    "ChatGPT and Codex share one included allowance on Pro and on Standard and Premium seats in eligible self-serve Business workspaces. Shared usage is rolling…",
-    "The table shows which limits apply when ChatGPT and Codex share an allowance. If you’re on Plus and have separate limits, check the reset time in your limit…",
-    "Where available, Word, Excel and Sheets, PowerPoint, and Workspace Agents you run in ChatGPT share included usage and workspace credits. Billable…",
-    "Creating or editing a ChatGPT Site counts toward Codex usage. On plans with shared usage, that’s the same allowance you use for ChatGPT. Hosting and storage…",
-    "To use Fast or Ultrafast with GPT-6.2 Sol in ChatGPT on web or desktop, select the model name above the slider, open Older models, and choose GPT-6.2 Sol Work…"
+    "Skydive",
+    "On Pro 100, Pro 200, and Pro 500, Skydive is available outside the European Economic Area (EEA), the United Kingdom, and Switzerland. It shares your weekly…",
+    "On Business, you need an assigned Premium seat. Skydive is available wherever ChatGPT is available. It shares your weekly allowance with ChatGPT and Codex."
    ]
   },
   "https://docs.devin.ai/admin/billing/self-serve": {
    "hash": "6f8291ff4ec1e1bfcde5d86c6ef2c3d715fb76a36c40a4221def3ab16e9602c1",
-   "checked": "2026-12-17",
+   "checked": "2026-12-18",
    "version": 4,
    "line_hashes": [
     "3ac8bbca9a74cfbd",
@@ -2179,7 +2173,7 @@
   },
   "https://support.google.com/googleone/answer/16287445?hl=en": {
    "hash": "35cfac05dd9ab89998ab6d8986847c4eea2cf4b6445ab54c8041edd0f2fc2231",
-   "checked": "2026-12-17",
+   "checked": "2026-12-18",
    "version": 4,
    "line_hashes": [
     "824aae271d70ca2a",
@@ -2245,7 +2239,7 @@
   },
   "https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans": {
    "hash": "68528bd56c987b5cd64090cf7fc16cddea70d115d53967bfc628b5c6b5b976a0",
-   "checked": "2026-12-17",
+   "checked": "2026-12-18",
    "version": 4,
    "line_hashes": [
     "f8805521f1c21e41",
@@ -2348,8 +2342,8 @@
    ]
   },
   "https://help.openai.com/en/articles/20001516-managing-usage-with-gpt-6-astra-in-work-and-codex": {
-   "hash": "57a03c4dc96dfcaac2016e89164615da3e3df1e710bc6095914980c2e4934386",
-   "checked": "2026-12-17",
+   "hash": "44574a9623fb71b5313381e737170308270a73f65523e8f871929516375a1557",
+   "checked": "2026-12-18",
    "version": 4,
    "line_hashes": [
     "33fe50803c558a57",
@@ -2426,10 +2420,12 @@
     "ffbe7797099bd931",
     "138f2144a353e034",
     "a2a28b681a2d747f",
-    "16a021b2c44915e4",
+    "a18a1a3885efbc42",
     "2b88561af4ac7241",
     "17d88b4dac33b5d7",
     "69532eff1b938d85",
+    "5429b154f2484bf4",
+    "411e4ba1cf25caa5",
     "5898dcd871e66dd4",
     "b1d0ce26029b273e",
     "e956a9404b467e6b",
@@ -2471,18 +2467,16 @@
     "245e0c12e15bdd83",
     "e0ace31d4496d2b8"
    ],
-   "changed": "2026-12-17",
+   "changed": "2026-12-18",
    "changed_lines": [
-    "Understand model choices, usage allowances, and Ultrafast in ChatGPT and Codex.",
-    "When Chat and Work are together, you can ask questions and start tasks in the same chat. Codex stays separate in the desktop app. See how to use tools in a…",
-    "With shared usage, Codex tasks, higher reasoning, Voice, and image generation count toward the same allowance. A text reply on Instant doesn’t count. If…",
-    "ChatGPT and Codex share one included allowance on Pro and on Standard and Premium seats in Business workspaces. We’re rolling out shared usage to Plus. Check…",
-    "On Plus and Business Standard, you need usage left in both the five-hour and weekly periods. Your first request that uses the five-hour allowance after a…"
+    "How usage resets work",
+    "Purchases of instant resets are paused. If you previously paid for a reset, it should have refreshed the limits it covered immediately, even if you had usage…",
+    "After a successful paid reset, your next weekly reset is seven days after the first request that uses your restored weekly allowance in ChatGPT or Codex, or…"
    ]
   },
   "https://docs.x.ai/x-subscription/usage-limits": {
    "hash": "ded631574a38e82ac9c309892b606173081c49fabc1f5b8722019183827ea186",
-   "checked": "2026-12-17",
+   "checked": "2026-12-18",
    "version": 4,
    "line_hashes": [
     "7e3c5bb9d1e10f09",
@@ -2535,7 +2529,7 @@
   },
   "https://support.google.com/gemini/answer/16275805?hl=en-GB": {
    "hash": "2a7888974e34d998a648790f51d85c4205e56056490d494b029c04182e74b101",
-   "checked": "2026-12-17",
+   "checked": "2026-12-18",
    "version": 4,
    "line_hashes": [
     "2d899d9fb26859b1",
@@ -2986,7 +2980,7 @@
   },
   "https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan": {
    "hash": "049410a92bf05975624971ec94c4ef7a02c1910a638a3c0f89ffa2a21e29cb68",
-   "checked": "2026-12-17",
+   "checked": "2026-12-18",
    "version": 4,
    "line_hashes": [
     "dbe26e15d27aeab9",
@@ -3045,7 +3039,7 @@
   },
   "https://help.openai.com/en/articles/20001354-gpt-6-and-other-models-in-chatgpt": {
    "hash": "010a180afe31c724991b4a81a1f93b30f8822fdd0b08ae2f570c64ef8d2b7d6e",
-   "checked": "2026-12-17",
+   "checked": "2026-12-18",
    "version": 4,
    "line_hashes": [
     "a944301223d75752",
@@ -3199,8 +3193,8 @@
    ]
   },
   "https://cursor.com/docs/models-and-pricing": {
-   "hash": "2e275722b937f3dabcbd0b0350515fa43a3a45c9db9f49fa6f994748998d4dba",
-   "checked": "2026-12-17",
+   "hash": "e7dd90460a872f4248b3d1bffaf3146fd1f9f32fd8a7aef1fdaf7f7592e368cd",
+   "checked": "2026-12-18",
    "version": 4,
    "line_hashes": [
     "d17d2d78d76e6a6c",
@@ -3230,6 +3224,76 @@
     "62b02ee9c23a2417",
     "3387fa266d9a2eee",
     "b379881cf8df832b",
+    "3973e022e93220f9",
+    "5dc31d88ecb396cf",
+    "95e6d411f979e9b8",
+    "09d88cb647cbd067",
+    "46709b145d21184c",
+    "026e04b93aa90e16",
+    "ba8ee2eeb8342f1f",
+    "3973e022e93220f9",
+    "53b0a2e940bd8510",
+    "efe4abfb0f219ef8",
+    "09d88cb647cbd067",
+    "5770832fee6e43f1",
+    "56785dd4093eaf32",
+    "ba8ee2eeb8342f1f",
+    "3973e022e93220f9",
+    "c2e79a084b0acde6",
+    "b60b8965a9a2af4a",
+    "09d88cb647cbd067",
+    "5770832fee6e43f1",
+    "26cab025973dfb48",
+    "ba8ee2eeb8342f1f",
+    "3973e022e93220f9",
+    "e4a8ab07e80fa6b6",
+    "865d384f1a1cd357",
+    "09d88cb647cbd067",
+    "7be8f76e8cfeeceb",
+    "10d442119b650ba5",
+    "ba8ee2eeb8342f1f",
+    "3973e022e93220f9",
+    "0372a579baae2317",
+    "b60b8965a9a2af4a",
+    "09d88cb647cbd067",
+    "5770832fee6e43f1",
+    "26cab025973dfb48",
+    "ba8ee2eeb8342f1f",
+    "3973e022e93220f9",
+    "ea5b456bce2f9cc5",
+    "865d384f1a1cd357",
+    "09d88cb647cbd067",
+    "7be8f76e8cfeeceb",
+    "218b8825be548412",
+    "ba8ee2eeb8342f1f",
+    "3973e022e93220f9",
+    "1e227da224006ea1",
+    "b60b8965a9a2af4a",
+    "09d88cb647cbd067",
+    "5770832fee6e43f1",
+    "26cab025973dfb48",
+    "ba8ee2eeb8342f1f",
+    "3973e022e93220f9",
+    "0b1c84d698f80858",
+    "865d384f1a1cd357",
+    "09d88cb647cbd067",
+    "7be8f76e8cfeeceb",
+    "218b8825be548412",
+    "ba8ee2eeb8342f1f",
+    "3973e022e93220f9",
+    "1e405d251882f623",
+    "865d384f1a1cd357",
+    "09d88cb647cbd067",
+    "7be8f76e8cfeeceb",
+    "218b8825be548412",
+    "ba8ee2eeb8342f1f",
+    "3973e022e93220f9",
+    "f63f14a2558d7d14",
+    "d4729987c6f4eee7",
+    "09d88cb647cbd067",
+    "80bfc827908ef58b",
+    "10d442119b650ba5",
+    "ba8ee2eeb8342f1f",
     "614cbcbd59c9426c",
     "f2b0754b87d85d1e",
     "c01cb130013c12ac",
@@ -3249,6 +3313,146 @@
     "45617874196f9d3a",
     "4cbb96ab95838d32",
     "1499c7a2d24808f4",
+    "3973e022e93220f9",
+    "1ea181933896f4e3",
+    "78b47942af8f6a39",
+    "bb50e0a0de1a048b",
+    "46709b145d21184c",
+    "a92f5f916dd55001",
+    "ba8ee2eeb8342f1f",
+    "3973e022e93220f9",
+    "006dc55f545d18f2",
+    "46e9b6e97e3de2d3",
+    "a4e046025294c364",
+    "9a4c9e795597fbba",
+    "35b04fe482c85aba",
+    "ba8ee2eeb8342f1f",
+    "3973e022e93220f9",
+    "7701257815d937ec",
+    "865d384f1a1cd357",
+    "ab493419d61aad84",
+    "46709b145d21184c",
+    "f0aab7ed98b00dd6",
+    "ba8ee2eeb8342f1f",
+    "3973e022e93220f9",
+    "31c8066400d2b8c6",
+    "b60b8965a9a2af4a",
+    "e7898fa7d77777ab",
+    "187f42071db398ff",
+    "874c3aedf7c92453",
+    "ba8ee2eeb8342f1f",
+    "3973e022e93220f9",
+    "ca055890c819bdab",
+    "b60b8965a9a2af4a",
+    "09d88cb647cbd067",
+    "46709b145d21184c",
+    "218b8825be548412",
+    "45c177774cf63b28",
+    "3973e022e93220f9",
+    "a63fc515b1557225",
+    "6046b9ee955a026b",
+    "09d88cb647cbd067",
+    "174f1eda8816e226",
+    "c3a762f17a709543",
+    "ba8ee2eeb8342f1f",
+    "3973e022e93220f9",
+    "f054975174d24ba6",
+    "865d384f1a1cd357",
+    "09d88cb647cbd067",
+    "46709b145d21184c",
+    "f0aab7ed98b00dd6",
+    "ba8ee2eeb8342f1f",
+    "3973e022e93220f9",
+    "999e82767d9b9b1a",
+    "865d384f1a1cd357",
+    "09d88cb647cbd067",
+    "46709b145d21184c",
+    "f0aab7ed98b00dd6",
+    "ba8ee2eeb8342f1f",
+    "3973e022e93220f9",
+    "9b40da6c70c135cf",
+    "edb0d5fe39905f00",
+    "09d88cb647cbd067",
+    "174f1eda8816e226",
+    "f27ad157a9b332fc",
+    "ba8ee2eeb8342f1f",
+    "3973e022e93220f9",
+    "cfbc661214e2f42c",
+    "efe4abfb0f219ef8",
+    "09d88cb647cbd067",
+    "d5812cc9d33a3d8e",
+    "56785dd4093eaf32",
+    "ba8ee2eeb8342f1f",
+    "3973e022e93220f9",
+    "bb7ecde775ebf656",
+    "d6786f16d3e66db1",
+    "932789b45ba9741e",
+    "7be8f76e8cfeeceb",
+    "89b4e26aad962a6c",
+    "ba8ee2eeb8342f1f",
+    "3973e022e93220f9",
+    "f4b92a67df07226d",
+    "46e9b6e97e3de2d3",
+    "a4e046025294c364",
+    "9a4c9e795597fbba",
+    "35b04fe482c85aba",
+    "ba8ee2eeb8342f1f",
+    "3973e022e93220f9",
+    "19e056cd6244bc1d",
+    "b60b8965a9a2af4a",
+    "e7898fa7d77777ab",
+    "46709b145d21184c",
+    "874c3aedf7c92453",
+    "ba8ee2eeb8342f1f",
+    "3973e022e93220f9",
+    "fc11a42318afc783",
+    "b60b8965a9a2af4a",
+    "e7898fa7d77777ab",
+    "187f42071db398ff",
+    "874c3aedf7c92453",
+    "ba8ee2eeb8342f1f",
+    "3973e022e93220f9",
+    "a51f6f0a903dd96f",
+    "c7742d89d447071d",
+    "f38f9cd7278131c2",
+    "5acf86981d901811",
+    "a64e2d1d1b2c20a5",
+    "ba8ee2eeb8342f1f",
+    "3973e022e93220f9",
+    "b8871641f12e52c3",
+    "78b47942af8f6a39",
+    "bb50e0a0de1a048b",
+    "4c42de6360f10785",
+    "a92f5f916dd55001",
+    "ba8ee2eeb8342f1f",
+    "3973e022e93220f9",
+    "68a9c253ea55b9a5",
+    "b60b8965a9a2af4a",
+    "e7898fa7d77777ab",
+    "187f42071db398ff",
+    "874c3aedf7c92453",
+    "ba8ee2eeb8342f1f",
+    "3973e022e93220f9",
+    "931114767e4b8185",
+    "78b47942af8f6a39",
+    "bb50e0a0de1a048b",
+    "4c42de6360f10785",
+    "a92f5f916dd55001",
+    "ba8ee2eeb8342f1f",
+    "3973e022e93220f9",
+    "77e95fe690d56de6",
+    "5bcf55b28ca3e048",
+    "09d88cb647cbd067",
+    "88951d64387bf4b8",
+    "0305f8394d9cd170",
+    "45c177774cf63b28",
+    "3973e022e93220f9",
+    "236f7e3ced3a6db6",
+    "865d384f1a1cd357",
+    "09d88cb647cbd067",
+    "46709b145d21184c",
+    "f0aab7ed98b00dd6",
+    "45c177774cf63b28",
     "614cbcbd59c9426c",
     "0f85c255def96486",
     "cf9d6292abe11823",
@@ -3307,123 +3511,84 @@
     "1cd57a0da23d1db3",
     "ea4716cb62dae0f3",
     "56785dd4093eaf32",
-    "f644175f38bedc45",
     "3973e022e93220f9",
     "cd3398db0e4f33e7",
     "d4729987c6f4eee7",
     "ae4b409c8e06db17",
     "8dc6015cdb12432e",
     "5c615a898834ec01",
-    "f644175f38bedc45",
-    "c598c04768a86628",
-    "0d77f1146ed68b77",
     "3973e022e93220f9",
     "de1870029b551f90",
     "c7742d89d447071d",
     "f38f9cd7278131c2",
     "187f42071db398ff",
     "a64e2d1d1b2c20a5",
-    "1eed452e824c31c0",
-    "87520edac2a86998",
     "3973e022e93220f9",
     "b1a11d70de7e83c3",
     "2bab5e465cfada74",
     "121b35dad8e5090b",
     "5770832fee6e43f1",
     "ba5500d8589dc3ee",
-    "d75deabc2045c0dd",
     "3973e022e93220f9",
     "4983e7fad3c0f876",
     "efe4abfb0f219ef8",
     "1cd57a0da23d1db3",
     "ea4716cb62dae0f3",
     "56785dd4093eaf32",
-    "d75deabc2045c0dd",
-    "1febc3ddcdf086c6",
     "3973e022e93220f9",
     "5c275a8d92424aa2",
     "2bab5e465cfada74",
     "121b35dad8e5090b",
     "5770832fee6e43f1",
     "ba5500d8589dc3ee",
-    "d75deabc2045c0dd",
-    "1febc3ddcdf086c6",
     "3973e022e93220f9",
     "a3169e2ef0e9bd4c",
     "efe4abfb0f219ef8",
     "1cd57a0da23d1db3",
     "ea4716cb62dae0f3",
     "56785dd4093eaf32",
-    "d75deabc2045c0dd",
-    "1febc3ddcdf086c6",
     "3973e022e93220f9",
     "fb8a7347b1506061",
     "2bab5e465cfada74",
     "121b35dad8e5090b",
     "5770832fee6e43f1",
     "ba5500d8589dc3ee",
-    "d75deabc2045c0dd",
-    "1febc3ddcdf086c6",
     "3973e022e93220f9",
     "2149a2178ea70525",
     "d6786f16d3e66db1",
     "932789b45ba9741e",
     "7be8f76e8cfeeceb",
     "89b4e26aad962a6c",
-    "b1083a42b24cc408",
-    "e8efa19730c9e111",
-    "bdd8f8795036e5a3",
-    "60b6244c2f969420",
-    "d75deabc2045c0dd",
     "3973e022e93220f9",
     "03869df7e0adcbd3",
     "d6786f16d3e66db1",
     "932789b45ba9741e",
     "9edad40b72f3bcbf",
     "89b4e26aad962a6c",
-    "b1083a42b24cc408",
-    "e8efa19730c9e111",
-    "bdd8f8795036e5a3",
-    "0629719592bd5ed8",
-    "9f7644760f858899",
-    "d75deabc2045c0dd",
     "3973e022e93220f9",
     "b9b8035e4997746f",
     "c2d655a9821d6476",
     "d00cde9a03e927fa",
     "716a82cf35bc3e39",
     "b26ed2c004e3e0a0",
-    "d75deabc2045c0dd",
-    "fff8e828105bd1e3",
-    "950c0d0a3f5741fe",
     "3973e022e93220f9",
     "8113ece49b3a2978",
     "2bab5e465cfada74",
     "121b35dad8e5090b",
     "5770832fee6e43f1",
     "ba5500d8589dc3ee",
-    "d75deabc2045c0dd",
-    "69106e31cb5c0313",
-    "1b8c6837fe0d6cb9",
-    "1febc3ddcdf086c6",
     "3973e022e93220f9",
     "804e7fb2f4dd4c27",
     "2bab5e465cfada74",
     "121b35dad8e5090b",
     "5770832fee6e43f1",
     "ba5500d8589dc3ee",
-    "d75deabc2045c0dd",
-    "90e7fca87276c148",
-    "1febc3ddcdf086c6",
     "3973e022e93220f9",
     "fd1fc7c98ca4c7fe",
     "b60b8965a9a2af4a",
     "e7898fa7d77777ab",
     "46709b145d21184c",
     "874c3aedf7c92453",
-    "d75deabc2045c0dd",
-    "1febc3ddcdf086c6",
-    "84ee1664501d0a5e",
     "3973e022e93220f9",
     "a4ef16dba821eebb",
     "137a652ba86e50a8",
@@ -3454,10 +3619,6 @@
     "09d88cb647cbd067",
     "46709b145d21184c",
     "218b8825be548412",
-    "3a64d23575920ac6",
-    "365c7f2e2cba91ca",
-    "46f61b9e14fb3827",
-    "834a6b6d124463d2",
     "3973e022e93220f9",
     "d41c8f54a8f6319e",
     "edb0d5fe39905f00",
@@ -3470,7 +3631,6 @@
     "09d88cb647cbd067",
     "9e4eae2a1e58a12d",
     "026e04b93aa90e16",
-    "30419d6fc8494411",
     "3973e022e93220f9",
     "4e69cf78ee789e9a",
     "edb0d5fe39905f00",
@@ -3495,7 +3655,6 @@
     "09d88cb647cbd067",
     "df83f2d47a41d3fc",
     "808aba686041a238",
-    "2afb73c61ffd6c05",
     "3973e022e93220f9",
     "bceb3551df715ec5",
     "5f75ed2a3402c668",
@@ -3514,18 +3673,12 @@
     "09d88cb647cbd067",
     "ea4716cb62dae0f3",
     "56785dd4093eaf32",
-    "d75deabc2045c0dd",
-    "1febc3ddcdf086c6",
-    "90d4abe910b7dddf",
     "3973e022e93220f9",
     "e121778d960eaf22",
     "02c247fc887cea10",
     "09d88cb647cbd067",
     "d5812cc9d33a3d8e",
     "41aab8ee88be5134",
-    "d75deabc2045c0dd",
-    "b8de9899a1f2e0a7",
-    "c64bb9a95545fb9b",
     "f512a64c455a3e1d",
     "b38f18f89b4857d3",
     "7fc3b67a9302250e",
@@ -3625,18 +3778,18 @@
     "88da672874b37679",
     "2f6442843332a2fc"
    ],
-   "changed": "2026-12-12",
+   "changed": "2026-12-18",
    "changed_lines": [
-    "GPT-6.3 AstraOpenAI$8$10$0.4$40Yes",
-    "Claude Fable 5.2, Claude Haiku 5.5, Claude Opus 5.5, Claude Sonnet 5.5, GPT-6 Astra, GPT-6 Luna, GPT-6 Sol, GPT-6.1 Sol, GPT-6.1 Terra, GPT-6.2 Astra, GPT-6.2…",
-    "GPT-6 Astra, GPT-6 Luna, GPT-6 Sol, GPT-6.1 Sol, GPT-6.1 Terra, GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.3 Astra: Agentic and reasoning capabilities",
-    "GPT-6 Astra, GPT-6 Luna, GPT-6 Sol, GPT-6.1 Sol, GPT-6.1 Terra, GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.3 Astra: Fast mode is available at 2x pricing",
-    "GPT-6 Astra, GPT-6 Luna, GPT-6 Sol, GPT-6.1 Sol, GPT-6.1 Terra, GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.3 Astra: Fast mode is available for long context (>272k) at…"
+    "Composer 2.5SpaceXSI",
+    "Input$0.5",
+    "Cache write-",
+    "Cache read$0.2",
+    "Output$2.5"
    ]
   },
   "https://docs.devin.ai/desktop/models": {
    "hash": "f8d243bccccc06de1c55d629f2ad8cfba467c61240cced35f3f74b3296ccf825",
-   "checked": "2026-12-17",
+   "checked": "2026-12-18",
    "version": 4,
    "line_hashes": [
     "936a161c39314b05",
@@ -3690,7 +3843,7 @@
   },
   "https://support.google.com/gemini/answer/18648722?co=GENIE.Platform%3DDesktop&hl=en": {
    "hash": "170ef26f1a164cd6104c050cc9f647e9743978a46c2d0726aa8eb7b670ffb00c",
-   "checked": "2026-12-17",
+   "checked": "2026-12-18",
    "version": 4,
    "line_hashes": [
     "62d0c339989924ec",
@@ -3774,8 +3927,8 @@
    ]
   },
   "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan": {
-   "hash": "89c859a061e26c775d86e0613471fe7048e634c0f5415962becbeae4983574ef",
-   "checked": "2026-12-17",
+   "hash": "98e01bf4d3d087bf8a21071f725764e0d3df7bc90d767a7c3a094e17ca0bceac",
+   "checked": "2026-12-18",
    "version": 4,
    "line_hashes": [
     "2bff8ab62faa55a2",
@@ -3859,7 +4012,7 @@
     "e5566c2f831e6eaf",
     "a9c8b504d754ff9b",
     "2300944e9d4462b3",
-    "80e929c0ce26e2ee",
+    "a955230abf862965",
     "c8e90e4f6d49630c",
     "6a5809c379af23b5",
     "ce34866fdfda8552",
@@ -3913,7 +4066,7 @@
     "3973e022e93220f9",
     "5edd80c2dce3df76",
     "3973e022e93220f9",
-    "26925c6ebc341c95",
+    "f575b2ebb9a6520a",
     "245e0c12e15bdd83",
     "e0ace31d4496d2b8",
     "65ac295f34c55740",
@@ -3995,18 +4148,15 @@
     "b71743ca2eb1ffba",
     "69c7bd35d5c9b64e"
    ],
-   "changed": "2026-12-17",
+   "changed": "2026-12-18",
    "changed_lines": [
-    "ChatGPT and Codex share one included allowance on Pro, on Standard and Premium seats in eligible self-serve Business workspaces, and on Plus accounts with…",
-    "With shared usage on Plus, Pro, or Business, a text reply on Instant doesn’t use your allowance. If ChatGPT switches to higher reasoning or generates an…",
-    "A full banked reset restores each covered allowance that’s below 100%. If you have shared usage, the reset applies to ChatGPT and Codex. Your weekly reset…",
-    "Referral rewards vary by offer and plan. For current reward, limit, and eligibility details, see: Invite friends and coworkers and ChatGPT Desktop Referral…",
-    "The November 24, 2026, ChatGPT Business banked reset expired seven days after it was added to each eligible account. See How resets work in Codex to check…"
+    "Building or editing a Site counts toward Codex usage. If you have a shared ChatGPT and Codex allowance, these tasks draw from it. For the full workflow, see:…",
+    "If a paid reset didn’t change your usage meter, contact OpenAI Support from the account used for the purchase."
    ]
   },
   "https://x.ai/pricing": {
    "hash": "f2452aeba79b37be3b9df8bb585f24da0194103d86bb072f85ca0162a6e5c43d",
-   "checked": "2026-12-17",
+   "checked": "2026-12-18",
    "version": 4,
    "line_hashes": [
     "f411a1fb62758b4c",
@@ -4091,7 +4241,7 @@
   },
   "https://antigravity.google/docs/plans/": {
    "hash": "ff5b8ba92cc1f5b2200f853242b7e555fc29ccdba83e96486ed15f297941ccfd",
-   "checked": "2026-12-17",
+   "checked": "2026-12-18",
    "version": 4,
    "line_hashes": [
     "91fe948be44737d1",
@@ -4177,7 +4327,7 @@
   },
   "https://cursor.com/docs/agent/overview": {
    "hash": "86c6d8a9deff4aa42df7ddb99ac85f56b4287a62a6c9749c4b11b0e738ce6af8",
-   "checked": "2026-12-17",
+   "checked": "2026-12-18",
    "version": 4,
    "line_hashes": [
     "11b39c93777e8f1f",
@@ -4309,7 +4459,7 @@
   },
   "https://code.claude.com/docs/en/routines": {
    "hash": "0340b87c07c6be330836b63191348d38cbf23ea16c9d4caac8a97f43b52171cc",
-   "checked": "2026-12-17",
+   "checked": "2026-12-18",
    "version": 4,
    "line_hashes": [
     "e3f6be2ff6e49490",
@@ -4636,7 +4786,7 @@
   },
   "https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt": {
    "hash": "3a726374a3d3e152f6b1b7d77a264cde11918947500b941e45c2fef0113ced9f",
-   "checked": "2026-12-17",
+   "checked": "2026-12-18",
    "version": 4,
    "line_hashes": [
     "3b9fd8c5b1962bba",
@@ -4782,7 +4932,7 @@
   },
   "https://docs.x.ai/grok-bot/skills-routines-and-automations": {
    "hash": "439113937a9cd8b5a3ae799e001d6477987187e23e9b7a5c880d6e7f20e3f108",
-   "checked": "2026-12-17",
+   "checked": "2026-12-18",
    "version": 4,
    "line_hashes": [
     "0c9da8b3540c04c7",
@@ -4998,7 +5148,7 @@
   },
   "https://docs.devin.ai/product-guides/automations": {
    "hash": "c0eb4b76fe930836ff860cf75bf17704c213b92268184fc0f50fa0bc26dfb418",
-   "checked": "2026-12-17",
+   "checked": "2026-12-18",
    "version": 4,
    "line_hashes": [
     "8b8f7ee4b9eedb0f",
@@ -5310,7 +5460,7 @@
   },
   "https://support.google.com/gemini/answer/16316416": {
    "hash": "d580591ebf30644e66f74005b220f1e149c0bd05bee5974373089ed9e05e1fb3",
-   "checked": "2026-12-17",
+   "checked": "2026-12-18",
    "version": 4,
    "line_hashes": [
     "cfae59ac03e0dc2a",
@@ -5384,7 +5534,7 @@
   },
   "https://cursor.com/docs/cloud-agent/automations": {
    "hash": "6d89bbe60802b16b5583c084dfa276d77507af435ce6170f5a55d50d16ec7d6a",
-   "checked": "2026-12-17",
+   "checked": "2026-12-18",
    "version": 4,
    "line_hashes": [
     "b993ad31365e3827",
@@ -5594,7 +5744,7 @@
   },
   "https://code.claude.com/docs/en/claude-code-on-the-web": {
    "hash": "a68ce635002bc1401636809eeea7ffeceb2770fbf799f2be286dd5c98a8c958d",
-   "checked": "2026-12-17",
+   "checked": "2026-12-18",
    "version": 4,
    "line_hashes": [
     "e3f6be2ff6e49490",
@@ -5897,8 +6047,8 @@
    ]
   },
   "https://cursor.com/docs/cloud-agent": {
-   "hash": "1c9f438a194abb9fd23c58db9554e691482d94589f6865a2dc5f8fd64bc3825c",
-   "checked": "2026-12-17",
+   "hash": "0d7596b0a8e5c57a1d36bad253ef52331e5a785f6ffe4d11b35109260f5a6798",
+   "checked": "2026-12-18",
    "version": 4,
    "line_hashes": [
     "b993ad31365e3827",
@@ -5939,17 +6089,18 @@
     "16442fd91fa5602e",
     "2257232b0233a819",
     "a547fdb9316e28ff",
-    "001e34bdd42ec1aa",
+    "b562a3f23212f99f",
     "4c17a0346441b06d",
     "5bb9ad0f2326babe",
     "c5e49845e72eb8d7",
     "456fac4dc33a4096",
     "957cc0d5ba89e13c",
     "85164cf33125c106",
-    "fd1996dca9c0dc6d",
-    "d3a5f810fb7309e9",
-    "45a042e53484e37e",
-    "f63eceaa72449cbb",
+    "2f03c75c6f38411c",
+    "cc01b8d50e69693f",
+    "4de0c7e84bd2929b",
+    "893e3cd7e916b98b",
+    "2d72001cbaeeca6e",
     "6fe65bff7cfae509",
     "3a6853b8210c9f61",
     "d6cbf84b2eda24f6",
@@ -6023,20 +6174,20 @@
     "5d67f95d53e9e2ec",
     "c8f62fcc6b3a6386",
     "88da672874b37679",
-    "92b22c93c337797a"
+    "fb14030df9328401"
    ],
-   "changed": "2026-12-10",
+   "changed": "2026-12-18",
    "changed_lines": [
-    "Cloud Agents",
-    "Copy for LLM·View as Markdown",
-    "New Chat",
-    "Automations",
-    "Customize"
+    "Grok Build for iOS and Android: Start and manage agents from the Grok Build mobile app on iPhone, iPad, or Android",
+    "Get the native app from the App Store or",
+    "Google Play. On Android, you can",
+    "also open the web app in Chrome and tap Install App for a",
+    "Progressive Web App (PWA). See Grok Build for iOS and Android"
    ]
   },
   "https://docs.devin.ai/desktop/devin": {
    "hash": "cded4fbb2a473f31366b855967060c330315ff700de2b0d7a717f15a4c9373a9",
-   "checked": "2026-12-17",
+   "checked": "2026-12-18",
    "version": 4,
    "line_hashes": [
     "18ce63f692e1a73f",
@@ -6072,7 +6223,7 @@
   },
   "https://antigravity.google/docs/remote-agents/": {
    "hash": "73d3f363356efcd238324bc31cf9e3fc0ed18c1057e4b6445364758075e84136",
-   "checked": "2026-12-17",
+   "checked": "2026-12-18",
    "version": 4,
    "line_hashes": [
     "620d413a4c63b17c",
@@ -6523,7 +6674,7 @@
   },
   "https://support.google.com/gemini/answer/17094710?co=GENIE.Platform%3DDesktop&hl=en": {
    "hash": "c265b7a902c3ed8a44bb4a81bd16fabe663273925b7f598dc8117a23600b8f8c",
-   "checked": "2026-12-17",
+   "checked": "2026-12-18",
    "version": 4,
    "line_hashes": [
     "2ed30acb98bb6fe6",
@@ -6672,7 +6823,7 @@
   },
   "https://code.claude.com/docs/en/claude-projects": {
    "hash": "da7d489cd4e82d95d48b9a22775ab3955a0b20f77218dde0d3c875bc9fa0d6a3",
-   "checked": "2026-12-17",
+   "checked": "2026-12-18",
    "version": 4,
    "line_hashes": [
     "f3a5180a7af6a43e",
@@ -7082,8 +7233,8 @@
    ]
   },
   "https://help.openai.com/en/articles/20001530-getting-started-with-your-dot": {
-   "hash": "7e445a896336ecb2f939f1ab71dbba7d16ff8857dc697d095fdded13bf15eed4",
-   "checked": "2026-12-17",
+   "hash": "7d07eb0a1d0499910cccf47e0edad6ab7912ad85f3f861f404dd837a05698f5d",
+   "checked": "2026-12-18",
    "version": 4,
    "line_hashes": [
     "d1855bd201e6e3eb",
@@ -7118,8 +7269,11 @@
     "5e7393e1a62eecb0",
     "5e86fc5e1c40afa8",
     "d122d8d538ccada0",
-    "96f499889bdd79a2",
+    "bf51fb4155619fa8",
     "81e7cf138896a905",
+    "0b253a92f5852063",
+    "662eb26efde4e6ee",
+    "e8954fa6c2deab9d",
     "e5298ed46e69d84f",
     "2da6cd459c17a6db",
     "7b6483b643d782ec",
@@ -7127,7 +7281,6 @@
     "5a8efb2c16c1fa6b",
     "4ec330eda1b51fa2",
     "c01023e4285bb908",
-    "a2adaa3eca5df616",
     "4559327000c968d5",
     "523b5c31b2f3ae33",
     "a67a962e1c629491",
@@ -7182,8 +7335,13 @@
     "a97ad4ca92ce4b01",
     "8caad8548af1828f",
     "e081403afb3d52f7",
-    "7285054ed5aeef39",
-    "cfccfe5a1a157342",
+    "5a78b3efbf646409",
+    "07adbc186df95615",
+    "3973e022e93220f9",
+    "75d90bb1ecfb8d46",
+    "3973e022e93220f9",
+    "e1328dc4a299d1ce",
+    "62292974d9f13c61",
     "f8bf8c78077be5ad",
     "bcb130f715da6aa7",
     "c7293bfec17a449e",
@@ -7262,23 +7420,24 @@
     "49f77f87672c0609",
     "3973e022e93220f9",
     "7484b98e88768ca5",
-    "254ddbf4cb4a1bf6",
+    "fec08e7db106bc9a",
     "ee6f4c0daafa8119",
     "13713b540e23e38a",
     "a5f4a5c3e2c97084",
     "8886399b7cbd2e3c"
    ],
-   "changed": "2026-12-16",
+   "changed": "2026-12-18",
    "changed_lines": [
-    "On ChatGPT Plus, Pro, and Business, you can set up your dot’s own email address without connecting Gmail or Outlook. On Enterprise, access depends on your…",
-    "On Plus, Pro, and Business, your dot can also start a new email conversation on your behalf and read the replies.",
-    "For example, if a customer replies to your dot, it can use the reply to continue your task without you having to forward the message. If the customer copies a…",
-    "If you’re unsure whether the reply reached your dot, check Recent emails in your dot’s email settings. If the reply is missing, forward it to your dot and…"
+    "You can give your dot a name during setup. Its messaging handle may look like @yourname-dot or @yourname-agentname. This handle is separate from your dot’s…",
+    "Can I use my dot on Apple Watch?",
+    "Yes, if you’re 18 or older and have an eligible Plus, Pro, or Business account in a supported region. You’ll need an active dot, watchOS 26 or later, and the…",
+    "You can read and reply to messages, dictate a message, or call your dot. For setup steps and sign-in requirements, see Using your dot on Apple Watch.",
+    "No. Your dot’s phone number is for text messages only."
    ]
   },
   "https://docs.x.ai/grok-bot/faq": {
    "hash": "b59e26d39411f9fcbf51a68982eee71f9378ca80310cc5b86d38135737bd0834",
-   "checked": "2026-12-17",
+   "checked": "2026-12-18",
    "version": 4,
    "line_hashes": [
     "71bf90935fc231d2",
@@ -7591,7 +7750,7 @@
   },
   "https://cursor.com/docs/agent/projects": {
    "hash": "0bd61122cb08198ea11285bddbab78af53c445a3d656ee6a3f08f2df257a44d7",
-   "checked": "2026-12-17",
+   "checked": "2026-12-18",
    "version": 4,
    "line_hashes": [
     "11b39c93777e8f1f",
@@ -7674,7 +7833,7 @@
   },
   "https://developers.openai.com/codex/multi-agent/": {
    "hash": "b0b3b16afff6031de87b2dcec2e89b347f6bf34c84ae13088ac2334d38573307",
-   "checked": "2026-12-17",
+   "checked": "2026-12-18",
    "version": 4,
    "line_hashes": [
     "25c2a1be09b4e92c",
@@ -8051,7 +8210,7 @@
   },
   "https://docs.devin.ai/work-with-devin/bots": {
    "hash": "f05cfa978956e57ee1a957a208dfe965714b605d91348f034aeb75bd04271ca1",
-   "checked": "2026-12-17",
+   "checked": "2026-12-18",
    "version": 4,
    "line_hashes": [
     "518d69eda6e198c7",
@@ -8150,7 +8309,7 @@
   },
   "https://antigravity.google/docs/features/": {
    "hash": "c750ef89fe56b3382e2b15ed47c5fe0102d0c4ed708a02637e41f55d382e5386",
-   "checked": "2026-12-17",
+   "checked": "2026-12-18",
    "version": 4,
    "line_hashes": [
     "a44050a8a04dc99d",
@@ -8469,10 +8628,10 @@
     "title": "Retiring GPT-5.6 Sol and Terra in Codex"
    },
    "gemini": {
-    "date": "2026-12-15",
-    "id": "d300aabe9687",
-    "published": "2026-12-15",
-    "title": "Antigravity CLI 1.5.31"
+    "date": "2026-12-18",
+    "id": "5e57dc95d2c5",
+    "published": "2026-12-17",
+    "title": "Antigravity CLI 1.6.0"
    },
    "grok": {
     "date": "2026-12-10",
@@ -8489,10 +8648,10 @@
   },
   "usage_limits": {
    "gemini": {
-    "date": "2026-12-16",
-    "id": "ac0315c7fe91",
-    "published": "2026-12-15",
-    "title": "Antigravity App 2.41.1"
+    "date": "2026-12-18",
+    "id": "24140919b331",
+    "published": "2026-12-18",
+    "title": "Gemini pricing page: price or plan figures changed"
    },
    "grok": {
     "date": "2026-12-15",
@@ -8527,10 +8686,10 @@
     "title": "Antigravity App 2.40.0"
    },
    "grok": {
-    "date": "2026-12-15",
-    "id": "ae6d345a8470",
-    "published": "2026-12-14",
-    "title": "Apps, Outlook mail routines, and OneNote (1.11.3)"
+    "date": "2026-12-18",
+    "id": "5a092c3946fe",
+    "published": "2026-12-16",
+    "title": "PR cards, 3D cross-sections, and exit shortcuts (1.12.1)"
    },
    "claude": {
     "date": "2026-12-03",
@@ -8553,10 +8712,10 @@
     "title": "Antigravity CLI 1.5.31"
    },
    "grok": {
-    "date": "2026-12-16",
-    "id": "6b47159840ab",
-    "published": "2026-12-11",
-    "title": "Publish apps, code highlighting, and What's new (Android 1.32.0)"
+    "date": "2026-12-18",
+    "id": "5a092c3946fe",
+    "published": "2026-12-16",
+    "title": "PR cards, 3D cross-sections, and exit shortcuts (1.12.1)"
    },
    "cursor": {
     "date": "2026-12-07",
@@ -8585,10 +8744,10 @@
     "title": "Auto-review rule cards and smarter connectors (0.75.8)"
    },
    "gemini": {
-    "date": "2026-12-04",
-    "id": "36999639c98a",
-    "published": "2026-12-03",
-    "title": "Antigravity App 2.38.0"
+    "date": "2026-12-18",
+    "id": "996c6deb5b72",
+    "published": "2026-12-17",
+    "title": "Antigravity App 2.42.0"
    },
    "claude": {
     "date": "2026-12-16",
@@ -8611,9 +8770,9 @@
     "title": "Claude Code pricing page text changed"
    },
    "gemini": {
-    "date": "2026-12-17",
-    "id": "7c6388baa509",
-    "published": "2026-12-17",
+    "date": "2026-12-18",
+    "id": "24140919b331",
+    "published": "2026-12-18",
     "title": "Gemini pricing page: price or plan figures changed"
    },
    "devin": {
@@ -8637,18 +8796,18 @@
   },
   "persistent_agent": {
    "grok": {
-    "date": "2026-12-16",
-    "id": "6b47159840ab",
-    "published": "2026-12-11",
-    "title": "Publish apps, code highlighting, and What's new (Android 1.32.0)"
+    "date": "2026-12-18",
+    "id": "5a092c3946fe",
+    "published": "2026-12-16",
+    "title": "PR cards, 3D cross-sections, and exit shortcuts (1.12.1)"
    }
   },
   "bot_teams": {
    "grok": {
-    "date": "2026-12-16",
-    "id": "6b47159840ab",
-    "published": "2026-12-11",
-    "title": "Publish apps, code highlighting, and What's new (Android 1.32.0)"
+    "date": "2026-12-18",
+    "id": "5a092c3946fe",
+    "published": "2026-12-16",
+    "title": "PR cards, 3D cross-sections, and exit shortcuts (1.12.1)"
    }
   },
   "event_triggered_agent": {
@@ -8659,10 +8818,10 @@
     "title": "Events, routines that buy, and broker opt-outs (1.4.0)"
    },
    "devin": {
-    "date": "2026-12-16",
-    "id": "339771c6f1f3",
-    "published": "2026-12-15",
-    "title": "Red-team scans cover LLM agents and webhook attacks"
+    "date": "2026-12-18",
+    "id": "ae1e88269900",
+    "published": "2026-12-17",
+    "title": "GitLab deployment trigger for Automations"
    }
   },
   "cloud_coding_agent": {
@@ -8679,10 +8838,10 @@
     "title": "Antigravity App 2.40.0"
    },
    "grok": {
-    "date": "2026-12-15",
-    "id": "ae6d345a8470",
-    "published": "2026-12-14",
-    "title": "Apps, Outlook mail routines, and OneNote (1.11.3)"
+    "date": "2026-12-18",
+    "id": "5a092c3946fe",
+    "published": "2026-12-16",
+    "title": "PR cards, 3D cross-sections, and exit shortcuts (1.12.1)"
    },
    "cursor": {
     "date": "2026-12-07",

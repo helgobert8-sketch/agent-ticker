@@ -12,7 +12,6 @@ Specialized
 - Claude Science
 Capabilities
 - Artifacts
-- Connectors
 - Plugins
 - Skills
 Extensions
@@ -68,9 +67,6 @@ Industries
 - Life sciences
 - Manufacturing
 - Nonprofits
-More for enterprises
-- Claude Partner Network
-- Startup program
 Browse marketplace
 Customers
 Contact sales
@@ -115,7 +111,7 @@ Try Claude
 - Memory across conversations
 - Connect your apps and tools
 - Create Artifacts
-- Claude Design, Slides, Docs
+- Claude Design, Slides, Docs, Sheets and Whiteboards
 Pro
 For everyday work
 $17
@@ -125,7 +121,7 @@ Everything in Free, plus:
 - More usage than Free, every 5 hours and every week*
 - Fable, paid with usage credits New
 - Hand off and schedule tasks
-- Claude Data, plus Sheets and Whiteboards (beta)
+- Claude Data
 - Claude Code
 - Claude Duet§
 - Claude Science
@@ -199,13 +195,13 @@ Yes
 Yes
 Yes
 Yes
-Claude Motion (beta)More information
+Claude MotionMore information
 No
 No
 No
 No
-New Claude Sheets (beta)
-No
+Claude Sheets
+Yes
 Yes
 Yes
 Yes
@@ -214,8 +210,8 @@ Yes
 Yes
 Yes
 Yes
-New Claude Whiteboards (beta)
-No
+Claude Whiteboards
+Yes
 Yes
 Yes
 Yes
@@ -464,8 +460,7 @@ Premium seat
 $100
 Per seat / month if billed annually. $125 if billed monthly.
 - Claude Code and Claude Duet§
-- Claude Design, Slides, and Docs
-- Claude Data, plus Motion, Sheets, and Whiteboards (beta)
+- Claude Design, Slides, Docs, Sheets, Whiteboards, Motion, and Data
 - Claude Science
 - Microsoft 365, Claude Tag, and more
 - Enterprise search across your organization
@@ -538,11 +533,11 @@ Claude DocsMore information
 Yes
 Yes
 Yes
-Claude Motion (beta)More information
+Claude MotionMore information
 Yes
 Yes
 Yes
-New Claude Sheets (beta)More information
+Claude SheetsMore information
 Yes
 Yes
 Yes
@@ -550,7 +545,7 @@ Claude SlidesMore information
 Yes
 Yes
 Yes
-New Claude Whiteboards (beta)More information
+Claude WhiteboardsMore information
 Yes
 Yes
 Yes
@@ -1052,7 +1047,6 @@ Products
 - Log in
 Capabilities
 - Artifacts
-- Connectors
 - Plugins
 - Skills
 Extensions
@@ -1153,7 +1147,6 @@ Products
 - Log in
 Capabilities
 - Artifacts
-- Connectors
 - Plugins
 - Skills
 Extensions
