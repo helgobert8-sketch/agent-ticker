@@ -1,5 +1,102 @@
 [
  {
+  "id": "c2e9453d6185",
+  "agent": "gemini",
+  "title": "Gemini pricing page: price or plan figures changed",
+  "headline": "Gemini adds $99.99 and $199.99 plans, drops 2x and 4x limits",
+  "takeaway": "New $99.99 and $199.99/mo tiers appear alongside $10, $40, 2 TB, 30 TB, 4K image/video, while 2x, 4x, and 5 household seat figures were removed.",
+  "body": "Lines added since the previous scan: $0 per month with a Google Account; $4.99 per month; $19.99 per month; Expanded rate limits in Google Antigravity; YouTube Premium Lite individual plan included; $99.99 per month\nLines removed since the previous scan: $0/ month with a Google Account; $4.99/ month; Get 2x higher usage access than Free; Get double the usage limits than Free and access to more features like video generation and Daily Brief.; Get 200 Google Flow Credits to use across our AI creative studio to create cinematic scenes and stories with access to Gemini Omni Flash and custom tool creation.; $19.99/ month",
+  "url": "https://antigravity.google/docs/plans.md",
+  "published": "2026-12-19",
+  "first_seen": "2026-12-19",
+  "date_precision": "day",
+  "category": "pricing",
+  "source": "https://antigravity.google/docs/plans.md",
+  "editor": "ai",
+  "pricing": {
+   "agent": "gemini",
+   "added": [
+    "$0 per month with a Google Account",
+    "$4.99 per month",
+    "$19.99 per month",
+    "Expanded rate limits in Google Antigravity",
+    "YouTube Premium Lite individual plan included",
+    "$99.99 per month",
+    "$199.99 per month",
+    "Higher usage limits in Gemini than Pro plan"
+   ],
+   "removed": [
+    "$0/ month with a Google Account",
+    "$4.99/ month",
+    "Get 2x higher usage access than Free",
+    "Get double the usage limits than Free and access to more features like video generation and Daily Brief.",
+    "Get 200 Google Flow Credits to use across our AI creative studio to create cinematic scenes and stories with access to Gemini Omni Flash and custom tool creation.",
+    "$19.99/ month",
+    "Get 4x higher usage access than Free",
+    "Everything in Free and:"
+   ],
+   "kind": "price",
+   "figures_added": [
+    "$10",
+    "$40",
+    "2 tb",
+    "30 tb",
+    "4k image",
+    "4k video"
+   ],
+   "figures_removed": [
+    "2x",
+    "4x",
+    "5 household seat"
+   ]
+  }
+ },
+ {
+  "id": "eb97a61461c9",
+  "agent": "claude-code",
+  "title": "Claude Code 2.1.353",
+  "body": "What's changed:\n• Skills from MCP servers are now generally available\n• Added earlier_results to claude -p --output-format json: the answers of earlier turns, when background work starts another turn\n• Added ctrl+x d to deny a blocked site or command and go on to the next prompt\n• Added image thumbnails to the fullscreen transcript in Ghostty and kitty, except on third-party providers; click to enlarge, or set CLAUDE_CODE_IMAGE_THUMBNAILS=0 to turn them off\n• Added tooltips that show a link's address on hover in fullscreen, except on third-party providers\n• Added a hand pointer over buttons and links in fullscreen in Ghostty, kitty and foot, except on third-party providers\n• Added retirement warnings for Claude Opus 4.1, which retires on Bedrock on January 8, 2027 and was retired on Vertex on September 14, 2026; use /model to switch\n• Added a Claude in Chrome section to claude doctor that shows when your organization's policy disables it and names the policy key\n• Added claude doctor warnings on macOS and Linux for Windows-style sandbox paths in your own settings, and for a managed sandbox.enabled: false that turns off your own sandbox setting\n• Mods: Added an { asApp: true } option to $.mcp.call, to call MCP tools marked app-only (meta.ui.visibility: [\"app\"]), which stay hidden from the model\n• Fixed an invalid managed sandbox value, such as false, turning the sandbox on and blocking all sites on macOS (regression in 2.1.352)\n• Fixed a plugin's settings, secrets and data…",
+  "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353",
+  "published": "2026-12-18",
+  "date_precision": "day",
+  "source": "https://api.github.com/repos/anthropics/claude-code/releases/488229910",
+  "first_seen": "2026-12-19",
+  "category": "feature",
+  "headline": "MCP server skills are now generally available",
+  "takeaway": "Use MCP server skills in production and grab earlier_results from claude -p --output-format json when background work triggers new turns.",
+  "editor": "ai"
+ },
+ {
+  "id": "dba079dd351e",
+  "agent": "gemini",
+  "title": "Antigravity CLI 1.6.1",
+  "body": "• Added support for loading Agent Plugins 1.1.0 plugins and their portable hooks.json files (previously rejected as an unsupported version), running SessionStart, PreToolUse, PostToolUse, and Stop hooks as well as UserPromptSubmit in local sessions (not --remote-agent); spec-format hooks.json entries are not listed in /hooks.\n• Added support for submitting and rendering image-only and other media-only prompts without text in interactive conversations, restoring attached media when recalling queued or undelivered mid-turn messages with Up or Esc, labeling them \"(attached media)\" in queued rows, /rewind, and sticky prompt headers, and including media-only turns in transcript rewind.\n• Added Shift+Backspace backward deletion in the prompt editor (including active selections and Vim Visual mode) and MCP auth code input on terminals using the Kitty keyboard protocol (such as Windows Terminal), while preserving custom Shift+Backspace keybindings.\n• Changed read_file to omit <line>: line-number prefixes from returned text by default (previously included on every line), including for subagents that do not override the setting, reducing token overhead and removing line-number prefixes from read_file tool output in --output-format stream-json.\n• Changed OSC 9;4 terminal progress bar auto-detection to turn on inside tmux by default, including SSH sessions started from a local tmux pane (previously disabled in all terminal multiplexers); tmux forwards the indicator when progressbar is…",
+  "url": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.1",
+  "published": "2026-12-18",
+  "date_precision": "day",
+  "source": "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/488523428",
+  "first_seen": "2026-12-19",
+  "category": "feature",
+  "headline": "Antigravity CLI adds Agent Plugins 1.1.0 support",
+  "takeaway": "Load Agent Plugins 1.1.0 with portable hooks.json for local sessions, or send image-only and media-only prompts without text.",
+  "editor": "ai"
+ },
+ {
+  "id": "3bd8dbb15bc6",
+  "agent": "grok",
+  "title": "Read aloud, skill files, and Teams channels",
+  "body": "New\n- A Bot reply's menu and right-click menu offer Read aloud, and Stop reading while that reply is being read. Requires Grok Bot Desktop 1.13.1 or later.\n- You can give your Bot background to keep, such as a link, a file, or some text from chat, and remove it later, and a skill your Bot saves can keep a folder of files from its computer.\n- When Point and Chat is on, the Composer actions menu offers Point and Chat, and each pick stays on the draft as a chip with the app's icon and name. Requires Grok Bot Desktop 1.13.1 or later.\n- Your Bot can save skills and notes from what you tell it in chat, and a Bot's Library lists the skills it saved. Requires Grok Bot Desktop 1.2.0 or later.\n- A skill can keep files saved with it, which you can open, edit, and Roll back, and your Bot can read one without turning its computer on. Requires Grok Bot Desktop 1.12.1 or later.\n- In your own chat with a team Bot, you can ask it to create a new Bot on your account. Requires Grok Bot Desktop 1.12.1 or later.\n- A Bot in Microsoft Teams can hear every post in a channel where it is installed, so a channel routine can run on posts that do not mention it, once a team owner or admin approves it.\n- Team admins get a Slack workspace access switch that lets people in their Slack workspace who are not on the team use the team's Bots in channels and direct messages, leaving out Slack guests and Slack Connect channels.\n- Team admins can send an insight to the Bot it is about with Send to bot, when that…",
+  "url": "https://grok.com/product/bot/changelog#2026-12-18",
+  "published": "2026-12-18",
+  "date_precision": "day",
+  "source": "https://x.ai/changelog/bot/rss.xml",
+  "first_seen": "2026-12-19",
+  "category": "feature",
+  "headline": "Bots can save skill files and read replies aloud",
+  "takeaway": "Save a folder of files with your Bot's skills, edit or roll them back, and attach Point and Chat picks as chips in the Composer.",
+  "editor": "ai"
+ },
+ {
   "id": "24140919b331",
   "agent": "gemini",
   "title": "Gemini pricing page: price or plan figures changed",
@@ -52,6 +149,21 @@
   }
  },
  {
+  "id": "e481761b61eb",
+  "agent": "gemini",
+  "title": "Antigravity App 2.41.3",
+  "body": "Restores inline HTML and artifact previews in the desktop app\nRestores inline HTML and artifact previews in the Antigravity desktop app.\nFixes:\nFixed an issue where inline HTML and artifact previews could be disabled for enterprise users in the desktop app.",
+  "url": "https://antigravity.google/releases?tab=hub&version=2.41.3",
+  "published": "2026-12-17",
+  "date_precision": "day",
+  "source": "https://antigravity.google/docs/changelog.md",
+  "first_seen": "2026-12-19",
+  "category": "fix",
+  "headline": "Restores inline HTML and artifact previews",
+  "takeaway": "Enterprise users can again view inline HTML and artifact previews directly in the Antigravity desktop app.",
+  "editor": "ai"
+ },
+ {
   "id": "a41cbc8d101d",
   "agent": "claude-code",
   "title": "Claude Code 2.1.352",
@@ -62,9 +174,9 @@
   "source": "https://api.github.com/repos/anthropics/claude-code/releases/486557951",
   "first_seen": "2026-12-18",
   "category": "feature",
-  "headline": "Claude Code 2.1.352",
-  "takeaway": "Added /code-review --stack to review a branch and those it is stacked on in one run, with findings grouped by branch. With --comment, each finding goes to its own branch's pull request",
-  "editor": "rules"
+  "headline": "Claude Code adds stacked PR reviews with /code-review --stack",
+  "takeaway": "Review an entire branch stack in one run and post findings to each PR, plus get per-parameter MCP rules and multi-repo /diff tabs.",
+  "editor": "ai"
  },
  {
   "id": "02e750f9bf58",
@@ -77,9 +189,9 @@
   "source": "https://api.github.com/repos/openai/codex/releases/487135826",
   "first_seen": "2026-12-18",
   "category": "feature",
-  "headline": "Codex CLI 0.179.0",
-  "takeaway": "Press Ctrl+X then o to hide both sidebars and focus on the conversation without losing your draft. (#68006)",
-  "editor": "rules"
+  "headline": "Codex CLI adds sidebar toggle, Vim copy, and Cloud task pins",
+  "takeaway": "Hide sidebars with Ctrl+X o, copy transcripts with Vim motions, pin Cloud tasks, and autocomplete MCP server names on /mcp login.",
+  "editor": "ai"
  },
  {
   "id": "5e57dc95d2c5",
@@ -92,9 +204,9 @@
   "source": "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/486670798",
   "first_seen": "2026-12-18",
   "category": "feature",
-  "headline": "Antigravity CLI 1.6.0",
-  "takeaway": "Added Agent View (agy agentview with optional --needs-you and search query, or Alt+[ in an interactive session, with Alt+[ and Alt+] stepping between list-only, split, and conversation-only layouts,…",
-  "editor": "rules"
+  "headline": "Antigravity CLI adds full-screen Agent View and shared server",
+  "takeaway": "Manage multiple conversations in a split-screen view with agy agentview, and run a shared local CLI server via agy server.",
+  "editor": "ai"
  },
  {
   "id": "996c6deb5b72",
@@ -107,9 +219,9 @@
   "source": "https://antigravity.google/docs/changelog.md",
   "first_seen": "2026-12-18",
   "category": "feature",
-  "headline": "Antigravity App 2.42.0",
-  "takeaway": "Sectioned settings, browser picker Add to Chat, and image pinch zoom",
-  "editor": "rules"
+  "headline": "Antigravity App adds browser Add to Chat and sectioned settings",
+  "takeaway": "Send page elements from the built-in browser picker straight to chat, zoom images with trackpad pinch, and navigate cleaner settings.",
+  "editor": "ai"
  },
  {
   "id": "b008a344060b",
@@ -123,9 +235,9 @@
   "section": "Enterprise & Settings",
   "first_seen": "2026-12-18",
   "category": "feature",
-  "headline": "Multiple organization roles for users and IdP groups",
-  "takeaway": "Organization and enterprise admins can now assign multiple organization-level roles to individual members and identity provider groups from Members and Groups settings, combining permissions across…",
-  "editor": "rules"
+  "headline": "Devin supports multiple organization roles per user and group",
+  "takeaway": "Org and enterprise admins can assign multiple roles to individual members and IdP groups to combine permissions.",
+  "editor": "ai"
  },
  {
   "id": "d97d1345c49b",
@@ -139,9 +251,9 @@
   "section": "Integrations & MCPs",
   "first_seen": "2026-12-18",
   "category": "feature",
-  "headline": "Opt-in Devin identity headers for HTTP/SSE MCP servers",
-  "takeaway": "Organization and enterprise admins can now enable Send Devin identity headers on HTTP and SSE MCP server installations to include X-Devin-Session-Id, X-Devin-Bot-Id, and X-Devin-Automation-Id on…",
-  "editor": "rules"
+  "headline": "Devin adds opt-in identity headers for HTTP/SSE MCP servers",
+  "takeaway": "Admins can enable X-Devin-Session-Id, X-Devin-Bot-Id, and X-Devin-Automation-Id headers on outgoing MCP requests for logging.",
+  "editor": "ai"
  },
  {
   "id": "02e96abdc43f",
@@ -155,9 +267,9 @@
   "section": "Integrations & MCPs",
   "first_seen": "2026-12-18",
   "category": "feature",
-  "headline": "Show and copy the OAuth redirect URI when MCP client registration fails",
-  "takeaway": "When an OAuth provider rejects Devin's redirect URI during MCP connection setup or installation updates, the error message now displays the redirect URI that must be allowlisted along with a button…",
-  "editor": "rules"
+  "headline": "Devin shows and copies OAuth redirect URI on MCP setup failure",
+  "takeaway": "When an OAuth provider rejects Devin's redirect URI, the error displays the URI with a copy button for quick allowlisting.",
+  "editor": "ai"
  },
  {
   "id": "ae1e88269900",
@@ -171,16 +283,16 @@
   "section": "Automations",
   "first_seen": "2026-12-18",
   "category": "feature",
-  "headline": "GitLab deployment trigger for Automations",
-  "takeaway": "You can now trigger Automations from GitLab deployment webhook events, with filters for deployment status, environment, environment tier, and git ref, across the Automations UI, v3 API, and…",
-  "editor": "rules"
+  "headline": "Devin adds GitLab deployment triggers for Automations",
+  "takeaway": "Trigger Automations from GitLab deployment webhooks with filters for status, environment, tier, and git ref.",
+  "editor": "ai"
  },
  {
   "id": "7c6388baa509",
   "agent": "gemini",
   "title": "Gemini pricing page: price or plan figures changed",
-  "headline": "Gemini pricing page: price or plan figures changed",
-  "takeaway": "Price or plan figures changed: new: $0, $10, $100, $125. Lines added: Choose a plan that is right for you.; Free; $0 per month with a Google Account; $4.99 per month. Lines removed: Possibilité de visionner la plupart…",
+  "headline": "Gemini adds Free ($0), $4.99, and $19.99/mo plans and new USD figures",
+  "takeaway": "New USD pricing includes Free ($0/mo), $4.99/mo, and $19.99/mo tiers, plus expanded Google Antigravity rate limits and YouTube Premium Lite.",
   "body": "Lines added since the previous scan: Choose a plan that is right for you.; Free; $0 per month with a Google Account; $4.99 per month; Everything in Free and:; $19.99 per month\nLines removed since the previous scan: Possibilité de visionner la plupart des vidéos sans annonces, hors ligne et en arrière-plan; 139.99 $CA/mois; 139.99 $CA/mois : limites d’utilisation 5 fois plus élevées qu’avec AI Pro; 279.99 $CA /mois : limites d’utilisation 20 fois plus élevées qu’avec AI Pro; YouTube sans annonces, hors ligne et en arrière-plan pour vous et jusqu’à cinq membres de votre ménage.; Votre planificateur de budget",
   "url": "https://gemini.google/subscriptions/",
   "published": "2026-12-17",
@@ -188,7 +300,7 @@
   "date_precision": "day",
   "category": "pricing",
   "source": "https://gemini.google/subscriptions/",
-  "editor": "pricing-watch",
+  "editor": "ai",
   "pricing": {
    "agent": "gemini",
    "added": [
@@ -230,6 +342,21 @@
   }
  },
  {
+  "id": "64ea5c4ccbc9",
+  "agent": "grok",
+  "title": "PR cards, 3D cross-sections, and exit shortcuts",
+  "body": "New\n- Team members whose admin manages billing see usage cards as they approach and reach each limit with Request upgrade or Request higher limit, and More usage requested while a request is pending. Requires Grok Bot Desktop 1.12.1 or later.\n- A pull request link in chat shows a card with its title, status, repository, author, branches, and added and removed lines, and each code block in a reply has a Wrap lines control for long lines. Requires Grok Bot Desktop 1.12.1 or later.\n- In the fullscreen 3D viewer, Cross-section cuts a model along X, Y, or Z so you can look inside it and place a comment pin on the cut face. Requires Grok Bot Desktop 1.12.1 or later.\n- Linking a Slack user to your Grok Bot account sends your email a notice with an unlink button, a team Bot in Slack can message another team Bot you chat with, and owners and managers can change a team Bot's name, title, description, or picture from Slack.\n- When a team Bot someone else owns replies in your chat with it, the desktop app notifies you, and a team with only you on it can hold Team Bots. Requires Grok Bot Desktop 1.12.1 or later.\n- A team Bot can work on its shared computer in its main chat and one-to-one chats, and can read and continue its owner's private cloud agent chat when the owner types in the app.\n- In the fullscreen computer, the exit shortcut shows on the control bar, and Settings › General › Input lets you choose it: double-tap Option or Alt, double-tap Control, or Shift and Escape. Requires…",
+  "url": "https://grok.com/product/bot/changelog#2026-12-16",
+  "published": "2026-12-16",
+  "date_precision": "day",
+  "source": "https://x.ai/changelog/bot/rss.xml",
+  "first_seen": "2026-12-19",
+  "category": "feature",
+  "headline": "Pull request cards and line wrapping in chat",
+  "takeaway": "Paste a PR link to see status, branches, and diff counts, toggle Wrap lines on code blocks, and request higher usage limits from usage cards.",
+  "editor": "ai"
+ },
+ {
   "id": "b8337b5c8e29",
   "agent": "grok",
   "title": "Editing in Markdown Preview, replies to any block, and a new macOS icon (Grok Build Desktop 3.35)",
@@ -240,9 +367,9 @@
   "source": "https://x.ai/changelog/build/rss.xml",
   "first_seen": "2026-12-18",
   "category": "feature",
-  "headline": "Editing in Markdown Preview, replies to any block, and a new macOS icon (Grok Build Desktop 3.35)",
-  "takeaway": "New",
-  "editor": "rules"
+  "headline": "Grok Build Desktop adds live Markdown Preview editing and block replies",
+  "takeaway": "Edit local Markdown files directly in Preview with Undo, and quote specific code blocks, diagrams, or tables in any chat.",
+  "editor": "ai"
  },
  {
   "id": "e4f9343ca4de",
@@ -255,9 +382,9 @@
   "source": "https://x.ai/changelog/build/rss.xml",
   "first_seen": "2026-12-18",
   "category": "feature",
-  "headline": "Grok Build for Android 0.4.0 (beta)",
-  "takeaway": "Grok Build is now available on Android in beta",
-  "editor": "rules"
+  "headline": "Grok Build for Android launches in beta",
+  "takeaway": "You can now use Grok Build on Android devices via the new 0.4.0 beta release.",
+  "editor": "ai"
  },
  {
   "id": "5a092c3946fe",
@@ -270,9 +397,9 @@
   "source": "https://x.ai/changelog/bot/rss.xml",
   "first_seen": "2026-12-18",
   "category": "feature",
-  "headline": "PR cards, 3D cross-sections, and exit shortcuts (1.12.1)",
-  "takeaway": "New",
-  "editor": "rules"
+  "headline": "Grok adds PR cards in chat, 3D cross-sections, and usage cards",
+  "takeaway": "See rich PR cards and wrap long code lines in chat, slice 3D models along X/Y/Z, and request higher usage limits from team cards.",
+  "editor": "ai"
  },
  {
   "id": "57c92eec63f0",
@@ -286,9 +413,9 @@
   "section": "Sessions & Workspace",
   "first_seen": "2026-12-18",
   "category": "feature",
-  "headline": "Finished status for completed sessions in the sidebar",
-  "takeaway": "Completed sessions that explicitly signal they are done now display a subtle Finished status in the sessions sidebar, making it easier to distinguish finished work from sessions paused between turns.",
-  "editor": "rules"
+  "headline": "Devin shows Finished status for completed sessions in sidebar",
+  "takeaway": "Easily tell completed sessions apart from paused ones with the new subtle Finished label in the sessions sidebar.",
+  "editor": "ai"
  },
  {
   "id": "47c9912fc5d8",
@@ -302,9 +429,9 @@
   "section": "Sessions & Workspace",
   "first_seen": "2026-12-18",
   "category": "feature",
-  "headline": "Messaging a stopped session automatically reopens it",
-  "takeaway": "Sending a message to a stopped session now automatically reopens and un-archives it so you can continue working without manually restoring it first.",
-  "editor": "rules"
+  "headline": "Messaging a stopped Devin session automatically reopens it",
+  "takeaway": "Continue working in a stopped session just by sending a message, without manually restoring or un-archiving it first.",
+  "editor": "ai"
  },
  {
   "id": "4d37f421a68a",
@@ -318,9 +445,9 @@
   "section": "Sessions & Workspace",
   "first_seen": "2026-12-18",
   "category": "feature",
-  "headline": "Filmstrip timeline on the Computer tab",
-  "takeaway": "The Computer tab timeline now displays a screenshot filmstrip laid out in real time with an activity curve showing when the computer was in use and compact breaks for idle stretches. Hovering…",
-  "editor": "rules"
+  "headline": "Devin adds filmstrip timeline to the Computer tab",
+  "takeaway": "Scrub through a real-time screenshot filmstrip with an activity curve and compact idle breaks to review what Devin did.",
+  "editor": "ai"
  },
  {
   "id": "e7ce78dc9f55",
@@ -334,9 +461,9 @@
   "section": "Security",
   "first_seen": "2026-12-18",
   "category": "feature",
-  "headline": "Edit scope and pick from organization Domains for Red Teaming targets",
-  "takeaway": "You can now edit the scope of untested pending or verified Red Teaming targets, which returns edited targets for review. When configuring target scope, you can select hosts from your organization's…",
-  "editor": "rules"
+  "headline": "Devin lets you edit Red Teaming target scope and pick Domains",
+  "takeaway": "Update scope on untested pending or verified Red Teaming targets and select hosts from your organization's Domains list.",
+  "editor": "ai"
  },
  {
   "id": "c15d941e65c3",
@@ -350,9 +477,9 @@
   "section": "Security",
   "first_seen": "2026-12-18",
   "category": "feature",
-  "headline": "Filter menus on the Red Teaming targets table",
-  "takeaway": "The Red Teaming targets table now includes multi-select filter menus for Status, Verification, Severity, and Repository.",
-  "editor": "rules"
+  "headline": "Devin adds filter menus to the Red Teaming targets table",
+  "takeaway": "Filter Red Teaming targets by Status, Verification, Severity, and Repository using new multi-select menus.",
+  "editor": "ai"
  },
  {
   "id": "9a2570a1235f",
@@ -594,6 +721,21 @@
   "category": "feature",
   "headline": "MDM governance via admin_settings.json and 2-minute WebRTC grace window",
   "takeaway": "Enforce agent, browser, MCP, and feature controls via MDM admin_settings.json, and keep Remote Control WebRTC sessions alive across brief 2-minute drops.",
+  "editor": "ai"
+ },
+ {
+  "id": "a35b2bff1418",
+  "agent": "grok",
+  "title": "Apple Watch app and Similar products",
+  "body": "New\n- Grok Bot has an Apple Watch app, with watch face complications such as Call your Bot and Active Call. Requires Grok Bot iPhone 1.31.0 or later.\n- A product page shows Similar products and Pairs well with under its details, and tapping one of those products opens it in the app. Requires Grok Bot iPhone 1.31.0 or later.\n- A routine that can buy something shows a card where you pick the item, the address to ship to, and the card to pay with, then tap Buy then. Requires Grok Bot iPhone 1.31.0 or later.\n- Double-tapping a message likes it, and holding a card such as a shipment, reservation, or flight trip opens reactions, with the emoji you pick shown on the card. Requires Grok Bot iPhone 1.29.0 or later.\n- Places the Bot finds show as a places card with category names, a Found on line, and directions, and Share on an address or place opens the share sheet with a maps link. Requires Grok Bot iPhone 1.31.0 or later.\n- Dragging the photo viewer's thumbnail strip changes the large photo as each thumbnail reaches the middle, with a light tap for each photo. Requires Grok Bot iPhone 1.31.0 or later.\n- On a Bot's skill, Edited by or See edit history opens Changes, where you can read each edit line by line and roll back or redo the Bot's latest change. Requires Grok Bot iPhone 1.31.0 or later.\n- A link to a colleague's Page opens it in the app, and a Page the app can't open offers Open externally and Copy link. Requires Grok Bot iPhone 1.31.0 or later.\n- In the benefits carousel,…",
+  "url": "https://grok.com/product/bot/changelog#2026-12-15",
+  "published": "2026-12-15",
+  "date_precision": "day",
+  "source": "https://x.ai/changelog/bot/rss.xml",
+  "first_seen": "2026-12-19",
+  "category": "feature",
+  "headline": "Grok Bot adds Apple Watch app and buying routines",
+  "takeaway": "Call your Bot from Apple Watch complications and use routine cards to pick items, shipping addresses, and payment cards.",
   "editor": "ai"
  },
  {
@@ -953,6 +1095,21 @@
   "editor": "rules"
  },
  {
+  "id": "084776001c0c",
+  "agent": "grok",
+  "title": "Apps, Outlook mail routines, and OneNote",
+  "body": "New\n- Bots can build and publish web apps from your chat, with a Publish card, an App secrets card, and an Apps section in the Library. Requires Grok Bot Desktop 1.11.3 or later.\n- Routines can start when new mail reaches a connected Outlook account, and they run as soon as the message arrives.\n- You can connect OneNote so a Bot can read and write your notebooks, sections, and pages.\n- People on the X Premium plan get a Bot computer and routines with a weekly allowance, and can upgrade to SuperGrok when they reach it.\n- A personal Bot can learn and keep its own skills without a team, and they show in the Library. Requires Grok Bot Desktop 1.11.3 or later.\n- Bots that join the same meeting share one tile, and the meeting chat answers /bot list, /bot help, and /bot kick.\n- A personal Bot's main chat can use recent messages from its chats in connected apps, such as Notion, when it answers.\n- Saying yes in chat approves a single open approval card, the same as tapping Yes or Pay.\n- The Bot can download attachments from your Outlook email and from Greenhouse.\n- When a task needs access to a code repository, the Bot asks you to connect it and picks the task back up once you do.\n- Teammates can react to messages in their own chat with a Team Bot and in its task threads, and the Bot wakes for the reaction. A Bot can also find and message Bots on other teams that you are allowed to use.\n- Team admins can turn off invite links, so copied links stop working and only email invites let…",
+  "url": "https://grok.com/product/bot/changelog#2026-12-14",
+  "published": "2026-12-14",
+  "date_precision": "day",
+  "source": "https://x.ai/changelog/bot/rss.xml",
+  "first_seen": "2026-12-19",
+  "category": "feature",
+  "headline": "Bots can build and publish web apps from chat",
+  "takeaway": "Create and publish web apps with Publish and App secrets cards, trigger routines on new Outlook mail, and connect OneNote notebooks.",
+  "editor": "ai"
+ },
+ {
   "id": "52d7bb2d934d",
   "agent": "devin",
   "title": "Session chat cards share one redesigned layout",
@@ -1203,6 +1360,36 @@
   "editor": "rules"
  },
  {
+  "id": "5a16c166eeb9",
+  "agent": "grok",
+  "title": "Spending, Balances, and Transactions cards",
+  "body": "New\n- Ask your Bot about your money and it answers with Spending, Balances, and Transactions cards from the accounts you linked with the Finance connector.",
+  "url": "https://grok.com/product/bot/changelog#2026-12-13",
+  "published": "2026-12-13",
+  "date_precision": "day",
+  "source": "https://x.ai/changelog/bot/rss.xml",
+  "first_seen": "2026-12-19",
+  "category": "feature",
+  "headline": "Finance connector adds Spending and Balances cards",
+  "takeaway": "Ask your Bot about your money to view Spending, Balances, and Transactions cards from linked Finance accounts.",
+  "editor": "ai"
+ },
+ {
+  "id": "ff8a73534c28",
+  "agent": "grok",
+  "title": "Restaurant picks, Reserve, and table booking",
+  "body": "New\n- Ask your Bot where to eat and it shows restaurant picks with photos, reviews, and availability. Tap Reserve and it books the table for you. Requires Grok Bot iPhone 1.28.0 or later. Requires Grok Bot Android 1.28.0 or later.",
+  "url": "https://grok.com/product/bot/changelog#2026-12-12",
+  "published": "2026-12-12",
+  "date_precision": "day",
+  "source": "https://x.ai/changelog/bot/rss.xml",
+  "first_seen": "2026-12-19",
+  "category": "feature",
+  "headline": "Book restaurant tables directly from Bot picks",
+  "takeaway": "Ask your Bot where to eat on iOS or Android to browse picks with photos and reviews, then tap Reserve to book.",
+  "editor": "ai"
+ },
+ {
   "id": "0f78ca5d58dd",
   "agent": "codex",
   "title": "Codex CLI 0.177.4",
@@ -1271,6 +1458,21 @@
   "category": "feature",
   "headline": "Antigravity CLI adds bundled Python fallback for local MCP servers",
   "takeaway": "Local MCP servers in Marketplace plugins now fall back to a bundled Python runtime if none is on PATH, and context usage shows as a percentage.",
+  "editor": "ai"
+ },
+ {
+  "id": "a744da0b1063",
+  "agent": "grok",
+  "title": "Point and Chat, Pages maps, and auto-approve",
+  "body": "New\n- On macOS, Point and Chat opens from the menu bar or its keyboard shortcut so you can point a Bot at anything on your screen and ask or start work in context. Requires Grok Bot Desktop 1.11.1 or later.\n- Pages can include interactive street maps for places, spots, and routes.\n- You can ask a Bot in chat to turn purchase auto-approve on or off, or say \"pay now, auto approve\" to approve a single-item or multi-item order on the spot.\n- A Bot can edit a named Google Slides deck in place, duplicate slides, skip the outline for one- or two-slide edits, and style a new deck from a PDF, image, HTML, or Google Slides reference.\n- When a security key has more than one account for a site, you can choose which account to sign in with. Requires Grok Bot Desktop 1.11.1 or later.\n- The team audit log records when a guardrail or hook blocks or pauses an agent's action.\n- Code blocks in chat are syntax highlighted for known languages. Requires Grok Bot Android 1.32.0 or later.\n- Settings has a What's new row that opens the Grok Bot changelog. Requires Grok Bot Android 1.32.0 or later.\n- Claudia is a new voice for voice calls. Requires Grok Bot Android 1.32.0 or later.\nImproved\n- Dictation in chat and New chat stays one continuous gesture as the mic button grows into a stop, timer, and waveform pill, and dictated words fade in as you speak. Requires Grok Bot Desktop 1.11.1 or later.\n- Calls to your own verified number dial immediately without an approval card once phone call terms are…",
+  "url": "https://grok.com/product/bot/changelog#2026-12-11",
+  "published": "2026-12-11",
+  "date_precision": "day",
+  "source": "https://x.ai/changelog/bot/rss.xml",
+  "first_seen": "2026-12-19",
+  "category": "feature",
+  "headline": "Point and Chat on macOS and interactive Pages maps",
+  "takeaway": "Point a Bot at anything on your macOS screen to start work in context, edit Google Slides in place, and track guardrail blocks in the audit log.",
   "editor": "ai"
  },
  {
@@ -1619,6 +1821,21 @@
   "category": "feature",
   "headline": "Filter /diff search by file path with f: and -f:",
   "takeaway": "You can filter /diff results by file path, copy prompts with c in transcript mode, and view static <agent-embed> reports inline in the terminal.",
+  "editor": "ai"
+ },
+ {
+  "id": "dd9907f805ad",
+  "agent": "grok",
+  "title": "Settings redesign, check-ins, and Team Bots",
+  "body": "New\n- Team Bots can be shared with another team in your organization or with the whole organization.\n- You can give a Bot standing instructions for the messages it starts on its own: what to raise, what to skip, how often to write, and the tone.\n- When a helper keeps working in the background, the Bot sends a short progress update instead of staying quiet.\n- Before signing in to a site for the first time, a Bot checks whether you already have an account there and asks whether to use it or sign up for a new one.\n- Videos a linked teammate shares in Slack are saved so a Bot can watch them.\n- A Team Bot's AWS plugin takes an access key, secret, session token, and region, and the Bot calls AWS with them.\n- A product offers Add to cart, and once the cart holds something a Cart button sits above the message field. Cart lists your items with their quantities, Checkout asks the Bot to check out, and while checkout waits on you, lines read Needs your input and the menu offers Cancel checkout. Requires Grok Bot Android 1.31.0 or later.\n- Routine purchase offers appear as interactive cards in chat. Pick a Ship to address and Pay with method right on the card, then tap Buy then to arm the routine or Stop buying to cancel. Requires Grok Bot Android 1.31.0 or later.\n- Hold a card in chat, such as a flight, reservation, ticket, or finance card, to react to it, and double-tap a message to like it with a heart. Requires Grok Bot Android 1.29.0 or later.\n- Shared Page links from colleagues…",
+  "url": "https://grok.com/product/bot/changelog#2026-12-10",
+  "published": "2026-12-10",
+  "date_precision": "day",
+  "source": "https://x.ai/changelog/bot/rss.xml",
+  "first_seen": "2026-12-19",
+  "category": "feature",
+  "headline": "Share Team Bots org-wide and add AWS plugin",
+  "takeaway": "Share Team Bots across your organization, configure a Team Bot's AWS plugin with credentials, and get background progress updates.",
   "editor": "ai"
  },
  {
@@ -2043,6 +2260,21 @@
   "editor": "ai"
  },
  {
+  "id": "7d21a592c701",
+  "agent": "grok",
+  "title": "Hidden Bots, animated pictures, app connecting",
+  "body": "New\n- Drag a Bot onto Hidden Bots to hide it, or drag it back onto the list to show it again. Requires Grok Bot Desktop 1.10.0 or later.\n- A Bot with a custom picture animates that picture while it works, thinks and listens. Requires Grok Bot Desktop 1.3.0 or later.\n- The Bot won't call a number on the Do Not Call list, and tells you that person asked not to be called.\n- Team admins can hand a Team Bot to a new owner with Transfer ownership, and the Bot shows Transferring while it moves.\n- When Private Inference is locked for your team or organization, every member uses it, and changes to who is enrolled are refused.\nImproved\n- Names, prices, figures and the text on Bot pages, places, events and results can be selected and copied, while labels and controls still can't. Requires Grok Bot Desktop 1.10.0 or later.\n- Purchases you set to approve automatically can pay for a one-item order you asked for even if you never saw its product card, within your order and per-order limits. An order that doesn't match waits for Pay.\n- Connect apps has taller Connect buttons, shows Add a custom connector only under the whole catalog, and marks a connector your team admin blocked with a Blocked by team admin pill. Requires Grok Bot Desktop 1.10.0 or later.\n- The Tailscale page lists Accounts, one row for each tailnet you can use, and the Bot's computer reaches short names and 100.x addresses on your tailnet. Requires Grok Bot Desktop 1.10.0 or later.\n- Replying to a message shows a compact…",
+  "url": "https://grok.com/product/bot/changelog#2026-12-09",
+  "published": "2026-12-09",
+  "date_precision": "day",
+  "source": "https://x.ai/changelog/bot/rss.xml",
+  "first_seen": "2026-12-19",
+  "category": "feature",
+  "headline": "Team admins can transfer Bot ownership and lock Private Inference",
+  "takeaway": "Hand Team Bots to new owners, enforce Private Inference org-wide, and copy text directly from Bot pages and results.",
+  "editor": "ai"
+ },
+ {
   "id": "c1a6661fd423",
   "agent": "grok",
   "title": "More languages, chat search, and synced chats (Grok Build Desktop 3.33)",
@@ -2343,6 +2575,21 @@
   "category": "feature",
   "headline": "Antigravity CLI adds audio, video, and PDF prompts in agy acp",
   "takeaway": "agy acp now accepts inline audio and embedded audio, video, and PDF resources, while /plugin, /resume, and /diff get faster caching and rendering.",
+  "editor": "ai"
+ },
+ {
+  "id": "69cd7f8c460a",
+  "agent": "grok",
+  "title": "In-chat cart, flight details, and Connect apps",
+  "body": "New\n- A product offers Add to cart. Once the cart holds something, a Cart button with the item count shows in the chat's header. Cart lists your items by store, Checkout asks the Bot to check out, and Clear cart, Remove and Cancel checkout are in its menus. Requires Grok Bot Desktop 1.9.0 or later.\n- The account menu adds Changelog. Requires Grok Bot Desktop 1.9.0 or later.\n- With Outlook connected, the Bot can save a whole message as an .eml file.\n- In Settings under Computer, Trusted CA certificates lets you add and remove the certificate authorities that the Bot's computer and your connectors trust. Requires Grok Bot Desktop 1.9.0 or later.\nImproved\n- A flight's details spell out its bag and change rules, such as No change fee, where they used to say the rules were not given. A search can also list the fare that includes a bag or a change you asked for, and More flights opens without the chat jumping. Requires Grok Bot Desktop 1.9.0 or later.\n- When no airline site is on record for a fare, the Bot looks up who sells those flights by flight number and asks you before it books there.\n- A voice call opens out of the Bot's name pill in the chat header into one bar with the Bot's picture and the call controls, and folds back into the pill when you hang up. Requires Grok Bot Desktop 1.9.0 or later.\n- In Connect apps, View all on Recommended for you filters the list in place, every row under Installed shows its state, such as Connected or Blocked by team admin, and a row reads…",
+  "url": "https://grok.com/product/bot/changelog#2026-12-08",
+  "published": "2026-12-08",
+  "date_precision": "day",
+  "source": "https://x.ai/changelog/bot/rss.xml",
+  "first_seen": "2026-12-19",
+  "category": "feature",
+  "headline": "Add Trusted CA certificates and in-chat shopping cart",
+  "takeaway": "Configure Trusted CA certificates for the Bot's computer and connectors, save Outlook messages as .eml, and check out from an in-chat cart.",
   "editor": "ai"
  },
  {
@@ -3015,6 +3262,21 @@
   "editor": "ai"
  },
  {
+  "id": "f57f3838034c",
+  "agent": "grok",
+  "title": "Apple Health and flight search",
+  "body": "New\n- The Bot can read the Health data you allow, such as heart rate, activity, and sleep, when you ask about it, and it never changes that data. A Health card in the chat asks first: tap Allow, then choose what to share on the iOS screen that follows. Requires Grok Bot iPhone 1.30.0 or later.\n- A flight search in a reply shows the flights it found as cards. Opening a flight shows its details, Select flight picks it, and a round trip then asks for the returning flight. A flight with more than one cabin says so, and one another airline flies shows Operated by. Requires Grok Bot iPhone 1.30.0 or later. Requires Grok Bot Android 1.30.0 or later.\n- A product offers Add to cart, and once the cart holds something a Cart button sits above the message field. Cart lists your items with their quantities, Checkout asks the Bot to check out, and its menu has Clear cart. Requires Grok Bot iPhone 1.30.0 or later.\n- While a checkout is waiting on you, its items in Cart read Needs your input, and the Cart menu offers Cancel checkout. Requires Grok Bot iPhone 1.30.0 or later.\n- A reply about money in accounts you connected can show Spending, Balances, and Transactions cards, and Show more on each opens the full view. Requires Grok Bot iPhone 1.30.0 or later. Requires Grok Bot Android 1.30.0 or later.\n- A reply about your investments can show a Holdings card that lists your positions, and a card for one stock with its price chart. Holdings opens the full list, and a stock opens a sheet with…",
+  "url": "https://grok.com/product/bot/changelog#2026-12-04",
+  "published": "2026-12-04",
+  "date_precision": "day",
+  "source": "https://x.ai/changelog/bot/rss.xml",
+  "first_seen": "2026-12-19",
+  "category": "feature",
+  "headline": "Bots can read Apple Health data and show flight cards",
+  "takeaway": "Share selected Apple Health metrics with your Bot on iOS and browse round-trip flight options as interactive cards.",
+  "editor": "ai"
+ },
+ {
   "id": "112d32951cc8",
   "agent": "codex",
   "title": "Codex app",
@@ -3388,6 +3650,21 @@
   "editor": "ai"
  },
  {
+  "id": "c8b593250849",
+  "agent": "grok",
+  "title": "Pages updates, routine dialog, and saved logins",
+  "body": "New\n- Click or select any part of a Page and leave a comment, and Bots edit that spot. Comment on as many parts as you like and send them all at once, so you can make several changes without describing each one in chat. Requires Grok Bot Desktop 1.7.0 or later.\n- Pages can pull live data from your connected apps. Open a Page and the numbers are current, without asking a Bot to update it first. Requires Grok Bot Desktop 1.7.0 or later.\n- Each person who opens the same Page sees their own data from their own connected apps, which makes one Page work for a whole team. Requires Grok Bot Desktop 1.7.0 or later.\n- Add buttons to a Page that run a Bot's routines, like following up on every overdue invoice, enabling whole workflows to start from the Page you're already looking at. Requires Grok Bot Desktop 1.7.0 or later.\n- Buttons on a Page can take an action in a connected app, like sending a message you've reviewed, after you confirm. Requires Grok Bot Desktop 1.7.0 or later.\n- The first time a Page reads, changes, or runs something in a connected app, it asks you once for that Page. Requires Grok Bot Desktop 1.7.0 or later.\n- Pages can use D3 and three.js for richer charts, maps, and 3D views. Requires Grok Bot Desktop 1.7.0 or later.\n- Add photos, screenshots, generated images, and your brand colors to a Page, so it's ready to share.\n- Pages are now available on Enterprise teams. (Enterprise)\n- A routine opens in a dialog titled with the routine's name, with Active or Paused…",
+  "url": "https://grok.com/product/bot/changelog#2026-12-03",
+  "published": "2026-12-03",
+  "date_precision": "day",
+  "source": "https://x.ai/changelog/bot/rss.xml",
+  "first_seen": "2026-12-19",
+  "category": "feature",
+  "headline": "Pages support inline comments, live data, and routine buttons",
+  "takeaway": "Comment on any part of a Page to have Bots edit it, pull live per-user data from connected apps, and trigger routines from Page buttons.",
+  "editor": "ai"
+ },
+ {
   "id": "a867b17c6411",
   "agent": "devin",
   "title": "Collapsed sidebar rows roll up child sessions' PRs",
@@ -3628,6 +3905,21 @@
   "category": "feature",
   "headline": "Antigravity CLI adds ! bash mode in remote sessions and session/fork",
   "takeaway": "Run shell commands in --remote-agent sandboxes with !, branch conversations via ACP session/fork, and use adaptive terminal color schemes.",
+  "editor": "ai"
+ },
+ {
+  "id": "63e4f0d50043",
+  "agent": "grok",
+  "title": "QuickBooks, Search Console, and Teams connectors",
+  "body": "New\n- Connect Google Search Console, Google Analytics, Metricool, vidIQ, Adspirer, Meta Ad Library by Ryze AI, and LMTY to see search, site, and ad performance and plan social posts.\n- Connect QuickBooks, PayPal, NetSuite, FreshBooks, Expensify, Slash, Campfire, Rillet, FactSet, Fiscal.ai, SAP S/4HANA Cloud, Yuno, Crossmint, and Redo to work with invoices, expenses, and reports.\n- Connect Close, Lusha, folk, Cargo, item, and Ploid to follow up with leads and manage contacts, companies, and deals.\n- Connect Microsoft Teams, Superhuman Mail, Front, Lark Base, Obsidian, HQ, and Jetpost to read channels, chats, and inboxes.\n- Connect Databricks Genie, ClickHouse Loom, Expo, Graphify, AWS Context, AWS Continuum, cortex-appsec, CreateOS, and Runta to ask questions about your data and build and debug apps.\n- Connect Jobber, Hospitable, and Easyship to manage clients, jobs, guest reservations, and shipments.\n- Connect Eight Sleep, Engine, Menta, FitMetrics, Uber Courier, Sabre Developer Hub, and Sabre Mosaic Travel Connector for sleep, health, and travel.",
+  "url": "https://grok.com/product/bot/changelog#2026-12-02",
+  "published": "2026-12-02",
+  "date_precision": "day",
+  "source": "https://x.ai/changelog/bot/rss.xml",
+  "first_seen": "2026-12-19",
+  "category": "feature",
+  "headline": "New connectors for Databricks, Expo, Teams, and QuickBooks",
+  "takeaway": "Connect Databricks Genie, ClickHouse Loom, Expo, AWS Context, Microsoft Teams, QuickBooks, and more to query data and debug apps.",
   "editor": "ai"
  },
  {
@@ -4088,6 +4380,21 @@
   "editor": "ai"
  },
  {
+  "id": "a18f00607104",
+  "agent": "grok",
+  "title": "Steadier routines and voice calls",
+  "body": "New\n- When a routine's Gmail trigger can read no mail, the Bot asks you to connect Gmail, or moves the routine to a watch or a schedule that checks mail instead.\n- The home screen can hold a Grok Bot widget that shows the account's Bots. The Lock Screen can hold Grok Bot as a round mark, a line beside the date, or a box with your main Bot and its latest update, and tapping it opens that Bot's chat, ready to type. Requires Grok Bot iPhone 1.29.0 or later.\n- A Bot you own has a Skills row on its profile. The Skills page lists the Bot's skills, with Write a new skill and Add from your skills, and a skill can be written and edited on the phone. Requires Grok Bot iPhone 1.29.0 or later.\n- A skill opens as a formatted page, and a skill on a Bot shows Added by and Updated by lines. Requires Grok Bot iPhone 1.29.0 or later.\n- A deal the Bot finds on a product shows as a colored tag and a card, and tapping either opens a sheet with the price, the terms and Buy now. Requires Grok Bot iPhone 1.29.0 or later.\n- A message that is only a link shows a preview card with the page's title and picture, and a looping video when the page has one. A link from the Bot says Tap to load preview until it is tapped. Requires Grok Bot iPhone 1.29.0 or later.\n- When the message field is empty the voice button reads Talk, and a tap starts a voice call with the Bot. With the keyboard up it shrinks to its icon. Requires Grok Bot iPhone 1.29.0 or later.\n- Holding the attach button fans out your three most…",
+  "url": "https://grok.com/product/bot/changelog#2026-12-01",
+  "published": "2026-12-01",
+  "date_precision": "day",
+  "source": "https://x.ai/changelog/bot/rss.xml",
+  "first_seen": "2026-12-19",
+  "category": "feature",
+  "headline": "Grok Bot adds iOS widgets and on-phone skill editing",
+  "takeaway": "You can now write and edit Bot skills directly on iPhone 1.29.0+ and launch chats from Lock Screen widgets.",
+  "editor": "ai"
+ },
+ {
   "id": "ad12704c172d",
   "agent": "grok",
   "title": "Ramp limits",
@@ -4251,6 +4558,21 @@
   "category": "feature",
   "headline": "Antigravity CLI adds mouse support in /diff and hook redaction",
   "takeaway": "Click and drag to select clean code in /diff, and use overwriteResult in PostToolUse hooks to redact or replace tool output.",
+  "editor": "ai"
+ },
+ {
+  "id": "6764d34eb55c",
+  "agent": "grok",
+  "title": "Events, routines that buy, and broker opt-outs",
+  "body": "New\n- Routines can start when an event comes in, like an email from a prospect, a Sentry alert in Slack, or a new pull request, so Bots respond when it happens, not on the next check.\n- Trigger instantly from Slack, GitHub, Origin, Microsoft Teams, Linear, Sentry, PagerDuty, Gmail, a Bot's own email inbox, and webhooks.\n- Filters let a routine start only when specific conditions are met, so Bots ignore the noise.\n- Routines with event-based triggers only run when their event happens, so they don't use credits on scheduled checks.\n- Routines can buy for you. A routine you allow can finish a checkout within the limit you set, or leave an order card for you to pay, and each routine row has a Let this routine buy button. Requires Grok Bot Desktop 1.4.0 or later.\n- The Let this routine buy card shows which saved card the routine pays with and lets you switch, and a routine whose permission ended offers Renew purchase permission. Requires Grok Bot Desktop 1.4.0 or later.\n- Shopping cards and product pages show deals Grok Bot found, with the earlier price struck through, and a flame pill in the price row opens the deal's terms. Requires Grok Bot Desktop 1.4.0 or later.\n- You can pay with a card you haven't saved through an order card, a store page opened from a shopping card has Copy link, and products a helper finds can fill a shopping card. Requires Grok Bot Desktop 1.4.0 or later.\n- Bots can post voice memos in Slack as audio files and check whether a teammate is active or…",
+  "url": "https://grok.com/product/bot/changelog#2026-11-30",
+  "published": "2026-11-30",
+  "date_precision": "day",
+  "source": "https://x.ai/changelog/bot/rss.xml",
+  "first_seen": "2026-12-19",
+  "category": "feature",
+  "headline": "Grok routines trigger on events and webhooks",
+  "takeaway": "Bots can react instantly to GitHub, Sentry, Linear, or webhook events without burning credits on scheduled polling.",
   "editor": "ai"
  },
  {
@@ -4624,6 +4946,21 @@
   "category": "feature",
   "headline": "Devin shows hidden-message counts in Slack and Teams threads",
   "takeaway": "Collapsed threads now display 'N more messages,' and expanding a thread names the author whenever it changes.",
+  "editor": "ai"
+ },
+ {
+  "id": "fd2de384e2dd",
+  "agent": "grok",
+  "title": "Voice calls, Try on, and Vault purchases",
+  "body": "New\n- You can call your Bot from the app and talk with it. Requires Grok Bot iPhone 1.10.0 or later.\n- Try on shows you wearing a clothing or accessory product, using a selfie you add. Requires Grok Bot iPhone 1.28.0 or later.\n- Vault's Payments tab has a Purchases section where you pick the default card. A saved card its bank refused shows Needs an update. Requires Grok Bot iPhone 1.28.0 or later.\n- Settings has Add Passkey, so purchases can be approved with a passkey. Requires Grok Bot iPhone 1.13.0 or later.\n- When the Bot drafts several messages at once, Send all sends the whole batch. Requires Grok Bot iPhone 1.27.0 or later.\n- A Grok Bot control opens your main Bot's chat, ready to type, from Control Center, the Lock Screen, or the Action button. Requires Grok Bot iPhone 1.28.0 or later.\n- Press and hold a table in a reply for Copy table or Copy as Markdown, or a file the Bot sent to share it. The full-screen diagram menu adds Copy image. Requires Grok Bot iPhone 1.28.0 or later.\n- The full-screen photo and video viewer offers Share and Save, and a long press on a photo can select its text and act on a phone number, link, or address. Requires Grok Bot iPhone 1.28.0 or later.\n- Rename is in a Bot's long-press and chat menus, holding a Bot in home search opens the same menu as the home list, and the color picker adds Lemon. Requires Grok Bot iPhone 1.28.0 or later.\n- A routine on a Bot you own has a Delete routine button. Requires Grok Bot iPhone 1.28.0 or later.\n- A…",
+  "url": "https://grok.com/product/bot/changelog#2026-11-29",
+  "published": "2026-11-29",
+  "date_precision": "day",
+  "source": "https://x.ai/changelog/bot/rss.xml",
+  "first_seen": "2026-12-19",
+  "category": "feature",
+  "headline": "Grok Bot adds voice calls, passkey approvals, and Markdown copy",
+  "takeaway": "iPhone users can call Bots, approve purchases with passkeys, batch-send drafted messages, and copy tables as Markdown.",
   "editor": "ai"
  },
  {
@@ -5306,6 +5643,21 @@
   "editor": "ai"
  },
  {
+  "id": "2f1a866416f9",
+  "agent": "grok",
+  "title": "Smarter Slack Bots, restock alerts, org controls",
+  "body": "New\n- When a Bot hands work to another Bot, the answer comes back in your Slack direct message, with a Connect button for anything that Bot still needs.\n- A Slack thread reply can also be shown in the channel when you ask for it to be shared there.\n- The Bot can forward a Slack message as a link, and a message from a private conversation stays in that conversation.\n- Saying a Bot's name in a Slack group direct message wakes that Bot, the same as an @mention does.\n- Whoever a Slack post was written for can ask the Bot to delete it.\n- In a one-to-one Slack direct message the Bot can answer in the main chat instead of always opening a thread.\n- On a voice call, a question about a product is answered aloud and the product cards go to your chat.\n- The Bot can name who was in a meeting it joined.\n- A sold-out product card offers Notify me, which watches that seller and tells you when the item is back in stock. Requires Grok Bot Desktop 1.3.0 or later.\n- A single-product card on iPhone and Android shows Buy now whenever the chat can buy it. Requires Grok Bot Desktop 1.3.0 or later.\n- On an order with several products, clicking an item opens that product page with the options you ordered already selected. Requires Grok Bot Desktop 1.3.0 or later.\n- An email draft can carry a Bcc, on the draft card and in Mac Mail. Requires Grok Bot Desktop 1.3.0 or later.\n- Settings lists the devices on your account and can remove a phone that is offline. Requires Grok Bot Desktop 1.3.0 or later.\n-…",
+  "url": "https://grok.com/product/bot/changelog#2026-11-24",
+  "published": "2026-11-24",
+  "date_precision": "day",
+  "source": "https://x.ai/changelog/bot/rss.xml",
+  "first_seen": "2026-12-19",
+  "category": "feature",
+  "headline": "Grok Bots improve Slack handoffs and group DM wake-ups",
+  "takeaway": "Bots can now hand off work across Slack DMs, reply in main 1:1 chats, and wake up when named in group DMs.",
+  "editor": "ai"
+ },
+ {
   "id": "661f785c3241",
   "agent": "grok",
   "title": "Smarter Slack Bots, restock alerts, org controls (1.3.0)",
@@ -5602,6 +5954,21 @@
   "category": "feature",
   "headline": "Codex CLI 0.172.0 adds thread links, Tab completion, and Bedrock setup",
   "takeaway": "Open saved conversations from search, Tab-complete slash commands like /mcp login, lazy-start cached MCP servers, and select Amazon Bedrock Runtime during setup.",
+  "editor": "ai"
+ },
+ {
+  "id": "007fe471e06e",
+  "agent": "grok",
+  "title": "Library search, photo markup, and bulk approvals",
+  "body": "New\n- The chat menu has Library, which opens the Bot's Library. You can search it, sort it by date or name, and filter it by time. Requires Grok Bot iPhone 1.27.0 or later. Requires Grok Bot Android 1.27.0 or later.\n- A photo opened from a chat has Edit, where you can drop numbered pins, write a note, and send the marked-up photo. Requires Grok Bot iPhone 1.27.0 or later. Requires Grok Bot Android 1.27.0 or later.\n- Approvals that arrive together show as one card you can page through, with Allow all for the ones still waiting. Requires Grok Bot iPhone 1.27.0 or later. Requires Grok Bot Android 1.27.0 or later.\n- An email draft that has a Bcc shows a Bcc row, and you can edit it. Requires Grok Bot iPhone 1.27.0 or later. Requires Grok Bot Android 1.27.0 or later.\n- A shopping card with one product has Buy now, or Notify me when the product is sold out. Requires Grok Bot iPhone 1.27.0 or later. Requires Grok Bot Android 1.27.0 or later.\n- Before a Bot is shared for the first time, Share asks you to confirm who gets it and lists what they will be able to use. Requires Grok Bot iPhone 1.27.0 or later. Requires Grok Bot Android 1.27.0 or later.\n- On a Team Bot, a routine can be set to Only me or Everyone with access. Requires Grok Bot iPhone 1.27.0 or later. Requires Grok Bot Android 1.27.0 or later.\n- A routine whose last run failed shows a Last run failed dot, and a run that reported a failure is labeled Failed in its history. Requires Grok Bot iPhone 1.27.0 or later. Requires…",
+  "url": "https://grok.com/product/bot/changelog#2026-11-23",
+  "published": "2026-11-23",
+  "date_precision": "day",
+  "source": "https://x.ai/changelog/bot/rss.xml",
+  "first_seen": "2026-12-19",
+  "category": "feature",
+  "headline": "Grok Bot adds Library search, photo markup, and bulk approvals",
+  "takeaway": "Mobile users (1.27.0+) can search Bot libraries, annotate photos with numbered pins, and approve queued actions with Allow all.",
   "editor": "ai"
  },
  {
@@ -7019,6 +7386,21 @@
   "editor": "ai"
  },
  {
+  "id": "c0d9f8be74ab",
+  "agent": "grok",
+  "title": "Tool permissions and routine reconnect cards",
+  "body": "New\n- Connector pages let you set each tool to Always allow, Auto-review, Needs approval, or Blocked. Requires Grok Bot Desktop 0.70.2 or later.\n- Clicking a message button in an MCP App puts its text in the chat box, ready for you to send. Requires Grok Bot Desktop 1.2.3 or later.\n- Signing up for Grok Bot requires you to be 18 or older.\n- Team admins can limit which tools the built-in GitHub connector offers, and the Bot says when a team admin limited a tool. (Teams)\nImproved\n- When a routine needs you to reconnect an account, its reconnect card also arrives as a notification and as a Slack or Microsoft Teams direct message. Requires Grok Bot Desktop 0.79.2 or later.\n- A routine that loses a connector sign-in skips its scheduled runs until you sign back in.\n- Routines can read the earlier conversation in the chat they run in.\n- When a connector one of the Bot's helpers uses is signed out, a reconnect card appears in your chat. Requires Grok Bot Desktop 0.79.2 or later.\n- For a site that has a connector, the Bot uses the connector, or shows its connect card, before opening the browser.\n- The Bot keeps separate memories for people and organizations, your profile, your standing instructions, and your projects.\n- Asking for an X post when X isn't connected shows the X connect card. Requires Grok Bot Desktop 1.1.0 or later.\n- With a saved card and no top-up rule, Buy credits opens with automatic top-up turned on. Requires Grok Bot Desktop 1.1.0 or later.\n- Each turn keeps its…",
+  "url": "https://grok.com/product/bot/changelog#2026-11-18",
+  "published": "2026-11-18",
+  "date_precision": "day",
+  "source": "https://x.ai/changelog/bot/rss.xml",
+  "first_seen": "2026-12-19",
+  "category": "feature",
+  "headline": "Grok Bot adds per-tool permissions and MCP App message buttons",
+  "takeaway": "Desktop 0.70.2+ lets you set per-tool approval rules, and MCP Apps (1.2.3+) can populate the chat box via buttons.",
+  "editor": "ai"
+ },
+ {
   "id": "2cb282e607d5",
   "agent": "grok",
   "title": "Grok Build 1.0.90",
@@ -7740,6 +8122,21 @@
   "editor": "ai"
  },
  {
+  "id": "66567763abbb",
+  "agent": "grok",
+  "title": "Flight redesign and hotel maps",
+  "body": "New\n- Google phone checks in a Bot's message show a Google verification card with a QR code to scan or open on your phone. Requires Grok Bot Desktop 1.1.0 or later.\n- Team admins can turn off Proactive messages for the team's Bots from the dashboard. (Teams)\n- Connectors that use your organization's single sign-on connect with Sign in with SSO, and your browser returns you to the Bot afterward. Requires Grok Bot Desktop 1.2.0 or later. (Enterprise)\n- Hotel photos open in a full-size viewer with the hotel name, a photo counter, thumbnails, and previous and next buttons. Requires Grok Bot Desktop 1.2.0 or later.\n- Hotel and place maps have Zoom in and Zoom out buttons, the Location map can be dragged and recentered, and hotel pages add Copy address. Requires Grok Bot Desktop 1.2.0 or later.\n- In the expanded Mermaid diagram view, right-click and choose Copy Image to copy the diagram as a PNG. Requires Grok Bot Desktop 1.2.0 or later.\n- Replies can show rental car search results as cards with the price and car size, and a rental whose price was checked shows the daily price, the total, and the rental company. Requires Grok Bot iPhone 1.26.0 or later. Requires Grok Bot Android 1.26.0 or later.\n- A search for rental counters lists them, and rental car results show the company's logo and whether you pay at the counter. Requires Grok Bot iPhone 1.26.0 or later. Requires Grok Bot Android 1.26.0 or later.\nImproved\n- Flight results are redesigned: select a flight to see Full details…",
+  "url": "https://grok.com/product/bot/changelog#2026-11-16",
+  "published": "2026-11-16",
+  "date_precision": "day",
+  "source": "https://x.ai/changelog/bot/rss.xml",
+  "first_seen": "2026-12-19",
+  "category": "feature",
+  "headline": "Grok Bot adds Enterprise SSO connectors and Mermaid image copy",
+  "takeaway": "Enterprise teams get Sign in with SSO for connectors on Desktop 1.2.0+, plus right-click Copy Image for Mermaid diagrams.",
+  "editor": "ai"
+ },
+ {
   "id": "bb7df2822400",
   "agent": "gemini",
   "title": "Antigravity IDE extensions 1.13.0",
@@ -8081,6 +8478,21 @@
   "editor": "ai"
  },
  {
+  "id": "0c3d293c1f13",
+  "agent": "grok",
+  "title": "Hotel search and rooms to compare",
+  "body": "New\n- A hotel search in a reply shows a Hotel search card of nightly prices, with More hotels and Refresh prices. Requires Grok Bot iPhone 1.25.0 or later. Requires Grok Bot Android 1.25.0 or later.\n- A hotel's rooms card opens a page where you compare rooms and rates. Requires Grok Bot iPhone 1.25.0 or later. Requires Grok Bot Android 1.25.0 or later.\n- Hotel results have Show map, which opens a full-screen map of price pins. Requires Grok Bot iPhone 1.25.0 or later.\n- After a usage limit refuses a message you typed, the app sends it again once usage is back, if you are still in that chat. Requires Grok Bot iPhone 1.25.0 or later. Requires Grok Bot Android 1.25.0 or later.\n- A long press lifts a message and frosts the chat behind it. Requires Grok Bot iPhone 1.25.0 or later.\n- If you lose access to a Team Bot while its chat or profile is open, the app returns to the chat list and says you no longer have access to that Bot. Requires Grok Bot iPhone 1.25.0 or later. Requires Grok Bot Android 1.25.0 or later.\n- The Bot can save a reminder to Reminders that alerts when you arrive at a place. Requires Grok Bot iPhone 1.25.0 or later.\n- A Spotlight search continued in the app opens home search on that query. Requires Grok Bot iPhone 1.25.0 or later.\n- A long press lifts a message and dims the chat behind it. Requires Grok Bot Android 1.25.0 or later.\n- On Android 13 or later, the phone's Settings shows a Language row for the app. Requires Grok Bot Android 1.25.0 or…",
+  "url": "https://grok.com/product/bot/changelog#2026-11-14",
+  "published": "2026-11-14",
+  "date_precision": "day",
+  "source": "https://x.ai/changelog/bot/rss.xml",
+  "first_seen": "2026-12-19",
+  "category": "feature",
+  "headline": "Grok Bot auto-resends messages after usage limits reset",
+  "takeaway": "On iPhone and Android 1.25.0+, messages blocked by a usage limit automatically resend once quota returns if you stay in the chat.",
+  "editor": "ai"
+ },
+ {
   "id": "886fc31fea5f",
   "agent": "grok",
   "title": "Hotel search and rooms to compare (iPhone 1.25.0)",
@@ -8184,6 +8596,21 @@
   "headline": "Antigravity CLI 1.5.9",
   "takeaway": "Added the run_workflow tool for everyone: the agent can run a Python workflow script that fans work out to many subagents in parallel or in stages and then combines their results. It uses the Python…",
   "editor": "rules"
+ },
+ {
+  "id": "1d043097553c",
+  "agent": "grok",
+  "title": "Gift Concierge, X drafts, and meeting controls",
+  "body": "New\n- Choose the Gift Concierge template to keep a budgeted gift list, find ideas, track delivery, and buy only the gifts you approve.\n- Gift orders show a Gift row on the order card with the recipient, message, receipt, and whether it arrives in time. Requires Grok Bot Desktop 1.1.0 or later.\n- One order card can cover several separate payments, and a single Pay tap approves them all. Requires Grok Bot Desktop 1.1.0 or later.\n- Bots show X Chat messages and X posts as draft cards with Send, Discard, Post, and Reply, and publish only after you confirm.\n- Hover an X @mention or x.com profile link to see a profile card with Follow, the bio, and follower counts. Requires Grok Bot Desktop 1.1.0 or later.\n- Bots can add, change, or remove an iPhone reminder that alerts you when you arrive at or leave a place.\n- Choose Disable Interactivity to keep the Bot in a meeting without speaking or posting, and Turn Off Camera to hide its camera. Requires Grok Bot Desktop 1.1.0 or later.\n- For large or external calls the Bot joins listen-only and asks whether the meeting is trusted before it takes part. Requires Grok Bot Desktop 1.1.0 or later.\n- Ask the Bot to change its voice, speaking speed, or the language it uses on calls. Requires Grok Bot Desktop 1.1.0 or later.\n- Bots can list your 20 most recent calls across your Bots, with the number and how each call ended. Requires Grok Bot Desktop 1.1.0 or later.\n- With Google Drive connected, Bots can use every Docs, Sheets, and Slides…",
+  "url": "https://grok.com/product/bot/changelog#2026-11-13",
+  "published": "2026-11-13",
+  "date_precision": "day",
+  "source": "https://x.ai/changelog/bot/rss.xml",
+  "first_seen": "2026-12-19",
+  "category": "feature",
+  "headline": "Grok Bot adds X draft cards and meeting interactivity controls",
+  "takeaway": "Bots now stage X posts and chats as draft cards for confirmation and can join meetings silently via Disable Interactivity.",
+  "editor": "ai"
  },
  {
   "id": "37a260174e50",
@@ -8622,6 +9049,21 @@
   "category": "feature",
   "headline": "Codex CLI 0.168.0 adds side-by-side chats and audio attachments",
   "takeaway": "Enable features.tui_workspace for split-pane side chats, attach audio recordings, browse model providers, and generate GIFs with features.image_generation_animation.",
+  "editor": "ai"
+ },
+ {
+  "id": "b8de073e7a2d",
+  "agent": "grok",
+  "title": "Image markup, profile photos, and Vault cards",
+  "body": "New\n- Choose Markup on an image to draw on it or drop numbered comments, then describe the edits for the Bot to make. Requires Grok Bot Desktop 0.79.2 or later.\n- You can change your profile photo from Settings with Change profile photo. Requires Grok Bot Desktop 1.0.3 or later.\n- When no card saved with a connected store can pay for an order, the Bot can add a card from your Vault, or a new one, and pay with it.\n- Team admins can allow Grok Bot's Microsoft apps, such as Outlook and SharePoint, by name on the MCP Allowlist and Cloud Agent Allowlist. (Teams)\nImproved\n- Add to Slack shows only on Bots you've shared with others, and Slack setup from the Bot's chat still works. Requires Grok Bot Desktop 1.0.1 or later.\n- When a local connector fails to start, its row on the Connectors page leads with the likely cause and fix. Requires Grok Bot Desktop 0.79.2 or later.\n- The X plugin's Settings card explains that reads with your account use your X rate limits. Requires Grok Bot Desktop 1.0.3 or later.\n- When the Bot emails several people at once, each recipient gets their own copy with a one-click unsubscribe link.\n- The Bot's browser uses the time zone and language of the location it browses from.\n- Images the Bot generates with Grok Imagine count toward your Grok Bot usage.\n- Delivery orders from a connected store show a shipment card with the order's status.\n- The plugin catalog lists plugins you can add ahead of ones your team blocks. (Teams)\n- A team rule that allows Grok…",
+  "url": "https://grok.com/product/bot/changelog#2026-11-12",
+  "published": "2026-11-12",
+  "date_precision": "day",
+  "source": "https://x.ai/changelog/bot/rss.xml",
+  "first_seen": "2026-12-19",
+  "category": "feature",
+  "headline": "Grok Bot Desktop adds image markup and connector diagnostics",
+  "takeaway": "Desktop 0.79.2+ lets you annotate images for Bot edits and shows likely causes and fixes when local connectors fail to start.",
   "editor": "ai"
  },
  {
@@ -9208,6 +9650,21 @@
   "editor": "rules"
  },
  {
+  "id": "4a658e29193c",
+  "agent": "grok",
+  "title": "Meetings, Microsoft Teams, and shared connectors",
+  "body": "New\n- On Team, Enterprise, and Ultra plans, a Bot can join a Google Meet, Zoom, or Microsoft Teams call from a link, answer in the meeting chat, and send a summary afterward.\n- Team Bots can join Microsoft Teams: a team admin turns it on, an owner or Manager connects the Bot, and a Teams admin approves it. Requires Grok Bot Desktop 1.0.1 or later. (Teams)\n- Owners and Managers can share their own app login as a shared connector, once a team admin turns on Allow Shared Logins. Requires Grok Bot Desktop 1.0.1 or later. (Teams)\n- What teammates teach a Team Bot waits under Review learnings until the owner or a Manager approves it. Requires Grok Bot Desktop 1.0.1 or later. (Teams)\n- Team admins can limit who shares Bots with Bot sharing. (Teams)\n- A Bot's Voice menu has a Speed slider from 0.5x to 2x and a card for each voice, and a call's settings show the same controls. Requires Grok Bot Desktop 1.0.1 or later.\n- An expired order card offers Check price again, which asks the Bot for a fresh order card. Requires Grok Bot Desktop 1.0.1 or later.\nImproved\n- Wide tables in a reply expand into the empty space beside the message. Requires Grok Bot Desktop 1.0.1 or later.\n- A thumbs down on a reply settles on a thank-you without asking for reasons. Requires Grok Bot Desktop 1.0.1 or later.\n- Send Feedback has Include additional device diagnostics, which stays off unless you check it. Requires Grok Bot Desktop 1.0.1 or later.\n- A new Bot that takes longer than usual to set up says…",
+  "url": "https://grok.com/product/bot/changelog#2026-11-11",
+  "published": "2026-11-11",
+  "date_precision": "day",
+  "source": "https://x.ai/changelog/bot/rss.xml",
+  "first_seen": "2026-12-19",
+  "category": "feature",
+  "headline": "Grok Bots can join Meet, Zoom, and Microsoft Teams calls",
+  "takeaway": "On Team, Enterprise, and Ultra plans, Bots can join video calls, answer in chat, and share team-approved connector logins.",
+  "editor": "ai"
+ },
+ {
   "id": "6d3b51c3bf2e",
   "agent": "grok",
   "title": "Grok Build 1.0.83",
@@ -9645,6 +10102,21 @@
   "headline": "Codex CLI 0.167.2",
   "takeaway": "Codex now sends tool updates incrementally by default on Google Cloud Vertex AI. To opt out, set incremental_tools_legacy_gcp = false under [features] in config.toml. (#60617, #60848)",
   "editor": "rules"
+ },
+ {
+  "id": "5b629db989d1",
+  "agent": "grok",
+  "title": "Place search, share sheet, and 26 new languages",
+  "body": "New\n- A places search in a reply shows the places in a list, with each one's photo, rating, and whether it is open. A place opens to a page with its hours, Call, Website, and Directions. Requires Grok Bot iPhone 1.24.1 or later. Requires Grok Bot Android 1.24.0 or later.\n- Sharing to Grok Bot from another app opens a sheet in place: pick a Bot, add a note, and tap Send, without opening the app. Your primary Bot is already chosen, pinned Bots show three across with their pictures, and with more than one account signed in the sheet shows which account sends. Requires Grok Bot iPhone 1.24.1 or later. Requires Grok Bot Android 1.24.0 or later.\n- Language in Settings adds 26 languages, including Arabic, Hebrew, and Urdu, which lay the app out right to left. Requires Grok Bot iPhone 1.24.1 or later. Requires Grok Bot Android 1.24.0 or later.\n- Tapping a CSV or TSV file opens it as a table you can scroll both ways, with the column titles and row numbers staying in place, and tapping a cell shows its whole value with Copy cell. Requires Grok Bot iPhone 1.24.1 or later. Requires Grok Bot Android 1.24.0 or later.\n- The sign-in screen offers options such as Continue with Google, Sign in with Apple, and Continue with email, in place of a single button that opened the browser. Requires Grok Bot iPhone 1.24.1 or later.\n- Pasting a PDF or another file into the message box attaches it, and the add menu has Scan document, which attaches pages scanned with the camera. Requires Grok Bot…",
+  "url": "https://grok.com/product/bot/changelog#2026-11-10",
+  "published": "2026-11-10",
+  "date_precision": "day",
+  "source": "https://x.ai/changelog/bot/rss.xml",
+  "first_seen": "2026-12-19",
+  "category": "feature",
+  "headline": "Grok Bot adds OS share sheet, 26 languages, and CSV/TSV viewer",
+  "takeaway": "Mobile 1.24.0+/1.24.1+ supports sharing directly to Bots from other apps, RTL layouts for 26 languages, and tapping CSV/TSV files.",
+  "editor": "ai"
  },
  {
   "id": "51af0001d8ef",
@@ -10428,6 +10900,21 @@
   "editor": "rules"
  },
  {
+  "id": "aaf7517b9fae",
+  "agent": "grok",
+  "title": "Shared page themes and call card fixes",
+  "body": "New\n- Shared Pages have a title bar button, Switch to dark theme or Switch to light theme, that remembers your choice.\n- People from a shared Slack workspace can message a Team Bot directly, and a different person starts a new conversation. (Teams)\nImproved\n- When the usual page fetch fails, the Bot reads the page directly instead of opening it in a browser.\n- Orders placed through a connected store are tracked until they arrive.\n- A revoked X Money connection stays signed out until you tap Connect in the app, and saying yes in chat doesn't reconnect it.\n- Unanswered and failed call cards offer Copy conversation ID. Requires Grok Bot Desktop 0.79.3 or later.\nFixed\n- A busy or unreachable phone call now shows No answer instead of Didn't go through. Requires Grok Bot Desktop 0.79.3 or later.\n- When someone interrupts a phone call, the live transcript shows only the part of the Bot's line they heard.\n- Disconnecting 1Password no longer shows a Service Unavailable message or leaves the plugin page on Connected. Requires Grok Bot Desktop 0.79.3 or later.\n- When nobody takes back a computer the Bot handed you, the chat stops showing Waiting for you after 24 hours. Requires Grok Bot Desktop 0.79.3 or later.\n- With a team selected, Always allow on a local command saves, and your computer is no longer listed as Another computer. Requires Grok Bot Desktop 0.79.3 or later.\n- Email the spam filter holds is kept so the Bot can read it when you ask, and it still doesn't wake you.\n- A…",
+  "url": "https://grok.com/product/bot/changelog#2026-11-06",
+  "published": "2026-11-06",
+  "date_precision": "day",
+  "source": "https://x.ai/changelog/bot/rss.xml",
+  "first_seen": "2026-12-19",
+  "category": "feature",
+  "headline": "Grok Bot adds Shared Page themes and direct page fetch fallback",
+  "takeaway": "Shared Pages remember light/dark theme choices, and Bots fall back to direct page reading when standard fetches fail.",
+  "editor": "ai"
+ },
+ {
   "id": "bcf5bca79173",
   "agent": "grok",
   "title": "Grok Build 1.0.78",
@@ -10950,6 +11437,21 @@
   "editor": "rules"
  },
  {
+  "id": "8ee0acf33816",
+  "agent": "grok",
+  "title": "New app icon and gift requests",
+  "body": "New\n- Asked to find a gift, the Bot asks for the recipient, budget, occasion, and deliver-by date, and never orders one that arrives late.\n- On several major US airline sites, booking a flight follows the site's steps, and a booking that stops ends with a link to finish.\n- Gmail and Outlook draft cards list attached files, and Send includes them.\n- When a web page hides instructions for AI agents, the Bot tells you it found them and didn't follow them.\n- A message you send in New chat while Create New Bot is still running goes to the new Bot and stays on screen. Requires Grok Bot Desktop 0.79.2 or later.\n- Settings offers Slovenščina, and the app opens in Slovenian when your system language is Slovenian. Requires Grok Bot Desktop 0.79.2 or later.\n- The Bot's computer can run ssh and psql.\n- The Library has filters for Pinned, All, Pages, Media, Links, Files, and Apps. Requires Grok Bot Desktop 0.79.2 or later.\n- With one Bot, the sidebar hides behind a toggle. With two to four it shows as a narrow rail, and with five or more in full. Requires Grok Bot Desktop 0.79.2 or later.\n- Setting up an AWS plugin asks for an AWS access key ID, secret access key, optional session token, and region. Requires Grok Bot Desktop 0.79.2 or later.\n- The Bot can create and edit images of real people, using reference photos for well-known ones.\n- Admins can set a Bot Computer Retention Period, after which inactive members' Bot computers are terminated. (Teams)\nImproved\n- The desktop app has a…",
+  "url": "https://grok.com/product/bot/changelog#2026-11-05",
+  "published": "2026-11-05",
+  "date_precision": "day",
+  "source": "https://x.ai/changelog/bot/rss.xml",
+  "first_seen": "2026-12-19",
+  "category": "feature",
+  "headline": "Grok Bot's computer adds ssh and psql, plus prompt-injection alerts",
+  "takeaway": "The Bot's computer can now run ssh and psql, and the Bot warns you when a web page hides instructions for AI agents.",
+  "editor": "ai"
+ },
+ {
   "id": "bb1040b07ff4",
   "agent": "grok",
   "title": "Grok Build 1.0.77",
@@ -11083,6 +11585,21 @@
   "headline": "Build Live Apps in Cursor",
   "takeaway": "Agents have lowered the cost of writing code, but most apps and tools that users build never make it off of localhost.",
   "editor": "rules"
+ },
+ {
+  "id": "09a587968cb6",
+  "agent": "grok",
+  "title": "Scheduled reorders and Slack linking",
+  "body": "New\n- A scheduled reorder of your usual list asks for one approval per order, and that approval shows the checkout total.\n- You can connect your personal tailnet from the Tailscale plugin, so Bots can reach MCP servers on it.\n- When a reply needs your Tailscale device, the chat shows a Tailscale connect card.\nImproved\n- Linking a Slack workspace ends on a page that names the workspace, with See your connections and Open Slack.\n- Routines you schedule can run on your Bot computer while it is connected to your tailnet, and it runs only what you send it yourself.\n- When Google ends a connector's access again soon after you reconnect, the Bot explains why it may not last and links your Google security checkup.\nFixed\n- While a checkout is still finishing, the order card stays on Order submitted instead of saying the order couldn't be confirmed.\n- Greetings and small talk keep a working line such as Thinking it through while the Bot replies. Requires Grok Bot Desktop 0.78.5 or later.\n- Tailscale no longer signs you out when your login is briefly missing, and a real sign-out says why.\n- In the last day, usage reset and trial labels count down in hours or minutes. Requires Grok Bot Desktop 0.78.5 or later.",
+  "url": "https://grok.com/product/bot/changelog#2026-11-04",
+  "published": "2026-11-04",
+  "date_precision": "day",
+  "source": "https://x.ai/changelog/bot/rss.xml",
+  "first_seen": "2026-12-19",
+  "category": "feature",
+  "headline": "Grok Bot adds Tailscale plugin for private MCP servers",
+  "takeaway": "You can connect your personal tailnet via the Tailscale plugin so Bots and scheduled routines can reach private MCP servers.",
+  "editor": "ai"
  },
  {
   "id": "ed18263f7462",

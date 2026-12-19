@@ -277,5 +277,17 @@
   "editor": "ai",
   "source_note": "Source coverage: the changelog source for Cursor was only partially read. This brief may be incomplete.",
   "count": 25
+ },
+ "2026-12-19": {
+  "headline": "Gemini pricing page updates figures; Claude Code, Gemini, Grok add skills & plugins",
+  "bullets": [
+   "Gemini: Pricing page adds $10, $40, 2 tb, 30 tb, 4k image, and 4k video figures while removing 2x, 4x, and 5 household seat.",
+   "Claude Code: MCP server skills are now GA; grab earlier_results from claude -p --output-format json when background work triggers new turns.",
+   "Gemini: Antigravity CLI adds Agent Plugins 1.1.0 with portable hooks.json and media-only prompts, and restores inline HTML/artifact previews.",
+   "Grok: Bots can save skill files and read replies aloud; chat adds PR cards with status and diff counts, code line wrapping, and usage limit requests."
+  ],
+  "editor": "ai",
+  "source_note": "Source coverage: the changelog source for Cursor was only partially read. This brief may be incomplete.",
+  "count": 6
  }
 }

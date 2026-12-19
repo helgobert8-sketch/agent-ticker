@@ -307,6 +307,18 @@
    "recipients": 2,
    "sentDate": "2026-12-18T16:09:21.000+01:00",
    "checked": "2026-12-18T15:43:09+00:00"
+  },
+  "2026-12-19": {
+   "name": "Agent-Ticker daily brief 2026-12-19",
+   "status": "held",
+   "hold": {
+    "reason": "burst",
+    "limit": 20,
+    "sources": {
+     "grok": 28
+    }
+   },
+   "checked": "2026-12-19T14:20:09+00:00"
   }
  },
  "list": {
