@@ -1,5 +1,57 @@
 [
  {
+  "id": "f8f2674c0f87",
+  "agent": "gemini",
+  "title": "Gemini pricing page: price or plan figures changed",
+  "headline": "Gemini pricing page: price or plan figures changed",
+  "takeaway": "Price or plan figures changed: new: 2x, 4x, 5 household seat; gone: $10, $40, 2 tb, 30 tb. Lines added: $0/ month with a Google Account; $4.99/ month; Get 2x higher usage access than Free; Get double the usage limits…",
+  "body": "Lines added since the previous scan: $0/ month with a Google Account; $4.99/ month; Get 2x higher usage access than Free; Get double the usage limits than Free and access to more features like video generation and Daily Brief.; Get 200 Google Flow Credits to use across our AI creative studio to create cinematic scenes and stories with access to Gemini Omni Flash and custom tool creation.; $19.99/ month\nLines removed since the previous scan: $0 per month with a Google Account; $4.99 per month; $19.99 per month; Expanded rate limits in Google Antigravity; YouTube Premium Lite individual plan included; $99.99 per month",
+  "url": "https://gemini.google/subscriptions/",
+  "published": "2026-12-20",
+  "first_seen": "2026-12-20",
+  "date_precision": "day",
+  "category": "pricing",
+  "source": "https://gemini.google/subscriptions/",
+  "editor": "pricing-watch",
+  "pricing": {
+   "agent": "gemini",
+   "added": [
+    "$0/ month with a Google Account",
+    "$4.99/ month",
+    "Get 2x higher usage access than Free",
+    "Get double the usage limits than Free and access to more features like video generation and Daily Brief.",
+    "Get 200 Google Flow Credits to use across our AI creative studio to create cinematic scenes and stories with access to Gemini Omni Flash and custom tool creation.",
+    "$19.99/ month",
+    "Get 4x higher usage access than Free",
+    "Everything in Free and:"
+   ],
+   "removed": [
+    "$0 per month with a Google Account",
+    "$4.99 per month",
+    "$19.99 per month",
+    "Expanded rate limits in Google Antigravity",
+    "YouTube Premium Lite individual plan included",
+    "$99.99 per month",
+    "$199.99 per month",
+    "Higher usage limits in Gemini than Pro plan"
+   ],
+   "kind": "price",
+   "figures_added": [
+    "2x",
+    "4x",
+    "5 household seat"
+   ],
+   "figures_removed": [
+    "$10",
+    "$40",
+    "2 tb",
+    "30 tb",
+    "4k image",
+    "4k video"
+   ]
+  }
+ },
+ {
   "id": "c2e9453d6185",
   "agent": "gemini",
   "title": "Gemini pricing page: price or plan figures changed",

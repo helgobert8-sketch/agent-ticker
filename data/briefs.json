@@ -289,5 +289,14 @@
   "editor": "ai",
   "source_note": "Source coverage: the changelog source for Cursor was only partially read. This brief may be incomplete.",
   "count": 6
+ },
+ "2026-12-20": {
+  "headline": "1 change across Gemini",
+  "bullets": [
+   "Gemini: price or plan figures changed on the pricing page (new: 2x, 4x, 5 household seat; gone: $10, $40, 2 tb, 30 tb)."
+  ],
+  "editor": "rules",
+  "source_note": "Source coverage: the changelog source for Cursor was only partially read. This brief may be incomplete.",
+  "count": 1
  }
 }

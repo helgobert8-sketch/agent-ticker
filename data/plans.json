@@ -27,7 +27,7 @@
     "note": "Built to scale across organization, SCIM/RBAC, dedicated deployment, Devin Bots"
    }
   ],
-  "checked": "2026-12-19",
+  "checked": "2026-12-20",
   "url": "https://devin.ai/pricing"
  },
  "codex": {
@@ -63,7 +63,7 @@
     "note": "Priority processing, SCIM, EKM, RBAC, audit logs, data residency."
    }
   ],
-  "checked": "2026-12-19",
+  "checked": "2026-12-20",
   "url": "https://developers.openai.com/codex/pricing.md"
  },
  "cursor": {
@@ -99,7 +99,7 @@
     "note": "Custom rate limits, dedicated support, SSO & SCIM, data residency, volume pricing"
    }
   ],
-  "checked": "2026-12-19",
+  "checked": "2026-12-20",
   "url": "https://cursor.com/pricing"
  },
  "grok": {
@@ -130,7 +130,7 @@
     "note": "Plus $0.004 / text input"
    }
   ],
-  "checked": "2026-12-19",
+  "checked": "2026-12-20",
   "url": "https://docs.x.ai/docs/models.md"
  },
  "claude-code": {
@@ -156,7 +156,7 @@
     "note": "No 5-hour limit, 10x Pro weekly usage, $200/mo API credits"
    }
   ],
-  "checked": "2026-12-19",
+  "checked": "2026-12-20",
   "url": "https://claude.com/pricing"
  },
  "gemini": {
@@ -187,7 +187,8 @@
     "note": "20x Pro usage limits, Gemini Carbon, YouTube Premium family, 30 TB storage"
    }
   ],
-  "checked": "2026-12-19",
-  "url": "https://antigravity.google/docs/plans.md"
+  "checked": "2026-12-20",
+  "url": "https://antigravity.google/docs/plans.md",
+  "stale": true
  }
 }
