@@ -298,5 +298,18 @@
   "editor": "rules",
   "source_note": "Source coverage: the changelog source for Cursor was only partially read. This brief may be incomplete.",
   "count": 1
+ },
+ "2026-12-21": {
+  "headline": "15 changes across Devin, Gemini, Grok",
+  "bullets": [
+   "Gemini: price or plan figures changed on the pricing page (new: $10, $40, 2 tb, 30 tb; gone: 2x, 4x, 5 household seat).",
+   "Grok: Point and Chat, app connecting, and bot computer",
+   "Devin: Rich links in the message composer",
+   "Devin: Unresolved conversations card in the Info sidebar",
+   "Devin: Reviewer requests on Azure DevOps in Devin Review"
+  ],
+  "editor": "rules",
+  "source_note": "Source coverage: the changelog source for Cursor was only partially read. This brief may be incomplete.",
+  "count": 15
  }
 }

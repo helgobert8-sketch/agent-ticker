@@ -27,7 +27,7 @@
     "note": "Built to scale across organization, SCIM/RBAC, dedicated deployment, Devin Bots"
    }
   ],
-  "checked": "2026-12-20",
+  "checked": "2026-12-21",
   "url": "https://devin.ai/pricing"
  },
  "codex": {
@@ -63,7 +63,7 @@
     "note": "Priority processing, SCIM, EKM, RBAC, audit logs, data residency."
    }
   ],
-  "checked": "2026-12-20",
+  "checked": "2026-12-21",
   "url": "https://developers.openai.com/codex/pricing.md"
  },
  "cursor": {
@@ -99,7 +99,7 @@
     "note": "Custom rate limits, dedicated support, SSO & SCIM, data residency, volume pricing"
    }
   ],
-  "checked": "2026-12-20",
+  "checked": "2026-12-21",
   "url": "https://cursor.com/pricing"
  },
  "grok": {
@@ -130,7 +130,7 @@
     "note": "Plus $0.004 / text input"
    }
   ],
-  "checked": "2026-12-20",
+  "checked": "2026-12-21",
   "url": "https://docs.x.ai/docs/models.md"
  },
  "claude-code": {
@@ -156,7 +156,7 @@
     "note": "No 5-hour limit, 10x Pro weekly usage, $200/mo API credits"
    }
   ],
-  "checked": "2026-12-20",
+  "checked": "2026-12-21",
   "url": "https://claude.com/pricing"
  },
  "gemini": {
@@ -169,26 +169,25 @@
    {
     "plan": "Google AI Plus",
     "price": "$4.99 per month",
-    "note": "More Gemini access, Gemini Helium, Gemini in Gmail, 400 GB storage"
+    "note": "Gemini Helium, Gemini in Gmail, and 400 GB of cloud storage"
    },
    {
     "plan": "Google AI Pro",
     "price": "$19.99 per month",
-    "note": "Expanded Gemini access, Gemini Neon, YouTube Premium Lite, 5 TB storage"
+    "note": "Gemini Neon, Gemini in Docs/Sheets/Drive, YouTube Premium Lite, 5 TB storage"
    },
    {
     "plan": "Google AI Ultra 5x",
     "price": "$99.99 per month",
-    "note": "5x Pro usage limits, Gemini Carbon, YouTube Premium family, 20 TB storage"
+    "note": "5x Pro usage, Gemini Carbon, YouTube Premium family plan, 20 TB storage"
    },
    {
     "plan": "Google AI Ultra 20x",
     "price": "$199.99 per month",
-    "note": "20x Pro usage limits, Gemini Carbon, YouTube Premium family, 30 TB storage"
+    "note": "20x Pro usage, Gemini Carbon, YouTube Premium family plan, 30 TB storage"
    }
   ],
-  "checked": "2026-12-20",
-  "url": "https://antigravity.google/docs/plans.md",
-  "stale": true
+  "checked": "2026-12-21",
+  "url": "https://antigravity.google/docs/plans.md"
  }
 }
