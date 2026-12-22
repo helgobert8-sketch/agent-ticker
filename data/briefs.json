@@ -311,5 +311,17 @@
   "editor": "rules",
   "source_note": "Source coverage: the changelog source for Cursor was only partially read. This brief may be incomplete.",
   "count": 15
+ },
+ "2026-12-22": {
+  "headline": "Gemini pricing page updates figures; Claude Code defaults to 5.6 models",
+  "bullets": [
+   "Gemini pricing page adds 2x and 4x figures and removes $0, $4.99, $10, $19.99, $40, $99.99, $199.99, 2 tb, 30 tb, 4k image, 4k video, and 5 hour.",
+   "Claude Code sets claude-opus-5-6 and claude-sonnet-5-6 (1M context) as defaults on most plans; saved /effort and /autocompact settings reset.",
+   "Gemini Antigravity CLI adds /rewind for --remote-agent sessions, a plugin hook review step, and subagent support for any Gemini model.",
+   "Devin adds Git branch targeting for Code Scans via API, a beta v3 API for finding activity timelines, and better GitLab and Azure DevOps support."
+  ],
+  "editor": "ai",
+  "source_note": "Source coverage: the changelog source for Cursor was only partially read. This brief may be incomplete.",
+  "count": 8
  }
 }

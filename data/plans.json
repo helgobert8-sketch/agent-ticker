@@ -27,7 +27,7 @@
     "note": "Built to scale across organization, SCIM/RBAC, dedicated deployment, Devin Bots"
    }
   ],
-  "checked": "2026-12-21",
+  "checked": "2026-12-22",
   "url": "https://devin.ai/pricing"
  },
  "codex": {
@@ -63,7 +63,7 @@
     "note": "Priority processing, SCIM, EKM, RBAC, audit logs, data residency."
    }
   ],
-  "checked": "2026-12-21",
+  "checked": "2026-12-22",
   "url": "https://developers.openai.com/codex/pricing.md"
  },
  "cursor": {
@@ -99,7 +99,7 @@
     "note": "Custom rate limits, dedicated support, SSO & SCIM, data residency, volume pricing"
    }
   ],
-  "checked": "2026-12-21",
+  "checked": "2026-12-22",
   "url": "https://cursor.com/pricing"
  },
  "grok": {
@@ -130,7 +130,7 @@
     "note": "Plus $0.004 / text input"
    }
   ],
-  "checked": "2026-12-21",
+  "checked": "2026-12-22",
   "url": "https://docs.x.ai/docs/models.md"
  },
  "claude-code": {
@@ -138,56 +138,51 @@
    {
     "plan": "Free",
     "price": "$0",
-    "note": "Limited usage every 5 hours and weekly; web, desktop, and mobile"
+    "note": "Limited usage every 5 hours and week; web, desktop, mobile, Artifacts"
    },
    {
     "plan": "Pro",
-    "price": "$17 Per month",
-    "note": "Annual subscription ($200 up front) or $20/mo; includes Claude Code"
+    "price": "$17/month (annual) or $20/month",
+    "note": "More usage than Free, Claude Code, Claude Data, Claude Science, Projects"
    },
    {
     "plan": "Max",
-    "price": "$100 Per month",
-    "note": "5x Pro usage, Fable included, $100/mo API credits, priority access"
+    "price": "$100/month",
+    "note": "5x Pro usage, Fable included, $100/month API credits, priority access"
    },
    {
     "plan": "Ultra",
-    "price": "$200 Per month",
-    "note": "No 5-hour limit, 10x Pro weekly usage, $200/mo API credits"
+    "price": "$200/month",
+    "note": "No 5-hour limit, 10x Pro usage weekly, $200/month API credits"
    }
   ],
-  "checked": "2026-12-21",
+  "checked": "2026-12-22",
   "url": "https://claude.com/pricing"
  },
  "gemini": {
   "plans": [
    {
-    "plan": "Free",
-    "price": "$0 per month",
-    "note": "Access to Gemini and 15 GB of cloud storage"
+    "plan": "Free of charge",
+    "price": "0 $CA/month",
+    "note": "Gemini app, Google Flow, Gemini Notebook, 15 GB cloud storage"
    },
    {
     "plan": "Google AI Plus",
-    "price": "$4.99 per month",
-    "note": "Gemini Helium, Gemini in Gmail, and 400 GB of cloud storage"
+    "price": "6.99 $CA/month",
+    "note": "2x usage vs Free, 200 Flow credits, Gemini in Gmail/Vids, 400 GB storage"
    },
    {
     "plan": "Google AI Pro",
-    "price": "$19.99 per month",
-    "note": "Gemini Neon, Gemini in Docs/Sheets/Drive, YouTube Premium Lite, 5 TB storage"
+    "price": "26.99 $CA/month",
+    "note": "4x usage vs Free, 1,000 Flow credits, YouTube Premium Lite, 5 TB storage"
    },
    {
-    "plan": "Google AI Ultra 5x",
-    "price": "$99.99 per month",
-    "note": "5x Pro usage, Gemini Carbon, YouTube Premium family plan, 20 TB storage"
-   },
-   {
-    "plan": "Google AI Ultra 20x",
-    "price": "$199.99 per month",
-    "note": "20x Pro usage, Gemini Carbon, YouTube Premium family plan, 30 TB storage"
+    "plan": "Google AI Ultra",
+    "price": "139.99 $CA/month or 279.99 $CA/month",
+    "note": "5x or 20x usage vs AI Pro, 10k-25k Flow credits, 20+ TB storage"
    }
   ],
-  "checked": "2026-12-21",
+  "checked": "2026-12-22",
   "url": "https://antigravity.google/docs/plans.md"
  }
 }
