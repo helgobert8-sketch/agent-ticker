@@ -323,5 +323,18 @@
   "editor": "ai",
   "source_note": "Source coverage: the changelog source for Cursor was only partially read. This brief may be incomplete.",
   "count": 8
+ },
+ "2026-12-23": {
+  "headline": "Gemini pricing page updates figures; Codex CLI adds --effort, Devin adds screen share",
+  "bullets": [
+   "Gemini pricing page added figures ($0, $4.99, $10, $19.99, $40, $99.99, $199.99, 2 tb, 30 tb, 4k image, 4k video, 5 hour) and removed 2x and 4x.",
+   "Codex CLI 0.180.0 adds --effort for codex exec and codex review, live MCP task progress, and automatic approval reviews.",
+   "Gemini Antigravity CLI 1.6.3 adds /diff for --remote-agent sessions; App 2.43.0 adds inline CSV/TSV/HTML/SVG previews and /theme.",
+   "Devin adds screen sharing in Live voice calls, inline 3D model previews, full-history Find search, and inline PR replies to Devin Review findings.",
+   "Claude Code 2.1.356 and 2.1.357 ship bug fixes and reliability updates for local coding sessions."
+  ],
+  "editor": "ai",
+  "source_note": "Source coverage: the changelog source for Cursor was only partially read. This brief may be incomplete.",
+  "count": 18
  }
 }

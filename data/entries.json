@@ -1,5 +1,329 @@
 [
  {
+  "id": "d27e0d766b67",
+  "agent": "gemini",
+  "title": "Gemini pricing page: price or plan figures changed",
+  "headline": "Gemini switches pricing from CAD to USD ($0, $4.99, $19.99, $99.99/mo)",
+  "takeaway": "Plans now list USD ($0, $4.99, $19.99, $99.99/mo) instead of CAD (0, 6.99, 26.99 $CA/mo), adding YouTube Premium Lite while removing 2x/4x usage claims.",
+  "body": "Lines added since the previous scan: Free; $0 per month with a Google Account; $4.99 per month; Everything in Free and:; $19.99 per month; Expanded rate limits in Google Antigravity\nLines removed since the previous scan: Free of charge; 0 $CA/month with a Google Account; 6.99 $CA/month; Get 2x higher usage access than Free-of-charge; Everything in free and:; Get double the usage limits of Free of charge and access to more features like video generation.",
+  "url": "https://gemini.google/subscriptions/",
+  "published": "2026-12-23",
+  "first_seen": "2026-12-23",
+  "date_precision": "day",
+  "category": "pricing",
+  "source": "https://gemini.google/subscriptions/",
+  "editor": "ai",
+  "pricing": {
+   "agent": "gemini",
+   "added": [
+    "Free",
+    "$0 per month with a Google Account",
+    "$4.99 per month",
+    "Everything in Free and:",
+    "$19.99 per month",
+    "Expanded rate limits in Google Antigravity",
+    "YouTube Premium Lite individual plan included",
+    "$99.99 per month"
+   ],
+   "removed": [
+    "Free of charge",
+    "0 $CA/month with a Google Account",
+    "6.99 $CA/month",
+    "Get 2x higher usage access than Free-of-charge",
+    "Everything in free and:",
+    "Get double the usage limits of Free of charge and access to more features like video generation.",
+    "Get 200 Google Flow Credits to use across our AI creative studio to create cinematic scenes and stories with access to Gemini Omni Flash and custom tool creation.",
+    "26.99 $CA/month"
+   ],
+   "kind": "price",
+   "figures_added": [
+    "$0",
+    "$10",
+    "$19.99",
+    "$199.99",
+    "$4.99",
+    "$40",
+    "$99.99",
+    "2 tb",
+    "30 tb",
+    "4k image",
+    "4k video",
+    "5 hour"
+   ],
+   "figures_removed": [
+    "2x",
+    "4x"
+   ]
+  }
+ },
+ {
+  "id": "3ca1e10c9ec6",
+  "agent": "claude-code",
+  "title": "Claude Code 2.1.357",
+  "body": "What's changed:\n• Bug fixes and reliability improvements",
+  "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.357",
+  "published": "2026-12-23",
+  "date_precision": "day",
+  "source": "https://api.github.com/repos/anthropics/claude-code/releases/493905807",
+  "first_seen": "2026-12-23",
+  "category": "fix",
+  "headline": "Claude Code 2.1.357 brings bug fixes and reliability updates",
+  "takeaway": "Expect fewer unexpected crashes and smoother day-to-day coding sessions.",
+  "editor": "ai"
+ },
+ {
+  "id": "3c3b303a3917",
+  "agent": "codex",
+  "title": "Codex CLI 0.180.0",
+  "body": "New Features:\n• Set reasoning effort with --effort in codex exec and codex review. Local runs also support --verbosity and --reasoning-summary. (#68370, #68374, #68378)\n• Control service tier, approval reviewer, web search, and memory reads directly from local codex exec commands. (#68914, #68935, #68944, #68947)\n• Eligible workspace-write sessions now default to automatic approval review, while respecting explicit reviewer choices and managed policies. (#68884)\n• Codex can follow long-running MCP tasks to completion and display live progress in the TUI and codex exec. (#68372, #68972)\n• Start a new session, resume a thread by name or ID, or open settings while a turn is running. (#68939)\n• Open file links from either chat in split view, with local documents and media opening in their desktop apps and source locations staying in the sidebar. (#68566, #68986, #68987)\nBug Fixes:\n• Fixed /export silently omitting messages when conversation history was only partially loaded. (#68976)\n• Reopening a disconnected Cloud thread now avoids resending confirmed messages and preserves interrupted input for review. (#68767)\n• Automatic context compaction now accounts for incoming prompt text before starting a turn, reducing context overflows. (#68618)\n• Fixed Enter and Backspace not working correctly in external editors on Windows. (#68642)\n• Corrected right-to-left rendering for Markdown tables and prose containing inline hex colors. (#68760, #68908)\n• Fixed Linux sandbox permission…",
+  "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0",
+  "published": "2026-12-23",
+  "date_precision": "day",
+  "source": "https://api.github.com/repos/openai/codex/releases/493867928",
+  "first_seen": "2026-12-23",
+  "category": "feature",
+  "headline": "Codex CLI 0.180.0 adds --effort flag and live MCP task progress",
+  "takeaway": "Tune reasoning effort in codex exec and codex review, track long-running MCP tasks live, and get automatic approval reviews.",
+  "editor": "ai"
+ },
+ {
+  "id": "f157ca1599c6",
+  "agent": "gemini",
+  "title": "Antigravity CLI 1.6.3",
+  "body": "• Added /diff to --remote-agent sessions, showing All Changes for remote Git repositories and Per Turn diffs without waking a stopped environment (Commit Tree is hidden). Custom status line scripts in --remote-agent sessions now also receive the remote workspace's vcs field (for Git repositories) instead of checking the local directory.\n• Improved automatic conversation titles in local interactive sessions to use short sentence-case summaries in your message's language (previously title case), and to fall back to another model on capacity errors or timeouts when one is available. Opening messages that are only greetings, brief pleasantries, or a single non-code word without attachments are skipped and stay untitled unless renamed.\n• Improved error messages when a model is unavailable for your account or license, a TLS certificate check fails, or a request times out, instead of showing a generic error. Unavailable-model errors now stop without retrying, and print mode marks timeouts as retryable and TLS certificate or unavailable-model errors as non-retryable.\n• Improved Agent View digests to show the turn's latest error message in the Error row when available, replacing turn failed or appearing after a step- or token-limit reason.\n• Fixed a startup race where --dangerously-skip-permissions could override already-loaded admin controls or a later admin policy refresh could clear --sandbox. In --remote-agent sessions, the remote permission preset now takes precedence over both…",
+  "url": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.3",
+  "published": "2026-12-23",
+  "date_precision": "day",
+  "source": "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/493989263",
+  "first_seen": "2026-12-23",
+  "category": "feature",
+  "headline": "Antigravity CLI 1.6.3 adds /diff to --remote-agent sessions",
+  "takeaway": "Inspect remote Git diffs without waking stopped environments, plus get cleaner conversation titles and clearer error messages.",
+  "editor": "ai"
+ },
+ {
+  "id": "211c0fddfe56",
+  "agent": "claude-code",
+  "title": "Claude Code 2.1.356",
+  "body": "What's changed:\n• Bug fixes and reliability improvements",
+  "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.356",
+  "published": "2026-12-22",
+  "date_precision": "day",
+  "source": "https://api.github.com/repos/anthropics/claude-code/releases/493306597",
+  "first_seen": "2026-12-23",
+  "category": "fix",
+  "headline": "Claude Code 2.1.356 brings bug fixes and reliability updates",
+  "takeaway": "Improves overall stability for your local coding workflows.",
+  "editor": "ai"
+ },
+ {
+  "id": "c12ff020512b",
+  "agent": "gemini",
+  "title": "Antigravity App 2.43.0",
+  "body": "Enhanced file viewer, custom themes, and Remote Agents on all personal plans\nThis release adds an enhanced file viewer, custom theme plugins with /theme, plugin sync between the desktop app and Remote Agents, and Remote Agents access on all personal Google Account plans. It also starts rolling out workspace trust, internationalization, adds new Marketplace plugins, and includes 15 improvements and 4 fixes.\nImprovements:\nEnabled the enhanced file viewer in the desktop app, adding CSV and TSV table previews, offline sandboxed HTML and SVG previews with a Preview and Raw toggle, a file tree filter bar, a word-wrap toggle, and line-change indicators in the gutter.\nAdded two-way plugin sync between the desktop app and Remote Agents on the web for personal Google Accounts, syncing supported Marketplace plugin installs, enable and disable changes, and uninstalls, and sharing plugin sign-ins from Remote Agents on desktop. Newly synced plugins with local hooks pause for review before running.\nAdded workspace trust for local projects in the desktop app, rolling out gradually. Untrusted folders open in Restricted Mode and block repository-level MCP servers, hooks, custom agents, workflows, and executable plugin components until you trust them.\nAdded custom theme plugins and /theme in the desktop app so you can create and apply light and dark color palettes, syntax highlighting, and optional Home and Chat wallpapers, then switch presets under Settings > Appearance > Preset.\nExpanded…",
+  "url": "https://antigravity.google/releases?tab=hub&version=2.43.0",
+  "published": "2026-12-22",
+  "date_precision": "day",
+  "source": "https://antigravity.google/docs/changelog.md",
+  "first_seen": "2026-12-23",
+  "category": "feature",
+  "headline": "Antigravity App 2.43.0 adds enhanced file viewer and Remote Agents",
+  "takeaway": "Preview CSV, TSV, HTML, and SVG files inline, customize with /theme, and use Remote Agents on any personal Google Account plan.",
+  "editor": "ai"
+ },
+ {
+  "id": "793a6dbda166",
+  "agent": "devin",
+  "title": "Redesigned sidebar session rows and Bot avatars on Home",
+  "body": "Sidebar session rows have a cleaner layout with status, working, and stopped indicators in the leading slot, pull request and status badges at the right edge, and a trailing chevron to expand or collapse child sessions. Bot sessions on Home now display the Bot's avatar in the leading slot with live working animation and attention badges.",
+  "url": "https://docs.devin.ai/release-notes/overview",
+  "published": "2026-12-22",
+  "date_precision": "day",
+  "source": "https://docs.devin.ai/release-notes/overview.md",
+  "section": "Sessions & Workspace",
+  "first_seen": "2026-12-23",
+  "category": "feature",
+  "headline": "Devin redesigns sidebar session rows and Home bot avatars",
+  "takeaway": "Spot active, stopped, and child sessions faster with clearer status indicators and live bot animations.",
+  "editor": "ai"
+ },
+ {
+  "id": "de1be182d435",
+  "agent": "devin",
+  "title": "Preview 3D model attachments inline in chat",
+  "body": "3D model files attached in a session now render inline in the chat transcript and in the attachment tab instead of showing only a download link, with support for 16 formats including GLB, glTF, OBJ, STL, FBX, USDZ, and PLY.",
+  "url": "https://docs.devin.ai/release-notes/overview",
+  "published": "2026-12-22",
+  "date_precision": "day",
+  "source": "https://docs.devin.ai/release-notes/overview.md",
+  "section": "Sessions & Workspace",
+  "first_seen": "2026-12-23",
+  "category": "feature",
+  "headline": "Devin now previews 3D model attachments inline in chat",
+  "takeaway": "Inspect 16 3D formats like GLB, glTF, OBJ, and STL directly in the transcript without downloading them first.",
+  "editor": "ai"
+ },
+ {
+  "id": "6a94b8b75bff",
+  "agent": "devin",
+  "title": "Share your screen during Live voice calls",
+  "body": "The Live voice call bar on web now includes a Share screen toggle so you can share your screen with Devin while talking through an issue in a session.",
+  "url": "https://docs.devin.ai/release-notes/overview",
+  "published": "2026-12-22",
+  "date_precision": "day",
+  "source": "https://docs.devin.ai/release-notes/overview.md",
+  "section": "Sessions & Workspace",
+  "first_seen": "2026-12-23",
+  "category": "feature",
+  "headline": "Share your screen during Devin Live voice calls",
+  "takeaway": "Use the Share screen toggle on web to walk Devin through visual bugs or UI issues in real time.",
+  "editor": "ai"
+ },
+ {
+  "id": "9558eb5f633c",
+  "agent": "devin",
+  "title": "Search full session history with Find",
+  "body": "Opening Find in a session now loads the rest of the transcript history, including rows inside collapsed work groups, so you can search the entire session without scrolling through older messages first.",
+  "url": "https://docs.devin.ai/release-notes/overview",
+  "published": "2026-12-22",
+  "date_precision": "day",
+  "source": "https://docs.devin.ai/release-notes/overview.md",
+  "section": "Sessions & Workspace",
+  "first_seen": "2026-12-23",
+  "category": "feature",
+  "headline": "Search full Devin session history with Find",
+  "takeaway": "Find now loads the entire transcript, including collapsed work groups, so you can search older messages without scrolling.",
+  "editor": "ai"
+ },
+ {
+  "id": "6327d83f30fe",
+  "agent": "devin",
+  "title": "Reply to Devin Review findings inline",
+  "body": "Expanded findings on a pull request with a Devin session now include a Reply button to send an answer directly to that session alongside the finding context, available on findings that need attention or that Devin is actively fixing.",
+  "url": "https://docs.devin.ai/release-notes/overview",
+  "published": "2026-12-22",
+  "date_precision": "day",
+  "source": "https://docs.devin.ai/release-notes/overview.md",
+  "section": "Devin Review",
+  "first_seen": "2026-12-23",
+  "category": "feature",
+  "headline": "Reply to Devin Review findings inline on pull requests",
+  "takeaway": "Send answers directly to the active Devin session from expanded PR findings that need attention.",
+  "editor": "ai"
+ },
+ {
+  "id": "251fce187e6c",
+  "agent": "devin",
+  "title": "Devin Review status comments on Bitbucket and Azure DevOps",
+  "body": "Organizations that disable inserting the Devin Review block into pull request descriptions now receive a single Devin Review status comment that updates in place on Bitbucket Cloud, Bitbucket Data Center, and Azure DevOps pull requests.",
+  "url": "https://docs.devin.ai/release-notes/overview",
+  "published": "2026-12-22",
+  "date_precision": "day",
+  "source": "https://docs.devin.ai/release-notes/overview.md",
+  "section": "Devin Review",
+  "first_seen": "2026-12-23",
+  "category": "feature",
+  "headline": "Devin Review status comments on Bitbucket and Azure DevOps",
+  "takeaway": "Orgs that disable PR description blocks now get a single updating status comment on Bitbucket and Azure DevOps PRs.",
+  "editor": "ai"
+ },
+ {
+  "id": "37bd26df9716",
+  "agent": "devin",
+  "title": "Per-repository branch selection for Code Scans",
+  "body": "You can now choose a target Git branch when launching Code Scans from the new-scan form—with an optional Branch field for single-repository scans and a per-repository Branch control for multi-repository scans—and the v3 Code Scans creation API for organizations and enterprises now accepts a branches map per repository.",
+  "url": "https://docs.devin.ai/release-notes/overview",
+  "published": "2026-12-22",
+  "date_precision": "day",
+  "source": "https://docs.devin.ai/release-notes/overview.md",
+  "section": "Security",
+  "first_seen": "2026-12-23",
+  "category": "feature",
+  "headline": "Select target Git branches per repository for Devin Code Scans",
+  "takeaway": "Pick specific branches in the new-scan form or pass a branches map in the v3 Code Scans API.",
+  "editor": "ai"
+ },
+ {
+  "id": "aeb4302b7353",
+  "agent": "devin",
+  "title": "Select threat models when launching Red-team tests",
+  "body": "When starting a Red-team test in Security, you can now select up to 20 threat models to guide the test run.",
+  "url": "https://docs.devin.ai/release-notes/overview",
+  "published": "2026-12-22",
+  "date_precision": "day",
+  "source": "https://docs.devin.ai/release-notes/overview.md",
+  "section": "Security",
+  "first_seen": "2026-12-23",
+  "category": "feature",
+  "headline": "Select up to 20 threat models for Devin Red-team tests",
+  "takeaway": "Guide security red-team runs by choosing specific threat models when launching a test.",
+  "editor": "ai"
+ },
+ {
+  "id": "8e22a3a38362",
+  "agent": "devin",
+  "title": "Session learning toggle in Devin Oncall",
+  "body": "Organization admins can now turn per-session learning on or off from the Devin Oncall Context tab using the new Session learning toggle, and viewing the Oncall-managed ingestion automation now directs admins to Oncall settings instead of returning a generic not-found error.",
+  "url": "https://docs.devin.ai/release-notes/overview",
+  "published": "2026-12-22",
+  "date_precision": "day",
+  "source": "https://docs.devin.ai/release-notes/overview.md",
+  "section": "Automations & Devin Oncall",
+  "first_seen": "2026-12-23",
+  "category": "feature",
+  "headline": "Devin Oncall adds a per-session learning toggle",
+  "takeaway": "Org admins can enable or disable per-session learning from the Devin Oncall Context tab.",
+  "editor": "ai"
+ },
+ {
+  "id": "c1b0cd471b8c",
+  "agent": "devin",
+  "title": "Filter enterprise users by SSO identity subject in the v3 API",
+  "body": "Enterprise admins can now filter the v3 enterprise members users endpoint by SSO identity subject (idp_subject) to look up users by their identity provider identifier.",
+  "url": "https://docs.devin.ai/release-notes/overview",
+  "published": "2026-12-22",
+  "date_precision": "day",
+  "source": "https://docs.devin.ai/release-notes/overview.md",
+  "section": "Enterprise & Settings",
+  "first_seen": "2026-12-23",
+  "category": "feature",
+  "headline": "Filter Devin enterprise users by idp_subject in the v3 API",
+  "takeaway": "Enterprise admins can look up users directly by their SSO identity subject via the v3 enterprise members endpoint.",
+  "editor": "ai"
+ },
+ {
+  "id": "251de60a41ef",
+  "agent": "devin",
+  "title": "Custom email and groups claim overrides for self-serve SSO, including SAML",
+  "body": "Enterprise and team admins can now configure custom email and groups claim attribute names directly in the self-serve SSO edit sheet, with per-connection claim overrides now supported for SAML alongside OIDC and Okta.",
+  "url": "https://docs.devin.ai/release-notes/overview",
+  "published": "2026-12-22",
+  "date_precision": "day",
+  "source": "https://docs.devin.ai/release-notes/overview.md",
+  "section": "Enterprise & Settings",
+  "first_seen": "2026-12-23",
+  "category": "feature",
+  "headline": "Custom email and groups claim overrides for self-serve SSO",
+  "takeaway": "Admins can configure per-connection claim attribute names for SAML, OIDC, and Okta directly in the self-serve SSO edit sheet.",
+  "editor": "ai"
+ },
+ {
+  "id": "876e7f3d2cca",
+  "agent": "devin",
+  "title": "Save custom date ranges in Enterprise Analytics",
+  "body": "Enterprise Analytics users can now save, reapply, and delete up to 20 custom absolute date ranges or relative rolling day counts (1–365 days) inside the period selector menu, synced across sessions and preserved in shared links.",
+  "url": "https://docs.devin.ai/release-notes/overview",
+  "published": "2026-12-22",
+  "date_precision": "day",
+  "source": "https://docs.devin.ai/release-notes/overview.md",
+  "section": "Enterprise & Settings",
+  "first_seen": "2026-12-23",
+  "category": "feature",
+  "headline": "Save up to 20 custom date ranges in Devin Enterprise Analytics",
+  "takeaway": "Enterprise teams can save, reuse, and share up to 20 custom or rolling (1–365 days) analytics date ranges across sessions.",
+  "editor": "ai"
+ },
+ {
   "id": "c0baaacbd3c1",
   "agent": "claude-code",
   "title": "Claude Code pricing page text changed",
@@ -244,16 +568,16 @@
   "source": "https://x.ai/changelog/bot/rss.xml",
   "first_seen": "2026-12-21",
   "category": "feature",
-  "headline": "Point and Chat, app connecting, and bot computer",
-  "takeaway": "New",
-  "editor": "rules"
+  "headline": "Grok Bot adds @ app connecting, Erase computer, and Point and Chat",
+  "takeaway": "You can connect apps inline with @, reset your Bot's computer in Settings, and keep working in other apps while Point and Chat stays on top.",
+  "editor": "ai"
  },
  {
   "id": "f8f2674c0f87",
   "agent": "gemini",
   "title": "Gemini pricing page: price or plan figures changed",
-  "headline": "Gemini pricing page: price or plan figures changed",
-  "takeaway": "Price or plan figures changed: new: 2x, 4x, 5 household seat; gone: $10, $40, 2 tb, 30 tb. Lines added: $0/ month with a Google Account; $4.99/ month; Get 2x higher usage access than Free; Get double the usage limits…",
+  "headline": "Gemini removes $99.99 and $199.99/mo options, adds 2x and 4x usage",
+  "takeaway": "Paid plans now highlight 2x and 4x usage, 200 Google Flow Credits, and 5 household seats, while $10, $40, 2 TB, 30 TB, 4k image/video, and YouTube Premium Lite were removed.",
   "body": "Lines added since the previous scan: $0/ month with a Google Account; $4.99/ month; Get 2x higher usage access than Free; Get double the usage limits than Free and access to more features like video generation and Daily Brief.; Get 200 Google Flow Credits to use across our AI creative studio to create cinematic scenes and stories with access to Gemini Omni Flash and custom tool creation.; $19.99/ month\nLines removed since the previous scan: $0 per month with a Google Account; $4.99 per month; $19.99 per month; Expanded rate limits in Google Antigravity; YouTube Premium Lite individual plan included; $99.99 per month",
   "url": "https://gemini.google/subscriptions/",
   "published": "2026-12-20",
@@ -261,7 +585,7 @@
   "date_precision": "day",
   "category": "pricing",
   "source": "https://gemini.google/subscriptions/",
-  "editor": "pricing-watch",
+  "editor": "ai",
   "pricing": {
    "agent": "gemini",
    "added": [
@@ -364,9 +688,9 @@
   "section": "Sessions & Workspace",
   "first_seen": "2026-12-21",
   "category": "feature",
-  "headline": "Rich links in the message composer",
-  "takeaway": "URLs typed or pasted into the message composer now display as styled links with site icons, and pasting a URL over selected text wraps it as a link. Hover a labelled link to preview its destination,…",
-  "editor": "rules"
+  "headline": "Devin message composer now supports rich links",
+  "takeaway": "Pasted URLs render with site icons, pasting over text wraps it as a link, and you can preview destinations on hover or Cmd/Ctrl+click to open.",
+  "editor": "ai"
  },
  {
   "id": "4f251f3396f1",
@@ -380,9 +704,9 @@
   "section": "Devin Review",
   "first_seen": "2026-12-21",
   "category": "feature",
-  "headline": "Unresolved conversations card in the Info sidebar",
-  "takeaway": "The right-hand Info sidebar on Devin Review pull request pages now includes a collapsible Unresolved conversations card above Reviewers whenever unresolved, resolvable review threads exist, letting…",
-  "editor": "rules"
+  "headline": "Devin Review adds unresolved conversations card to Info sidebar",
+  "takeaway": "Reviewers can scan open, resolvable PR threads directly in the right-hand Info sidebar without leaving Devin Review.",
+  "editor": "ai"
  },
  {
   "id": "fa8c478a6349",
@@ -396,9 +720,9 @@
   "section": "Devin Review",
   "first_seen": "2026-12-21",
   "category": "feature",
-  "headline": "Reviewer requests on Azure DevOps in Devin Review",
-  "takeaway": "Devin Review now supports listing, requesting, and removing individual pull request reviewers on Azure DevOps pull requests, matching GitHub, GitLab, and Bitbucket.",
-  "editor": "rules"
+  "headline": "Devin Review supports Azure DevOps reviewer requests",
+  "takeaway": "You can list, request, and remove individual PR reviewers on Azure DevOps pull requests, matching GitHub, GitLab, and Bitbucket.",
+  "editor": "ai"
  },
  {
   "id": "ad3ad5d4b14f",
@@ -412,9 +736,9 @@
   "section": "Security",
   "first_seen": "2026-12-21",
   "category": "feature",
-  "headline": "Retry blocked traffic during Red Teaming scans",
-  "takeaway": "When a Red Teaming scan reports that a firewall or bot protection is blocking its traffic, the warning banner now includes an I've allowed Devin button so you can tell Devin to immediately retry the…",
-  "editor": "rules"
+  "headline": "Devin Red Teaming adds one-click retry for blocked traffic",
+  "takeaway": "When a firewall or bot protection blocks a scan, you can update your allowlist and click 'I've allowed Devin' to immediately retry the target.",
+  "editor": "ai"
  },
  {
   "id": "9095d6bc93ea",
@@ -428,9 +752,9 @@
   "section": "Security",
   "first_seen": "2026-12-21",
   "category": "feature",
-  "headline": "Ordered attack chain view for chained findings",
-  "takeaway": "Chained Security findings now display their attack path as numbered, ordered steps with each finding's severity and link, marking the current finding as the final step in the chain.",
-  "editor": "rules"
+  "headline": "Devin Security displays ordered attack chains for chained findings",
+  "takeaway": "Chained findings now show numbered attack path steps with each finding's severity and link, marking the current finding as the final step.",
+  "editor": "ai"
  },
  {
   "id": "564152c3a33d",
@@ -444,9 +768,9 @@
   "section": "Security",
   "first_seen": "2026-12-21",
   "category": "feature",
-  "headline": "Untested hosts and incomplete checks in Red Teaming results and PDF reports",
-  "takeaway": "Completed Red Teaming tests now name scoped hosts that never answered and report how many planned checks were not carried out across the scan overview, summary page, and exported PDF report.",
-  "editor": "rules"
+  "headline": "Devin Red Teaming reports untested hosts and incomplete checks",
+  "takeaway": "Completed scans now list unresponsive scoped hosts and skipped planned checks in the scan overview, summary page, and exported PDF report.",
+  "editor": "ai"
  },
  {
   "id": "01a09e911c05",
@@ -460,9 +784,9 @@
   "section": "Security",
   "first_seen": "2026-12-21",
   "category": "feature",
-  "headline": "Guided Devin session setup for custom Security connections",
-  "takeaway": "Setting up a custom Security connection now asks only for a name in the form and guides the rest of the connection setup interactively inside a Devin session.",
-  "editor": "rules"
+  "headline": "Devin guides custom Security connection setup in a session",
+  "takeaway": "Setting up a custom Security connection now only asks for a name upfront and walks you through the rest interactively inside a Devin session.",
+  "editor": "ai"
  },
  {
   "id": "3d2b38723489",
@@ -476,9 +800,9 @@
   "section": "Security",
   "first_seen": "2026-12-21",
   "category": "feature",
-  "headline": "View findings from stopped Red Teaming scans",
-  "takeaway": "Manually stopped Red Teaming scans now display all findings collected before the scan ended (unless held for review), rather than keeping findings hidden.",
-  "editor": "rules"
+  "headline": "Devin shows findings from manually stopped Red Teaming scans",
+  "takeaway": "Stopping a Red Teaming scan early now displays all findings collected before it ended, unless held for review.",
+  "editor": "ai"
  },
  {
   "id": "97385d5e6926",
@@ -492,9 +816,9 @@
   "section": "Security",
   "first_seen": "2026-12-21",
   "category": "feature",
-  "headline": "Confirmation prompt before starting a Red Teaming test without source code or credentials",
-  "takeaway": "Starting a Red Teaming test without repositories or sign-in credentials now asks for confirmation first, explaining what the test will miss and offering to go back before launching.",
-  "editor": "rules"
+  "headline": "Devin confirms before Red Teaming without code or credentials",
+  "takeaway": "Launching a Red Teaming test without repos or sign-in credentials now prompts you first, explaining what the test will miss.",
+  "editor": "ai"
  },
  {
   "id": "df19de066bbf",
@@ -508,9 +832,9 @@
   "section": "Security",
   "first_seen": "2026-12-21",
   "category": "feature",
-  "headline": "Dismissed-by attribution in the v3 findings API",
-  "takeaway": "The v3 organization and enterprise findings list endpoints now return who dismissed each finding, allowing automated reporting to distinguish human dismissals from automated ones.",
-  "editor": "rules"
+  "headline": "Devin v3 findings API returns who dismissed each finding",
+  "takeaway": "The v3 organization and enterprise findings list endpoints now include dismissed-by attribution so automated reporting can separate human from automated dismissals.",
+  "editor": "ai"
  },
  {
   "id": "acaa9d6c7692",
@@ -524,9 +848,9 @@
   "section": "Enterprise & Settings",
   "first_seen": "2026-12-21",
   "category": "feature",
-  "headline": "Enterprise role selector for organization service users",
-  "takeaway": "The Enterprise service users page now shows the optional enterprise role selector for every organization service user, allowing enterprise admins to assign custom enterprise roles regardless of AI…",
-  "editor": "rules"
+  "headline": "Devin adds enterprise role selector for organization service users",
+  "takeaway": "Enterprise admins can now assign custom enterprise roles to any organization service user regardless of AI Gateway configuration.",
+  "editor": "ai"
  },
  {
   "id": "7a835269ca50",
@@ -540,9 +864,9 @@
   "section": "Integrations & MCPs",
   "first_seen": "2026-12-21",
   "category": "feature",
-  "headline": "Actionable missing-secret guidance in the MCP server form",
-  "takeaway": "When an MCP server configuration references a secret (${...}) that has no value yet or uses an invalid secret name, the form now warns you and explains how to fix it instead of reporting that it…",
-  "editor": "rules"
+  "headline": "Devin MCP server form warns on missing or invalid secrets",
+  "takeaway": "When an MCP server references an empty or invalid ${...} secret, the form now warns you and explains how to fix it.",
+  "editor": "ai"
  },
  {
   "id": "92ea54e08bb1",
@@ -556,9 +880,9 @@
   "section": "Integrations & MCPs",
   "first_seen": "2026-12-21",
   "category": "feature",
-  "headline": "Custom hook files in plugin manifests",
-  "takeaway": "Plugin manifests (plugin.json) can now specify custom hook file paths—and optionally mark them exclusive to opt out of default hook files—so shared plugin repositories can configure Devin-specific…",
-  "editor": "rules"
+  "headline": "Devin plugin.json supports custom hook file paths",
+  "takeaway": "Shared plugin repos can specify custom hook files in plugin.json and mark them exclusive to opt out of defaults without forking.",
+  "editor": "ai"
  },
  {
   "id": "eb97a61461c9",
@@ -1584,9 +1908,9 @@
   "source": "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/482554842",
   "first_seen": "2026-12-15",
   "category": "feature",
-  "headline": "Antigravity CLI 1.5.31",
-  "takeaway": "Added /usage command support to agy acp (advertised in available_commands_update), returning live session context usage, cumulative token counts (including resumed and forked history), and refreshed…",
-  "editor": "rules"
+  "headline": "Antigravity CLI 1.5.31 adds /usage command to agy acp",
+  "takeaway": "You can check live context usage, token counts, and account quota via /usage without a model call, and /model honors per-family default effort.",
+  "editor": "ai"
  },
  {
   "id": "c8cfae59e989",
@@ -1599,9 +1923,9 @@
   "source": "https://antigravity.google/docs/changelog.md",
   "first_seen": "2026-12-15",
   "category": "feature",
-  "headline": "Antigravity App 2.41.0",
-  "takeaway": "Added manual plan and quota refresh controls to the Select plan screen, Account settings, the model selector, and quota notification cards, along with a notification when your plan updates.",
-  "editor": "rules"
+  "headline": "Antigravity App 2.41.0 adds browser launcher and manual quota refresh",
+  "takeaway": "You can launch a built-in browser from Overview, refresh plan and quota controls manually, quote inline widget text to chat, and use four new partner plugins.",
+  "editor": "ai"
  },
  {
   "id": "084776001c0c",
