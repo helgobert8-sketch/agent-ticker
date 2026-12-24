@@ -1,5 +1,107 @@
 [
  {
+  "id": "608a290d41cc",
+  "agent": "gemini",
+  "title": "Gemini pricing page text changed",
+  "headline": "Gemini pricing page text drops v2.38.0+ version note for Antigravity App",
+  "takeaway": "The pricing page text changed to remove the v2.38.0+ version requirement from the Antigravity App (desktop) API key instructions, with no price or plan changes.",
+  "body": "Lines added since the previous scan: Antigravity App (desktop): Add your key in Settings > Models > API Keys and relaunch the app. Applies to local conversations and commit message generation only (Gemini models); cloud conversations and other features continue using your Antigravity plan. Refer to Bring your own Gemini API key for setup steps and limitations.\nLines removed since the previous scan: Antigravity App (desktop, v2.38.0+): Add your key in Settings > Models > API Keys and relaunch the app. Applies to local conversations and commit message generation only (Gemini models); cloud conversations and other features continue using your Antigravity plan. Refer to Bring your own Gemini API key for setup steps and limitations.",
+  "url": "https://antigravity.google/docs/plans.md",
+  "published": "2026-12-24",
+  "first_seen": "2026-12-24",
+  "date_precision": "day",
+  "category": "pricing",
+  "source": "https://antigravity.google/docs/plans.md",
+  "editor": "ai",
+  "pricing": {
+   "agent": "gemini",
+   "added": [
+    "Antigravity App (desktop): Add your key in Settings > Models > API Keys and relaunch the app. Applies to local conversations and commit message generation only (Gemini models); cloud conversations and other features continue using your Antigravity plan. Refer to Bring your own Gemini API key for setup steps and limitations."
+   ],
+   "removed": [
+    "Antigravity App (desktop, v2.38.0+): Add your key in Settings > Models > API Keys and relaunch the app. Applies to local conversations and commit message generation only (Gemini models); cloud conversations and other features continue using your Antigravity plan. Refer to Bring your own Gemini API key for setup steps and limitations."
+   ],
+   "kind": "text",
+   "figures_added": [],
+   "figures_removed": []
+  }
+ },
+ {
+  "id": "04025ad292e9",
+  "agent": "devin",
+  "title": "Devin pricing page text changed",
+  "headline": "Devin pricing page text changed",
+  "takeaway": "Text change only: no price or plan figure was added to or removed from the page. Lines added: - Use your ChatGPT plan; Free offer; Free with ChatGPTFree; $0· No card needed.",
+  "body": "Lines added since the previous scan: - Use your ChatGPT plan; Free offer; Free with ChatGPTFree; $0· No card needed; Devin powered by ChatGPT plan; $200 Cloud credit for 30 days",
+  "url": "https://devin.ai/pricing",
+  "published": "2026-12-24",
+  "first_seen": "2026-12-24",
+  "date_precision": "day",
+  "category": "pricing",
+  "source": "https://devin.ai/pricing",
+  "editor": "pricing-watch",
+  "pricing": {
+   "agent": "devin",
+   "added": [
+    "- Use your ChatGPT plan",
+    "Free offer",
+    "Free with ChatGPTFree",
+    "$0· No card needed",
+    "Devin powered by ChatGPT plan",
+    "$200 Cloud credit for 30 days"
+   ],
+   "removed": [],
+   "kind": "text",
+   "figures_added": [],
+   "figures_removed": []
+  }
+ },
+ {
+  "id": "593d66e25600",
+  "agent": "claude-code",
+  "title": "Claude Code 2.1.358",
+  "body": "What's changed:\n• Windows: Improved auto mode to check an rm in Git Bash whose target isn't written out, such as cd out && rm -rf , instead of asking or refusing",
+  "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.358",
+  "published": "2026-12-24",
+  "date_precision": "day",
+  "source": "https://api.github.com/repos/anthropics/claude-code/releases/495551376",
+  "first_seen": "2026-12-24",
+  "category": "feature",
+  "headline": "Claude Code 2.1.358",
+  "takeaway": "Windows: Improved auto mode to check an rm in Git Bash whose target isn't written out, such as cd out && rm -rf , instead of asking or refusing",
+  "editor": "rules"
+ },
+ {
+  "id": "bc3f94409a8f",
+  "agent": "gemini",
+  "title": "Antigravity CLI 1.6.4",
+  "body": "• Added an opt-in Terminal Title setting in /config (terminalTitle in settings.json, off by default) to show Agent status, Session name, and Project (or the workspace folder name for the default project) in your terminal tab title without writing a script. Toggling options with Space previews the title live until you save with Enter or cancel with Esc, and custom title scripts still take precedence (including when paused with /title off).\n• Added a Show Headless Sessions setting in /config (showHeadlessSessions in settings.json, on by default) to control whether headless CLI runs (-p and --input-format stream-json) appear in /resume and Agent View before you resume them interactively, while keeping exact /resume <id> and --continue unfiltered. Unresumed headless runs are now also always excluded from @conversation: completions, session/list in agy acp, and conversation search, even when the setting is on (applies to runs started in 1.6.4 or later).\n• Added mouse click support for ask_question prompts in full screen (altscreen) rendering mode, so unmodified left clicks activate options, scroll overflow indicators, and actionable footer hints with hover highlighting. Clicking a single-select option advances or submits right away (matching number keys), clicking a multi-select option toggles it, and dragging still selects text; inline mode and the subagent detail view stay keyboard-only.\n• Changed model.id in the JSON passed to custom status line and terminal title scripts to…",
+  "url": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.4",
+  "published": "2026-12-24",
+  "date_precision": "day",
+  "source": "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/495617225",
+  "first_seen": "2026-12-24",
+  "category": "feature",
+  "headline": "Antigravity CLI 1.6.4",
+  "takeaway": "Added an opt-in Terminal Title setting in /config (terminalTitle in settings.json, off by default) to show Agent status, Session name, and Project (or the workspace folder name for the default…",
+  "editor": "rules"
+ },
+ {
+  "id": "4a48bd7f921e",
+  "agent": "gemini",
+  "title": "Antigravity App 2.43.1",
+  "body": "Restores the Language setting in Appearance for returning signed-in users.\nThis release fixes an issue where returning signed-in users could miss the Language menu under Settings > Appearance until signing out and back in.\nFixes:\nRestores the Settings > Appearance > Language menu after sign-in and late configuration updates without requiring a restart or re-authentication.",
+  "url": "https://antigravity.google/releases?tab=app&version=2.43.1",
+  "published": "2026-12-24",
+  "date_precision": "day",
+  "source": "https://antigravity.google/docs/changelog.md",
+  "first_seen": "2026-12-24",
+  "category": "feature",
+  "headline": "Antigravity App 2.43.1",
+  "takeaway": "Restores the Language setting in Appearance for returning signed-in users.",
+  "editor": "rules"
+ },
+ {
   "id": "d27e0d766b67",
   "agent": "gemini",
   "title": "Gemini pricing page: price or plan figures changed",
@@ -100,6 +202,21 @@
   "headline": "Antigravity CLI 1.6.3 adds /diff to --remote-agent sessions",
   "takeaway": "Inspect remote Git diffs without waking stopped environments, plus get cleaner conversation titles and clearer error messages.",
   "editor": "ai"
+ },
+ {
+  "id": "671f83898b8d",
+  "agent": "gemini",
+  "title": "Antigravity App 2.43.0",
+  "body": "Enhanced file viewer, custom themes, and Remote Agents on all personal plans\nThis release adds an enhanced file viewer, custom theme plugins with /theme, plugin sync between the desktop app and Remote Agents, and Remote Agents access on all personal Google Account plans. It also starts rolling out workspace trust, internationalization, adds new Marketplace plugins, and includes 15 improvements and 4 fixes.\nImprovements:\nEnabled the enhanced file viewer in the desktop app, adding CSV and TSV table previews, offline sandboxed HTML and SVG previews with a Preview and Raw toggle, a file tree filter bar, a word-wrap toggle, and line-change indicators in the gutter.\nAdded two-way plugin sync between the desktop app and Remote Agents on the web for personal Google Accounts, syncing supported Marketplace plugin installs, enable and disable changes, and uninstalls, and sharing plugin sign-ins from Remote Agents on desktop. Newly synced plugins with local hooks pause for review before running.\nAdded workspace trust for local projects in the desktop app, rolling out gradually. Untrusted folders open in Restricted Mode and block repository-level MCP servers, hooks, custom agents, workflows, and executable plugin components until you trust them.\nAdded custom theme plugins and /theme in the desktop app so you can create and apply light and dark color palettes, syntax highlighting, and optional Home and Chat wallpapers, then switch presets under Settings > Appearance > Preset.\nExpanded…",
+  "url": "https://antigravity.google/releases?tab=app&version=2.43.0",
+  "published": "2026-12-22",
+  "date_precision": "day",
+  "source": "https://antigravity.google/docs/changelog.md",
+  "first_seen": "2026-12-24",
+  "category": "feature",
+  "headline": "Antigravity App 2.43.0",
+  "takeaway": "Added two-way plugin sync between the desktop app and Remote Agents on the web for personal Google Accounts, syncing supported Marketplace plugin installs, enable and disable changes, and…",
+  "editor": "rules"
  },
  {
   "id": "211c0fddfe56",
@@ -982,6 +1099,36 @@
   }
  },
  {
+  "id": "053e4b9e0f47",
+  "agent": "gemini",
+  "title": "Antigravity App 2.42.0",
+  "body": "Sectioned settings, browser picker Add to Chat, and image pinch zoom\nThis release adds sectioned settings organized into Preferences, Agent, and System, Add to Chat context from the built-in browser picker, trackpad pinch zoom on images, interactive in-chat automation cards, and sixteen new partner plugins in the Marketplace. It also improves Review Changes and conversation switching speed, hardens browser safety and enterprise permission policies, and includes 17 improvements and 21 fixes.\nImprovements:\nSettings are now organized into Preferences, Agent, and System sections with dedicated Voice and Permissions screens, consolidating desktop controls into General.\nChoosing a page element with the built-in browser picker now lets you send its context straight to the chat composer with Add to Chat alongside leaving a page comment.\nImages in the full-screen lightbox and side-panel file or artifact previews now support cursor-anchored trackpad pinch zoom, two-finger wheel panning while zoomed, and keyboard zoom controls.\nScheduled automations referenced in chat now appear as interactive cards showing their schedule, timezone, and model, with a direct link to the automation details page and an inline Enable button for disabled local automations.\nYour plan and quota status now refreshes automatically when returning to the app and every 5 seconds while the model selector or Account and Models & Usage settings are open, and onboarding pre-selects your plan when only one option is…",
+  "url": "https://antigravity.google/releases?tab=app&version=2.42.0",
+  "published": "2026-12-17",
+  "date_precision": "day",
+  "source": "https://antigravity.google/docs/changelog.md",
+  "first_seen": "2026-12-24",
+  "category": "feature",
+  "headline": "Antigravity App 2.42.0",
+  "takeaway": "Sectioned settings, browser picker Add to Chat, and image pinch zoom",
+  "editor": "rules"
+ },
+ {
+  "id": "f8cb2f6db888",
+  "agent": "gemini",
+  "title": "Antigravity App 2.41.3",
+  "body": "Restores inline HTML and artifact previews in the desktop app\nRestores inline HTML and artifact previews in the Antigravity desktop app.\nFixes:\nFixed an issue where inline HTML and artifact previews could be disabled for enterprise users in the desktop app.",
+  "url": "https://antigravity.google/releases?tab=app&version=2.41.3",
+  "published": "2026-12-17",
+  "date_precision": "day",
+  "source": "https://antigravity.google/docs/changelog.md",
+  "first_seen": "2026-12-24",
+  "category": "feature",
+  "headline": "Antigravity App 2.41.3",
+  "takeaway": "Restores inline HTML and artifact previews in the desktop app",
+  "editor": "rules"
+ },
+ {
   "id": "e481761b61eb",
   "agent": "gemini",
   "title": "Antigravity App 2.41.3",
@@ -1557,6 +1704,36 @@
   "editor": "ai"
  },
  {
+  "id": "9d85f20aff91",
+  "agent": "gemini",
+  "title": "Antigravity App 2.41.2",
+  "body": "Fixes an issue that could cause unexpected sign-outs\nAntigravity App 2.41.2 fixes an issue that could unexpectedly sign users out of active sessions.\nFixes:\nFixed an issue that could cause unexpected \"Authentication expired\" errors and sign-outs during active sessions.",
+  "url": "https://antigravity.google/releases?tab=app&version=2.41.2",
+  "published": "2026-12-15",
+  "date_precision": "day",
+  "source": "https://antigravity.google/docs/changelog.md",
+  "first_seen": "2026-12-24",
+  "category": "feature",
+  "headline": "Antigravity App 2.41.2",
+  "takeaway": "Fixes an issue that could cause unexpected sign-outs",
+  "editor": "rules"
+ },
+ {
+  "id": "fc3e6c4ca4ef",
+  "agent": "gemini",
+  "title": "Antigravity App 2.41.1",
+  "body": "Manual plan refresh, Overview browser launcher, and new partner plugins\nThis release adds manual plan and quota refresh across settings and menus, a built-in browser launcher in the Overview panel, and four new partner plugins in the Marketplace. It also enforces enterprise browser URL allowlists, adds Add to Chat quoting in inline widgets, and reduces background disk writes. Includes 13 improvements and 26 fixes.\nImprovements:\nAdded manual plan and quota refresh controls to the Select plan screen, Account settings, the model selector, and quota notification cards, along with a notification when your plan updates.\nAdded a built-in browser launcher directly in the Overview panel alongside Review, Files, Terminal, and Plugins.\nEnabled opening the side panel directly from the top-right toggle on the new conversation screen.\nEnabled selecting text inside inline interactive widgets in chat messages and quoting it into your next prompt with Add to Chat.\nAdded a Reveal button next to Download when opening a local binary or Office file that cannot be previewed, letting you open it in your system file manager.\nAdded a dialog when composer file or folder upload limits are exceeded that explains the exact limits and offers a direct option to continue with the Google Drive plugin.\nUpdated plugin links in chat to open the plugin's detail dialog over the conversation instead of navigating away.\nEnforced enterprise organization browser URL allowlists across built-in browser navigation,…",
+  "url": "https://antigravity.google/releases?tab=app&version=2.41.1",
+  "published": "2026-12-15",
+  "date_precision": "day",
+  "source": "https://antigravity.google/docs/changelog.md",
+  "first_seen": "2026-12-24",
+  "category": "feature",
+  "headline": "Antigravity App 2.41.1",
+  "takeaway": "Added manual plan and quota refresh controls to the Select plan screen, Account settings, the model selector, and quota notification cards, along with a notification when your plan updates.",
+  "editor": "rules"
+ },
+ {
   "id": "a35b2bff1418",
   "agent": "grok",
   "title": "Apple Watch app and Similar products",
@@ -1928,6 +2105,21 @@
   "editor": "ai"
  },
  {
+  "id": "9c61bdbb3ecb",
+  "agent": "gemini",
+  "title": "Antigravity App 2.40.1",
+  "body": "Reduces excessive background disk writes.\nThis releases reduces background disk I/O during active sessions and long-running background commands.\nFixes:\nFixed log file rewriting on every update by appending background command logs incrementally.\nFixed redundant local database writes by skipping writes when conversation step state has not changed.",
+  "url": "https://antigravity.google/releases?tab=app&version=2.40.1",
+  "published": "2026-12-14",
+  "date_precision": "day",
+  "source": "https://antigravity.google/docs/changelog.md",
+  "first_seen": "2026-12-24",
+  "category": "feature",
+  "headline": "Antigravity App 2.40.1",
+  "takeaway": "Reduces excessive background disk writes.",
+  "editor": "rules"
+ },
+ {
   "id": "084776001c0c",
   "agent": "grok",
   "title": "Apps, Outlook mail routines, and OneNote",
@@ -2292,6 +2484,21 @@
   "headline": "Antigravity CLI adds bundled Python fallback for local MCP servers",
   "takeaway": "Local MCP servers in Marketplace plugins now fall back to a bundled Python runtime if none is on PATH, and context usage shows as a percentage.",
   "editor": "ai"
+ },
+ {
+  "id": "6df37ed53148",
+  "agent": "gemini",
+  "title": "Antigravity App 2.40.0",
+  "body": "Built-in browser tab mute toggle, scroll to top, and new partner plugins\nThis release adds a mute toggle for built-in browser tabs, a scroll to top button for long conversations, and seven new partner plugins in the Marketplace. It also adds expanded enterprise admin controls and automatic remote SSH server upgrades, and includes 10 improvements and 24 fixes.\nImprovements:\nAdded a mute toggle button in the built-in browser tab strip and a right-click Mute Tab option to mute or unmute audio.\nAdded a floating scroll to top button in long conversations once you scroll up, letting you jump straight back to the opening prompt.\nUpdated plugin entries in the sidebar to appear inline under the Plugins item with a hover collapse toggle beside its options menu.\nCapped the height of large square and portrait images embedded in chat responses so they fit cleanly inside the conversation view.\nImproved diff tab loading so heavily rewritten files open significantly faster.\nUpdated Marketplace plugin upgrades to keep installed plugins enabled automatically when their hooks, MCP variables, and sidecar permissions have not changed, and only pause for review when new permissions are declared.\nEnforced enterprise organization policies and MDM settings that disable browser access so they immediately disable the built-in browser and browser agent.\nEnforced organization admin policies for Remote Control, remote agents, remote permission presets, and allowed models in Antigravity.\nAdded automatic…",
+  "url": "https://antigravity.google/releases?tab=app&version=2.40.0",
+  "published": "2026-12-11",
+  "date_precision": "day",
+  "source": "https://antigravity.google/docs/changelog.md",
+  "first_seen": "2026-12-24",
+  "category": "feature",
+  "headline": "Antigravity App 2.40.0",
+  "takeaway": "Added a mute toggle button in the built-in browser tab strip and a right-click Mute Tab option to mute or unmute audio.",
+  "editor": "rules"
  },
  {
   "id": "a744da0b1063",
@@ -3411,6 +3618,21 @@
   "editor": "ai"
  },
  {
+  "id": "2e191e4e44e8",
+  "agent": "gemini",
+  "title": "Antigravity App 2.39.0",
+  "body": "Conversation forking, personal Gemini API keys, redesigned sidebar, and consolidated permissions\nThis release introduces local conversation forking, personal Gemini API key support, a redesigned left sidebar, Settings Search, and a consolidated Request Review permission preset. It also adds desktop tools for remote conversations, Agent Plugins 1.1.0 support, built-in browser Save Image, OpenTelemetry export, and enterprise MCP Store allowlists, and includes 23 improvements and 21 fixes.\nImprovements:\nEnabled conversation forking for local desktop conversations. Open Fork Conversation on any completed turn, or select Fork from the conversation header or left sidebar menu, to choose Fork in Current Folder or Fork in New Git Worktree (for Git repositories), with a Forked from banner to return to or compare side by side with the original conversation.\nEnabled personal Gemini API keys in Settings under Models > API Keys on personal Google Accounts, letting you route local conversations and commit message generation directly through the Gemini Developer API after relaunching the app.\nConsolidated the Default and Request Review permission presets into a single default Request Review preset alongside Auto and Turbo, running commands inside the terminal sandbox when available and asking before sensitive operations (or before every command when the sandbox is unavailable).\nEnabled the redesigned left sidebar with status-based conversation grouping by default, a Pinned section for…",
+  "url": "https://antigravity.google/releases?tab=app&version=2.39.0",
+  "published": "2026-12-08",
+  "date_precision": "day",
+  "source": "https://antigravity.google/docs/changelog.md",
+  "first_seen": "2026-12-24",
+  "category": "feature",
+  "headline": "Antigravity App 2.39.0",
+  "takeaway": "Conversation forking, personal Gemini API keys, redesigned sidebar, and consolidated permissions",
+  "editor": "rules"
+ },
+ {
   "id": "69cd7f8c460a",
   "agent": "grok",
   "title": "In-chat cart, flight details, and Connect apps",
@@ -4483,6 +4705,21 @@
   "editor": "ai"
  },
  {
+  "id": "461cf146c58a",
+  "agent": "gemini",
+  "title": "Antigravity App 2.38.0",
+  "body": "Continuing automations, account privacy toggle, and context quota indicator\nThis release lets scheduled automations continue in the same conversation, adds a Hide name and email toggle for screen-sharing, and enables the context and quota indicator setting on personal plans. It also adds built-in browser tab muting and per-site cookie controls, and includes 12 improvements and 22 fixes.\nImprovements:\nEnabled scheduled automations on your computer to continue in the same conversation across runs instead of starting a new one each time. Choose Same conversation each run or New conversation each run in the Runs in dropdown when creating or editing an automation.\nAdded a Hide name and email toggle in Settings under Account to mask your display name, email address, and profile photo across Antigravity when screen-sharing or streaming.\nAdded a toggle for the message box context and quota indicator in Settings under Appearance and Advanced Settings. The toggle is available by default on personal plans and stays off until you enable it.\nMuted built-in browser tabs opened by an agent by default, and automatically muted user-opened tabs while an agent step is actively running on them.\nAdded support in Settings under Browser for listing cookies by site, deleting cookies for an individual site, and clearing all built-in browser data for the signed-in account.\nUpdated large-file attachments so dragging, pasting, or picking a local file larger than the attachment size limit inserts it as…",
+  "url": "https://antigravity.google/releases?tab=app&version=2.38.0",
+  "published": "2026-12-03",
+  "date_precision": "day",
+  "source": "https://antigravity.google/docs/changelog.md",
+  "first_seen": "2026-12-24",
+  "category": "feature",
+  "headline": "Antigravity App 2.38.0",
+  "takeaway": "Added a Hide name and email toggle in Settings under Account to mask your display name, email address, and profile photo across Antigravity when screen-sharing or streaming.",
+  "editor": "rules"
+ },
+ {
   "id": "c8b593250849",
   "agent": "grok",
   "title": "Pages updates, routine dialog, and saved logins",
@@ -5394,6 +5631,21 @@
   "editor": "ai"
  },
  {
+  "id": "01c18dcb674f",
+  "agent": "gemini",
+  "title": "Antigravity App 2.37.0",
+  "body": "Model selector upgrade prompts and drag-in links and conversations\nThis release adds plan upgrade prompts to the model selector and resolves links and conversations you drag into the message box. It includes 4 improvements and 7 fixes.\nImprovements:\nUpdated the model selector to group models that are not included in your current plan under an upgrade prompt and show your current plan with an upgrade button in its footer. This appears only on plans that have an upgrade available.\nUpdated the View Usage panel in the model selector to highlight any quota with 20% or less remaining, and to show an upgrade option when a quota is running low on plans that have an upgrade available.\nUpdated dragged links in the message box to show their titles the same way pasted links do, and added support for dragging a conversation from the sidebar into the message box to mention it.\nStopped suggesting plugins on the home screen or offering to add them from chat when an organization administrator disables the Marketplace, and updated plugin suggestions in chat to explain why they are unavailable.\nFixes:\nFixed an issue where conversations with a very large number of artifact files could stall for several seconds before every turn.\nFixed an issue where pressing Send or Stop right after speaking quickly could cut the last word or two from your dictated prompt.\nFixed an issue where the agent's reply could stay hidden inside the collapsed Worked for section when an MCP App appeared at the end of the…",
+  "url": "https://antigravity.google/releases?tab=app&version=2.37.0",
+  "published": "2026-11-30",
+  "date_precision": "day",
+  "source": "https://antigravity.google/docs/changelog.md",
+  "first_seen": "2026-12-24",
+  "category": "feature",
+  "headline": "Antigravity App 2.37.0",
+  "takeaway": "Model selector upgrade prompts and drag-in links and conversations",
+  "editor": "rules"
+ },
+ {
   "id": "6764d34eb55c",
   "agent": "grok",
   "title": "Events, routines that buy, and broker opt-outs",
@@ -5842,6 +6094,21 @@
   "editor": "ai"
  },
  {
+  "id": "75ea43103c68",
+  "agent": "gemini",
+  "title": "Antigravity App 2.36.0",
+  "body": "Floating composer in maximized panels, Auto mode edits, and voice context\nThis release adds a floating composer with live status inside maximized side panels, expands Auto mode to approve safe file edits outside your current project, and carries spoken context from ended voice calls into local conversations. It includes 13 improvements and 26 fixes.\nImprovements:\nAdded a floating composer pill at the bottom of maximized side panels with a live status bar showing agent progress, unread replies, and saved drafts; expand it to send follow-ups or start dictation without leaving the maximized view.\nExpanded Auto mode to automatically approve safe file edits in other version-controlled repositories and non-replacing file additions outside your current project without prompting for confirmation.\nCarried spoken context from live voice calls that end before handoff into the local conversation so the agent remembers what you discussed.\nAdded discovery for custom skills stored in ~/.agents/skills, with skills in ~/.gemini taking precedence if two skills share the same name.\nKept disabled plugin and Marketplace controls visible in Customizations as grayed-out options with an explanation tooltip when an organization administrator turns them off, while built-in plugins continue to work.\nEnabled authorizing cloud automations for remote agents directly from the desktop app using a Google sign-in prompt that opens in your system browser.\nOrganized app logo menu actions on Windows and Linux…",
+  "url": "https://antigravity.google/releases?tab=app&version=2.36.0",
+  "published": "2026-11-27",
+  "date_precision": "day",
+  "source": "https://antigravity.google/docs/changelog.md",
+  "first_seen": "2026-12-24",
+  "category": "feature",
+  "headline": "Antigravity App 2.36.0",
+  "takeaway": "Added a floating composer pill at the bottom of maximized side panels with a live status bar showing agent progress, unread replies, and saved drafts; expand it to send follow-ups or start dictation…",
+  "editor": "rules"
+ },
+ {
   "id": "bed986ae8a49",
   "agent": "gemini",
   "title": "Antigravity App 2.36.0",
@@ -6240,6 +6507,21 @@
   "editor": "ai"
  },
  {
+  "id": "4f0a4da30562",
+  "agent": "gemini",
+  "title": "Antigravity App 2.35.2",
+  "body": "Switch models while a turn is running\nThis release lets you change the selected model while a conversation turn is running, with a tooltip clarifying when the change takes effect. It includes 1 fix.\nFixes:\nFixed an issue where the model selector was locked while a turn was running, preventing you from switching models before sending a /btw side question or follow-up message. The selector now stays interactive with a tooltip noting when the change takes effect.",
+  "url": "https://antigravity.google/releases?tab=app&version=2.35.2",
+  "published": "2026-11-25",
+  "date_precision": "day",
+  "source": "https://antigravity.google/docs/changelog.md",
+  "first_seen": "2026-12-24",
+  "category": "feature",
+  "headline": "Antigravity App 2.35.2",
+  "takeaway": "Switch models while a turn is running",
+  "editor": "rules"
+ },
+ {
   "id": "0f7c8e35b2d5",
   "agent": "codex",
   "title": "ChatGPT for iOS",
@@ -6474,6 +6756,21 @@
   "headline": "MCP server skills (beta) and PreSkillShellCommand hook",
   "takeaway": "You can now invoke skills from MCP servers via server:skill in the / menu and block inline shell commands in skills using PreSkillShellCommand.",
   "editor": "ai"
+ },
+ {
+  "id": "116dfcb7fa65",
+  "agent": "gemini",
+  "title": "Antigravity App 2.35.1",
+  "body": "Resume conversations after restart, auto-opening plugin panels, and compressed diagnostic uploads\nThis release automatically resumes active conversations after an app restart or update, opens plugin panel links directly in the side panel, and compresses background diagnostic uploads to reduce upload bandwidth while capping upload batch sizes. It includes 2 improvements and 1 fix.\nImprovements:\nAdded automatic resumption on startup for active conversations interrupted by an app restart or update.\nUpdated plugin panel links in live agent replies to open their view automatically in the side panel.\nFixes:\nFixed an issue where background diagnostic uploads were sent uncompressed and without a batch size limit, using more upload bandwidth than necessary and causing oversized batches to fail.",
+  "url": "https://antigravity.google/releases?tab=app&version=2.35.1",
+  "published": "2026-11-24",
+  "date_precision": "day",
+  "source": "https://antigravity.google/docs/changelog.md",
+  "first_seen": "2026-12-24",
+  "category": "feature",
+  "headline": "Antigravity App 2.35.1",
+  "takeaway": "Added automatic resumption on startup for active conversations interrupted by an app restart or update.",
+  "editor": "rules"
  },
  {
   "id": "2f1a866416f9",
@@ -6790,6 +7087,21 @@
   "editor": "ai"
  },
  {
+  "id": "a581cf82c93a",
+  "agent": "gemini",
+  "title": "Antigravity App 2.35.0",
+  "body": "Unlimited conversation history, Conversation Management API, and HTML artifact search\nThis release keeps your local conversation history unlimited by default, offers a conversation management API for agents to create and manage Antigravity conversations, and adds Cmd+F search inside full-page HTML artifacts. It includes 20 improvements and 19 fixes.\nImprovements:\nAntigravity now keeps your local conversation history unlimited by default instead of pruning older conversations after 500.\nAgents, scripts, plugins, and automations can now use the built-in Conversation Management API and conversations skill to create, list, inspect, rename, pin, star, archive, tag, group, and delete local Antigravity conversations.\nThe message box now places the Environment selector ahead of Project and Branch, putting SSH Host directly in the environment menu and scoping project lists with cloning submenus when remote agents are enabled.\nAuto permission mode now approves file reads outside your current project automatically while keeping sensitive configuration directories protected.\nPermission prompts for writing files outside your project now suggest directory scopes instead of single files, and bold target paths and patterns for faster scanning.\nYou can now search inside full-page HTML artifacts with Cmd+F (Ctrl+F on Windows and Linux), complete with match highlighting and navigation.\nMarkdown and plain-text file tabs now include a per-tab RTL text direction toggle in the header for reading…",
+  "url": "https://antigravity.google/releases?tab=app&version=2.35.0",
+  "published": "2026-11-23",
+  "date_precision": "day",
+  "source": "https://antigravity.google/docs/changelog.md",
+  "first_seen": "2026-12-24",
+  "category": "feature",
+  "headline": "Antigravity App 2.35.0",
+  "takeaway": "You can now search inside full-page HTML artifacts with Cmd+F (Ctrl+F on Windows and Linux), complete with match highlighting and navigation.",
+  "editor": "rules"
+ },
+ {
   "id": "007fe471e06e",
   "agent": "grok",
   "title": "Library search, photo markup, and bulk approvals",
@@ -7052,6 +7364,21 @@
   "headline": "Antigravity CLI 1.5.14 adds /thinking and remote --mode plan",
   "takeaway": "Stream live thinking with /thinking, track /swarm board progress, and review plans before edits in --remote-agent sessions via --mode plan.",
   "editor": "ai"
+ },
+ {
+  "id": "057ca3ee0eae",
+  "agent": "gemini",
+  "title": "Antigravity App 2.34.0",
+  "body": "Gemini 4 Neon, MCP Apps, and more\nThis release brings MCP App support and Gemini 4 Neon to eligible paid consumer plans. It includes 15 improvements and 24 fixes.\nImprovements:\nGemini 4 Neon and Orchestrator (Neon) are now available for eligible paid consumer plans, and Gemini 4 Neon is available with Gemini API keys and Application Default Credentials. Enterprise and Application Default Credentials accounts also now support the Orchestrator.\nYou can now choose whether Enter or Ctrl+Enter (Cmd+Enter on macOS) sends messages under Settings > General > Input Box.\nYou can now start a side question directly from selected output in the integrated terminal using Cmd+E (Ctrl+E on Windows and Linux) or the selection popup.\nDiff views now use a single-column line-number gutter with color-coded change strips, giving code more horizontal room before wrapping.\nYou can now drag conversation tabs from the side panel directly into the message box to reference them in a prompt.\nURLs typed or pasted into the message box are now automatically formatted as interactive links.\nSelecting a skill pill in a conversation now opens its skill definition file in the side panel.\nThe Antigravity Dock icon now adapts to Dark Mode and tinted icon styles on macOS 26 and later.\nAdded Clerk, Docusign, and TestMu AI partner plugins to the Marketplace.\nThe Installed tab in Customizations now shows the first two bundles above a See more toggle so your plugins stay near the top.\nSign out buttons for plugin…",
+  "url": "https://antigravity.google/releases?tab=app&version=2.34.0",
+  "published": "2026-11-20",
+  "date_precision": "day",
+  "source": "https://antigravity.google/docs/changelog.md",
+  "first_seen": "2026-12-24",
+  "category": "feature",
+  "headline": "Antigravity App 2.34.0",
+  "takeaway": "You can now choose whether Enter or Ctrl+Enter (Cmd+Enter on macOS) sends messages under Settings > General > Input Box.",
+  "editor": "rules"
  },
  {
   "id": "9b0ee5ac43b4",
@@ -8645,6 +8972,21 @@
   "editor": "ai"
  },
  {
+  "id": "44050ebab5f7",
+  "agent": "gemini",
+  "title": "Antigravity App 2.33.0",
+  "body": "Connect over SSH and GitHub pull request integration\nThis release adds SSH host connections for running projects and agents on remote Linux machines, along with live GitHub pull request status pills, hover cards, and an Overview Pull Requests section. It also brings in-page Cmd/Ctrl+F search to the built-in browser and opens /swarm and UI plugin panels to business and enterprise accounts. It includes 16 improvements and 21 fixes.\nImprovements:\nYou can now connect the Antigravity App to a remote 64-bit Linux machine over SSH from the sidebar, the project menu (SSH Host...), or the command palette (Connect to SSH Host...). Antigravity installs its remote server automatically over OpenSSH using your ~/.ssh/config so projects, Git worktrees, agents, and terminals run on the host and keep working even after you close the window.\nGitHub pull request links in chat and URL artifact cards now render as live status pills with hover cards, alongside a new Pull Requests section in the Overview panel and an optional conversation sidebar indicator.\nFinished /btw side-question answers now include an Insert into main conversation action, and you can start a side question from selected subagent text or promote a subagent tab to Full View when running /btw.\nYou can now search within pages in the built-in browser with Cmd/Ctrl+F from either the browser toolbar or the page itself, while web apps with their own search keep handling the shortcut.\nYou can now choose the Nord dark theme and…",
+  "url": "https://antigravity.google/releases?tab=app&version=2.33.0",
+  "published": "2026-11-17",
+  "date_precision": "day",
+  "source": "https://antigravity.google/docs/changelog.md",
+  "first_seen": "2026-12-24",
+  "category": "feature",
+  "headline": "Antigravity App 2.33.0",
+  "takeaway": "You can now connect the Antigravity App to a remote 64-bit Linux machine over SSH from the sidebar, the project menu (SSH Host...), or the command palette (Connect to SSH Host...). Antigravity…",
+  "editor": "rules"
+ },
+ {
   "id": "8753b2b1d09e",
   "agent": "grok",
   "title": "Grok Build for iOS 1.19.0",
@@ -8953,6 +9295,21 @@
   "headline": "Codex CLI 0.169.1 maintenance release",
   "takeaway": "No verified release highlights are listed for this update; check the full GitHub compare link for details.",
   "editor": "ai"
+ },
+ {
+  "id": "fd20235d5c14",
+  "agent": "gemini",
+  "title": "Antigravity App 2.32.2",
+  "body": "Multi-turn /btw side-question tabs and diagnostic logging fix\nThis release brings multi-turn /btw side-question tabs with read-only tool access to the Antigravity App and fixes an issue that could truncate diagnostic logs. It includes 1 improvement and 1 fix.\nImprovements:\nSide questions (/btw) now open in a dedicated Side Question tab in the side panel where you can ask multi-turn follow-up questions and let the agent read files, search your workspace, and run read-only commands without interrupting the main conversation.\nFixes:\nFixed an issue that could truncate diagnostic logs.",
+  "url": "https://antigravity.google/releases?tab=app&version=2.32.2",
+  "published": "2026-11-16",
+  "date_precision": "day",
+  "source": "https://antigravity.google/docs/changelog.md",
+  "first_seen": "2026-12-24",
+  "category": "feature",
+  "headline": "Antigravity App 2.32.2",
+  "takeaway": "Multi-turn /btw side-question tabs and diagnostic logging fix",
+  "editor": "rules"
  },
  {
   "id": "66567763abbb",
@@ -9428,6 +9785,36 @@
   "category": "feature",
   "headline": "Antigravity CLI 1.5.9",
   "takeaway": "Added the run_workflow tool for everyone: the agent can run a Python workflow script that fans work out to many subagents in parallel or in stages and then combines their results. It uses the Python…",
+  "editor": "rules"
+ },
+ {
+  "id": "2af0c948c05c",
+  "agent": "gemini",
+  "title": "Antigravity App 2.32.1",
+  "body": "Gemini 4 Hydrogen when you sign in with Google Cloud credentials\nThis release adds Gemini 4 Hydrogen to the model selector when you sign in with Google Cloud application default credentials.\nImprovements:\nWhen you sign in with Google Cloud application default credentials, you can now choose Gemini 4 Hydrogen at low, medium, or high thinking levels in the model selector.",
+  "url": "https://antigravity.google/releases?tab=app&version=2.32.1",
+  "published": "2026-11-13",
+  "date_precision": "day",
+  "source": "https://antigravity.google/docs/changelog.md",
+  "first_seen": "2026-12-24",
+  "category": "feature",
+  "headline": "Antigravity App 2.32.1",
+  "takeaway": "Gemini 4 Hydrogen when you sign in with Google Cloud credentials",
+  "editor": "rules"
+ },
+ {
+  "id": "ef29c82544e9",
+  "agent": "gemini",
+  "title": "Antigravity App 2.32.0",
+  "body": "Dynamic Workflows and new themes\nThis release adds Dynamic Workflows, letting agents orchestrate parallel subagents and multi-step tasks in Python using the runtime bundled with the app. It also introduces Everforest Light and Dark themes, prompt navigation shortcuts, and stronger protections for agent-controlled browser tabs. It includes 11 improvements and 13 fixes.\nImprovements:\nYou can now use Dynamic Workflows to orchestrate parallel subagents and multi-step tasks in Python using the Python runtime bundled with the app.\nYou can now choose Everforest Light and Everforest Dark in theme settings for warm, lower-contrast reading and editing.\nYou can now jump between previous and next prompts in a conversation using keyboard shortcuts from the composer or reading view, or customize them in Settings.\nYou can now bind an optional Submit Prompt shortcut in Settings > Shortcuts to send dictated or drafted prompts without pressing Enter.\nYou can now copy a sign-in link or paste a one-time authorization code during sign-in when an automatic browser redirect does not complete.\nThe model selector menu now expands to fit available screen height and displays a Refresh button whenever models fail to load.\nAgent-controlled browser tabs now notify the agent and show a blocked status in the download drawer when a download is rejected for its file type.\nCross-site frames inside agent-controlled browser tabs now load signed out, and stay hidden from the agent's screenshots and page…",
+  "url": "https://antigravity.google/releases?tab=app&version=2.32.0",
+  "published": "2026-11-13",
+  "date_precision": "day",
+  "source": "https://antigravity.google/docs/changelog.md",
+  "first_seen": "2026-12-24",
+  "category": "feature",
+  "headline": "Antigravity App 2.32.0",
+  "takeaway": "You can now use Dynamic Workflows to orchestrate parallel subagents and multi-step tasks in Python using the Python runtime bundled with the app.",
   "editor": "rules"
  },
  {
@@ -10483,6 +10870,36 @@
   "editor": "rules"
  },
  {
+  "id": "6702389abc1e",
+  "agent": "gemini",
+  "title": "Antigravity App 2.31.2",
+  "body": "Gemini 4 Carbon when you sign in with Google Cloud credentials\nThis release adds Gemini 4 Carbon to the model selector when you sign in with Google Cloud application default credentials.\nImprovements:\nWhen you sign in with Google Cloud application default credentials, you can now choose Gemini 4 Carbon at low, medium, or high thinking levels in the model selector.",
+  "url": "https://antigravity.google/releases?tab=app&version=2.31.2",
+  "published": "2026-11-11",
+  "date_precision": "day",
+  "source": "https://antigravity.google/docs/changelog.md",
+  "first_seen": "2026-12-24",
+  "category": "feature",
+  "headline": "Antigravity App 2.31.2",
+  "takeaway": "Gemini 4 Carbon when you sign in with Google Cloud credentials",
+  "editor": "rules"
+ },
+ {
+  "id": "3a2cab186dad",
+  "agent": "gemini",
+  "title": "Antigravity App 2.31.1",
+  "body": "Gemini Enterprise sign-in fix on Windows\nThis release fixes Gemini Enterprise sign-in on Windows for Workforce Identity Federation accounts, which could lose the selected license and fail requests.\nFixes:\nFixed an issue where, on Windows, signing in to Gemini Enterprise with a Workforce Identity Federation account could drop the license you selected, switch your plan to Agent Platform, and make requests fail with permission errors.\n---\nModel launch·November 10, 2026\n### Gemini 4 Carbon\nGemini 4 Carbon is our strongest model for long-horizon software engineering, knowledge work, scientific discovery, and cybersecurity.\nRead on the Antigravity blog",
+  "url": "https://antigravity.google/releases?tab=app&version=2.31.1",
+  "published": "2026-11-11",
+  "date_precision": "day",
+  "source": "https://antigravity.google/docs/changelog.md",
+  "first_seen": "2026-12-24",
+  "category": "feature",
+  "headline": "Antigravity App 2.31.1",
+  "takeaway": "Gemini Enterprise sign-in fix on Windows",
+  "editor": "rules"
+ },
+ {
   "id": "4a658e29193c",
   "agent": "grok",
   "title": "Meetings, Microsoft Teams, and shared connectors",
@@ -11219,6 +11636,36 @@
   "category": "feature",
   "headline": "Codex CLI 0.167.1",
   "takeaway": "Full Changelog: https://github.com/openai/codex/compare/rust-v0.167.0...rust-v0.167.1",
+  "editor": "rules"
+ },
+ {
+  "id": "90093609bda1",
+  "agent": "gemini",
+  "title": "Antigravity App 2.31.0",
+  "body": "/swarm, Font size setting, split-view plugins, and browser download approvals\nThis release adds a font size setting, lets you open plugin views next to a conversation in split view, and asks for your approval before the browser agent downloads a file. It also brings call summaries to voice mode and Google Cloud project autocomplete to Pay-As-You-Go setup. It includes 10 improvements and 18 fixes.\nImprovements:\nYou can now use /swarm to coordinate multiple subagents over a message board to complete long-horizon tasks.\nYou can now change the interface font size to 12, 14, or 16 pixels in Settings > Appearance. The code preview in each theme card is now collapsible.\nFull-page plugin views can now share a split view with a conversation, so opening a conversation from a plugin no longer navigates away from it. The window title bar, including the update button, now stays visible on full-page plugin views.\nWhen the browser agent tries to download a file, the download now pauses until you approve it.\nPages controlled by the browser agent can no longer lock your mouse pointer or keyboard.\nWhen a voice call ends, its transcript card now shows a short summary of the call. Answers you speak during a multi-question prompt now move the question card forward, and answering on the card tells voice mode to skip to the next question.\nPay-As-You-Go setup and license switching in Settings now suggest your Google Cloud projects as you type instead of requiring you to enter the project ID by…",
+  "url": "https://antigravity.google/releases?tab=app&version=2.31.0",
+  "published": "2026-11-09",
+  "date_precision": "day",
+  "source": "https://antigravity.google/docs/changelog.md",
+  "first_seen": "2026-12-24",
+  "category": "feature",
+  "headline": "Antigravity App 2.31.0",
+  "takeaway": "You can now use /swarm to coordinate multiple subagents over a message board to complete long-horizon tasks.",
+  "editor": "rules"
+ },
+ {
+  "id": "763161803eb6",
+  "agent": "gemini",
+  "title": "Antigravity App 2.30.0",
+  "body": "Knowledge Work interface and a setup tailored to your work\nThis release adds a Knowledge Work layout with a simpler interface for research, writing, and everyday tasks. When you first sign in, Antigravity now asks what kind of work you do and suggests ways to start. Voice mode and remote agents have also finished rolling out. It includes 27 improvements and 25 fixes.\nImprovements:\nYou can now switch to a simpler Knowledge Work layout for research, writing, and everyday tasks in Settings > General > Interface Layout, except on business and enterprise accounts. It hides code changes and developer tools, folds the agent's progress updates into one line, and describes commands in plain language.\nWhen you first sign in, Antigravity now asks what best describes your work, such as Software Engineering, Knowledge Work, Data & Analytics, Science, or Design, and sets up a matching layout. Home then suggests ways to start, and selecting one adds any plugin it needs and fills in the prompt.\nVoice mode has finished rolling out and is now available to everyone except business and enterprise accounts.\nRemote agents have finished rolling out to Google AI Ultra subscribers and to Google AI Pro subscribers on a paid plan. The GitHub repository picker for cloud projects also has a new Configure on GitHub link for giving Antigravity access to more of your repositories.\nAntigravity can now bring over your MCP servers, skills, custom commands, subagents, and instruction files from coding agents…",
+  "url": "https://antigravity.google/releases?tab=app&version=2.30.0",
+  "published": "2026-11-09",
+  "date_precision": "day",
+  "source": "https://antigravity.google/docs/changelog.md",
+  "first_seen": "2026-12-24",
+  "category": "feature",
+  "headline": "Antigravity App 2.30.0",
+  "takeaway": "You can now switch to a simpler Knowledge Work layout for research, writing, and everyday tasks in Settings > General > Interface Layout, except on business and enterprise accounts. It hides code…",
   "editor": "rules"
  },
  {

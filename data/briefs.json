@@ -336,5 +336,18 @@
   "editor": "ai",
   "source_note": "Source coverage: the changelog source for Cursor was only partially read. This brief may be incomplete.",
   "count": 18
+ },
+ "2026-12-24": {
+  "headline": "6 changes across Claude Code, Devin, Gemini",
+  "bullets": [
+   "Claude Code: Claude Code 2.1.358",
+   "Gemini: Antigravity CLI 1.6.4",
+   "Gemini: Antigravity App 2.43.1",
+   "Gemini: Antigravity App 2.43.0",
+   "Gemini: pricing page text changed; no price or plan figure changed."
+  ],
+  "editor": "rules",
+  "source_note": "Source coverage: the changelog source for Cursor was only partially read. This brief may be incomplete.",
+  "count": 6
  }
 }

@@ -3210,5 +3210,94 @@
   "ai_errors": [],
   "ai_model": "gemini-4-hydrogen",
   "seconds": 325.8
+ },
+ {
+  "date": "2026-12-24",
+  "started": "2026-12-24T15:45:08+00:00",
+  "trigger": "schedule",
+  "sources": {
+   "claude-code": {
+    "ok": true,
+    "items": 30
+   },
+   "codex": {
+    "ok": true,
+    "items": 211
+   },
+   "gemini": {
+    "ok": true,
+    "items": 331
+   },
+   "grok": {
+    "ok": true,
+    "items": 349
+   },
+   "cursor": {
+    "ok": true,
+    "items": 50,
+    "warning": "partial source failure: https://cursor.com/docs/release-notes/rss.xml: ValueError: cursor RSS feed channel points to foreign host grok.com"
+   },
+   "devin": {
+    "ok": true,
+    "items": 1405
+   }
+  },
+  "pricing": {
+   "claude-code": {
+    "ok": true,
+    "changed": false
+   },
+   "codex": {
+    "ok": true,
+    "changed": false
+   },
+   "gemini": {
+    "ok": true,
+    "changed": true,
+    "kind": "text"
+   },
+   "grok": {
+    "ok": true,
+    "changed": false
+   },
+   "cursor": {
+    "ok": true,
+    "changed": false
+   },
+   "devin": {
+    "ok": true,
+    "changed": true,
+    "kind": "text"
+   }
+  },
+  "new": 26,
+  "new_by_source": {
+   "claude-code": 1,
+   "gemini": 25
+  },
+  "hold": {
+   "reason": "burst",
+   "limit": 20,
+   "sources": {
+    "gemini": 25
+   }
+  },
+  "subscription_map": {
+   "source_pages": 40,
+   "failed": 0,
+   "ticker_matches": 21
+  },
+  "pricing_changes": 0,
+  "pricing_text_changes": 2,
+  "ai_calls": 5,
+  "ai_attempts": 12,
+  "ai_error_count": 3,
+  "ai_errors": [
+   "HTTP 503: UNAVAILABLE: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+   "HTTP 503: UNAVAILABLE: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+   "HTTP 503: UNAVAILABLE: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+  ],
+  "ai_model": "gemini-4-hydrogen",
+  "seconds": 371.5
  }
 ]
