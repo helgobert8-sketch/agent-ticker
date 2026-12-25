@@ -4,32 +4,36 @@
    {
     "plan": "Free",
     "price": "$0/month",
-    "note": "Light quota to code with agents, unlimited inline edits and Tab completions"
+    "note": "Light quota to code with agents, unlimited inline edits & Tab completions"
+   },
+   {
+    "plan": "Free with ChatGPT",
+    "price": "$0",
+    "note": "$200 Cloud credit for 30 days, Devin Bots, requires connected GitHub"
    },
    {
     "plan": "Pro",
     "price": "$20/month",
-    "note": "Full model availability, cloud agents, increased quotas, 2 concurrent sessions"
+    "note": "Full model availability, cloud agents, 2 concurrent sessions in Free mode"
    },
    {
     "plan": "Max",
     "price": "$200/month",
-    "note": "Significantly higher quotas, Devin Bots, 4 concurrent sessions in Free mode"
+    "note": "Devin Bots, significantly higher quotas, 4 concurrent sessions in Free mode"
    },
    {
     "plan": "Teams",
     "price": "$80/month",
-    "note": "Shared on-demand credits for up to 100 members, Devin Bots, SAML/OIDC SSO"
+    "note": "Shared on-demand credits for up to 100 members, SAML/OIDC SSO, Slack support"
    },
    {
     "plan": "Enterprise",
     "price": "Let's talk",
-    "note": "Built to scale across organization, SCIM/RBAC, dedicated deployment, Devin Bots"
+    "note": "Dedicated account management, SCIM, RBAC, dedicated deployment option"
    }
   ],
-  "checked": "2026-12-24",
-  "url": "https://devin.ai/pricing",
-  "stale": true
+  "checked": "2026-12-25",
+  "url": "https://devin.ai/pricing"
  },
  "codex": {
   "plans": [
@@ -64,7 +68,7 @@
     "note": "Priority processing, SCIM, EKM, RBAC, audit logs, data residency."
    }
   ],
-  "checked": "2026-12-24",
+  "checked": "2026-12-25",
   "url": "https://developers.openai.com/codex/pricing.md"
  },
  "cursor": {
@@ -100,7 +104,7 @@
     "note": "Custom rate limits, dedicated support, SSO & SCIM, data residency, volume pricing"
    }
   ],
-  "checked": "2026-12-24",
+  "checked": "2026-12-25",
   "url": "https://cursor.com/pricing"
  },
  "grok": {
@@ -131,7 +135,7 @@
     "note": "Plus $0.004 / text input"
    }
   ],
-  "checked": "2026-12-24",
+  "checked": "2026-12-25",
   "url": "https://docs.x.ai/docs/models.md"
  },
  "claude-code": {
@@ -157,7 +161,7 @@
     "note": "No 5-hour limit, 10x Pro usage weekly, $200/month API credits"
    }
   ],
-  "checked": "2026-12-24",
+  "checked": "2026-12-25",
   "url": "https://claude.com/pricing"
  },
  "gemini": {
@@ -165,31 +169,30 @@
    {
     "plan": "Free",
     "price": "$0 per month",
-    "note": "Access to Gemini, 15 GB of cloud storage"
+    "note": "Access to Gemini and 15 GB of cloud storage"
    },
    {
     "plan": "Google AI Plus",
     "price": "$4.99 per month",
-    "note": "More access to Gemini, Gemini Helium, Gemini in Gmail, 400 GB cloud storage"
+    "note": "More access to Gemini, Gemini Helium, Gemini in Gmail, 400 GB storage"
    },
    {
     "plan": "Google AI Pro",
     "price": "$19.99 per month",
-    "note": "Expanded access, Gemini Neon, Docs/Sheets/Drive, YouTube Premium Lite, 5 TB storage"
+    "note": "Expanded Gemini, Gemini Neon, YouTube Premium Lite, 5 TB cloud storage"
    },
    {
     "plan": "Google AI Ultra 5x",
     "price": "$99.99 per month",
-    "note": "5x Pro limits, Gemini Carbon, YouTube Premium family plan, 20 TB cloud storage"
+    "note": "Higher usage limits, Gemini Carbon, YouTube Premium family, 20 TB storage"
    },
    {
     "plan": "Google AI Ultra 20x",
     "price": "$199.99 per month",
-    "note": "20x Pro limits, Gemini Carbon, YouTube Premium family plan, 30 TB cloud storage"
+    "note": "Highest usage limits, Gemini Carbon, YouTube Premium family, 30 TB storage"
    }
   ],
-  "checked": "2026-12-24",
-  "url": "https://gemini.google/subscriptions/",
-  "stale": true
+  "checked": "2026-12-25",
+  "url": "https://gemini.google/subscriptions/"
  }
 }

@@ -349,5 +349,12 @@
   "editor": "rules",
   "source_note": "Source coverage: the changelog source for Cursor was only partially read. This brief may be incomplete.",
   "count": 6
+ },
+ "2026-12-25": {
+  "headline": "Source scan incomplete: Cursor.",
+  "bullets": [],
+  "editor": "rules",
+  "source_note": "Source coverage: the changelog source for Cursor was only partially read. This brief may be incomplete.",
+  "count": 0
  }
 }

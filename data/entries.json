@@ -30,8 +30,8 @@
   "id": "04025ad292e9",
   "agent": "devin",
   "title": "Devin pricing page text changed",
-  "headline": "Devin pricing page text changed",
-  "takeaway": "Text change only: no price or plan figure was added to or removed from the page. Lines added: - Use your ChatGPT plan; Free offer; Free with ChatGPTFree; $0· No card needed.",
+  "headline": "Devin pricing page text changed to mention a ChatGPT plan and free offer",
+  "takeaway": "The pricing page text now mentions using a ChatGPT plan, a $0 free offer with no card needed, and $200 Cloud credit for 30 days, though no price or plan figures changed.",
   "body": "Lines added since the previous scan: - Use your ChatGPT plan; Free offer; Free with ChatGPTFree; $0· No card needed; Devin powered by ChatGPT plan; $200 Cloud credit for 30 days",
   "url": "https://devin.ai/pricing",
   "published": "2026-12-24",
@@ -39,7 +39,7 @@
   "date_precision": "day",
   "category": "pricing",
   "source": "https://devin.ai/pricing",
-  "editor": "pricing-watch",
+  "editor": "ai",
   "pricing": {
    "agent": "devin",
    "added": [
