@@ -356,5 +356,18 @@
   "editor": "rules",
   "source_note": "Source coverage: the changelog source for Cursor was only partially read. This brief may be incomplete.",
   "count": 0
+ },
+ "2026-12-26": {
+  "headline": "12 changes across Devin, Gemini",
+  "bullets": [
+   "Devin: Claude Opus 5.6 (Preview) agent mode and `!opus` Slack command",
+   "Devin: Direct upload for large files in cloud sessions",
+   "Devin: Click-to-load previews for external documents in protected sessions",
+   "Devin: Full pull request history in long sessions",
+   "Devin: Full session file and preview history in the sidebar"
+  ],
+  "editor": "rules",
+  "source_note": "Source coverage: the changelog source for Cursor was only partially read. This brief may be incomplete.",
+  "count": 12
  }
 }
