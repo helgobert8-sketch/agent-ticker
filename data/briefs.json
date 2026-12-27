@@ -369,5 +369,14 @@
   "editor": "rules",
   "source_note": "Source coverage: the changelog source for Cursor was only partially read. This brief may be incomplete.",
   "count": 12
+ },
+ "2026-12-27": {
+  "headline": "1 change across Gemini",
+  "bullets": [
+   "Gemini: pricing page text changed; no price or plan figure changed."
+  ],
+  "editor": "rules",
+  "source_note": "Source coverage: the changelog source for Cursor was only partially read. This brief may be incomplete.",
+  "count": 1
  }
 }
