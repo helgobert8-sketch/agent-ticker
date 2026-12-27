@@ -413,15 +413,15 @@
   "2026-12-27": {
    "id": 31,
    "name": "Agent-Ticker daily brief 2026-12-27",
-   "status": "queued",
+   "status": "sent",
    "created": "2026-12-27T15:35:23+00:00",
    "listIds": [
     3
    ],
    "sendRequested": "2026-12-27T15:35:24+00:00",
-   "recipients": 0,
-   "sentDate": null,
-   "checked": "2026-12-27T15:35:25+00:00"
+   "recipients": 2,
+   "sentDate": "2026-12-27T16:35:40.000+01:00",
+   "checked": "2026-12-27T16:01:34+00:00"
   }
  },
  "list": {
