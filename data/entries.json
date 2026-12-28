@@ -3,8 +3,8 @@
   "id": "3f2e405b7f84",
   "agent": "gemini",
   "title": "Gemini pricing page text changed",
-  "headline": "Gemini pricing page text changed",
-  "takeaway": "Text change only: no price or plan figure was added to or removed from the page. Lines added: ### Manage quota during multi-agent and autonomous runs; Parallel and long-running commands consume quota faster than a…",
+  "headline": "Gemini pricing page text adds quota management tips for multi-agent runs",
+  "takeaway": "Paying users get guidance on managing quota during /swarm and /goal runs, such as checking /usage, routing workers to lighter models, or enabling AI credit overages.",
   "body": "Lines added since the previous scan: ### Manage quota during multi-agent and autonomous runs; Parallel and long-running commands consume quota faster than a single chat turn because each worker or continuation triggers additional model calls. Use these habits to keep usage predictable:; Check headroom and reset timers first: Open Settings > Usage (App) or run /usage (CLI) before starting a large /swarm or /goal run so you know your remaining quota and when your next refresh arrives.; Route worker roles to lighter models: Use Orchestrator to pair a frontier planner with a faster executor (Gemini Helium or Gemini Hydrogen), or instruct a /swarm coordinator to assign lighter models to straightforward search or implementation workers while reserving heavier models for planning or verification.; Define explicit scope and stop conditions: Because /goal runs with no iteration cap, run /plan first on large changes and name exact files, packages, and verification commands so the agent finishes cleanly instead of looping.; Resume paused workers deliberately: If a /swarm member hits a quota limit, it pauses rather than auto-resuming when quota refreshes—either ask the coordinator to move it to another available model, turn on AI credit overages (on eligible paid plans), or message the coordinator once your reset countdown finishes.",
   "url": "https://antigravity.google/docs/plans.md",
   "published": "2026-12-27",
@@ -12,7 +12,7 @@
   "date_precision": "day",
   "category": "pricing",
   "source": "https://antigravity.google/docs/plans.md",
-  "editor": "pricing-watch",
+  "editor": "ai",
   "pricing": {
    "agent": "gemini",
    "added": [
@@ -138,9 +138,9 @@
   "source": "https://api.github.com/repos/anthropics/claude-code/releases/495551376",
   "first_seen": "2026-12-24",
   "category": "feature",
-  "headline": "Claude Code 2.1.358",
-  "takeaway": "Windows: Improved auto mode to check an rm in Git Bash whose target isn't written out, such as cd out && rm -rf , instead of asking or refusing",
-  "editor": "rules"
+  "headline": "Windows auto mode checks rm in Git Bash",
+  "takeaway": "Auto mode on Windows now checks rm commands in Git Bash without explicit targets instead of prompting or refusing.",
+  "editor": "ai"
  },
  {
   "id": "bc3f94409a8f",
@@ -153,9 +153,9 @@
   "source": "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/495617225",
   "first_seen": "2026-12-24",
   "category": "feature",
-  "headline": "Antigravity CLI 1.6.4",
-  "takeaway": "Added an opt-in Terminal Title setting in /config (terminalTitle in settings.json, off by default) to show Agent status, Session name, and Project (or the workspace folder name for the default…",
-  "editor": "rules"
+  "headline": "Antigravity CLI adds Terminal Title and Headless Session settings",
+  "takeaway": "You can now show agent status and session info in terminal tab titles via terminalTitle and hide unresumed headless runs with showHeadlessSessions.",
+  "editor": "ai"
  },
  {
   "id": "4a48bd7f921e",
@@ -167,10 +167,10 @@
   "date_precision": "day",
   "source": "https://antigravity.google/docs/changelog.md",
   "first_seen": "2026-12-24",
-  "category": "feature",
-  "headline": "Antigravity App 2.43.1",
-  "takeaway": "Restores the Language setting in Appearance for returning signed-in users.",
-  "editor": "rules"
+  "category": "fix",
+  "headline": "Fixes missing Language menu in Settings > Appearance",
+  "takeaway": "Returning signed-in users now see Settings > Appearance > Language without needing to sign out, sign back in, or restart.",
+  "editor": "ai"
  },
  {
   "id": "fe821a6328f5",
@@ -184,9 +184,9 @@
   "section": "Sessions & Workspace",
   "first_seen": "2026-12-26",
   "category": "model",
-  "headline": "Claude Opus 5.6 (Preview) agent mode and `!opus` Slack command",
-  "takeaway": "Claude Opus 5.6 (Preview) is now available as a selectable agent mode in Devin sessions, and the Slack !opus directive now routes new sessions to Opus 5.6 (Preview).",
-  "editor": "rules"
+  "headline": "Devin adds Claude Opus 5.6 (Preview) agent mode",
+  "takeaway": "You can now select Claude Opus 5.6 (Preview) in Devin sessions or route new Slack sessions to it using !opus.",
+  "editor": "ai"
  },
  {
   "id": "3e0512aef395",
@@ -200,9 +200,9 @@
   "section": "Sessions & Workspace",
   "first_seen": "2026-12-26",
   "category": "feature",
-  "headline": "Direct upload for large files in cloud sessions",
-  "takeaway": "Attaching a file over the 75 MB attachment limit (up to 1 GB) in a cloud session composer now uploads it directly to Devin's machine, waking a sleeping session if needed. Upload progress appears in…",
-  "editor": "rules"
+  "headline": "Direct upload for files up to 1 GB in Devin cloud sessions",
+  "takeaway": "Files over 75 MB and up to 1 GB now upload directly to Devin's machine, waking sleeping sessions and inserting the saved path into your message.",
+  "editor": "ai"
  },
  {
   "id": "46dda5b31e52",
@@ -216,9 +216,9 @@
   "section": "Sessions & Workspace",
   "first_seen": "2026-12-26",
   "category": "feature",
-  "headline": "Click-to-load previews for external documents in protected sessions",
-  "takeaway": "In sessions with link-exfiltration protection enabled, external document cards and workspace document tabs now show a Load preview button naming the host instead of fetching the file automatically.…",
-  "editor": "rules"
+  "headline": "Click-to-load previews for external docs in protected sessions",
+  "takeaway": "Protected sessions no longer auto-fetch external documents; click Load preview to fetch from the named host.",
+  "editor": "ai"
  },
  {
   "id": "b9e9175c0303",
@@ -232,9 +232,9 @@
   "section": "Sessions & Workspace",
   "first_seen": "2026-12-26",
   "category": "feature",
-  "headline": "Full pull request history in long sessions",
-  "takeaway": "Pull requests linked earlier in long sessions now load on demand when you open, scroll, or search the Add Tab menu or view quoted PR links, even when those messages are outside the currently loaded…",
-  "editor": "rules"
+  "headline": "On-demand full pull request history in long Devin sessions",
+  "takeaway": "Earlier linked PRs in long sessions now load on demand in the Add Tab menu and quoted links, ordered by most recent mention.",
+  "editor": "ai"
  },
  {
   "id": "62b2c4b0c3de",
@@ -248,9 +248,9 @@
   "section": "Sessions & Workspace",
   "first_seen": "2026-12-26",
   "category": "feature",
-  "headline": "Full session file and preview history in the sidebar",
-  "takeaway": "The session sidebar now loads a session's complete list of sent files and previews from the server with separate Load more controls for Attachments and Previews. Files sent early in long sessions…",
-  "editor": "rules"
+  "headline": "Full session file and preview history in Devin sidebar",
+  "takeaway": "The sidebar now loads all sent files and previews with Load more controls so early session files open in workspace tabs.",
+  "editor": "ai"
  },
  {
   "id": "eeb19239ec3c",
@@ -264,9 +264,9 @@
   "section": "Sessions & Workspace",
   "first_seen": "2026-12-26",
   "category": "feature",
-  "headline": "Streamer mode",
-  "takeaway": "A new Streamer mode setting in Preferences → Appearance and the command palette lets you hide email addresses, your avatar, and secrets while sharing your screen or recording demos, with On, Off,…",
-  "editor": "rules"
+  "headline": "Devin adds Streamer mode to hide secrets and emails",
+  "takeaway": "Enable Streamer mode in Preferences → Appearance (On, Off, or Auto) to hide emails, avatars, and secrets when screen-sharing or recording.",
+  "editor": "ai"
  },
  {
   "id": "af189ca2285f",
@@ -280,9 +280,9 @@
   "section": "Devin Review",
   "first_seen": "2026-12-26",
   "category": "feature",
-  "headline": "In-place Devin Review finding updates on GitLab, Bitbucket, and Azure DevOps",
-  "takeaway": "Devin Review now updates body-posted findings in place on GitLab, Bitbucket Cloud, Bitbucket Data Center, and Azure DevOps pull requests when findings are resolved, dismissed, or reopened.",
-  "editor": "rules"
+  "headline": "In-place Devin Review updates on GitLab, Bitbucket, Azure DevOps",
+  "takeaway": "Devin Review now updates body-posted PR findings in place when resolved, dismissed, or reopened across GitLab, Bitbucket, and Azure DevOps.",
+  "editor": "ai"
  },
  {
   "id": "2ba73e0e0578",
@@ -296,9 +296,9 @@
   "section": "Security",
   "first_seen": "2026-12-26",
   "category": "feature",
-  "headline": "Pick repository branches from real branches in multi-repository code scans",
-  "takeaway": "When configuring a multi-repository code scan, each selected repository now displays its default branch and lets you choose from a searchable list of its actual branches instead of typing a branch…",
-  "editor": "rules"
+  "headline": "Searchable branch picker for multi-repo code scans",
+  "takeaway": "Multi-repository code scans now show each repo's default branch and let you pick from a searchable list of actual branches.",
+  "editor": "ai"
  },
  {
   "id": "503be9d96555",
@@ -312,9 +312,9 @@
   "section": "Security",
   "first_seen": "2026-12-26",
   "category": "feature",
-  "headline": "Create Security threats from Devin sessions",
-  "takeaway": "Devin sessions can now add threats from external advisories or internal feeds directly to your organization's Threats board (for users with Security manage findings permission) and automatically…",
-  "editor": "rules"
+  "headline": "Create Security threats directly from Devin sessions",
+  "takeaway": "Users with Security manage findings permission can add threats from advisories or feeds to the Threats board and trigger automations.",
+  "editor": "ai"
  },
  {
   "id": "fd6dc71181e8",
@@ -328,9 +328,9 @@
   "section": "Security",
   "first_seen": "2026-12-26",
   "category": "feature",
-  "headline": "Shareable URL state for Red Teaming filters, search, and sort",
-  "takeaway": "Filters, search text, and sort order on the Red Teaming Targets, Domains, and Attack surface tabs are now stored in the page URL. Refreshing the page, navigating back, or sharing a link preserves…",
-  "editor": "rules"
+  "headline": "Shareable URL state for Red Teaming filters and sort",
+  "takeaway": "Red Teaming Targets, Domains, and Attack surface filters, search, and sort order are saved in the URL for refreshing and sharing.",
+  "editor": "ai"
  },
  {
   "id": "bce5d99f737a",
@@ -344,9 +344,9 @@
   "section": "Security",
   "first_seen": "2026-12-26",
   "category": "feature",
-  "headline": "Verification status filter on the Red Teaming domains table",
-  "takeaway": "You can now filter the Domains table on the Red Teaming page by verification status, matching the filter controls available on the Targets table.",
-  "editor": "rules"
+  "headline": "Filter Red Teaming Domains table by verification status",
+  "takeaway": "You can now filter the Red Teaming Domains table by verification status, matching the Targets table.",
+  "editor": "ai"
  },
  {
   "id": "d27e0d766b67",
@@ -461,9 +461,9 @@
   "source": "https://antigravity.google/docs/changelog.md",
   "first_seen": "2026-12-24",
   "category": "feature",
-  "headline": "Antigravity App 2.43.0",
-  "takeaway": "Added two-way plugin sync between the desktop app and Remote Agents on the web for personal Google Accounts, syncing supported Marketplace plugin installs, enable and disable changes, and…",
-  "editor": "rules"
+  "headline": "Antigravity App adds enhanced file viewer and Remote Agents",
+  "takeaway": "Adds CSV/TSV/HTML/SVG previews in the file viewer, /theme custom themes, plugin sync, and Remote Agents on all personal Google Account plans.",
+  "editor": "ai"
  },
  {
   "id": "211c0fddfe56",
@@ -1356,9 +1356,9 @@
   "source": "https://antigravity.google/docs/changelog.md",
   "first_seen": "2026-12-24",
   "category": "feature",
-  "headline": "Antigravity App 2.42.0",
-  "takeaway": "Sectioned settings, browser picker Add to Chat, and image pinch zoom",
-  "editor": "rules"
+  "headline": "Antigravity App adds sectioned settings and Add to Chat",
+  "takeaway": "Organizes settings into Preferences, Agent, and System, and lets you send browser picker elements straight to chat with Add to Chat.",
+  "editor": "ai"
  },
  {
   "id": "f8cb2f6db888",
