@@ -1,5 +1,35 @@
 [
  {
+  "id": "b4e2b731f319",
+  "agent": "gemini",
+  "title": "Antigravity CLI 1.6.5",
+  "body": "• Added model.quota_bucket to the JSON passed to custom status line and terminal title scripts, reporting the key in quota for the tightest enabled bucket with a remaining fraction that governs the selected model so scripts can look up its quota directly (ties break by soonest future reset, and local Orchestrator resolves its planner model when applicable). The field is omitted before quota or model selection loads, for custom models, or when no matching bucket applies.\n• Changed /swarm worker briefs, tasks, and board posts to accept unquoted placeholder mentions (such as @mention or @name) instead of rejecting them, so messages using them in prose still go through. Unmatched bare @mention and @name in board posts now produce an unknown-member warning instead.\n• Improved streaming in -p and --input-format stream-json runs to emit in-progress response text as it arrives instead of pacing it through the interactive typing animation, so fast bursts appear sooner and in fewer small chunks in text and stream-json output.\n• Improved /resume scrolling and filtering responsiveness for large conversation histories in both flat and workspace-grouped views by reusing cached tab, group, and row lists instead of rebuilding and re-sorting them on every keystroke.\n• Fixed direct Gemini Developer API sessions (using GEMINI_API_KEY with modelProvider: \"gemini\", Gemini API key sessions in agy acp, and gemini-api:// model URLs) dropping prior-turn thinking on thinking-capable Gemini models…",
+  "url": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.5",
+  "published": "2026-12-29",
+  "date_precision": "day",
+  "source": "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/501810905",
+  "first_seen": "2026-12-29",
+  "category": "feature",
+  "headline": "Antigravity CLI 1.6.5",
+  "takeaway": "Added model.quota_bucket to the JSON passed to custom status line and terminal title scripts, reporting the key in quota for the tightest enabled bucket with a remaining fraction that governs the…",
+  "editor": "rules"
+ },
+ {
+  "id": "93b6c95b7426",
+  "agent": "grok",
+  "title": "Grok Build 2.0.30",
+  "body": "- Nested subagents show their messages and tool calls live in their own view, with approval prompts appearing in the right view and heading\n- Effort and mode can be set together (such as /effort high cost) on models that support both, --effort accepts model modes without overwriting an earlier selection, and modes can be selected after Speed or by name\n- Pull request links in chat show a status-colored icon for open, draft, merged, and closed pull requests\n- /sessions opens the session picker modal like /resume\n- Reactions to your messages appear as hints below each prompt\n- Session listing is faster and performs fewer file reads when many sessions are present\n- Backgrounded shell commands moved with Ctrl+B no longer lose output or exit early\n- Long sessions with many subagents use far less memory after subagent shell commands finish\n- Memory files can be written and edited again in sessions with memory enabled\n- Slow model responses no longer fail early with a transport timeout before Grok's own stream timeout\n- Interrupted session deletes finish cleanly on the next start instead of leaving deleted chats or scratch folders behind\n- Gemini models in /model offer Minimal reasoning effort only on models that support it\n- Automatic /dream waits before running again after a pass that settles no new memory notes\n- Expanded activity groups keep their header and stay intact when a thought inside them is expanded\n- Dashboard list takes focus when you move through it, dimming the…",
+  "url": "https://grok.com/product/build/changelog#v2.0.30",
+  "published": "2026-12-28",
+  "date_precision": "day",
+  "source": "https://x.ai/changelog/build/rss.xml",
+  "first_seen": "2026-12-29",
+  "category": "feature",
+  "headline": "Grok Build 2.0.30",
+  "takeaway": "Nested subagents show their messages and tool calls live in their own view, with approval prompts appearing in the right view and heading",
+  "editor": "rules"
+ },
+ {
   "id": "3f2e405b7f84",
   "agent": "gemini",
   "title": "Gemini pricing page text changed",
@@ -171,6 +201,21 @@
   "headline": "Fixes missing Language menu in Settings > Appearance",
   "takeaway": "Returning signed-in users now see Settings > Appearance > Language without needing to sign out, sign back in, or restart.",
   "editor": "ai"
+ },
+ {
+  "id": "0076c2675e18",
+  "agent": "grok",
+  "title": "Computer Use on Windows, Slack channels in chat, and five new languages (Grok Build Desktop 3.36)",
+  "body": "New\n- Computer Use works on Windows in your chats, not only in the editor. Agents can see and control your Windows apps as they do on macOS, typing text in one go, clicking without waiting for the pointer, and sending shortcuts through an app's menus even when it's in the background. In a cloud chat or Project, type @ to mention Computer Use when the cloud desktop can be controlled.\n- Type # in the message box to mention a Slack channel. The menu finds channels through your Slack plugin, including private channels and a plugin your team installed, and a private channel shows a lock in your sent message and in the Slack post.\n- Use your team's custom Slack emoji. Type : in the message box to insert one, react with one from the Reactions menu or by its :shortcode:, and see custom emoji drawn in messages and Slack posts.\n- Grok Build Desktop speaks Italian, Dutch, Russian, Turkish and Traditional Chinese. Pick one in Settings > General > Language, where search ignores accents, so francais finds Français, and searching in Turkish matches İ and ı when you type a plain i.\n- Click a diagram in a chat, a Markdown file or a plan to open it full screen in the media viewer, alongside the other images there. Diagrams stay sharp at any zoom, and you can annotate them, copy them as an image or as Markdown, and download them as SVG.\n- HTML files open as rendered pages. In the Library and cloud artifacts they open in Preview with a switch to Source, and HTML files in your workspace open in…",
+  "url": "https://grok.com/product/build/changelog#desktop-v3.36",
+  "published": "2026-12-23",
+  "date_precision": "day",
+  "source": "https://x.ai/changelog/build/rss.xml",
+  "first_seen": "2026-12-29",
+  "category": "feature",
+  "headline": "Computer Use on Windows, Slack channels in chat, and five new languages (Grok Build Desktop 3.36)",
+  "takeaway": "New",
+  "editor": "rules"
  },
  {
   "id": "fe821a6328f5",
@@ -449,6 +494,51 @@
   "headline": "Antigravity CLI 1.6.3 adds /diff to --remote-agent sessions",
   "takeaway": "Inspect remote Git diffs without waking stopped environments, plus get cleaner conversation titles and clearer error messages.",
   "editor": "ai"
+ },
+ {
+  "id": "7c22225e8fa5",
+  "agent": "gemini",
+  "title": "Antigravity IDE extensions 1.6.2",
+  "body": "Parallel tool execution, multimodal file reading, non-interactive subagents, and session, permission, and authentication fixes.\nIntroduces parallel tool execution, multimodal file reading, non-interactive subagent execution, and broad reliability fixes across session authentication, tool calls, and permission handling.\nImprovements:\nPrompt Cache Stability: Improved prompt cache stability and tool listing consistency across reloads and server reconnects.\nSubagent Interactivity: Updated subagents and background workers to run non-interactively by default, preventing them from stalling on user prompts.\nAuto Mode Responsiveness: Improved Auto mode speed when existing permission rules already determine whether a tool call is allowed.\nWorkflow Script Budgeting: Updated the built-in workflow skill to document token usage, agent count, and execution time budget caps.\nConversation Listing Speed: Improved conversation listing speed and memory usage across sessions with multiple open conversations.\nFile Reading Efficiency: Updated file reading to omit line-number prefixes by default, reducing token overhead during agent sessions.\nMultimodal File Reading: Expanded file reading capabilities to support spreadsheets, documents, audio, and video files across supported platforms.\nSession Startup Speed: Improved session startup speed when loading installed plugins.\nExpanded Media Capacity: Increased the inline media payload limit for Gemini chat requests on personal accounts to 64…",
+  "url": "https://antigravity.google/docs/ide/extensions/jetbrains",
+  "published": "2026-12-22",
+  "date_precision": "day",
+  "source": "https://antigravity.google/docs/changelog.md",
+  "first_seen": "2026-12-29",
+  "category": "feature",
+  "headline": "Antigravity IDE extensions 1.6.2",
+  "takeaway": "Introduces parallel tool execution, multimodal file reading, non-interactive subagent execution, and broad reliability fixes across session authentication, tool calls, and permission handling.",
+  "editor": "rules"
+ },
+ {
+  "id": "752cbb228cad",
+  "agent": "gemini",
+  "title": "Antigravity IDE extensions 1.6.2",
+  "body": "Parallel tool execution, multimodal file reading, non-interactive subagents, and session, permission, and authentication fixes.\nIntroduces parallel tool execution, multimodal file reading, non-interactive subagent execution, and broad reliability fixes across session authentication, tool calls, and permission handling.\nImprovements:\nPrompt Cache Stability: Improved prompt cache stability and tool listing consistency across reloads and server reconnects.\nSubagent Interactivity: Updated subagents and background workers to run non-interactively by default, preventing them from stalling on user prompts.\nAuto Mode Responsiveness: Improved Auto mode speed when existing permission rules already determine whether a tool call is allowed.\nWorkflow Script Budgeting: Updated the built-in workflow skill to document token usage, agent count, and execution time budget caps.\nConversation Listing Speed: Improved conversation listing speed and memory usage across sessions with multiple open conversations.\nFile Reading Efficiency: Updated file reading to omit line-number prefixes by default, reducing token overhead during agent sessions.\nMultimodal File Reading: Expanded file reading capabilities to support spreadsheets, documents, audio, and video files across supported platforms.\nSession Startup Speed: Improved session startup speed when loading installed plugins.\nExpanded Media Capacity: Increased the inline media payload limit for Gemini chat requests on personal accounts to 64…",
+  "url": "https://antigravity.google/docs/ide/extensions/zed",
+  "published": "2026-12-22",
+  "date_precision": "day",
+  "source": "https://antigravity.google/docs/changelog.md",
+  "first_seen": "2026-12-29",
+  "category": "feature",
+  "headline": "Antigravity IDE extensions 1.6.2",
+  "takeaway": "Introduces parallel tool execution, multimodal file reading, non-interactive subagent execution, and broad reliability fixes across session authentication, tool calls, and permission handling.",
+  "editor": "rules"
+ },
+ {
+  "id": "5d9a04d1be8a",
+  "agent": "gemini",
+  "title": "Antigravity IDE extensions 1.6.2",
+  "body": "Parallel tool execution, multimodal file reading, non-interactive subagents, and session, permission, and authentication fixes.\nIntroduces parallel tool execution, multimodal file reading, non-interactive subagent execution, and broad reliability fixes across session authentication, tool calls, and permission handling.\nImprovements:\nPrompt Cache Stability: Improved prompt cache stability and tool listing consistency across reloads and server reconnects.\nSubagent Interactivity: Updated subagents and background workers to run non-interactively by default, preventing them from stalling on user prompts.\nAuto Mode Responsiveness: Improved Auto mode speed when existing permission rules already determine whether a tool call is allowed.\nWorkflow Script Budgeting: Updated the built-in workflow skill to document token usage, agent count, and execution time budget caps.\nConversation Listing Speed: Improved conversation listing speed and memory usage across sessions with multiple open conversations.\nFile Reading Efficiency: Updated file reading to omit line-number prefixes by default, reducing token overhead during agent sessions.\nMultimodal File Reading: Expanded file reading capabilities to support spreadsheets, documents, audio, and video files across supported platforms.\nSession Startup Speed: Improved session startup speed when loading installed plugins.\nExpanded Media Capacity: Increased the inline media payload limit for Gemini chat requests on personal accounts to 64…",
+  "url": "https://antigravity.google/docs/ide/extensions/xcode",
+  "published": "2026-12-22",
+  "date_precision": "day",
+  "source": "https://antigravity.google/docs/changelog.md",
+  "first_seen": "2026-12-29",
+  "category": "feature",
+  "headline": "Antigravity IDE extensions 1.6.2",
+  "takeaway": "Introduces parallel tool execution, multimodal file reading, non-interactive subagent execution, and broad reliability fixes across session authentication, tool calls, and permission handling.",
+  "editor": "rules"
  },
  {
   "id": "671f83898b8d",
@@ -1039,6 +1129,21 @@
     "5 household seat"
    ]
   }
+ },
+ {
+  "id": "3c2afe0d232b",
+  "agent": "grok",
+  "title": "Grok Build 2.0.25",
+  "body": "- grok --fork starts a new session forked from an existing one without stopping the original\n- Subagent start hooks can add context to a subagent before its first request without blocking it on a non-zero exit\n- Quit confirmation appears on Ctrl+D in the line viewer, inside centered modals such as the command palette and Settings, and over image or video viewers and cancel cards\n- /session-info shows how the sandbox profile handles network access and displays your login method in both full and minimal modes\n- Changes panel no longer hangs on large untracked or modified files\n- Subagents wait through rate limits and retry instead of failing the request\n- MCP tools from SSE servers finish loading instead of dropping the tool list, and MCP servers that require additional OAuth scopes step up automatically on scope challenges while skipping OAuth on static-credential servers\n- Voice dictation no longer drops the end of a recording from the transcript\n- Auto-review notes show again on permission cards held by a team policy\n- Worktree creation fails early with a clear message when the git folder is not writable\n- grok doctor reads the config file directly instead of a cached copy when loading fails\n- Minimal mode shows why a new session could not be created instead of a blank screen\n- Update notice distinguishes between a newer version installing and one already installed\n- Stopped /compact commands appear at the start of their turn, and typed commands stay ahead of compaction…",
+  "url": "https://grok.com/product/build/changelog#v2.0.25",
+  "published": "2026-12-18",
+  "date_precision": "day",
+  "source": "https://x.ai/changelog/build/rss.xml",
+  "first_seen": "2026-12-29",
+  "category": "feature",
+  "headline": "Grok Build 2.0.25",
+  "takeaway": "grok --fork starts a new session forked from an existing one without stopping the original",
+  "editor": "rules"
  },
  {
   "id": "d751bb041d06",
@@ -2645,6 +2750,21 @@
   "headline": "Finance connector adds Spending and Balances cards",
   "takeaway": "Ask your Bot about your money to view Spending, Balances, and Transactions cards from linked Finance accounts.",
   "editor": "ai"
+ },
+ {
+  "id": "41da19ccf0c5",
+  "agent": "grok",
+  "title": "Grok Build 2.0.21",
+  "body": "- Sign-in shows a team picker when your account belongs to more than one team, and grok team switch and /team switch teams without signing in again\n- Trusted projects can enable bundled plugins from .grok/config.toml, and subdirectory plugin installs download only that folder\n- /session-info, grok whoami, grok about, and /team show the active team and note when a stored team pick is no longer usable\n- /rc and /remote-control open the Remote Control dialog alongside /remote\n- Remote Control no longer lets this computer control other computers; you can still steer a session on this computer from another device\n- Remote Control handles open turns, mode changes, closed tabs, goal prompts, and clearer failure messages across devices\n- Git commits, submodules, worktrees, GnuPG signing on Linux, and git over SSH for allowed hosts work under sandbox profiles\n- grok login, grok logout, /logout, token renewal on macOS, grok team switch, and /fork work under strict and minimal sandbox profiles, and permission or appearance changes stay active for the session\n- Sandbox startup is faster on Linux with many denied paths and handles long Grok home paths, symlinked container sockets, custom CA certificates, and Windows environments without UI libraries\n- Grok starts without a sandbox when your team disables sandboxing (including with API keys or slow settings reads), warns on non-writable folders, and prints clearer errors for blocked writes, symlinks, and worktree removal\n- Code restore…",
+  "url": "https://grok.com/product/build/changelog#v2.0.21",
+  "published": "2026-12-12",
+  "date_precision": "day",
+  "source": "https://x.ai/changelog/build/rss.xml",
+  "first_seen": "2026-12-29",
+  "category": "feature",
+  "headline": "Grok Build 2.0.21",
+  "takeaway": "Sign-in shows a team picker when your account belongs to more than one team, and grok team switch and /team switch teams without signing in again",
+  "editor": "rules"
  },
  {
   "id": "ff8a73534c28",
@@ -4260,6 +4380,21 @@
   "headline": "Antigravity App 2.39.0 adds conversation forking and API keys",
   "takeaway": "Fork local desktop conversations in the current folder or a new Git worktree, use personal Gemini API keys, and navigate a redesigned sidebar.",
   "editor": "ai"
+ },
+ {
+  "id": "e78810bff5fd",
+  "agent": "grok",
+  "title": "Grok Build 2.0.15",
+  "body": "- Shift+Tab into Plan mode restores your previous permission mode when you approve or leave the plan\n- /loop runs when you are signed in with an API key or custom model endpoint, and gork works as a command alias for grok\n- Repeated searches of session contents are faster for sessions you have not opened\n- Long turns on third-party models compact before the context window fills, so the turn can continue\n- Requests retry over HTTP/1.1 when a proxy does not negotiate HTTP/2 instead of failing with a protocol error\n- Long session loads no longer drop earlier turns\n- Clicking or dragging beside text in a question card, dashboard peek, or transcript line no longer copies stray characters\n- Ctrl+] switches to the next session on terminals that send the key as Ctrl+5\n- On Windows, a terminal version reply no longer types itself into the prompt in integrated terminals\n- Sign-in picks up a fresh login written by another Grok process without a restart, stops repeating refreshes on rejected requests when the local clock is ahead, and stops reusing a held login after sign-out or clock correction\n- A session fork keeps a /compact typed on an imported chat\n- Session search finds a session after you open it even when its imported copy has no date yet\n- A slash command sent right after a ! shell command no longer appears before that command when you reload the session",
+  "url": "https://grok.com/product/build/changelog#v2.0.15",
+  "published": "2026-12-07",
+  "date_precision": "day",
+  "source": "https://x.ai/changelog/build/rss.xml",
+  "first_seen": "2026-12-29",
+  "category": "feature",
+  "headline": "Grok Build 2.0.15",
+  "takeaway": "Shift+Tab into Plan mode restores your previous permission mode when you approve or leave the plan",
+  "editor": "rules"
  },
  {
   "id": "3963cdc30da1",

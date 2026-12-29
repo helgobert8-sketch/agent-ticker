@@ -385,5 +385,16 @@
   "editor": "rules",
   "source_note": "Source coverage: the changelog source for Cursor was only partially read. This brief may be incomplete.",
   "count": 0
+ },
+ "2026-12-29": {
+  "headline": "Gemini adds quota bucket to status JSON; Grok improves nested subagent views",
+  "bullets": [
+   "Gemini: Antigravity CLI 1.6.5 adds model.quota_bucket to custom status line and terminal title JSON, reporting the tightest enabled quota bucket.",
+   "Grok: Grok Build 2.0.30 shows nested subagent messages and tool calls live in their own view.",
+   "Grok: Approval prompts in Grok Build 2.0.30 now appear in the right view and heading."
+  ],
+  "editor": "ai",
+  "source_note": "Source coverage: the changelog source for Cursor was only partially read. This brief may be incomplete.",
+  "count": 2
  }
 }
