@@ -3685,5 +3685,83 @@
   ],
   "ai_model": "gemini-4-hydrogen",
   "seconds": 217.5
+ },
+ {
+  "date": "2026-12-30",
+  "started": "2026-12-30T16:16:12+00:00",
+  "trigger": "schedule",
+  "sources": {
+   "claude-code": {
+    "ok": true,
+    "items": 30
+   },
+   "codex": {
+    "ok": true,
+    "items": 211
+   },
+   "gemini": {
+    "ok": true,
+    "items": 334
+   },
+   "grok": {
+    "ok": true,
+    "items": 356
+   },
+   "cursor": {
+    "ok": true,
+    "items": 50,
+    "warning": "partial source failure: https://cursor.com/docs/release-notes/rss.xml: ValueError: cursor RSS feed channel points to foreign host grok.com"
+   },
+   "devin": {
+    "ok": true,
+    "items": 1416
+   }
+  },
+  "pricing": {
+   "claude-code": {
+    "ok": true,
+    "changed": false
+   },
+   "codex": {
+    "ok": true,
+    "changed": false
+   },
+   "gemini": {
+    "ok": true,
+    "changed": false
+   },
+   "grok": {
+    "ok": true,
+    "changed": false
+   },
+   "cursor": {
+    "ok": true,
+    "changed": false
+   },
+   "devin": {
+    "ok": true,
+    "changed": false
+   }
+  },
+  "new": 2,
+  "new_by_source": {
+   "gemini": 1,
+   "grok": 1
+  },
+  "subscription_map": {
+   "source_pages": 40,
+   "failed": 0,
+   "ticker_matches": 1
+  },
+  "pricing_changes": 0,
+  "pricing_text_changes": 0,
+  "ai_calls": 2,
+  "ai_attempts": 6,
+  "ai_error_count": 1,
+  "ai_errors": [
+   "TimeoutError: The read operation timed out"
+  ],
+  "ai_model": "gemini-4-hydrogen",
+  "seconds": 485.1
  }
 ]

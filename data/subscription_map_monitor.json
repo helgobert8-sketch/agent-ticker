@@ -2,7 +2,7 @@
  "sources": {
   "https://claude.com/pricing": {
    "hash": "0294aaa7d7e742dacab38fe1ad4cedae1f640cac3c7ba5e6139b943b61ecd6b1",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "version": 4,
    "line_hashes": [
     "dfe95783edfef791",
@@ -974,10 +974,10 @@
    ]
   },
   "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers": {
-   "hash": "2e5ba27b0a5f523adb986d6ba42157cbcb89186e255eabd7e3c6abb24a7425ea",
-   "checked": "2026-12-29",
+   "hash": "6dba1da72f5937c1c3fb535e0976ab7da21874f0a1c5ade5c057b51467f00865",
+   "checked": "2026-12-30",
    "version": 4,
-   "changed": "2026-12-18",
+   "changed": "2026-12-30",
    "line_hashes": [
     "090a27cb94c64a1b",
     "9f53dbedb51393b9",
@@ -986,7 +986,7 @@
     "9b12533a25c22256",
     "34fe60f78c58ade8",
     "a0aa7c1b6265e1cf",
-    "ecaf9b21016f353d",
+    "6ee77ea8011196bb",
     "bc4f1085c6be9485",
     "bae0d914f07b9741",
     "bcc449ab6bfcafd5",
@@ -1032,7 +1032,7 @@
     "d382b682d31390f1",
     "1cdbbab42f8b8627",
     "da67ad4a116f44a2",
-    "5d60d6f8daaa71a9",
+    "0a224ac47916ba54",
     "837a5c6279673761",
     "f3ede7bdf5759ab0",
     "5df61d1ab8849a8c",
@@ -1064,12 +1064,13 @@
     "5f66ec3614eecb12"
    ],
    "changed_lines": [
-    "Yes. Joining Business or copying your history doesn’t change your Pro subscription. Renewals, scheduled cancellations, and downgrades still happen as planned.…"
+    "All three tiers include a weekly usage allowance shared across ChatGPT and Codex. There’s no 5-hour limit on that allowance.",
+    "Check that you’re signed in with the account and sign-in method you used to subscribe. If you’re in a managed workspace, switch to your personal workspace if…"
    ]
   },
   "https://docs.x.ai/x-subscription/pricing": {
    "hash": "1e7a8b0527365ac0c2dafd26bc2da23286f319f69fb50996a0692f814130652e",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "version": 4,
    "line_hashes": [
     "7e3c5bb9d1e10f09",
@@ -1122,7 +1123,7 @@
   },
   "https://devin.ai/pricing": {
    "hash": "98ef34816503609a18160a89ce1427b586993441c84690460ed0e61ae07e124c",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "version": 4,
    "line_hashes": [
     "df6a0fc58daab6df",
@@ -1344,7 +1345,7 @@
   },
   "https://one.google.com/intl/de_de/about/google-ai-plans/": {
    "hash": "31375bb67aaaf252a05e3b1ff8740f1060ff2cf3f9e1a888d990874a2aa3a449",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "version": 4,
    "line_hashes": [
     "b8b37499577fa99c",
@@ -1889,7 +1890,7 @@
   },
   "https://cursor.com/docs/account/pricing/legacy-cursor-plans": {
    "hash": "fa2e988a9b4eda20360ac3d13da7aea2df798d5fb392ec6712557a5a7f73cc5d",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "version": 4,
    "line_hashes": [
     "ffe2de38cc89d1f3",
@@ -1967,8 +1968,8 @@
    ]
   },
   "https://help.openai.com/en/articles/12642688-using-credits-for-flexible-usage-in-chatgpt-personal-plans": {
-   "hash": "bb3e5456c933f46150792832a6e58e4b676bfc0cd46dd32ae377caa86cbb8b74",
-   "checked": "2026-12-29",
+   "hash": "e77cc03b9870aa87a3389e547c8cd3598d4a94f53bbdb92740b150f96f9f3d1b",
+   "checked": "2026-12-30",
    "version": 4,
    "line_hashes": [
     "0195f67051fba8b5",
@@ -1982,7 +1983,7 @@
     "5a726b7786a5c76b",
     "9bf3b0bdf4b9dcd1",
     "5bcb8a27855fcfcc",
-    "2ebc20723e371ba3",
+    "718e9184190b340c",
     "9b841c14b21ed81b",
     "23270b7a85b68813",
     "882665b3202a8e26",
@@ -1991,12 +1992,12 @@
     "1b7c303cacceddbc",
     "f2ff4689ea8dd975",
     "62b1cc1ccdb1978e",
-    "3d993bd8cd4f0e39",
+    "cc901f23b590e0b2",
     "f8444dda06e55d6c",
     "4a2f73c6be4f5765",
     "c48040b4ca6e71ab",
     "7be161d1a76b47c1",
-    "a9fc1ed63974d820",
+    "7552dbc99233396e",
     "a30fb0850931ff1a",
     "76f68a75f01ed76f",
     "2bf82c45c3937f10",
@@ -2055,7 +2056,7 @@
     "406dcbba8ba027e7",
     "ab9e3aa085243158",
     "d6907296a53fd329",
-    "f7c99ae750525a2d",
+    "387cc93655eaf257",
     "4d3d6abc52b12490",
     "088d15a8b68a49fb",
     "fa45f90ccd08b295",
@@ -2130,15 +2131,17 @@
     "ee1950a8b16db884",
     "b2a2195f02bc3dcd"
    ],
-   "changed": "2026-12-24",
+   "changed": "2026-12-30",
    "changed_lines": [
-    "Why do some subscribers get promotional credits?",
-    "We’re testing promotional credits with a small group of monthly ChatGPT Plus and Pro subscribers. Depending on your offer, you may receive credits before your…"
+    "Check Settings > Usage for your remaining allowance and reset times. The percentage left doesn’t tell you a fixed number of messages, images, or minutes.…",
+    "For Plus and Business Standard, the usage limits table estimates how many local messages you can send in Codex in 5 hours. These estimates don’t apply to Pro…",
+    "Open Settings > Usage to check your remaining allowance, reset times, and credit balance.",
+    "On Plus or Pro, open Settings > Usage to check your balance and reset times or buy credits if available. You can still start a new chat on Instant while you…"
    ]
   },
   "https://docs.devin.ai/admin/billing/self-serve": {
    "hash": "6f8291ff4ec1e1bfcde5d86c6ef2c3d715fb76a36c40a4221def3ab16e9602c1",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "version": 4,
    "line_hashes": [
     "3ac8bbca9a74cfbd",
@@ -2226,7 +2229,7 @@
   },
   "https://support.google.com/googleone/answer/16287445?hl=en": {
    "hash": "35cfac05dd9ab89998ab6d8986847c4eea2cf4b6445ab54c8041edd0f2fc2231",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "version": 4,
    "line_hashes": [
     "824aae271d70ca2a",
@@ -2292,7 +2295,7 @@
   },
   "https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans": {
    "hash": "e387539ad05f4c30d0f871734b26e1654437c45ba0c020eccfcf7059970d0087",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "version": 4,
    "line_hashes": [
     "f8805521f1c21e41",
@@ -2399,8 +2402,8 @@
    ]
   },
   "https://help.openai.com/en/articles/20001516-managing-usage-with-gpt-6-astra-in-work-and-codex": {
-   "hash": "182da8478ab5f848de701e75af73dcb1d112bedce9cb4394dfa19822c1117fb6",
-   "checked": "2026-12-29",
+   "hash": "65841eda42bf1e574a301d59ffd9df601975cc4ac646a9a30acbf18f73e9263a",
+   "checked": "2026-12-30",
    "version": 4,
    "line_hashes": [
     "33fe50803c558a57",
@@ -2420,10 +2423,10 @@
     "54cec165b6ea799d",
     "cfe8fc3b45d08b0f",
     "3973e022e93220f9",
-    "316d075512140849",
+    "3f81ff45e240bece",
     "3973e022e93220f9",
-    "d1bad3deeb9496b6",
-    "41a1d1355244fa10",
+    "a584e9836312388b",
+    "4c52b91e79b2358c",
     "e52a68e63c56b848",
     "9421cd1dec033508",
     "59e0db31bea9a1e2",
@@ -2472,7 +2475,7 @@
     "3973e022e93220f9",
     "61fab71dc2a3a4f6",
     "3973e022e93220f9",
-    "913c5f5e7a8a71e0",
+    "04c5ecf3c024d5d1",
     "3973e022e93220f9",
     "ffbe7797099bd931",
     "138f2144a353e034",
@@ -2482,7 +2485,7 @@
     "17d88b4dac33b5d7",
     "69532eff1b938d85",
     "5429b154f2484bf4",
-    "411e4ba1cf25caa5",
+    "118db92039364538",
     "5898dcd871e66dd4",
     "b1d0ce26029b273e",
     "e956a9404b467e6b",
@@ -2524,14 +2527,18 @@
     "245e0c12e15bdd83",
     "e0ace31d4496d2b8"
    ],
-   "changed": "2026-12-21",
+   "changed": "2026-12-30",
    "changed_lines": [
-    "On ChatGPT Plus, you can now use Chat and Work together on web, mobile, and desktop."
+    "On Plus and Business Standard, you need usage left in both the 5-hour and weekly periods. Your first request that uses the 5-hour allowance after a period…",
+    "Pro 100, Pro 200, Pro 500, and Business Premium have a weekly allowance with no 5-hour limit. A model or feature can still have its own limit.",
+    "If you reach the 5-hour limit first, you can use the rest of your weekly allowance after the 5-hour reset. That reset doesn’t refill your weekly allowance.…",
+    "Check the selected model and reasoning level. To change speed, select the lightning bolt in the model picker. On web and desktop, it switches between Standard…",
+    "After a successful paid reset, your next weekly reset is seven days after the first request that uses your restored weekly allowance in ChatGPT or Codex, or…"
    ]
   },
   "https://docs.x.ai/x-subscription/usage-limits": {
    "hash": "ded631574a38e82ac9c309892b606173081c49fabc1f5b8722019183827ea186",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "version": 4,
    "line_hashes": [
     "7e3c5bb9d1e10f09",
@@ -2584,7 +2591,7 @@
   },
   "https://support.google.com/gemini/answer/16275805?hl=en-GB": {
    "hash": "278adafde7eee18d51fc42911a3c7a88037ac53747f032475d9b82f92f256187",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "version": 4,
    "line_hashes": [
     "2d899d9fb26859b1",
@@ -3038,7 +3045,7 @@
   },
   "https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan": {
    "hash": "70fd54434719e489b3e7a29e600ff546b5284337b4c30f066883b52d605d06a4",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "version": 4,
    "line_hashes": [
     "dbe26e15d27aeab9",
@@ -3102,8 +3109,8 @@
    ]
   },
   "https://help.openai.com/en/articles/20001354-gpt-6-and-other-models-in-chatgpt": {
-   "hash": "03f48eac3e4485b1cf924cf54d064fb83d1bd8dce81726feff2fdb03bd526f98",
-   "checked": "2026-12-29",
+   "hash": "3376e4ea5a403ec7bae0c0d1893745035cda209df091de8d741df47996a793df",
+   "checked": "2026-12-30",
    "version": 4,
    "line_hashes": [
     "a944301223d75752",
@@ -3222,7 +3229,7 @@
     "459f0d97605def4d",
     "d9abdc29caef4363",
     "3973e022e93220f9",
-    "6b2a9f6a849643d2",
+    "aa5a061b3973ab53",
     "3973e022e93220f9",
     "cfa632b9529bd619",
     "3973e022e93220f9",
@@ -3254,18 +3261,14 @@
     "00c82e1716c62ec2",
     "ecab2b93de9fbdee"
    ],
-   "changed": "2026-12-24",
+   "changed": "2026-12-30",
    "changed_lines": [
-    "If GPT-5.6 Sol or Terra is missing, check which models have retired. You can keep using an affected conversation with a supported model.",
-    "GPT-5.6 SolGPT-5.6 SolAccounts that retain access, including Daybreak BlueUse it for complex tasks such as reviewing code or analyzing research.",
-    "Pro under GPT-5.6 SolGPT-5.6 Sol ProWorkspaces that still offer this optionUse it for more demanding or longer tasks in the GPT-5.6 family.",
-    "On affected paid plans, GPT-5.6 Sol has retired from Chat. When you send your next message in an affected chat, ChatGPT uses the latest model available to you…",
-    "Daybreak Blue users and workspaces keep access to GPT-5.6 Sol."
+    "Plus and Business Standard. You need usage left in both the 5-hour and weekly periods."
    ]
   },
   "https://cursor.com/docs/models-and-pricing": {
    "hash": "52a29cee45d23db6cb70a372c46db13484ff6dc3906db941eb95339b2d7b5525",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "version": 4,
    "line_hashes": [
     "d17d2d78d76e6a6c",
@@ -3900,7 +3903,7 @@
   },
   "https://docs.devin.ai/desktop/models": {
    "hash": "f8d243bccccc06de1c55d629f2ad8cfba467c61240cced35f3f74b3296ccf825",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "version": 4,
    "line_hashes": [
     "936a161c39314b05",
@@ -3954,7 +3957,7 @@
   },
   "https://support.google.com/gemini/answer/18648722?co=GENIE.Platform%3DDesktop&hl=en": {
    "hash": "3bfaec10bab5095df5f838964adf9d953d57a94fd284858e95f58148675fa6c5",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "version": 4,
    "line_hashes": [
     "62d0c339989924ec",
@@ -4041,8 +4044,8 @@
    ]
   },
   "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan": {
-   "hash": "99d81764fcaa51d50ca3688f5ad5770c0945574668461baf3a760e755b1926ed",
-   "checked": "2026-12-29",
+   "hash": "af18cfd5e67e1171c2ed6a1a81c71d154d5fb1a112862a4fca1507ee91322e50",
+   "checked": "2026-12-30",
    "version": 4,
    "line_hashes": [
     "2bff8ab62faa55a2",
@@ -4139,7 +4142,7 @@
     "aa39fbe8656a8b2d",
     "3d099b4282c363f4",
     "6ff1ad675701f283",
-    "35605d9fbfaccbad",
+    "631369294294c4e7",
     "1d493f4eb07e6fa8",
     "b00c388c48e8868f",
     "433a8d35c3c6b525",
@@ -4151,7 +4154,7 @@
     "2d7741defe8d4d85",
     "fb88249e2650cfa8",
     "cae446a66eb5af33",
-    "9f487fd21b22b2fe",
+    "bffab4dc0913ea9b",
     "05c7efd0a4c9879c",
     "cb277a77bf408578",
     "dceec73b04964282",
@@ -4217,7 +4220,7 @@
     "27c8a0f08baaded0",
     "dfbfc99d9a16afae",
     "3fc00ebbb092e21d",
-    "fc502d16939ac0f7",
+    "cfe7451658f8b2d9",
     "8496fd33acddcc45",
     "c7307adda0acbe00",
     "4cd4bebfdf8d446b",
@@ -4271,18 +4274,16 @@
     "b71743ca2eb1ffba",
     "69c7bd35d5c9b64e"
    ],
-   "changed": "2026-12-24",
+   "changed": "2026-12-30",
    "changed_lines": [
-    "What happens to my GPT-5.6 Sol or Terra threads?",
-    "If you’re signed in with ChatGPT and have access to the replacement model, Codex switches models when you send your next message in an affected thread.",
-    "GPT-5.6 Sol switches to GPT-6.2 Sol. GPT-5.6 Terra switches to GPT-6.1 Terra. Your workspace settings can affect which models you can use.",
-    "If Codex Desktop shows “This model isn’t available” on your latest message, select Choose another model. Pick an available model and send your message again.",
-    "If a saved task, script, or workspace default requests a model you can no longer use, choose a supported replacement. For a scheduled task, check which model…"
+    "In ChatGPT, open Settings > Usage or check your usage dashboard. Look for the limit you reached, when it resets, and any available credits. In an active Codex…",
+    "On Plus and Business Standard, shared usage has both 5-hour and weekly limits. On Pro and Business Premium, only the weekly limit applies. Open Settings >…",
+    "File uploads have separate limits. If you have shared usage, image generation, Voice, and Codex tasks count toward one allowance. Check Settings > Usage for…"
    ]
   },
   "https://x.ai/pricing": {
    "hash": "f2452aeba79b37be3b9df8bb585f24da0194103d86bb072f85ca0162a6e5c43d",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "version": 4,
    "line_hashes": [
     "f411a1fb62758b4c",
@@ -4367,7 +4368,7 @@
   },
   "https://antigravity.google/docs/plans/": {
    "hash": "fadbd9ca70e87f041743099ba73765079414754311c6d1167e5110bfeedc23da",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "version": 4,
    "line_hashes": [
     "e1e1980190840050",
@@ -4468,7 +4469,7 @@
   },
   "https://cursor.com/docs/agent/overview": {
    "hash": "86c6d8a9deff4aa42df7ddb99ac85f56b4287a62a6c9749c4b11b0e738ce6af8",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "version": 4,
    "line_hashes": [
     "11b39c93777e8f1f",
@@ -4600,7 +4601,7 @@
   },
   "https://code.claude.com/docs/en/routines": {
    "hash": "de723b8dcefa07c2e27bbef6d43d3332e8820fa4f11e55dd4f1f50e9a519ca1f",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "version": 4,
    "line_hashes": [
     "e3f6be2ff6e49490",
@@ -4925,7 +4926,7 @@
   },
   "https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt": {
    "hash": "3a726374a3d3e152f6b1b7d77a264cde11918947500b941e45c2fef0113ced9f",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "version": 4,
    "line_hashes": [
     "3b9fd8c5b1962bba",
@@ -5071,7 +5072,7 @@
   },
   "https://docs.x.ai/grok-bot/skills-routines-and-automations": {
    "hash": "439113937a9cd8b5a3ae799e001d6477987187e23e9b7a5c880d6e7f20e3f108",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "version": 4,
    "line_hashes": [
     "0c9da8b3540c04c7",
@@ -5287,7 +5288,7 @@
   },
   "https://docs.devin.ai/product-guides/automations": {
    "hash": "ada5226540addefa6b64e042dc82bb14e5ebbaa5eba84f619d58a81a0f9afb42",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "version": 4,
    "line_hashes": [
     "8b8f7ee4b9eedb0f",
@@ -5599,7 +5600,7 @@
   },
   "https://support.google.com/gemini/answer/16316416": {
    "hash": "d580591ebf30644e66f74005b220f1e149c0bd05bee5974373089ed9e05e1fb3",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "version": 4,
    "line_hashes": [
     "cfae59ac03e0dc2a",
@@ -5673,7 +5674,7 @@
   },
   "https://cursor.com/docs/cloud-agent/automations": {
    "hash": "56d70695779454c04ae4e1747ffcce8053ce2375d9466d528dd93be1ea2a6ddb",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "version": 4,
    "line_hashes": [
     "b993ad31365e3827",
@@ -5884,7 +5885,7 @@
   },
   "https://code.claude.com/docs/en/claude-code-on-the-web": {
    "hash": "2aa6d94522c691f2d3a96cd0dfc854c41f4ad08bd836cd11a198b6421aae579c",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "version": 4,
    "line_hashes": [
     "e3f6be2ff6e49490",
@@ -6213,7 +6214,7 @@
   },
   "https://cursor.com/docs/cloud-agent": {
    "hash": "7b89430acb1cbd0914f02ef308e4d6c9c287ac556534d143f600bf77a674ac3a",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "version": 4,
    "line_hashes": [
     "b993ad31365e3827",
@@ -6351,7 +6352,7 @@
   },
   "https://docs.devin.ai/desktop/devin": {
    "hash": "cded4fbb2a473f31366b855967060c330315ff700de2b0d7a717f15a4c9373a9",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "version": 4,
    "line_hashes": [
     "18ce63f692e1a73f",
@@ -6387,7 +6388,7 @@
   },
   "https://antigravity.google/docs/remote-agents/": {
    "hash": "dc3df15a312226a659e9e776201093e88219dd1e446f9333f36ed2f1354bf149",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "version": 4,
    "line_hashes": [
     "4b59158a841604d3",
@@ -6853,7 +6854,7 @@
   },
   "https://support.google.com/gemini/answer/17094710?co=GENIE.Platform%3DDesktop&hl=en": {
    "hash": "c265b7a902c3ed8a44bb4a81bd16fabe663273925b7f598dc8117a23600b8f8c",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "version": 4,
    "line_hashes": [
     "2ed30acb98bb6fe6",
@@ -7002,7 +7003,7 @@
   },
   "https://code.claude.com/docs/en/claude-projects": {
    "hash": "9cd6410f6765ca8fe20064024a262801644b4366d92403f696a7271ce15bbf68",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "version": 4,
    "line_hashes": [
     "f3a5180a7af6a43e",
@@ -7439,7 +7440,7 @@
   },
   "https://help.openai.com/en/articles/20001530-getting-started-with-your-dot": {
    "hash": "16a8444f3276193a03ae03e54ca181811ffbc56bc8bec0c625aba52da6e45240",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "version": 4,
    "line_hashes": [
     "d1855bd201e6e3eb",
@@ -7667,8 +7668,8 @@
    ]
   },
   "https://docs.x.ai/grok-bot/faq": {
-   "hash": "b59e26d39411f9fcbf51a68982eee71f9378ca80310cc5b86d38135737bd0834",
-   "checked": "2026-12-29",
+   "hash": "77f9b23549d6192cc01dcd858f5aeaec3dc8fc6168696f71dcce3f7011b096a1",
+   "checked": "2026-12-30",
    "version": 4,
    "line_hashes": [
     "71bf90935fc231d2",
@@ -7750,7 +7751,7 @@
     "a009994588f87c3a",
     "23fe96eaefe56e51",
     "aeccc29f96f32637",
-    "752c430e7af8092e",
+    "5c5641c43952553f",
     "dd355e1f7a54829a",
     "e197fe8028427923",
     "2add695a82295aeb",
@@ -7972,16 +7973,17 @@
     "be8cf224a2a6bc34",
     "c8f62fcc6b3a6386",
     "88da672874b37679",
-    "88e2faa0639134d5"
+    "816d0575b02e46ce"
    ],
-   "changed": "2026-12-16",
+   "changed": "2026-12-30",
    "changed_lines": [
-    "Last updated December 13, 2026"
+    "That can be a SpaceX model or a third-party model from a provider",
+    "Last updated December 30, 2026"
    ]
   },
   "https://cursor.com/docs/agent/projects": {
    "hash": "0bd61122cb08198ea11285bddbab78af53c445a3d656ee6a3f08f2df257a44d7",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "version": 4,
    "line_hashes": [
     "11b39c93777e8f1f",
@@ -8064,7 +8066,7 @@
   },
   "https://developers.openai.com/codex/multi-agent/": {
    "hash": "667b195a91484bd13c4eec00d9fb8d8f9b1e7e99e2ab39a582a83562d85d2c47",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "version": 4,
    "line_hashes": [
     "25c2a1be09b4e92c",
@@ -8463,7 +8465,7 @@
   },
   "https://docs.devin.ai/work-with-devin/bots": {
    "hash": "816795726d58e6bafb011e9fca7ee17f9fb6f6fb93b31a841c42a54faf95bac9",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "version": 4,
    "line_hashes": [
     "518d69eda6e198c7",
@@ -8559,7 +8561,7 @@
   },
   "https://antigravity.google/docs/features/": {
    "hash": "94edaa54d2f371fb4bbd88a3f0e38c63c50dc95e842a52aed31416ac7b933a47",
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "version": 4,
    "line_hashes": [
     "0ed2ba46c4460c24",
@@ -8769,10 +8771,10 @@
     "title": "Antigravity CLI 1.6.5"
    },
    "grok": {
-    "date": "2026-12-29",
-    "id": "3c2afe0d232b",
-    "published": "2026-12-18",
-    "title": "Grok Build 2.0.25"
+    "date": "2026-12-30",
+    "id": "fc23ec5be472",
+    "published": "2026-12-29",
+    "title": "Grok Build 2.0.31"
    },
    "devin": {
     "date": "2026-12-16",

@@ -396,5 +396,15 @@
   "editor": "ai",
   "source_note": "Source coverage: the changelog source for Cursor was only partially read. This brief may be incomplete.",
   "count": 2
+ },
+ "2026-12-30": {
+  "headline": "2 changes across Gemini, Grok",
+  "bullets": [
+   "Gemini: Antigravity CLI 1.6.6 refines notifications and auth handling",
+   "Grok: Grok Build 2.0.31 auto-waits on model capacity errors"
+  ],
+  "editor": "rules",
+  "source_note": "Source coverage: the changelog source for Cursor was only partially read. This brief may be incomplete.",
+  "count": 2
  }
 }
