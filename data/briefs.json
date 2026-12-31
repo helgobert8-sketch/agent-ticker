@@ -406,5 +406,17 @@
   "editor": "rules",
   "source_note": "Source coverage: the changelog source for Cursor was only partially read. This brief may be incomplete.",
   "count": 2
+ },
+ "2026-12-31": {
+  "headline": "Devin expands Red Teaming and Review chat; Gemini updates Antigravity CLI",
+  "bullets": [
+   "Devin: Devin Review chat can now look up which commit and author last changed a line in a pull request.",
+   "Devin: Red Teaming removes the 1,000-repository cap, adds bulk retesting for up to 50 fixes, and lets you view threat models before starting.",
+   "Devin: Streamer mode now enlarges conversation text, closes the sidebar, hides your name and picture in Preferences, and adds dictation settings.",
+   "Gemini: Antigravity CLI 1.6.7 adds --hidden and --agent filters to agy conversations clean to delete hidden or matching root conversations."
+  ],
+  "editor": "ai",
+  "source_note": "Source coverage: the changelog source for Cursor was only partially read. This brief may be incomplete.",
+  "count": 9
  }
 }
