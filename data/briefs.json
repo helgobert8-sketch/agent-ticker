@@ -418,5 +418,14 @@
   "editor": "ai",
   "source_note": "Source coverage: the changelog source for Cursor was only partially read. This brief may be incomplete.",
   "count": 9
+ },
+ "2027-01-01": {
+  "headline": "1 change across Grok",
+  "bullets": [
+   "Grok: price or plan figures changed on the pricing page (new: $3, 256k prompt token, 50%)."
+  ],
+  "editor": "rules",
+  "source_note": "Source coverage: the changelog source for Cursor was only partially read. This brief may be incomplete.",
+  "count": 1
  }
 }

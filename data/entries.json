@@ -1,5 +1,35 @@
 [
  {
+  "id": "8aa819bb6555",
+  "agent": "grok",
+  "title": "Grok pricing page: price or plan figures changed",
+  "headline": "Grok pricing page: price or plan figures changed",
+  "takeaway": "Price or plan figures changed: new: $3, 256k prompt token, 50%. Lines added: | grok-5-beta (Beta) (< 256k prompt tokens) | 576k | $1.00 (list price $2.00) | $0.10 (list price $0.20) | $3.00 (list price $6.00) |; |…",
+  "body": "Lines added since the previous scan: | grok-5-beta (Beta) (< 256k prompt tokens) | 576k | $1.00 (list price $2.00) | $0.10 (list price $0.20) | $3.00 (list price $6.00) |; | grok-5-beta (Beta) (≥ 256k prompt tokens) | 576k | $2.00 (list price $4.00) | $0.20 (list price $0.40) | $6.00 (list price $12.00) |",
+  "url": "https://docs.x.ai/docs/models.md",
+  "published": "2027-01-01",
+  "first_seen": "2027-01-01",
+  "date_precision": "day",
+  "category": "pricing",
+  "source": "https://docs.x.ai/docs/models.md",
+  "editor": "pricing-watch",
+  "pricing": {
+   "agent": "grok",
+   "added": [
+    "| grok-5-beta (Beta) (< 256k prompt tokens) | 576k | $1.00 (list price $2.00) | $0.10 (list price $0.20) | $3.00 (list price $6.00) |",
+    "| grok-5-beta (Beta) (≥ 256k prompt tokens) | 576k | $2.00 (list price $4.00) | $0.20 (list price $0.40) | $6.00 (list price $12.00) |"
+   ],
+   "removed": [],
+   "kind": "price",
+   "figures_added": [
+    "$3",
+    "256k prompt token",
+    "50%"
+   ],
+   "figures_removed": []
+  }
+ },
+ {
   "id": "2a717d38e768",
   "agent": "gemini",
   "title": "Antigravity CLI 1.6.7",

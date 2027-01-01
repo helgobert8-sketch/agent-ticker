@@ -32,7 +32,7 @@
     "note": "Dedicated account management, SCIM, RBAC, dedicated deployment option"
    }
   ],
-  "checked": "2026-12-31",
+  "checked": "2027-01-01",
   "url": "https://devin.ai/pricing"
  },
  "codex": {
@@ -68,7 +68,7 @@
     "note": "Priority processing, SCIM, EKM, RBAC, audit logs, data residency."
    }
   ],
-  "checked": "2026-12-31",
+  "checked": "2027-01-01",
   "url": "https://developers.openai.com/codex/pricing.md"
  },
  "cursor": {
@@ -104,38 +104,43 @@
     "note": "Custom rate limits, dedicated support, SSO & SCIM, data residency, volume pricing"
    }
   ],
-  "checked": "2026-12-31",
+  "checked": "2027-01-01",
   "url": "https://cursor.com/pricing"
  },
  "grok": {
   "plans": [
    {
+    "plan": "grok-5-beta (Beta) (< 256k prompt tokens)",
+    "price": "$1.00 input / $3.00 output per 1M tokens",
+    "note": "50% off list price during beta; 576k context; $0.10 cached input."
+   },
+   {
+    "plan": "grok-5-beta (Beta) (≥ 256k prompt tokens)",
+    "price": "$2.00 input / $6.00 output per 1M tokens",
+    "note": "50% off list price during beta; 576k context; $0.20 cached input."
+   },
+   {
     "plan": "grok-4.7 (< 200k prompt tokens)",
-    "price": "$2.00 / 1M input, $6.00 / 1M output",
-    "note": "500k context, $0.50 / 1M cached input tokens"
+    "price": "$2.00 input / $6.00 output per 1M tokens",
+    "note": "500k context; $0.50 cached input. Recommended for code and chat."
    },
    {
     "plan": "grok-4.7 (≥ 200k prompt tokens)",
-    "price": "$4.00 / 1M input, $12.00 / 1M output",
-    "note": "500k context, $1.00 / 1M cached input tokens"
+    "price": "$4.00 input / $12.00 output per 1M tokens",
+    "note": "500k context; $1.00 cached input."
    },
    {
     "plan": "grok-imagine-image-2.0",
     "price": "$0.04 / image",
-    "note": "Flagship image generation model"
+    "note": "Recommended for images."
    },
    {
     "plan": "grok-imagine-video-1.5",
     "price": "$0.080 / sec",
-    "note": "Flagship video generation model"
-   },
-   {
-    "plan": "Speech to Speech (grok-voice-3.0)",
-    "price": "$0.08 / min ($4.80 / hr)",
-    "note": "Plus $0.004 / text input"
+    "note": "Recommended for videos."
    }
   ],
-  "checked": "2026-12-31",
+  "checked": "2027-01-01",
   "url": "https://docs.x.ai/docs/models.md"
  },
  "claude-code": {
@@ -161,7 +166,7 @@
     "note": "No 5-hour limit, 10x Pro usage weekly, $200/month API credits"
    }
   ],
-  "checked": "2026-12-31",
+  "checked": "2027-01-01",
   "url": "https://claude.com/pricing"
  },
  "gemini": {
@@ -192,7 +197,7 @@
     "note": "20x Pro usage, Gemini Carbon, 30 TB storage, YouTube Premium family plan"
    }
   ],
-  "checked": "2026-12-31",
+  "checked": "2027-01-01",
   "url": "https://antigravity.google/docs/plans.md"
  }
 }
