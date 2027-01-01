@@ -477,15 +477,15 @@
   "2027-01-01": {
    "id": 35,
    "name": "Agent-Ticker daily brief 2027-01-01",
-   "status": "queued",
+   "status": "sent",
    "created": "2027-01-01T17:02:40+00:00",
    "listIds": [
     3
    ],
    "sendRequested": "2027-01-01T17:02:40+00:00",
-   "recipients": 0,
-   "sentDate": null,
-   "checked": "2027-01-01T17:02:41+00:00"
+   "recipients": 2,
+   "sentDate": "2027-01-01T18:09:45.000+01:00",
+   "checked": "2027-01-01T17:17:02+00:00"
   }
  },
  "list": {
